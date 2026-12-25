@@ -1,0 +1,87 @@
+# Build, tests and a scan for keys on every push and pull request. Read-only token; actions pinned to a commit SHA
+# (the tag is in the comment; Dependabot proposes updates).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/viewer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: apps/viewer/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/viewer/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run licenses
+      # Known vulnerabilities in the dependencies that the build ships fail the job.
+      - run: npm audit --omit=dev
+  e2e:
+    # One browser smoke on the built app, with no data and no network host: the README example story plays on a stand-in
+    # manifest and a plain basemap style, every step is reached, no console error, axe with no serious or critical issue.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/viewer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: apps/viewer/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/viewer/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # The README's story is saved as the README says (stories/<id>.json), so the build bundles it.
+      - name: Save the README example story
+        run: |
+          node --input-type=module - <<'EOF'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const story = JSON.parse(/```json\n([\s\S]*?)\n```/.exec(readFileSync('../../README.md', 'utf8'))[1]);
+          writeFileSync(`../../stories/${story.id}.json`, JSON.stringify(story, null, 2) + '\n');
+          EOF
+      - run: npm run build
+      - run: npm run e2e
+  scan-keys:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: apps/viewer/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/viewer/package-lock.json
+      - run: npm ci
+        working-directory: apps/viewer
+      # The project's own patterns over the tracked files.
+      - run: npm run scan-keys
+        working-directory: apps/viewer
+      # gitleaks over the whole history, the release archive checked against its published checksums.
+      - name: gitleaks (whole history)
+        env:
+          GITLEAKS_VERSION: 8.30.1
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          curl -sSfLO "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          curl -sSfLO "${base}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          sha256sum -c --ignore-missing "gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          tar -xzf "gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" gitleaks
+          ./gitleaks git --redact --no-banner --exit-code 1 --config .gitleaks.toml .

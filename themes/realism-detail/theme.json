@@ -1,0 +1,66 @@
+{
+  "id": "realism-detail",
+  "extends": "realism-today",
+  "mode": "light",
+  "name": {
+    "ro": "Realism, detaliu",
+    "en": "Realism, detail"
+  },
+  "palette": {
+    "bg": "#e8e2d4",
+    "ink": "#1d2329",
+    "accent": "#8a4a1f",
+    "ramp": [
+      "#e6dfd0",
+      "#cdb892",
+      "#9a8a66",
+      "#6e5a3e"
+    ]
+  },
+  "fx": {
+    "buildingDetail": {
+      "enabled": true,
+      "parapet": "flat",
+      "parapetHeight": 0.9,
+      "parapetWidth": 0.3,
+      "cornice": 0.25,
+      "corniceHeight": 0.35,
+      "palette": "decorative",
+      "clutter": 0.5,
+      "near": 1500,
+      "minZoom": 15.5
+    },
+    "roofs": {
+      "enabled": true,
+      "parts": true,
+      "tagColours": true,
+      "color": "#b4633f",
+      "textures": true,
+      "textureScale": 2,
+      "textureStrength": 0.8
+    },
+    "realFacade": {
+      "recess": 0.26,
+      "ao": 0.36,
+      "aoHeight": 18,
+      "contact": 0.3,
+      "roofTone": 0.18,
+      "cornice": 0.6
+    },
+    "extrusion": {
+      "contactShadow": 0.4,
+      "contactWidth": 7
+    },
+    "sunShadows": {
+      "opacity": 0.46,
+      "softness": 1.2
+    },
+    "light": {
+      "hemiIntensity": 0.46,
+      "rakingBoost": 0.3
+    },
+    "farFocus": {
+      "enabled": false
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "paperEdge": { "enabled": true, "shape": "circle", "radius": 0.8, "seed": "pen-and-paper" }
+  }
+}

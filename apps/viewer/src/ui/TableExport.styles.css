@@ -1,0 +1,3 @@
+/* The citation block of a table's downloads (TableExport.tsx). */
+.table-cite { flex-basis: 100%; margin: 4px 0; padding: 8px; border: 1px solid var(--border-default); border-radius: var(--radius-sm); background: var(--surface-raised, transparent); }
+.table-cite p, .table-cite pre { margin: 0 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }

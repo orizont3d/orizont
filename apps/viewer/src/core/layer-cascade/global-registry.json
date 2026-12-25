@@ -1,0 +1,776 @@
+{
+  "about": "The global layer behind each place.json source key, the second step of the cascade local -> global -> data unavailable (core/layer-cascade/resolve.ts). `served`: true only when the app can read it today from a tile service we use; false = the set exists but is not served as tiles yet, shown as 'global layer not yet served', never drawn. `global: null` = no global set exists for that layer: data unavailable. `treapta`: global (a global set of mapped or classified data) or modeled (a model's estimate). `tier`: the source level A / B / C / D. `via`: 'basemap' when the global copy is the base map's own layer (the style draws it; no module draws it). Canopy, WorldCover and GHSL are cut to the boxes of the places in `places` only (never the planet), url `data/_global/<set>/{place}.pmtiles` (the R2 copy: `globalBase`, a variable); another place says 'not cut for this place yet'. Each file keeps the schema of the local layer it stands in for; licence, citation, version and size in data/_global/manifest.json. `public` = the places whose cut is on the public data host; the other cut places are served only from the local data/_global (CascadeOpts.local). `set`, `citation` and `sourceUrl` copied exactly from data/_global/manifest.json (a test keeps them equal); the modules that draw these sets read the url from resolveLayer (core/layer-cascade/global-sources.ts).",
+  "layers": {
+    "buildings": {
+      "title": {"en": "Buildings", "ro": "Clădiri"},
+      "planet": [
+        {
+          "set": "overture-buildings",
+          "name": "Overture Maps buildings",
+          "credit": "overture",
+          "license": "ODbL-1.0 (footprints and tags from OpenStreetMap); CDLA Permissive 2.0 (footprints detected from imagery)",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global",
+          "kind": "pmtiles",
+          "url": "_global/overture-buildings/planet.pmtiles",
+          "sourceLayer": "building",
+          "served": false,
+          "maxzoom": 14,
+          "resolution": {
+            "source": {
+              "en": "mapped features (vector)",
+              "ro": "elemente cartate (vector)"
+            },
+            "sourceM": null,
+            "shownM": null
+          },
+          "citation": "(c) OpenStreetMap contributors, Overture Maps Foundation",
+          "sourceUrl": "https://docs.overturemaps.org/attribution/",
+          "heights": [
+            {
+              "id": "osm",
+              "name": "OpenStreetMap height and levels tags",
+              "license": "ODbL 1.0",
+              "tier": "A",
+              "treapta": "mapped",
+              "citation": "(c) OpenStreetMap contributors",
+              "sourceUrl": "https://www.openstreetmap.org/copyright",
+              "label": {
+                "en": "mapped height (OpenStreetMap tags)",
+                "ro": "înălțime cartată (etichete OpenStreetMap)"
+              }
+            },
+            {
+              "id": "urban-atlas-bbh",
+              "name": "Urban Atlas Building Block Height 2021",
+              "license": "Copernicus Land Monitoring Service data policy: free, full and open access, with the attribution in the text",
+              "tier": "A",
+              "treapta": "global",
+              "citation": "Contains modified Copernicus Land Monitoring Service information; Urban Atlas Building Block Height 2021, European Union",
+              "sourceUrl": "https://land.copernicus.eu/en/products/urban-atlas/building-block-height-2021",
+              "label": {
+                "en": "block value, only where the Urban Atlas block heights cover the place",
+                "ro": "valoarea blocului, doar unde înălțimile Urban Atlas acoperă locul"
+              }
+            },
+            {
+              "id": "3d-globfp",
+              "name": "3D-GloBFP",
+              "license": "CC BY 4.0",
+              "tier": "B",
+              "treapta": "modeled",
+              "citation": "3D-GloBFP: Che, Y. et al. (2024), the first global three-dimensional building footprint dataset, Earth Syst. Sci. Data 16, 5357-5374, doi:10.5194/essd-16-5357-2024; data CC BY 4.0",
+              "sourceUrl": "https://doi.org/10.5281/zenodo.15487006",
+              "label": {
+                "en": "modeled per building, not measured",
+                "ro": "modelată pe clădire, nu măsurată"
+              }
+            },
+            {
+              "id": "unknown",
+              "meters": 9,
+              "label": {
+                "en": "height unknown: drawn at 9 m, not a measured value",
+                "ro": "înălțime necunoscută: desenată la 9 m, nu o valoare măsurată"
+              }
+            }
+          ],
+          "verify": "the Overture release, the tile schema (source layer, height fields) and the per-building height source are fixed when the set is cut; re-read the attribution page for that release before serving"
+        },
+        {
+          "set": "openfreemap",
+          "name": "OpenFreeMap planet (OpenStreetMap buildings)",
+          "credit": "openfreemap",
+          "license": "ODbL 1.0",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global",
+          "kind": "basemap",
+          "url": "https://tiles.openfreemap.org/planet",
+          "sourceLayer": "building",
+          "served": true,
+          "maxzoom": 14,
+          "resolution": {
+            "source": {
+              "en": "mapped features (vector)",
+              "ro": "elemente cartate (vector)"
+            },
+            "sourceM": null,
+            "shownM": null
+          },
+          "citation": "OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap; (c) OpenStreetMap contributors",
+          "sourceUrl": "https://openfreemap.org/"
+        }
+      ],
+      "global": {
+        "name": "OpenFreeMap planet (OpenStreetMap buildings)",
+        "credit": "openfreemap",
+        "license": "ODbL 1.0",
+        "tier": "A",
+        "treapta": "global",
+        "url": "https://tiles.openfreemap.org/planet",
+        "sourceLayer": "building",
+        "served": true,
+        "via": "basemap"
+      }
+    },
+    "streets": {
+      "title": {"en": "Streets", "ro": "Străzi"},
+      "planet": [
+        {
+          "set": "openfreemap",
+          "name": "OpenFreeMap planet (OpenStreetMap streets)",
+          "credit": "openfreemap",
+          "license": "ODbL 1.0",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global",
+          "kind": "basemap",
+          "url": "https://tiles.openfreemap.org/planet",
+          "sourceLayer": "transportation",
+          "served": true,
+          "maxzoom": 14,
+          "resolution": {
+            "source": {
+              "en": "mapped features (vector)",
+              "ro": "elemente cartate (vector)"
+            },
+            "sourceM": null,
+            "shownM": null
+          },
+          "citation": "OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap; (c) OpenStreetMap contributors",
+          "sourceUrl": "https://openfreemap.org/"
+        }
+      ],
+      "global": {
+        "name": "OpenFreeMap planet (OpenStreetMap streets)",
+        "credit": "openfreemap",
+        "license": "ODbL 1.0",
+        "tier": "A",
+        "treapta": "global",
+        "url": "https://tiles.openfreemap.org/planet",
+        "sourceLayer": "transportation",
+        "served": true,
+        "via": "basemap"
+      }
+    },
+    "pois": {
+      "title": {"en": "Points of interest", "ro": "Puncte de interes"},
+      "planet": [
+        {
+          "set": "openfreemap",
+          "name": "OpenFreeMap planet (OpenStreetMap points of interest)",
+          "credit": "openfreemap",
+          "license": "ODbL 1.0",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global",
+          "kind": "basemap",
+          "url": "https://tiles.openfreemap.org/planet",
+          "sourceLayer": "poi",
+          "served": true,
+          "maxzoom": 14,
+          "resolution": {
+            "source": {
+              "en": "mapped features (vector)",
+              "ro": "elemente cartate (vector)"
+            },
+            "sourceM": null,
+            "shownM": null
+          },
+          "citation": "OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap; (c) OpenStreetMap contributors",
+          "sourceUrl": "https://openfreemap.org/"
+        }
+      ],
+      "global": {
+        "name": "OpenFreeMap planet (OpenStreetMap points of interest)",
+        "credit": "openfreemap",
+        "license": "ODbL 1.0",
+        "tier": "A",
+        "treapta": "global",
+        "url": "https://tiles.openfreemap.org/planet",
+        "sourceLayer": "poi",
+        "served": true,
+        "via": "basemap"
+      }
+    },
+    "terrain": {
+      "title": {"en": "Terrain", "ro": "Relief"},
+      "planet": [
+        {
+          "set": "terrarium",
+          "name": "Terrain tiles (Terrarium, AWS Open Data)",
+          "credit": "terrarium",
+          "license": "see the tiles' attribution (open data)",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global",
+          "kind": "raster-dem",
+          "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+          "served": true,
+          "maxzoom": 15,
+          "tileSize": 256,
+          "resolution": {
+            "source": {
+              "en": "varies by region (see the citation)",
+              "ro": "diferă pe regiuni (vezi citarea)"
+            },
+            "sourceM": null,
+            "shownM": null
+          },
+          "citation": "ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736; Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017; Austria terrain data © offene Daten Österreichs - Digitales Geländemodell (DGM) Österreich; Canada terrain data contains information licensed under the Open Government Licence - Canada; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration; Mexico terrain data source: INEGI, Continental relief, 2016; New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved); Norway terrain data © Kartverket; United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved; United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.",
+          "sourceUrl": "https://registry.opendata.aws/terrain-tiles/"
+        }
+      ],
+      "global": {
+        "name": "Terrain tiles (Terrarium, AWS Open Data)",
+        "credit": "terrarium",
+        "license": "see the tiles' attribution (open data)",
+        "tier": "A",
+        "treapta": "global",
+        "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+        "served": true,
+        "via": "source",
+        "citation": "ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736; Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017; Austria terrain data © offene Daten Österreichs - Digitales Geländemodell (DGM) Österreich; Canada terrain data contains information licensed under the Open Government Licence - Canada; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration; Mexico terrain data source: INEGI, Continental relief, 2016; New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved); Norway terrain data © Kartverket; United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved; United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.",
+        "sourceUrl": "https://registry.opendata.aws/terrain-tiles/",
+        "attributionUrl": "https://raw.githubusercontent.com/tilezen/joerd/master/docs/attribution.md"
+      }
+    },
+    "trees": {
+      "title": {"en": "Trees", "ro": "Arbori"},
+      "global": {
+        "name": "Meta / WRI canopy height 1 m",
+        "credit": "meta-wri-canopy",
+        "license": "CC BY 4.0",
+        "tier": "A",
+        "treapta": "modeled",
+        "url": "data/_global/meta-wri-canopy/{place}.pmtiles",
+        "sourceLayer": "trees",
+        "served": true,
+        "via": "source",
+        "kind": "pmtiles",
+        "version": "forests/v1 alsgedi_global_v6_float (2024)",
+        "set": "meta-wri-canopy",
+        "citation": "Meta and World Resources Institute (WRI) - 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM (c) 2016 Maxar. https://registry.opendata.aws/dataforgood-fb-forests/",
+        "sourceUrl": "https://registry.opendata.aws/dataforgood-fb-forests/",
+        "accessed": {"alba-iulia": "2026-12-05", "alexandria": "2026-12-05", "arad": "2026-12-05", "bacau": "2026-12-05", "baia-mare": "2026-12-05", "bistrita": "2026-12-05", "botosani": "2026-12-03", "braila": "2026-12-05", "brasov": "2026-12-05", "bristol": "2026-12-05", "bucuresti": "2026-12-05", "buzau": "2026-12-05", "calarasi": "2026-12-03", "cheile-aiudului": "2026-12-03", "cluj-napoca": "2026-12-03", "constanta": "2026-12-05", "craiova": "2026-12-05", "deva": "2026-12-05", "drobeta-turnu-severin": "2026-12-05", "floresti": "2026-12-05", "focsani": "2026-12-05", "galati": "2026-12-05", "giurgiu": "2026-12-05", "iasi": "2026-12-05", "manhattan": "2026-12-03", "miercurea-ciuc": "2026-12-05", "oradea": "2026-12-05", "piatra-neamt": "2026-12-05", "pitesti": "2026-12-05", "ploiesti": "2026-12-05", "ramnicu-valcea": "2026-12-05", "resita": "2026-12-03", "satu-mare": "2026-12-05", "sfantu-gheorghe": "2026-12-05", "sibiu": "2026-12-05", "slatina": "2026-12-05", "slobozia": "2026-12-05", "suceava": "2026-12-03", "targoviste": "2026-12-03", "targu-jiu": "2026-12-05", "targu-mures": "2026-12-05", "timisoara": "2026-12-05", "tulcea": "2026-12-03", "vaslui": "2026-12-05", "zalau": "2026-12-05"},
+        "public": ["cluj-napoca", "floresti", "manhattan"],
+        "places": [
+          "botosani",
+          "calarasi",
+          "resita",
+          "suceava",
+          "targoviste",
+          "tulcea",
+          "cluj-napoca",
+          "manhattan",
+          "cheile-aiudului",
+          "alba-iulia",
+          "alexandria",
+          "arad",
+          "bacau",
+          "baia-mare",
+          "bistrita",
+          "braila",
+          "brasov",
+          "bristol",
+          "bucuresti",
+          "buzau",
+          "constanta",
+          "craiova",
+          "deva",
+          "drobeta-turnu-severin",
+          "floresti",
+          "focsani",
+          "galati",
+          "giurgiu",
+          "iasi",
+          "miercurea-ciuc",
+          "oradea",
+          "piatra-neamt",
+          "pitesti",
+          "ploiesti",
+          "ramnicu-valcea",
+          "satu-mare",
+          "sfantu-gheorghe",
+          "sibiu",
+          "slatina",
+          "slobozia",
+          "targu-jiu",
+          "targu-mures",
+          "timisoara",
+          "vaslui",
+          "zalau"
+        ],
+        "note": {
+          "en": "treetops found in the canopy height model, not mapped trees",
+          "ro": "vârfuri de coronament găsite în modelul de înălțime, nu arbori cartați"
+        }
+      }
+    },
+    "trees-canopy": {
+      "title": {"en": "Tree canopy", "ro": "Coronament"},
+      "global": {
+        "name": "Meta / WRI canopy height 1 m",
+        "credit": "meta-wri-canopy",
+        "license": "CC BY 4.0",
+        "tier": "A",
+        "treapta": "modeled",
+        "url": "data/_global/meta-wri-canopy/{place}.pmtiles",
+        "sourceLayer": "trees",
+        "served": true,
+        "via": "source",
+        "kind": "pmtiles",
+        "version": "forests/v1 alsgedi_global_v6_float (2024)",
+        "set": "meta-wri-canopy",
+        "citation": "Meta and World Resources Institute (WRI) - 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM (c) 2016 Maxar. https://registry.opendata.aws/dataforgood-fb-forests/",
+        "sourceUrl": "https://registry.opendata.aws/dataforgood-fb-forests/",
+        "accessed": {"alba-iulia": "2026-12-05", "alexandria": "2026-12-05", "arad": "2026-12-05", "bacau": "2026-12-05", "baia-mare": "2026-12-05", "bistrita": "2026-12-05", "botosani": "2026-12-03", "braila": "2026-12-05", "brasov": "2026-12-05", "bristol": "2026-12-05", "bucuresti": "2026-12-05", "buzau": "2026-12-05", "calarasi": "2026-12-03", "cheile-aiudului": "2026-12-03", "cluj-napoca": "2026-12-03", "constanta": "2026-12-05", "craiova": "2026-12-05", "deva": "2026-12-05", "drobeta-turnu-severin": "2026-12-05", "floresti": "2026-12-05", "focsani": "2026-12-05", "galati": "2026-12-05", "giurgiu": "2026-12-05", "iasi": "2026-12-05", "manhattan": "2026-12-03", "miercurea-ciuc": "2026-12-05", "oradea": "2026-12-05", "piatra-neamt": "2026-12-05", "pitesti": "2026-12-05", "ploiesti": "2026-12-05", "ramnicu-valcea": "2026-12-05", "resita": "2026-12-03", "satu-mare": "2026-12-05", "sfantu-gheorghe": "2026-12-05", "sibiu": "2026-12-05", "slatina": "2026-12-05", "slobozia": "2026-12-05", "suceava": "2026-12-03", "targoviste": "2026-12-03", "targu-jiu": "2026-12-05", "targu-mures": "2026-12-05", "timisoara": "2026-12-05", "tulcea": "2026-12-03", "vaslui": "2026-12-05", "zalau": "2026-12-05"},
+        "public": ["cluj-napoca", "floresti", "manhattan"],
+        "places": [
+          "botosani",
+          "calarasi",
+          "resita",
+          "suceava",
+          "targoviste",
+          "tulcea",
+          "cluj-napoca",
+          "manhattan",
+          "cheile-aiudului",
+          "alba-iulia",
+          "alexandria",
+          "arad",
+          "bacau",
+          "baia-mare",
+          "bistrita",
+          "braila",
+          "brasov",
+          "bristol",
+          "bucuresti",
+          "buzau",
+          "constanta",
+          "craiova",
+          "deva",
+          "drobeta-turnu-severin",
+          "floresti",
+          "focsani",
+          "galati",
+          "giurgiu",
+          "iasi",
+          "miercurea-ciuc",
+          "oradea",
+          "piatra-neamt",
+          "pitesti",
+          "ploiesti",
+          "ramnicu-valcea",
+          "satu-mare",
+          "sfantu-gheorghe",
+          "sibiu",
+          "slatina",
+          "slobozia",
+          "targu-jiu",
+          "targu-mures",
+          "timisoara",
+          "vaslui",
+          "zalau"
+        ]
+      }
+    },
+    "landcover": {
+      "title": {"en": "Land cover", "ro": "Acoperirea terenului"},
+      "planet": [
+        {
+          "set": "esa-worldcover",
+          "name": "ESA WorldCover 10 m",
+          "credit": "esa-worldcover",
+          "license": "CC BY 4.0",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global-reduced",
+          "kind": "pmtiles-raster",
+          "url": "_global/esa-worldcover/planet.pmtiles",
+          "served": true,
+          "maxzoom": 10,
+          "tileSize": 256,
+          "resolution": {
+            "source": {
+              "en": "10 m",
+              "ro": "10 m"
+            },
+            "sourceM": 10,
+            "shownM": 150
+          },
+          "citation": "(c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Zanaga, D. et al. (2022), ESA WorldCover 10 m 2021 v200, https://doi.org/10.5281/zenodo.7254221",
+          "sourceUrl": "https://esa-worldcover.org/en/data-access",
+          "version": "v200 (2021)"
+        }
+      ],
+      "global": {
+        "name": "ESA WorldCover 10 m",
+        "credit": "esa-worldcover",
+        "license": "CC BY 4.0",
+        "tier": "A",
+        "treapta": "global",
+        "url": "data/_global/esa-worldcover/{place}.pmtiles",
+        "served": true,
+        "via": "source",
+        "kind": "pmtiles-raster",
+        "version": "v200 (2021)",
+        "set": "esa-worldcover",
+        "citation": "(c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Zanaga, D. et al. (2022), ESA WorldCover 10 m 2021 v200, https://doi.org/10.5281/zenodo.7254221",
+        "sourceUrl": "https://esa-worldcover.org/en/data-access",
+        "public": ["cluj-napoca", "floresti", "manhattan"],
+        "places": [
+          "botosani",
+          "calarasi",
+          "resita",
+          "suceava",
+          "targoviste",
+          "tulcea",
+          "cluj-napoca",
+          "manhattan",
+          "cheile-aiudului",
+          "alba-iulia",
+          "alexandria",
+          "arad",
+          "bacau",
+          "baia-mare",
+          "bistrita",
+          "braila",
+          "brasov",
+          "bristol",
+          "bucuresti",
+          "buzau",
+          "constanta",
+          "craiova",
+          "deva",
+          "drobeta-turnu-severin",
+          "floresti",
+          "focsani",
+          "galati",
+          "giurgiu",
+          "iasi",
+          "miercurea-ciuc",
+          "oradea",
+          "piatra-neamt",
+          "pitesti",
+          "ploiesti",
+          "ramnicu-valcea",
+          "satu-mare",
+          "sfantu-gheorghe",
+          "sibiu",
+          "slatina",
+          "slobozia",
+          "targu-jiu",
+          "targu-mures",
+          "timisoara",
+          "vaslui",
+          "zalau"
+        ]
+      }
+    },
+    "growth": {
+      "title": {"en": "Built-up age", "ro": "Epoca construcției"},
+      "planet": [
+        {
+          "set": "ghsl-age",
+          "name": "GHSL built-up age (JRC, GHS-AGE R2025A)",
+          "credit": "ghsl",
+          "license": "CC BY 4.0",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global-reduced",
+          "kind": "pmtiles-raster",
+          "url": "_global/ghsl-age/planet.pmtiles",
+          "served": true,
+          "maxzoom": 10,
+          "tileSize": 256,
+          "resolution": {
+            "source": {
+              "en": "100 m",
+              "ro": "100 m"
+            },
+            "sourceM": 100,
+            "shownM": 150
+          },
+          "citation": "(c) European Union, 1995-2026, GHS-AGE R2025A (JRC, Global Human Settlement Layer). Pesaresi, M. et al. (2024), Advances on the Global Human Settlement Layer by joint assessment of Earth Observation and population survey data, International Journal of Digital Earth 17(1), https://doi.org/10.1080/17538947.2024.2390454",
+          "sourceUrl": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_AGE_GLOBE_R2025A/V1-0/",
+          "version": "R2025A V1-0"
+        }
+      ],
+      "global": {
+        "name": "GHSL built-up age (JRC, GHS-AGE R2025A)",
+        "credit": "ghsl",
+        "license": "CC BY 4.0",
+        "tier": "A",
+        "treapta": "global",
+        "url": "data/_global/ghsl-age/{place}.pmtiles",
+        "sourceLayer": "growth",
+        "served": true,
+        "via": "source",
+        "kind": "pmtiles",
+        "version": "R2025A V1-0",
+        "set": "ghsl-age",
+        "citation": "(c) European Union, 1995-2026, GHS-AGE R2025A (JRC, Global Human Settlement Layer). Pesaresi, M. et al. (2024), Advances on the Global Human Settlement Layer by joint assessment of Earth Observation and population survey data, International Journal of Digital Earth 17(1), https://doi.org/10.1080/17538947.2024.2390454",
+        "sourceUrl": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_AGE_GLOBE_R2025A/V1-0/",
+        "public": ["cluj-napoca", "floresti", "manhattan"],
+        "places": [
+          "botosani",
+          "calarasi",
+          "resita",
+          "suceava",
+          "targoviste",
+          "tulcea",
+          "cluj-napoca",
+          "manhattan",
+          "cheile-aiudului",
+          "alba-iulia",
+          "alexandria",
+          "arad",
+          "bacau",
+          "baia-mare",
+          "bistrita",
+          "braila",
+          "brasov",
+          "bristol",
+          "bucuresti",
+          "buzau",
+          "constanta",
+          "craiova",
+          "deva",
+          "drobeta-turnu-severin",
+          "floresti",
+          "focsani",
+          "galati",
+          "giurgiu",
+          "iasi",
+          "miercurea-ciuc",
+          "oradea",
+          "piatra-neamt",
+          "pitesti",
+          "ploiesti",
+          "ramnicu-valcea",
+          "satu-mare",
+          "sfantu-gheorghe",
+          "sibiu",
+          "slatina",
+          "slobozia",
+          "targu-jiu",
+          "targu-mures",
+          "timisoara",
+          "vaslui",
+          "zalau"
+        ]
+      }
+    },
+    "transit": {
+      "title": {"en": "Transit lines", "ro": "Trasee de transport"},
+      "global": null,
+      "why": {
+        "en": "no global set of transit lines exists (GTFS feeds are per operator)",
+        "ro": "nu există un set global de trasee (fluxurile GTFS sunt pe operator)"
+      }
+    },
+    "buildings-overture": {
+      "title": {"en": "Buildings missing from OpenStreetMap", "ro": "Clădiri care lipsesc din OpenStreetMap"},
+      "planet": [
+        {
+          "set": "overture-buildings-v1",
+          "name": "Overture Maps buildings (the footprints OpenStreetMap does not have)",
+          "credit": "overture-buildings",
+          "license": "ODbL-1.0 (footprints and tags from OpenStreetMap); CDLA Permissive 2.0 (footprints detected from imagery)",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global",
+          "kind": "pmtiles",
+          "url": "_global/overture-buildings-v1/planet.pmtiles",
+          "base": "https://data.maptheclouds.com/v1/",
+          "sourceLayer": "building",
+          "served": false,
+          "minzoom": 14,
+          "maxzoom": 14,
+          "resolution": {
+            "source": {"en": "footprints (vector), drawn from map zoom 14", "ro": "amprente (vector), desenate de la zoom 14"},
+            "sourceM": null,
+            "shownM": null
+          },
+          "citation": "© OpenStreetMap contributors, Overture Maps Foundation",
+          "sourceUrl": "https://docs.overturemaps.org/attribution/",
+          "version": "2026-11-18.0",
+          "perSource": [
+          "© OpenStreetMap contributors. Available under the Open Database License.",
+          "Esri Community Maps contributors. Available under CC BY 4.0.",
+          "Global ML Building Footprints. Licensed by Microsoft under the Open Database License.",
+          "Google Open Buildings. Available under CC BY 4.0.",
+          "USGS 3D Elevation Program Digital Elevation Program.",
+          "Qian Shi, et al. A First High-quality Vector Data of Buildings in East Asian Countries Based on a Comprehensive Large-scale Mapping Framework. Zenodo, 22 July 2023, doi:10.5281/zenodo.8174931. Available under CC BY 4.0.",
+          "Work derived from BTN 2024 ign.es. Available under CC BY 4.0",
+          "Contains information licensed under the Open Government Licence - Vancouver from the City of Vancouver, BC, Canada."
+          ],
+          "heights": [
+            {
+              "id": "overture-height",
+              "name": "Overture building height",
+              "license": "ODbL-1.0",
+              "tier": "A",
+              "treapta": "global",
+              "citation": "© OpenStreetMap contributors, Overture Maps Foundation",
+              "sourceUrl": "https://docs.overturemaps.org/attribution/",
+              "label": {"en": "the height Overture holds for the building, in metres, from the source of the footprint", "ro": "înălțimea pe care o are Overture pentru clădire, în metri, din sursa amprentei"}
+            },
+            {
+              "id": "overture-floors",
+              "name": "Overture number of floors",
+              "license": "ODbL-1.0",
+              "tier": "C",
+              "treapta": "modeled",
+              "citation": "© OpenStreetMap contributors, Overture Maps Foundation",
+              "sourceUrl": "https://docs.overturemaps.org/attribution/",
+              "label": {"en": "the number of floors x 3.2 m, where there is no height", "ro": "numărul de etaje x 3,2 m, unde nu există înălțime"}
+            },
+            {
+              "id": "unknown",
+              "meters": 9,
+              "label": {"en": "height unknown, drawn at 9 m", "ro": "înălțime necunoscută, desenată la 9 m"}
+            }
+          ],
+          "verify": "the tile layout was read on 10 Dec 2026 from the 534-byte metadata of the release 2026-11-18.0 (layer building, @geometry_source, height, num_floors); read it again on the mirror, once it is on the host"
+        }
+      ],
+      "global": null,
+      "why": {
+        "en": "no building footprints beyond OpenStreetMap's here: the layer is not served yet, or Overture has none outside what OpenStreetMap maps",
+        "ro": "nicio amprentă de clădire în afara celor din OpenStreetMap aici: stratul nu e încă servit sau Overture nu are nimic în plus față de OpenStreetMap"
+      }
+    },
+    "h3-ccby": {
+      "title": {"en": "Area figures: land, built-up, people", "ro": "Cifrele zonei: teren, construit, locuitori"},
+      "planet": [
+        {
+          "set": "h3-ccby-v1",
+          "name": "H3 cells of open rasters (ESA WorldCover, GHSL, Meta / WRI canopy)",
+          "credit": "h3-ccby",
+          "license": "CC BY 4.0",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global",
+          "kind": "h3-pmtiles",
+          "url": "_global/h3-ccby-v1/planet.pmtiles",
+          "served": true,
+          "maxzoom": 10,
+          "resolution": {
+            "source": {"en": "H3 cells of about 0.1 to 36 km2", "ro": "celule H3 de aproximativ 0,1 până la 36 km2"},
+            "sourceM": null,
+            "shownM": null
+          },
+          "citation": "ESA WorldCover 2021; GHSL (c) European Union, 1995-2025; aggregated to H3, CC BY 4.0",
+          "sourceUrl": "https://data.maptheclouds.com/v1/_global/h3-ccby-v1/ATTRIBUTION.md",
+          "version": "v1"
+        }
+      ],
+      "global": null,
+      "why": {
+        "en": "no figures here: the H3 cells of land cover, built-up surface and population are not in data for this point (the file is missing or holds no land cell here)",
+        "ro": "nicio cifră aici: celulele H3 de acoperire a terenului, suprafață construită și populație nu sunt în date pentru acest punct (fișierul lipsește sau nu are nicio celulă de uscat aici)"
+      }
+    },
+    "h3-odbl": {
+      "title": {"en": "Area figures: building counts", "ro": "Cifrele zonei: numărul de clădiri"},
+      "planet": [
+        {
+          "set": "h3-odbl-v1",
+          "name": "H3 cells of building counts (OpenStreetMap, Overture Maps)",
+          "credit": "h3-odbl",
+          "license": "ODbL 1.0",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global",
+          "kind": "h3-pmtiles",
+          "url": "_global/h3-odbl-v1/planet.pmtiles",
+          "served": true,
+          "maxzoom": 10,
+          "resolution": {
+            "source": {"en": "H3 cells of about 0.1 to 36 km2", "ro": "celule H3 de aproximativ 0,1 până la 36 km2"},
+            "sourceM": null,
+            "shownM": null
+          },
+          "citation": "(c) OpenStreetMap contributors, Overture Maps Foundation, TomTom; places: Meta, Microsoft, Foursquare and others; counted per H3 cell, ODbL",
+          "sourceUrl": "https://data.maptheclouds.com/v1/_global/h3-odbl-v1/ATTRIBUTION.md",
+          "version": "v1"
+        }
+      ],
+      "global": null,
+      "why": {
+        "en": "no building counts here: the H3 cells of building counts are not in data for this point (the file is missing or holds no cell here)",
+        "ro": "nicio numărătoare de clădiri aici: celulele H3 cu numărul de clădiri nu sunt în date pentru acest punct (fișierul lipsește sau nu are nicio celulă aici)"
+      }
+    },
+    "admin-boundary": {
+      "title": {
+        "en": "Administrative boundary",
+        "ro": "Limita administrativă"
+      },
+      "planet": [
+        {
+          "set": "osm-admin",
+          "name": "OpenStreetMap administrative boundaries",
+          "credit": "osm",
+          "license": "ODbL 1.0",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global",
+          "kind": "pmtiles",
+          "url": "_global/osm-admin/planet.pmtiles",
+          "sourceLayer": "boundary",
+          "served": false,
+          "maxzoom": 12,
+          "resolution": {
+            "source": {
+              "en": "mapped features (vector)",
+              "ro": "elemente cartate (vector)"
+            },
+            "sourceM": null,
+            "shownM": null
+          },
+          "citation": "(c) OpenStreetMap contributors",
+          "sourceUrl": "https://www.openstreetmap.org/copyright",
+          "verify": "the tile schema (source layer, admin level and name fields) is fixed when the set is cut"
+        },
+        {
+          "set": "overture-divisions-v1",
+          "name": "Overture Maps divisions",
+          "credit": "overture",
+          "license": "ODbL 1.0 (theme); the geoBoundaries, Esri Community Maps and LINZ parts CC BY 4.0",
+          "tier": "A",
+          "treapta": "global",
+          "label": "global",
+          "kind": "pmtiles",
+          "url": "_global/overture-divisions-v1/planet.pmtiles",
+          "sourceLayer": "division_area",
+          "served": false,
+          "maxzoom": 12,
+          "resolution": {
+            "source": {
+              "en": "mapped features (vector)",
+              "ro": "elemente cartate (vector)"
+            },
+            "sourceM": null,
+            "shownM": null
+          },
+          "citation": "(c) OpenStreetMap contributors, Overture Maps Foundation; geoBoundaries, Esri Community Maps contributors, LINZ (CC BY 4.0)",
+          "sourceUrl": "https://docs.overturemaps.org/attribution/",
+          "version": "2026-11-18.0",
+          "verify": "licence and credit read on docs.overturemaps.org/attribution for release 2026-11-18.0 on 10 Dec 2026 (tools/catalog/global-data/attribution.json); the tile schema of the mirror is fixed when it is served"
+        }
+      ],
+      "global": null,
+      "why": {
+        "en": "the boundary comes from the place's own files; for a point without them, from a planet-wide set (OpenStreetMap or Overture), else a circle named as such",
+        "ro": "limita vine din fișierele locului; pentru un punct fără ele, dintr-un set planetar (OpenStreetMap sau Overture), altfel un cerc numit ca atare"
+      }
+    }
+  },
+  "planetBase": "https://data.maptheclouds.com/v1/",
+  "planetAbout": "`planet` (per layer, an ordered list) is what a point WITHOUT a place of its own reads (core/layer-cascade/planet.ts): the first served entry wins, the others are named as pending. A relative `url` is joined to `planetBase` (`<base>_global/<set>/planet.pmtiles`). `kind` is pluggable: pmtiles, pmtiles-raster, raster-xyz (a {z}/{x}/{y} template, e.g. a WMTS), raster-dem, basemap. `label`: global, modeled, global-reduced, modeled-reduced (reduced = shown coarser than the source; `resolution.sourceM` and `shownM` in meters, null when not a grid). `served` false = the file is not on the data host yet: the layer says so and nothing is drawn. `verify` = what must be read again before `served` may become true (a test refuses served + verify). `heights` = the order a building height is taken in, each step with its own licence and citation; the last step is the unknown height, drawn and named as such. `title` = the layer name the planet list shows. The per-place fields (`global`) are untouched."
+}

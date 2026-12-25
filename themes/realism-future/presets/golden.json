@@ -1,0 +1,75 @@
+{
+  "sky": {
+    "golden": {
+      "sky": "#8a9bb4",
+      "horizon": "#f0a85a",
+      "fog": "#dcb07a"
+    },
+    "day": {
+      "sky": "#9db4cc",
+      "horizon": "#efd8b8",
+      "fog": "#dcc3a0"
+    }
+  },
+  "fx": {
+    "windowLights": "on",
+    "grade": {
+      "tone": "agx",
+      "toneExposure": 1.15,
+      "toneMix": 0.75,
+      "suppressGreen": 0.2,
+      "lut": "golden-photo",
+      "live": true,
+      "vignette": 0.28
+    },
+    "godRays": {
+      "enabled": true,
+      "intensity": 1.0,
+      "threshold": 0.5,
+      "radius": 0.6,
+      "color": "#ffd9a8",
+      "core": 0.04,
+      "halo": 0.45
+    },
+    "lensFlare": {
+      "enabled": true,
+      "strength": 0.55
+    },
+    "fogHeight": {
+      "density": 0.002,
+      "thickness": 320,
+      "sunGlow": 1.0,
+      "sunGlowColor": "#ffc98a",
+      "sunGlowPower": 5,
+      "clearNear": 350
+    },
+    "clouds": {
+      "sky": "scattered",
+      "underlit": true,
+      "rim": 1.4,
+      "opacity": 0.65,
+      "color": "#f4cfae"
+    },
+    "sunShadows": {
+      "softness": 2.0,
+      "opacity": 0.5,
+      "color": "#3a3f6e",
+      "maxLength": 900
+    },
+    "waterMirror": {
+      "sun": "#ffd08a",
+      "reflect": 0.55,
+      "ripple": 0.9,
+      "lamps": true,
+      "lampsNear": 60
+    },
+    "crows": {
+      "enabled": true,
+      "anchors": "gbif-a",
+      "count": 240
+    },
+    "stars": {
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "id": "manga-posted",
+  "extends": null,
+  "mode": "light",
+  "name": {
+    "ro": "Manga (original)",
+    "en": "Manga (original)"
+  },
+  "group": "campanie",
+  "palette": {
+    "bg": "#F6F1E7",
+    "ink": "#161616",
+    "accent": "#161616",
+    "ramp": [
+      "#F6F1E7",
+      "#E4E2DC",
+      "#8C8A85",
+      "#161616"
+    ]
+  },
+  "fonts": {
+    "ui": "Inter, system-ui, sans-serif",
+    "mono": "'IBM Plex Mono', ui-monospace, monospace",
+    "labels": [
+      "Noto Sans Regular"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.1
+    },
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#F6F1E7"
+        }
+      },
+      {
+        "match": "^(landuse_residential|road_area_pier|landcover_ice_shelf|landcover_glacier|aeroway-area)$",
+        "paint": {
+          "fill-color": "#F6F1E7"
+        }
+      },
+      {
+        "match": "^(landcover_grass|park|landuse_park)$",
+        "paint": {
+          "fill-pattern": "tone:dots-1:161616",
+          "fill-opacity": 0.2
+        }
+      },
+      {
+        "match": "^landcover_wood$",
+        "paint": {
+          "fill-pattern": "tone:dots-2:161616",
+          "fill-opacity": 0.28
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#E4E2DC",
+          "fill-outline-color": "#161616"
+        }
+      },
+      {
+        "match": "^waterway$",
+        "paint": {
+          "line-color": "#161616"
+        }
+      },
+      {
+        "match": "^building",
+        "paint": {
+          "fill-color": "#FBF8F1",
+          "fill-outline-color": "#BDB6A9"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#A9A297",
+          "line-width": [
+            "interpolate",
+            [
+              "exponential",
+              1.4
+            ],
+            [
+              "zoom"
+            ],
+            13,
+            0.4,
+            16,
+            0.7,
+            20,
+            1.2
+          ]
+        }
+      },
+      {
+        "match": "^highway_minor$",
+        "paint": {
+          "line-color": "#A9A297",
+          "line-width": [
+            "interpolate",
+            [
+              "exponential",
+              1.4
+            ],
+            [
+              "zoom"
+            ],
+            12,
+            0.5,
+            14,
+            0.9,
+            16,
+            1.4,
+            20,
+            2.4
+          ]
+        }
+      },
+      {
+        "match": "^highway_major_(casing|inner|subtle)$",
+        "paint": {
+          "line-color": "#3A3A3A",
+          "line-width": [
+            "interpolate",
+            [
+              "exponential",
+              1.4
+            ],
+            [
+              "zoom"
+            ],
+            8,
+            0.7,
+            12,
+            1.5,
+            14,
+            2.1,
+            16,
+            3,
+            20,
+            4.6
+          ]
+        }
+      },
+      {
+        "match": "^(highway_motorway(_bridge)?_(casing|inner)|highway_motorway_subtle)$",
+        "paint": {
+          "line-color": "#3A3A3A",
+          "line-width": [
+            "interpolate",
+            [
+              "exponential",
+              1.4
+            ],
+            [
+              "zoom"
+            ],
+            6,
+            0.9,
+            12,
+            2.2,
+            14,
+            3,
+            16,
+            4.2,
+            20,
+            6.4
+          ]
+        }
+      },
+      {
+        "match": "^(railway|railway_transit|railway_service|road_pier|aeroway-taxiway|aeroway-runway-casing)$",
+        "paint": {
+          "line-color": "#161616"
+        }
+      },
+      {
+        "match": "^(railway|railway_transit|railway_service)_dashline$",
+        "paint": {
+          "line-color": "#F6F1E7"
+        }
+      },
+      {
+        "match": "^boundary_",
+        "paint": {
+          "line-color": "#3A3A3A"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#161616",
+          "text-halo-color": "#F6F1E7",
+          "text-halo-width": 1.6
+        }
+      }
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#D9D6CF",
+      "horizon": "#EBE9E2",
+      "fog": "#E4E1D9"
+    },
+    "golden": {
+      "sky": "#EFECE4",
+      "horizon": "#F6F1E7",
+      "fog": "#EFECE4"
+    },
+    "day": {
+      "sky": "#F1EEE6",
+      "horizon": "#F6F1E7",
+      "fog": "#F1EEE6"
+    },
+    "atmosphere-blend": 0.3
+  },
+  "street": {
+    "asphalt": "#F6F1E7",
+    "footway": "#F6F1E7",
+    "kerb": "#161616",
+    "marking": "#161616",
+    "markingOpacity": 0.9,
+    "grain": 0,
+    "lanes": true,
+    "crossings": true
+  },
+  "lights": {
+    "floor": 0
+  },
+  "layers": {
+    "data": {
+      "flowers": {
+        "fill": "#CC79A7",
+        "line": "#A84A7F"
+      },
+      "woods": {
+        "fill": "#009E73",
+        "line": "#007A59"
+      },
+      "waste": {
+        "fill": "#D55E00",
+        "line": "#B84E00"
+      },
+      "district": {
+        "fill": "#56B4E9",
+        "line": "#2A7FB8"
+      }
+    },
+    "patterns": {
+      "noData": "tone:hatch:6b6b6b",
+      "noDataColor": "#6B6B6B",
+      "toneLight": "tone:dots-1:161616",
+      "toneMid": "tone:dots-2:161616",
+      "toneDark": "tone:dots-3:161616"
+    }
+  },
+  "effects": [
+    "carriageways",
+    "suburb-boxes"
+  ],
+  "a11y": {
+    "minContrast": 4.5,
+    "reducedMotion": {
+      "disable": []
+    }
+  },
+  "ui": {
+    "surface-map": "#F6F1E7",
+    "surface-base": "#F6F1E7",
+    "surface-panel": "rgba(246, 241, 231, 0.97)",
+    "surface-raised": "#ffffff",
+    "surface-selected": "rgba(22, 22, 22, 0.08)",
+    "border-default": "#C9C6BF",
+    "border-strong": "#161616",
+    "text-primary": "#161616",
+    "text-secondary": "#3A3A3A",
+    "text-muted": "#555555",
+    "accent-primary": "#161616",
+    "accent-graphic": "#161616",
+    "accent-secondary": "#3A3A3A",
+    "sun": "#161616",
+    "system": "#3A3A3A",
+    "life": "#3A3A3A",
+    "sea": "#3A3A3A",
+    "positive": "#2F5A3A",
+    "warning": "#5A4300",
+    "danger": "#8A1020",
+    "focus": "#161616",
+    "glow-sun": "0 0 0 3px rgba(22, 22, 22, 0.14)",
+    "glow-system": "0 0 0 3px rgba(22, 22, 22, 0.14)"
+  },
+  "description": {
+    "ro": "Hârtie și tuș: drumuri ca linii de tuș cu grosimi pe clase, clădiri cu contur subțire, raster de puncte în loc de tente. Culoarea rămâne doar pentru date; rasterul de pe parcuri și păduri e decorativ.",
+    "en": "Paper and ink: roads as ink lines weighted by class, buildings as thin outlines, dot screentone instead of tints. Color is kept for data only; the screentone on parks and woods is decorative."
+  },
+  "fx": {
+    "ink": {
+      "enabled": true,
+      "paper": "#FBF8F1",
+      "lineColor": "#BDB6A9",
+      "lineWidth": 0.6,
+      "tone": "dots",
+      "toneScale": 6,
+      "thresholds": [
+        0.45,
+        0.7,
+        0
+      ]
+    },
+    "edges": {
+      "enabled": true,
+      "color": "#BDB6A9",
+      "opacity": 0.35
+    },
+    "extrusion": {
+      "mode": "mono",
+      "color": "#FBF8F1",
+      "unknownColor": "#FBF8F1",
+      "verticalGradient": false,
+      "opacity": 1
+    },
+    "light": {
+      "dayIntensity": 0.05,
+      "dayGain": 0.05,
+      "nightIntensity": 0.05,
+      "nightColor": "#ffffff",
+      "neutral": true
+    },
+    "hillshade": {
+      "exaggeration": 0.15,
+      "shadow": "#5A5A5A",
+      "highlight": "#FFFFFF",
+      "accent": "#5A5A5A"
+    },
+    "treeBalls": {
+      "color": "#E4E2DC"
+    },
+    "labels": {
+      "size": 11,
+      "letterSpacing": 0.12,
+      "boxes": false,
+      "color": "#8A8378"
+    },
+    "labelHalo": {
+      "enabled": true,
+      "minWidth": 1.6
+    }
+  },
+  "hidden": true
+}

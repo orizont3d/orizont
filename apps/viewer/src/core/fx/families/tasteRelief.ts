@@ -1,0 +1,26 @@
+import { n, b, c, sel, type FxFamily } from '../params';
+
+export const family: FxFamily = {
+  id: 'tasteRelief', label: 'Surface of taste: density as risen dough, contour lines, grains',
+  params: [
+    b('fx.tasteRelief.enabled', 'on'), sel('fx.tasteRelief.content', 'shows', ['density', 'walk', 'districts', 'grains', 'cabbage']), b('fx.tasteRelief.board', 'the model on its plinth (off: grains on the map)'),
+    n('fx.tasteRelief.blockW', 'block width (m)', 1000, 30000, 100), n('fx.tasteRelief.blockH', 'block depth (m)', 1000, 30000, 100), n('fx.tasteRelief.plinth', 'plinth height (m)', 0, 1000, 10), n('fx.tasteRelief.relief', 'ground relief exaggeration (0 = flat board)', 0, 6, 0.5), n('fx.tasteRelief.terrace', 'terraces (0 smooth, 1 stacked)', 0, 1, 0.05), n('fx.tasteRelief.topLift', 'the proof slab lift (m)', 0, 400, 10), n('fx.tasteRelief.height', 'height at the densest point (m)', 0, 1500, 10), n('fx.tasteRelief.gamma', 'height exponent (1 = linear)', 0.2, 1, 0.05),
+    sel('fx.tasteRelief.kernel', 'kernel', ['gaussian']), n('fx.tasteRelief.sigma', 'kernel bandwidth, sigma (m): 375 = a five-minute walk, 200 = day 4', 100, 800, 5), n('fx.tasteRelief.cell', 'mesh cell (m)', 15, 100, 5), n('fx.tasteRelief.line', 'contour line (px at 1080p)', 0, 6, 0.1),
+    n('fx.tasteRelief.rise', 'seconds the surface rises (0 = at once)', 0, 8, 0.2), n('fx.tasteRelief.riseDelay', 'seconds before it rises', 0, 6, 0.2),
+    b('fx.tasteRelief.grains', 'the places as grains'), n('fx.tasteRelief.grainSize', 'grain radius (m)', 2, 40, 1), n('fx.tasteRelief.grainsAt', 'grains start to fall (s)', 0, 20, 0.2), n('fx.tasteRelief.grainsFall', 'the fall (s)', 0, 8, 0.2),
+    b('fx.tasteRelief.top10', 'only the densest tenth lit, the rest an opaque neutral'), n('fx.tasteRelief.topAt', 'the proof starts (s)', 0, 20, 0.1), n('fx.tasteRelief.topFade', 'the proof fades in (s)', 0, 6, 0.1), n('fx.tasteRelief.glow', 'emission on the lit tenth', 0, 0.5, 0.01),
+    n('fx.tasteRelief.leafAt', 'cabbage: first leaf starts (s; -1 = never)', -1, 30, 0.1), n('fx.tasteRelief.leafEvery', 'cabbage: next leaf every (s)', 0, 8, 0.1), n('fx.tasteRelief.leafRise', 'cabbage: a leaf grows over (s)', 0, 8, 0.1), b('fx.tasteRelief.fold', 'cabbage: fold back to the flat map'), n('fx.tasteRelief.foldAt', 'cabbage: the fold starts (s)', 0, 20, 0.1),
+    sel('fx.tasteRelief.form', 'cabbage: the form the step ends in (mounds: height = density; inverted: the open cabbage)', ['inverted', 'mounds']), n('fx.tasteRelief.morph', 'cabbage: seconds the other form takes to turn into it (0 = this form at once)', 0, 10, 0.1), n('fx.tasteRelief.morphAt', 'cabbage: the morph starts (s)', 0, 30, 0.1), sel('fx.tasteRelief.foldTo', 'cabbage: the form it takes before a fold lowers it flat', ['', 'mounds', 'inverted']),
+    n('fx.tasteRelief.moundEdge', 'mounds: a terrace edge, as a share of its threshold', 0.05, 1.2, 0.05), n('fx.tasteRelief.moundTerrace', 'mounds: how much of a class rise is its edge', 0, 1, 0.05),
+    b('fx.tasteRelief.gather', 'cabbage: the beads gather in the folds and on the plate (on a fold step: they rise back)'), n('fx.tasteRelief.gatherAt', 'cabbage: the gathering starts (s; -1 = gathered from the first frame)', -1, 30, 0.1), n('fx.tasteRelief.gatherFall', 'cabbage: the gathering takes (s)', 0, 10, 0.1),
+    b('fx.tasteRelief.plate', 'cabbage: the center on a plate, the rest of the map gone'), n('fx.tasteRelief.plateR', 'cabbage: the map disc radius (m)', 1000, 12000, 100), n('fx.tasteRelief.plateIn', 'cabbage: the table closes in over (s)', 0, 5, 0.1), n('fx.tasteRelief.ribs', 'cabbage: rib height (m, drawn)', 0, 30, 1),
+    n('fx.tasteRelief.ripple', 'cabbage: leaf edge ripple (m, drawn)', 0, 60, 1), n('fx.tasteRelief.veins', 'cabbage: veins (drawn)', 0, 1, 0.05),
+    b('fx.tasteRelief.env', 'plate scene: the room HDRI as reflections and ambient (plate, table, wall only)'), n('fx.tasteRelief.envGain', 'plate scene: HDRI strength', 0, 4, 0.05), b('fx.tasteRelief.aces', 'plate scene: ACES filmic on the table, plate and wall only'),
+    b('fx.tasteRelief.wall', 'plate scene: the wall with its window (off: the painted patch of light)'), n('fx.tasteRelief.wallAt', 'plate scene: wall distance (plate radii)', 1.2, 4, 0.05), n('fx.tasteRelief.wallBearing', 'plate scene: wall side (degrees from north)', -180, 360, 5), n('fx.tasteRelief.windowOnDisc', 'plate scene: the window shade on the map disc', 0, 1, 0.05),
+    n('fx.tasteRelief.grainPx', 'grains: least size on screen (px at 1080p; 0 = metres only)', 0, 30, 0.5),
+    // the drawn tray (fx.tasteRelief.tray: its timing, place and texts) is written in the story's step, not here
+    b('fx.tasteRelief.mute', 'the whole surface in the opaque neutral'), c('fx.tasteRelief.rest', 'the neutral'), c('fx.tasteRelief.ink', 'contour ink'),
+    n('fx.tasteRelief.keyAzimuth', 'key light from (degrees from north)', 0, 360, 5), n('fx.tasteRelief.keyElevation', 'key light height (degrees)', 10, 80, 1), n('fx.tasteRelief.keySoft', 'shadow softness', 0.02, 0.8, 0.02),
+    n('fx.tasteRelief.shadow', 'cast shadow depth', 0, 1, 0.02), n('fx.tasteRelief.ao', 'ambient occlusion depth', 0, 1, 0.02), n('fx.tasteRelief.fill', 'cool fill share', 0, 0.6, 0.02), n('fx.tasteRelief.rim', 'rim light', 0, 0.4, 0.01),
+  ],
+};

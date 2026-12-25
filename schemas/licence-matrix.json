@@ -1,0 +1,18 @@
+{
+  "description": "The one licence matrix: what each tier may do in each use. allow = yes; notice = yes, with the visible mark (B non-commercial, D licence not confirmed, U your own data); block = no. Read by apps/viewer/src/core/licence/matrix.ts and pipeline/common/sources_registry.py, tested cell by cell on both sides. A private source is blocked everywhere except view-public (where the app hides it with core/data.ts sourceShown, as today).",
+  "uses": ["view-public", "view-commercial", "export-png", "export-data", "embed", "static-page", "public-repo", "client-deliverable"],
+  "tiers": {
+    "A": { "view-public": "allow", "view-commercial": "allow", "export-png": "allow", "export-data": "allow", "embed": "allow", "static-page": "allow", "public-repo": "allow", "client-deliverable": "allow" },
+    "C": { "view-public": "allow", "view-commercial": "allow", "export-png": "allow", "export-data": "allow", "embed": "allow", "static-page": "allow", "public-repo": "block", "client-deliverable": "allow" },
+    "B": { "view-public": "notice", "view-commercial": "block", "export-png": "notice", "export-data": "notice", "embed": "notice", "static-page": "notice", "public-repo": "block", "client-deliverable": "block" },
+    "D": { "view-public": "notice", "view-commercial": "block", "export-png": "block", "export-data": "block", "embed": "block", "static-page": "block", "public-repo": "block", "client-deliverable": "block" },
+    "U": { "view-public": "notice", "view-commercial": "notice", "export-png": "notice", "export-data": "notice", "embed": "notice", "static-page": "notice", "public-repo": "block", "client-deliverable": "notice" }
+  },
+  "conditions": {
+    "A": "exports carry the attribution",
+    "C": "the maintainer's key on the maintainer's screens, the client's key on theirs; never a key in an exported file; only the code goes to the public repo",
+    "B": "exports only for non-commercial use, with the mark",
+    "D": "shown with the mark on the public lab only",
+    "U": "local, the person's responsibility, with the mark \"your data\"; never in the public repo"
+  }
+}

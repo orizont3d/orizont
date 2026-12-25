@@ -1,0 +1,5153 @@
+{
+ "$schema": "source.schema.json",
+ "stats": {
+  "count": 131,
+  "byTier": {
+   "A": 106,
+   "B": 12,
+   "C": 6,
+   "D": 6,
+   "U": 1
+  },
+  "byLicenceStatus": {
+   "U": 27,
+   "licenseref": 40,
+   "spdx": 64
+  },
+  "unverified": 33,
+  "digest": "a10ea50cf145ab29d08667178a680fdc32bb351dcd1eec13c8a0df484fd15c48"
+ },
+ "sources": [
+  {
+   "id": "3d-globfp",
+   "kind": "credit",
+   "name": "3D-GloBFP",
+   "attribution": {
+    "en": "3D-GloBFP: Che, Y. et al. (2024), the first global three-dimensional building footprint dataset, Earth Syst. Sci. Data 16, 5357-5374, doi:10.5194/essd-16-5357-2024; data CC BY 4.0",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": "3D-GloBFP building heights (Che et al. 2024)",
+   "url": "https://doi.org/10.5281/zenodo.15487006",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://zenodo.org/api/records/15459025",
+     "read": "2026-11-20",
+     "says": "license cc-by-4.0"
+    },
+    {
+     "url": "https://api.figshare.com/v2/articles/28889813",
+     "read": "2026-12-02",
+     "says": "CC BY 4.0; file 54035375 1169_22.5_46.25_23.75_47.5_RO.zip, 45889843 bytes, md5 9c8c5b9c3c21b90fb6547ac467641c28 (the cached tile matches)"
+    },
+    {
+     "url": "https://zenodo.org/api/records/15487006",
+     "read": "2026-12-02",
+     "says": "license cc-by-4.0; data_links.txt lists the figshare parts (PART IV, grid 900-1299)"
+    },
+    {
+     "url": "https://api.figshare.com/v2/articles/28889813",
+     "read": "2026-12-09",
+     "says": "license: {value: null, name: null, url: null} on all 10 parts; readme.txt names no licence for the data (CC BY 4.0 is the Zenodo record and the article, not the files)"
+    }
+   ],
+   "unverifiedReason": ""
+  },
+  {
+   "id": "adsblol",
+   "kind": "credit",
+   "name": "adsb.lol (ADS-B, anonymized daily)",
+   "attribution": {
+    "en": "adsb.lol (ADS-B, anonymized daily)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "ODbL-1.0",
+    "written": "ODbL-1.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://adsb.lol",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "flights"
+   ],
+   "extracted": {
+    "first": "2026-10-27",
+    "last": "2026-10-27"
+   },
+   "licenseUrl": "http://opendatacommons.org/licenses/odbl/1.0/",
+   "evidence": [
+    {
+     "url": "https://raw.githubusercontent.com/adsblol/globe_history_2025/main/README.md",
+     "read": "2026-11-20",
+     "says": "This database is made available under the Open Database License"
+    }
+   ]
+  },
+  {
+   "id": "amccrs",
+   "kind": "credit",
+   "name": "AMCCRS (PMB)",
+   "attribution": {
+    "en": "Seismic risk class I buildings: AMCCRS (Bucharest City Hall), \"Lista imobile\", table updated 06.10.2026",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "Count read from the public list (415 class I, 1,451 in an urgency category, 118 consolidated, 2,798 rows); not redistributed",
+    "note": "a count read from a public list and quoted, not redistributed; no licence named"
+   },
+   "tier": "D",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "AMCCRS (PMB)",
+   "url": "https://amccrs-pmb.ro/lista-imobile-2/",
+   "places": [
+    "romania"
+   ],
+   "evidence": [
+    {
+     "url": "https://amccrs-pmb.ro/lista-imobile-2/",
+     "read": "2026-11-20",
+     "says": "no licence or reuse terms on the page"
+    }
+   ]
+  },
+  {
+   "id": "anar-depth",
+   "kind": "credit",
+   "name": "ANAR",
+   "attribution": {
+    "en": "Flood depth classes: Source: National Administration \"Romanian Waters\", datasets «NZ.Flood.09-Somes-Tisa.Cycle2.Hazard.F-Depth.F10», «NZ.Flood.09-Somes-Tisa.Cycle2.Hazard.F-Depth.F100», «NZ.Flood.09-Somes-Tisa.Cycle2.Hazard.F-Depth.F1000» (WCS harticiclul2-ows, 2 m raster), licensed under CC BY 4.0.",
+    "ro": "Clasele de adâncime: Sursa: Administrația Națională „Apele Române”, seturile de date «NZ.Flood.09-Somes-Tisa.Cycle2.Hazard.F-Depth.F10», «NZ.Flood.09-Somes-Tisa.Cycle2.Hazard.F-Depth.F100», «NZ.Flood.09-Somes-Tisa.Cycle2.Hazard.F-Depth.F1000» (WCS harticiclul2-ows, raster 2 m), licențiate sub CC BY 4.0."
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "CC BY 4.0",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-12-03",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "National Administration \"Romanian Waters\", «NZ.Flood.09-Somes-Tisa.Cycle2.Hazard.F-Depth.F10 / F100 / F1000», CC BY 4.0",
+    "ro": "Administrația Națională „Apele Române”, «NZ.Flood.09-Somes-Tisa.Cycle2.Hazard.F-Depth.F10 / F100 / F1000», CC BY 4.0"
+   },
+   "url": "https://harticiclul2.inundatii.ro/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://harticiclul2-ows.inundatii.ro/",
+     "read": "2026-12-03",
+     "says": ""
+    }
+   ]
+  },
+  {
+   "id": "anar-hazard",
+   "kind": "credit",
+   "name": "ANAR",
+   "attribution": {
+    "en": "Source: National Administration \"Romanian Waters\", datasets «Hazard 10% - ciclul II», «Hazard 1% - ciclul II», «Hazard 0.1% - ciclul II», licensed under CC BY 4.0.",
+    "ro": "Sursa: Administrația Națională „Apele Române”, seturile de date «Hazard 10% - ciclul II», «Hazard 1% - ciclul II», «Hazard 0.1% - ciclul II», licențiate sub CC BY 4.0."
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-25",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "National Administration \"Romanian Waters\", «Hazard 10% / 1% / 0.1% - ciclul II», CC BY 4.0",
+    "ro": "Administrația Națională „Apele Române”, «Hazard 10% / 1% / 0.1% - ciclul II», CC BY 4.0"
+   },
+   "url": "https://harticiclul2.inundatii.ro/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "flood-anar"
+   ],
+   "extracted": {
+    "first": "2026-11-20",
+    "last": "2026-11-20"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://harticiclul2.inundatii.ro/",
+     "read": "2026-11-20",
+     "says": "footer: Website and analysis (c) Jeremy Benn Associates, terms and conditions; no data licence"
+    },
+    {
+     "url": null,
+     "read": "2026-11-25",
+     "says": ""
+    }
+   ]
+  },
+  {
+   "id": "ancpi",
+   "kind": "credit",
+   "name": "ANCPI administrative units, CC BY 4.0",
+   "attribution": {
+    "en": "ANCPI administrative units (INSPIRE AU), with the SIRUTA codes of INS",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "ANCPI administrative units, CC BY 4.0",
+   "url": "https://data.gov.ro/dataset/unitati-administrativ-teritoriale-api",
+   "places": [
+    "cluj-napoca",
+    "floresti"
+   ],
+   "layers": [
+    "admin"
+   ],
+   "extracted": {
+    "first": "2026-11-06",
+    "last": "2026-11-06"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://data.gov.ro/api/3/action/package_show?id=unitati-administrativ-teritoriale-api",
+     "read": "2026-11-20",
+     "says": "data.gov.ro license_id CC-BY-4.0, publisher ANCPI"
+    }
+   ]
+  },
+  {
+   "id": "ancpi-uat",
+   "kind": "credit",
+   "name": "ANCPI, administrative units (2025); INS, SIRUTA",
+   "attribution": {
+    "en": "ANCPI, administrative units (2025); INS, SIRUTA",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://data.gov.ro/",
+   "overrides": {
+    "unire-1918": {
+     "short": {
+      "en": "Cut at today's border: ANCPI (CC BY 4.0)",
+      "ro": "Tăiat la granița de azi: ANCPI (CC BY 4.0)"
+     }
+    }
+   },
+   "places": [
+    "cluj-napoca",
+    "unire-1918"
+   ],
+   "layers": [
+    "uat-noon"
+   ],
+   "extracted": {
+    "first": "2026-10-27",
+    "last": "2026-10-27"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://data.gov.ro/api/3/action/package_show?id=unitati-administrativ-teritoriale-api",
+     "read": "2026-11-20",
+     "says": "data.gov.ro license_id CC-BY-4.0, publisher ANCPI"
+    }
+   ]
+  },
+  {
+   "id": "anm",
+   "kind": "credit",
+   "name": "Weather and climate: ANM, Meteo Romania, Date deschise (opendata.geo.meteoromania.ro)",
+   "attribution": {
+    "en": "Weather and climate: ANM, Meteo Romania, Date deschise (opendata.geo.meteoromania.ro)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://opendata.geo.meteoromania.ro/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "weather",
+    "weather-warnings"
+   ],
+   "extracted": {
+    "first": "2026-11-26",
+    "last": "2026-11-26"
+   },
+   "env": [
+    {
+     "id": "anm-stations",
+     "title": "Station observations and their 1991-2020 normal",
+     "license": "CC BY 4.0",
+     "tier": "A",
+     "certainty": "measured",
+     "domains": [
+      "weather"
+     ],
+     "status": "on-branch",
+     "ref": "harta-vremii: places/cluj-napoca/place.json credits.anm",
+     "branch": "harta-vremii",
+     "resolution": "stations, hourly and daily"
+    },
+    {
+     "id": "anm-grid",
+     "title": "Gridded climate, 1 km, fitted to stations",
+     "license": "CC BY 4.0",
+     "tier": "A",
+     "certainty": "modeled",
+     "domains": [
+      "weather"
+     ],
+     "status": "on-branch",
+     "ref": "harta-vremii: apps/viewer/src/core/weather-label.ts (model fitted to stations)",
+     "branch": "harta-vremii",
+     "resolution": "1 km, daily"
+    },
+    {
+     "id": "anm-warnings",
+     "title": "Weather warnings in force",
+     "license": "CC BY 4.0",
+     "tier": "A",
+     "domains": [
+      "weather"
+     ],
+     "status": "on-branch",
+     "ref": "harta-vremii: apps/viewer/src/core/weather-warnings.ts",
+     "branch": "harta-vremii",
+     "decision": "An official warning is a forecast statement, neither a measurement nor a model output we ran: keep the day 28 word \"official warning\" beside the three labels, or file it under modeled."
+    }
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://opendata.geo.meteoromania.ro/",
+     "read": "2026-11-20",
+     "says": "Licenta deschisa CC BY 4.0: reutilizare libera, inclusiv in aplicatii comerciale, cu mentionarea sursei ANM"
+    }
+   ]
+  },
+  {
+   "id": "basin-dem",
+   "kind": "credit",
+   "name": "Basin outline: derived from Copernicus DEM GLO-30 (c) DLR / Airbus, modelled, approximate",
+   "attribution": {
+    "en": "Basin outline: derived from the Copernicus DEM GLO-30 (c) DLR / Airbus, provided under COPERNICUS by the EU and ESA (depressions filled, D8 flow, accumulation on 90 m cells); modelled, approximate",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-Copernicus-DEM",
+    "written": "free use with attribution (Copernicus DEM licence); the outline is our model",
+    "note": "Copernicus DEM licence (free use with attribution); the outline is our model"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Basin outline: derived from Copernicus DEM GLO-30 (c) DLR / Airbus, modelled, approximate",
+    "ro": "Conturul bazinului: derivat din Copernicus DEM GLO-30 (c) DLR / Airbus, modelat, aproximativ"
+   },
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+   "evidence": [
+    {
+     "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+     "read": "2026-11-20",
+     "says": "The GLO-30 and GLO-90 datasets are available worldwide with a free license"
+    }
+   ]
+  },
+  {
+   "id": "black-marble",
+   "kind": "credit",
+   "name": "Night lights: NASA Black Marble 2016 (NASA Earth Observatory, GIBS)",
+   "attribution": {
+    "en": "Night lights: NASA Black Marble 2016 (NASA Earth Observatory, GIBS)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain (NASA)",
+    "note": "public domain (NASA)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://earthobservatory.nasa.gov/features/NightLights",
+   "overrides": {
+    "imprejurimi-cluj": {
+     "attribution": "NASA Earth Observatory / GIBS, VIIRS Black Marble 2016"
+    }
+   },
+   "places": [
+    "cluj-napoca",
+    "imprejurimi-cluj"
+   ],
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "evidence": [
+    {
+     "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "read": "2026-11-20",
+     "says": "NASA material generally not subject to copyright in the United States; NASA should be acknowledged as the source"
+    }
+   ]
+  },
+  {
+   "id": "bnf-claudiopolis",
+   "kind": "credit",
+   "name": "Claudiopolis, 1617: after a painting by Egidius van der Rye, published by Braun & Hogenberg (Civitates Orbis Terrarum VI); Bibliothèque nationale de France, Gallica, via Wikimedia Commons",
+   "attribution": {
+    "en": "Claudiopolis, 1617: after a painting by Egidius van der Rye, published by Braun & Hogenberg (Civitates Orbis Terrarum VI); Bibliothèque nationale de France, Gallica, via Wikimedia Commons",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain",
+    "note": "public domain as the place writes it; Gallica (BnF) has its own reuse terms for commercial use, not checked here"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://gallica.bnf.fr/ark:/12148/btv1b531946055",
+   "places": [
+    "cluj-napoca"
+   ],
+   "evidence": [
+    {
+     "url": "https://gallica.bnf.fr/edit/conditions-dutilisation-des-contenus-de-gallica",
+     "read": "2026-11-20",
+     "says": "HTTP 403"
+    }
+   ],
+   "unverifiedReason": "Gallica conditions of use page answered 403 to every fetch; Gallica charges for commercial reuse of some content, so the public domain claim for commercial use is not confirmed"
+  },
+  {
+   "id": "castel-chei",
+   "kind": "credit",
+   "name": "Castle footprint: © OpenStreetMap contributors (heights assumed)",
+   "attribution": {
+    "en": "Castle footprint: © OpenStreetMap contributors (heights assumed)",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "ODbL-1.0",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://www.openstreetmap.org/copyright",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "celestrak",
+   "kind": "credit",
+   "name": "Orbital data: CelesTrak (celestrak.org)",
+   "attribution": {
+    "en": "Orbital data: CelesTrak (celestrak.org)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-CelesTrak-Permission",
+    "written": "Written permission: any use with credit; usage policy celestrak.org/usage-policy.php",
+    "note": "any use with credit"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://celestrak.org/usage-policy.php",
+   "places": [
+    "cluj-napoca",
+    "imprejurimi-cluj",
+    "manhattan"
+   ],
+   "layers": [
+    "satellites"
+   ],
+   "extracted": {
+    "first": "2026-10-27",
+    "last": "2026-10-27"
+   },
+   "evidence": [
+    {
+     "url": "https://celestrak.org/usage-policy.php",
+     "read": "2026-11-20",
+     "says": "no answer"
+    }
+   ],
+   "unverifiedReason": ""
+  },
+  {
+   "id": "cheileaiudului",
+   "kind": "credit",
+   "name": "Alexa Cristina (MapTheClouds), Trasee alpine din Cheile Aiudului (cheileaiudului.ro, 2012, Internet Archive)",
+   "attribution": {
+    "en": "Alexa Cristina (MapTheClouds), Trasee alpine din Cheile Aiudului (cheileaiudului.ro, 2012, Internet Archive)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://web.archive.org/web/20120613230236/http://cheileaiudului.ro/content/Page/trasee_alpine_din_cheile_aiudului",
+   "places": [
+    "cheile-aiudului"
+   ],
+   "layers": [
+    "climbing"
+   ],
+   "extracted": {
+    "first": "2026-10-15",
+    "last": "2026-10-15"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "chm",
+   "kind": "credit",
+   "name": "Canopy: Meta & WRI, CC BY 4.0",
+   "attribution": {
+    "en": "Meta and World Resources Institute (WRI) - 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Accessed 26 October 2026 from https://registry.opendata.aws/dataforgood-fb-forests/",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Canopy: Meta & WRI, CC BY 4.0",
+    "ro": "Coronament: Meta & WRI, CC BY 4.0"
+   },
+   "url": "https://registry.opendata.aws/dataforgood-fb-forests/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "trees-canopy"
+   ],
+   "extracted": {
+    "first": "2026-10-26",
+    "last": "2026-10-26"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://registry.opendata.aws/dataforgood-fb-forests/",
+     "read": "2026-11-20",
+     "says": "License https://creativecommons.org/licenses/by/4.0/, managed by Meta"
+    }
+   ]
+  },
+  {
+   "id": "cluj-aer",
+   "kind": "credit",
+   "name": "Primaria Cluj-Napoca, senzori de calitate a aerului",
+   "attribution": {
+    "en": "Primaria Cluj-Napoca, senzori de calitate a aerului",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://data.gov.ro/dataset/calitate_aer",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "air"
+   ],
+   "extracted": {
+    "first": "2026-10-29",
+    "last": "2026-10-29"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://data.gov.ro/api/3/action/package_show?id=calitate_aer",
+     "read": "2026-11-20",
+     "says": "data.gov.ro license_id CC-BY-4.0, publisher Primaria Municipiului Cluj-Napoca"
+    }
+   ]
+  },
+  {
+   "id": "cluj-noise-pa",
+   "kind": "credit",
+   "name": "Cluj-Napoca City Hall, noise action plan 2026, strategic map 2021: a model, not measurements",
+   "attribution": {
+    "en": "Cluj-Napoca noise action plan 2026 (VIBROCOMP), Annex 8 isophones: the scenario after the plan's measures, not measurements",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "No licence declared; public information reused under Law 179/2022 on open data. Removed if the city asks.",
+    "note": "not declared; reused under Law 179/2022 after a written request, unanswered"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Cluj-Napoca City Hall, noise action plan 2026, strategic map 2021: a model, not measurements",
+    "ro": "Primăria Cluj-Napoca, planul de acțiune pentru zgomot 2026, harta strategică 2021: un model, nu măsurători"
+   },
+   "url": "https://files.primariaclujnapoca.ro/2026/09/29/PLAN-ACTIUNE-Cluj-Napoca.pdf",
+   "private": true,
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "noise-pa"
+   ],
+   "extracted": {
+    "first": "2026-11-11",
+    "last": "2026-11-11"
+   },
+   "evidence": [
+    {
+     "url": "https://files.primariaclujnapoca.ro/2026/09/29/PLAN-ACTIUNE-Cluj-Napoca.pdf",
+     "read": "2026-11-20",
+     "says": "the PDF names no licence or reuse terms"
+    }
+   ]
+  },
+  {
+   "id": "cluj-parking",
+   "kind": "credit",
+   "name": "Cluj-Napoca city hall, car parks with barriers (data.gov.ro)",
+   "attribution": {
+    "en": "Cluj-Napoca city hall, car parks with barriers (data.gov.ro)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://data.gov.ro/dataset/locurile-libere-din-parcarile-cu-bariere",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "parking-check"
+   ],
+   "extracted": {
+    "first": "2026-10-28",
+    "last": "2026-10-28"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://data.gov.ro/api/3/action/package_show?id=locurile-libere-din-parcarile-cu-bariere",
+     "read": "2026-11-20",
+     "says": "data.gov.ro license_id CC-BY-4.0, publisher Primaria Municipiului Cluj-Napoca"
+    }
+   ]
+  },
+  {
+   "id": "commons-photos-23",
+   "kind": "credit",
+   "name": "Wikimedia Commons",
+   "attribution": {
+    "en": "Photos: Chainwit., Julie Kertesz / Wikimedia Commons, CC BY",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "CC BY 4.0 / CC BY 2.0",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://commons.wikimedia.org/wiki/File:Cluj_Napoca_-_Varz%C4%83_%C3%A0_la_Cluj_(2023)_-_img_03.jpg",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "commons-photos-dishes-23",
+   "kind": "credit",
+   "name": "Wikimedia Commons (the small dishes' photos)",
+   "attribution": {
+    "en": "Photos: Andrei, Korinna, RitaE, Ordercrazy, 妖精書士 (CC0), \"Cluj Napoca\" (CC BY 2.0), Drejwen (CC BY 4.0) / Wikimedia Commons",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "CC0 1.0 / CC BY 2.0 / CC BY 4.0",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": "Photos: Wikimedia Commons (CC0, CC BY)",
+   "url": "https://commons.wikimedia.org/",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "copernicus-dem",
+   "kind": "credit",
+   "name": "Copernicus DEM GLO-30 (c) DLR / Airbus, provided under COPERNICUS by the EU and ESA",
+   "attribution": {
+    "en": "Copernicus DEM GLO-30 (c) DLR / Airbus, provided under COPERNICUS by the EU and ESA",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-Copernicus-DEM",
+    "written": "free use with attribution",
+    "note": "Copernicus DEM licence: free use with attribution"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "places": [
+    "cheile-aiudului",
+    "cluj-napoca",
+    "floresti",
+    "manhattan"
+   ],
+   "layers": [
+    "flood",
+    "geomorph",
+    "relief-light",
+    "silhouette",
+    "streams",
+    "viewshed"
+   ],
+   "extracted": {
+    "first": "2026-10-09",
+    "last": "2026-11-19"
+   },
+   "env": [
+    {
+     "id": "copernicus-dem",
+     "title": "Copernicus DEM GLO-30: streams by Strahler order, basins, the illustrative flood",
+     "license": "free use with attribution",
+     "tier": "A",
+     "certainty": "modeled",
+     "domains": [
+      "hydrology",
+      "hydrography"
+     ],
+     "status": "in-use",
+     "ref": "places/cluj-napoca/place.json credits.copernicus-dem; pipeline/sources/streams_dem.py, rivers_context.py, flood_dem.py",
+     "resolution": "30 m, a surface model"
+    }
+   ],
+   "licenseUrl": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+   "evidence": [
+    {
+     "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+     "read": "2026-11-20",
+     "says": "The GLO-30 and GLO-90 datasets are available worldwide with a free license"
+    }
+   ]
+  },
+  {
+   "id": "copernicus-s2",
+   "kind": "credit",
+   "name": "Contains modified Copernicus Sentinel data 2025",
+   "attribution": {
+    "en": "Contains modified Copernicus Sentinel data 2025 (Sentinel-2 L2A true colour, June-August 2025), via Earth Search (Element84, AWS open data)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-Copernicus-Sentinel",
+    "written": "Copernicus Sentinel data, free and open",
+    "note": "Copernicus Sentinel data terms: free and open, with attribution"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Contains modified Copernicus Sentinel data 2025",
+    "ro": "Conține date Copernicus Sentinel modificate, 2025"
+   },
+   "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "s2"
+   ],
+   "extracted": {
+    "first": "2026-11-15",
+    "last": "2026-11-15"
+   },
+   "licenseUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+   "evidence": [
+    {
+     "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+     "read": "2026-11-20",
+     "says": "EU law grants free access to Copernicus Sentinel Data; users shall have a free, full and open access"
+    },
+    {
+     "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+     "read": "2026-11-20",
+     "says": "Access to Sentinel data is free, full and open; links the legal notice"
+    }
+   ]
+  },
+  {
+   "id": "ctp-timetable",
+   "kind": "credit",
+   "name": "CTP Cluj-Napoca timetable",
+   "attribution": {
+    "en": "Timetable: CTP Cluj-Napoca, static GTFS (scheduled runs, not tracked vehicles)",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "not stated by the operator (permission requested): local preview only until confirmed",
+    "note": "not stated by the operator (permission requested)"
+   },
+   "tier": "D",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Timetable: CTP Cluj-Napoca (GTFS)",
+    "ro": "Orar: CTP Cluj-Napoca (GTFS)"
+   },
+   "url": "https://ctpcj.ro/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "evidence": [
+    {
+     "url": "https://ctpcj.ro/",
+     "read": "2026-11-20",
+     "says": "no licence or open data terms on the site"
+    },
+    {
+     "file": "the data requests table, row 1, kept by the maintainer",
+     "read": "2026-11-20",
+     "says": "request 929030 of 09.11.2026, no answer yet"
+    }
+   ]
+  },
+  {
+   "id": "declic",
+   "kind": "credit",
+   "name": "Declic",
+   "attribution": {
+    "en": "Petitions: Declic / CampaniaMEA (declic.ro): the petitions from Cluj-Napoca, title, year, signatures and link only; theme assigned by keywords, place set by hand on OpenStreetMap",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-NC-ND-4.0",
+    "written": "declic.ro CC BY-NC-ND 4.0 and Declic's written agreement of 16 Nov 2026 for the Cluj-Napoca petitions (the agreement names Cluj-Napoca; the Florești petitions are shown under the same terms)",
+    "note": ""
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "Petitions: Declic / CampaniaMEA (declic.ro)",
+   "url": "https://www.declic.ro/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "petitions"
+   ],
+   "extracted": {
+    "first": "2026-11-16",
+    "last": "2026-11-16"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "evidence": [
+    {
+     "url": "https://www.declic.ro/",
+     "read": "2026-11-20",
+     "says": "footer: (CC BY-NC-ND 4.0) 2025 Asociatia Declic"
+    }
+   ]
+  },
+  {
+   "id": "degurba-model",
+   "kind": "credit",
+   "name": "DEGURBA: a model on JRC GHSL, CC BY 4.0",
+   "attribution": {
+    "en": "Degree of urbanisation: our model on JRC GHSL GHS-SMOD and GHS-POP R2023A (CC BY 4.0), not Eurostat's list",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "DEGURBA: a model on JRC GHSL, CC BY 4.0",
+    "ro": "DEGURBA: model pe JRC GHSL, CC BY 4.0"
+   },
+   "url": "https://human-settlement.emergency.copernicus.eu/",
+   "places": [
+    "cluj-napoca",
+    "floresti"
+   ],
+   "layers": [
+    "smod"
+   ],
+   "extracted": {
+    "first": "2026-11-09",
+    "last": "2026-11-09"
+   },
+   "licenseUrl": "https://commission.europa.eu/legal-notice_en",
+   "evidence": [
+    {
+     "url": "https://human-settlement.emergency.copernicus.eu/datasets.php",
+     "read": "2026-11-20",
+     "says": "the GHSL site links \"Legal and copyright\" to the Commission legal notice"
+    },
+    {
+     "url": "https://commission.europa.eu/legal-notice_en",
+     "read": "2026-11-20",
+     "says": "content owned by the EU is licensed under CC BY 4.0 unless otherwise indicated"
+    }
+   ]
+  },
+  {
+   "id": "eea-cdda",
+   "kind": "credit",
+   "name": "Protected areas: European Environment Agency, Nationally designated areas (CDDA) v23, 2025",
+   "attribution": {
+    "en": "Protected areas: European Environment Agency, Nationally designated areas (CDDA) v23, 2025",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "CC BY 4.0",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://sdi.eea.europa.eu/catalogue/srv/api/records/81f265d0-0734-4315-af0f-63721e937f57",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "emsc",
+   "kind": "credit",
+   "name": "EMSC",
+   "attribution": {
+    "en": "Epicenter and magnitude: EMSC (seismicportal.eu, FDSN event service)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "EMSC",
+   "url": "https://www.seismicportal.eu/fdsn-wsevent.html",
+   "places": [
+    "romania"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://www.seismicportal.eu/fdsn-wsevent.html",
+     "read": "2026-11-20",
+     "says": "The data provided by this service is distributed under the CC BY 4.0 license"
+    }
+   ]
+  },
+  {
+   "id": "esa-worldcover",
+   "kind": "credit",
+   "name": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+   "attribution": {
+    "en": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://esa-worldcover.org/en/data-access",
+   "places": [
+    "cluj-napoca",
+    "floresti",
+    "manhattan"
+   ],
+   "layers": [
+    "landcover"
+   ],
+   "extracted": {
+    "first": "2026-10-20",
+    "last": "2026-10-20"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://esa-worldcover.org/en/data-access",
+     "read": "2026-11-20",
+     "says": "provided free of charge, without restriction of use; CC BY 4.0; attribution (c) ESA WorldCover project [year] / Contains modified Copernicus Sentinel data"
+    }
+   ]
+  },
+  {
+   "id": "eurostat-census",
+   "kind": "credit",
+   "name": "Eurostat GISCO, Census 2021 population grid 1 km, (c) European Union, CC BY 4.0",
+   "attribution": {
+    "en": "Eurostat GISCO, Census 2021 population grid 1 km, (c) European Union, CC BY 4.0",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-21",
+   "verifiedBy": "maintainer",
+   "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/population-distribution/population-grids",
+   "places": [
+    "cluj-napoca",
+    "floresti"
+   ],
+   "layers": [
+    "census-age",
+    "census-grid"
+   ],
+   "extracted": {
+    "first": "2026-10-26",
+    "last": "2026-11-20"
+   },
+   "licenseUrl": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "evidence": [
+    {
+     "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/population-distribution/population-grids",
+     "read": "2026-11-20",
+     "says": "the grid page names no licence of its own"
+    },
+    {
+     "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+     "read": "2026-11-20",
+     "says": "Eurostat editorial content CC BY 4.0; GISCO pages may add specific rules"
+    },
+    {
+     "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/population-distribution",
+     "read": "2026-11-21",
+     "says": "section \"Eurostat census grid 2021\": \"EU copyright rules apply, while the licence would be under CC-BY 4.0.\""
+    },
+    {
+     "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+     "read": "2026-11-21",
+     "says": "\"Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged.\" The census grid (population grid, GEOSTAT, GISCO) is not among the page's non-commercial exceptions"
+    },
+    {
+     "file": "eurostat-census-grid-2021-licenta-21-nov.txt, kept by the maintainer",
+     "read": "2026-11-21",
+     "says": "the two quotes above with their URLs and the attribution: Eurostat, Census 2021 population grid"
+    }
+   ]
+  },
+  {
+   "id": "eurostat-routes",
+   "kind": "credit",
+   "name": "Eurostat (avia_par_ro) + OurAirports",
+   "attribution": {
+    "en": "Eurostat (avia_par_ro) + OurAirports",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0 / public domain",
+    "note": "the place writes \"CC BY 4.0 / public domain\": read as CC BY 4.0, the stricter of the two"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/avia_par_ro/default/table",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "routes"
+   ],
+   "extracted": {
+    "first": "2026-10-19",
+    "last": "2026-10-19"
+   },
+   "licenseUrl": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "evidence": [
+    {
+     "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+     "read": "2026-11-20",
+     "says": "The copyright for the editorial content of this website, owned by the EU, is licensed under CC BY 4.0"
+    }
+   ]
+  },
+  {
+   "id": "fema-esri",
+   "kind": "credit",
+   "name": "FEMA flood hazard areas (NFHL), as republished on ArcGIS Online (USA Flood Hazard Areas, Esri Living Atlas)",
+   "attribution": {
+    "en": "FEMA flood hazard areas (NFHL), as republished on ArcGIS Online (USA Flood Hazard Areas, Esri Living Atlas)",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "Not confirmed for use outside ArcGIS: items of this service carry the Esri Master License Agreement; the FEMA data itself is US public domain",
+    "note": "items of the service carry the Esri Master License Agreement; not confirmed for use outside ArcGIS"
+   },
+   "tier": "D",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0",
+   "places": [
+    "manhattan"
+   ],
+   "evidence": [
+    {
+     "url": "https://services.arcgis.com/P3ePLMYs2RVChkJx/arcgis/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0?f=json",
+     "read": "2026-11-20",
+     "says": "copyrightText empty; no licence in the layer metadata"
+    }
+   ]
+  },
+  {
+   "id": "field",
+   "kind": "credit",
+   "name": "field-mapped from own photos, approximate",
+   "attribution": {
+    "en": "Field details: field-mapped from own photos, 30 Oct 2024, approximate (not OpenStreetMap)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-OwnData",
+    "written": "own data",
+    "note": "own data (field mapping)"
+   },
+   "tier": "C",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "field-mapped from own photos, approximate",
+   "url": "https://maptheclouds.com/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "field-details"
+   ],
+   "extracted": {
+    "first": "2026-11-14",
+    "last": "2026-11-14"
+   }
+  },
+  {
+   "id": "firms",
+   "kind": "credit",
+   "name": "NASA LANCE FIRMS (VIIRS S-NPP 375 m), part of NASA ESDIS; near real time, not science quality",
+   "attribution": {
+    "en": "NASA LANCE FIRMS (VIIRS S-NPP 375 m), part of NASA ESDIS; near real time, not science quality",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-NASA-Open-Data",
+    "written": "NASA open data, attribution",
+    "note": "NASA open data, with attribution"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://earthdata.nasa.gov/firms",
+   "places": [
+    "cluj-napoca",
+    "floresti",
+    "manhattan"
+   ],
+   "layers": [
+    "fires"
+   ],
+   "extracted": {
+    "first": "2026-10-20",
+    "last": "2026-10-20"
+   },
+   "licenseUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+   "evidence": [
+    {
+     "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+     "read": "2026-11-20",
+     "says": "NASA data generally not copyrighted; NASA should be acknowledged as the source"
+    }
+   ]
+  },
+  {
+   "id": "floodlit",
+   "kind": "credit",
+   "name": "Architectural lighting of St Michael's church (105 LED floodlights, Cluj-Napoca city hall), reported by actualdecluj.ro",
+   "attribution": {
+    "en": "Architectural lighting of St Michael's church (105 LED floodlights, Cluj-Napoca city hall), reported by actualdecluj.ro",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "fact, cited",
+    "note": "facts cited with their source; no licence named"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://actualdecluj.ro/biserica-romano-catolica-sf-mihail-din-centrul-clujului-curatata-de-arbori-a-primit-iluminat-arhitectural-de-100-000-de-euro-de-la-primarie-clujenii-deplangeau-acum-cateva-luni-taierea-copacilor-di/",
+   "overrides": {
+    "manhattan": {
+     "attribution": "Empire State Building tower lights, lit every night (Empire State Building press release)",
+     "url": "https://www.esbnyc.com/press/empire-state-building-launch-daily-hourly-light-shows"
+    }
+   },
+   "places": [
+    "cluj-napoca",
+    "manhattan"
+   ],
+   "evidence": [
+    {
+     "url": "https://actualdecluj.ro/biserica-romano-catolica-sf-mihail-din-centrul-clujului-curatata-de-arbori-a-primit-iluminat-arhitectural-de-100-000-de-euro-de-la-primarie-clujenii-deplangeau-acum-cateva-luni-taierea-copacilor-di/",
+     "read": "2026-11-20",
+     "says": "no licence"
+    }
+   ],
+   "unverifiedReason": ""
+  },
+  {
+   "id": "flora-chei",
+   "kind": "credit",
+   "name": "Species: GBIF records (eBird, iNaturalist, Pl@ntNet), generalized; photos: Partonez (Wikimedia Commons) CC BY-SA 4.0, Markus Dumke, Gabi Rusu (iNaturalist) CC BY-NC 4.0",
+   "attribution": {
+    "en": "Species: GBIF records (eBird, iNaturalist, Pl@ntNet), generalized; photos: Partonez (Wikimedia Commons) CC BY-SA 4.0, Markus Dumke, Gabi Rusu (iNaturalist) CC BY-NC 4.0",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "CC BY-SA 4.0 / CC BY-NC 4.0",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://www.gbif.org/",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "fureder-oszk",
+   "kind": "credit",
+   "name": "Füreder Balázs (OSZK)",
+   "attribution": {
+    "en": "Füreder Balázs, the table of contents of the Hungarian manuscript cookbooks of the 18th century (OSZK, epa.oszk.hu); cited, not reproduced",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "cited, not reproduced",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": "Füreder Balázs (OSZK)",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "gbif-a",
+   "kind": "credit",
+   "name": "GBIF",
+   "attribution": {
+    "en": "GBIF.org GBIF Occurrence Download https://doi.org/10.15468/dl.f2cxja (human observations 2015-2026, CC0 / CC BY: iNaturalist, eBird, Observation.org and others)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC0-1.0 AND CC-BY-4.0",
+    "written": "CC0 1.0 / CC BY 4.0, per record",
+    "note": "per record"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "GBIF.org (CC0, CC BY), doi 10.15468/dl.f2cxja",
+   "url": "https://doi.org/10.15468/dl.f2cxja",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "smells",
+    "species-hex-a"
+   ],
+   "extracted": {
+    "first": "2026-10-27",
+    "last": "2026-11-16"
+   },
+   "licenseUrl": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "evidence": [
+    {
+     "url": "https://api.gbif.org/v1/occurrence/download/10.15468/dl.f2cxja",
+     "read": "2026-11-20",
+     "says": "download licence CC BY 4.0 (the strictest of its records)"
+    }
+   ]
+  },
+  {
+   "id": "gbif-b",
+   "kind": "credit",
+   "name": "GBIF",
+   "attribution": {
+    "en": "GBIF.org GBIF Occurrence Download https://doi.org/10.15468/dl.aat8gf (human observations 2015-2026, all licences, CC BY-NC included)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC0-1.0 AND CC-BY-4.0 AND CC-BY-NC-4.0",
+    "written": "CC0 / CC BY / CC BY-NC 4.0, per record: non-commercial",
+    "note": "per record; non-commercial"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://doi.org/10.15468/dl.aat8gf",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "evidence": [
+    {
+     "url": "https://api.gbif.org/v1/occurrence/download/10.15468/dl.aat8gf",
+     "read": "2026-11-20",
+     "says": "download licence CC BY-NC 4.0"
+    }
+   ]
+  },
+  {
+   "id": "geo-spatial",
+   "kind": "credit",
+   "name": "geo-spatial.org, e-Harta: the sheets scanned at the University of Cluj, georeferenced by the geo-spatial.org community",
+   "attribution": {
+    "en": "geo-spatial.org, e-Harta: the sheets scanned at the University of Cluj, georeferenced by the geo-spatial.org community",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-SA-3.0",
+    "written": "CC BY-SA 3.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://geo-spatial.org",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "historic",
+    "historic-pdt",
+    "historic-s-100k",
+    "historic-s-200k",
+    "historic-s-50k"
+   ],
+   "extracted": {
+    "first": "2026-10-26",
+    "last": "2026-11-06"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "evidence": [
+    {
+     "url": "https://www.geo-spatial.org/",
+     "read": "2026-11-20",
+     "says": "footer: (c) 2006 - 2026 geo-spatial.org si autorii. CC BY-SA 4.0"
+    }
+   ]
+  },
+  {
+   "id": "geonames",
+   "kind": "credit",
+   "name": "Place names: GeoNames (geonames.org)",
+   "attribution": {
+    "en": "Place names: GeoNames (geonames.org)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-12-03",
+   "verifiedBy": "maintainer",
+   "url": "https://www.geonames.org/",
+   "places": [
+    "cluj-napoca",
+    "manhattan"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://download.geonames.org/export/dump/readme.txt",
+     "read": "2026-12-03",
+     "says": "This work is licensed under a Creative Commons Attribution 4.0 License, see https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
+  },
+  {
+   "id": "gfs-open-meteo",
+   "kind": "credit",
+   "name": "NOAA GFS via Open-Meteo (CC BY 4.0)",
+   "attribution": {
+    "en": "NOAA GFS via Open-Meteo (CC BY 4.0)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "data CC BY 4.0; the free API is for non-commercial use (Open-Meteo); GFS public domain",
+    "note": "the Open-Meteo data is CC BY 4.0, the free API non-commercial only; the NOAA GFS model output itself is public domain"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": {
+    "en": "NOAA GFS via Open-Meteo (CC BY 4.0)",
+    "ro": "NOAA GFS prin Open-Meteo (CC BY 4.0)"
+   },
+   "url": "https://open-meteo.com/",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "gfz",
+   "kind": "credit",
+   "name": "GFZ GEOFON",
+   "attribution": {
+    "en": "Epicenter and magnitude: GFZ GEOFON (FDSN event service)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "GFZ GEOFON",
+   "url": "https://geofon.gfz.de/",
+   "places": [
+    "romania"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://geofon.gfz.de/imprint",
+     "read": "2026-11-20",
+     "says": "Parametric data (earthquake locations, depths, magnitudes) generated by GEOFON are also available with CC-BY-4.0 Licence"
+    }
+   ]
+  },
+  {
+   "id": "ghsl",
+   "kind": "credit",
+   "name": "European Commission, JRC, GHSL GHS-AGE R2025A",
+   "attribution": {
+    "en": "European Commission, JRC, GHSL GHS-AGE R2025A",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://human-settlement.emergency.copernicus.eu/",
+   "overrides": {
+    "cluj-napoca": {
+     "short": "JRC GHSL GHS-AGE R2025A (CC BY 4.0)"
+    }
+   },
+   "places": [
+    "alba-iulia",
+    "alexandria",
+    "arad",
+    "bacau",
+    "baia-mare",
+    "bistrita",
+    "botosani",
+    "braila",
+    "brasov",
+    "bristol",
+    "bucuresti",
+    "buzau",
+    "calarasi",
+    "cluj-napoca",
+    "constanta",
+    "craiova",
+    "deva",
+    "drobeta-turnu-severin",
+    "floresti",
+    "focsani",
+    "galati",
+    "giurgiu",
+    "iasi",
+    "manhattan",
+    "miercurea-ciuc",
+    "oradea",
+    "piatra-neamt",
+    "pitesti",
+    "ploiesti",
+    "ramnicu-valcea",
+    "resita",
+    "satu-mare",
+    "sfantu-gheorghe",
+    "sibiu",
+    "slatina",
+    "slobozia",
+    "suceava",
+    "targoviste",
+    "targu-jiu",
+    "targu-mures",
+    "timisoara",
+    "tulcea",
+    "vaslui",
+    "zalau"
+   ],
+   "layers": [
+    "expansion",
+    "growth",
+    "growth-rings"
+   ],
+   "extracted": {
+    "first": "2026-10-13",
+    "last": "2026-11-17"
+   },
+   "licenseUrl": "https://commission.europa.eu/legal-notice_en",
+   "evidence": [
+    {
+     "url": "https://human-settlement.emergency.copernicus.eu/datasets.php",
+     "read": "2026-11-20",
+     "says": "the GHSL site links \"Legal and copyright\" to the Commission legal notice"
+    },
+    {
+     "url": "https://commission.europa.eu/legal-notice_en",
+     "read": "2026-11-20",
+     "says": "content owned by the EU is licensed under CC BY 4.0 unless otherwise indicated"
+    }
+   ]
+  },
+  {
+   "id": "ghsl-built-h",
+   "kind": "credit",
+   "name": "Modelled heights: JRC GHSL GHS-BUILT-H, CC BY 4.0",
+   "attribution": {
+    "en": "European Commission, JRC, GHSL GHS-BUILT-H R2023A (average building height, 2018, 100 m): the modelled height of the neighbours' buildings with no measured one",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Modelled heights: JRC GHSL GHS-BUILT-H, CC BY 4.0",
+    "ro": "Înălțimi modelate: JRC GHSL GHS-BUILT-H, CC BY 4.0"
+   },
+   "url": "https://human-settlement.emergency.copernicus.eu/ghs_buH2023.php",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://commission.europa.eu/legal-notice_en",
+   "evidence": [
+    {
+     "url": "https://human-settlement.emergency.copernicus.eu/ghs_buH2023.php",
+     "read": "2026-11-20",
+     "says": "footer link \"Legal and copyright\""
+    },
+    {
+     "url": "https://commission.europa.eu/legal-notice_en",
+     "read": "2026-11-20",
+     "says": "content owned by the EU is licensed under CC BY 4.0 unless otherwise indicated"
+    }
+   ]
+  },
+  {
+   "id": "ghsl-pop",
+   "kind": "credit",
+   "name": "European Commission, JRC, GHSL GHS-POP R2023A (2025 estimate, 100 m)",
+   "attribution": {
+    "en": "European Commission, JRC, GHSL GHS-POP R2023A (2025 estimate, 100 m)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://human-settlement.emergency.copernicus.eu/",
+   "places": [
+    "cluj-napoca",
+    "floresti",
+    "manhattan"
+   ],
+   "layers": [
+    "park-access",
+    "reach",
+    "services"
+   ],
+   "extracted": {
+    "first": "2026-10-22",
+    "last": "2026-11-19"
+   },
+   "licenseUrl": "https://commission.europa.eu/legal-notice_en",
+   "evidence": [
+    {
+     "url": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+     "read": "2026-11-20",
+     "says": "footer link \"Legal and copyright\""
+    },
+    {
+     "url": "https://commission.europa.eu/legal-notice_en",
+     "read": "2026-11-20",
+     "says": "content owned by the EU is licensed under CC BY 4.0 unless otherwise indicated"
+    }
+   ]
+  },
+  {
+   "id": "harta-2022",
+   "kind": "credit",
+   "name": "Cluj County map (Cluj Globe, #30DayMapChallenge 2022), own work of Alexa Cristina / MapTheClouds, on OpenStreetMap data; relief from EU-DEM v1.1 (European Union's Copernicus Land Monitoring Service information)",
+   "attribution": {
+    "en": "Cluj County map (Cluj Globe, #30DayMapChallenge 2022), own work of Alexa Cristina / MapTheClouds, on OpenStreetMap data; relief from EU-DEM v1.1 (European Union's Copernicus Land Monitoring Service information)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "LicenseRef-OwnData AND ODbL-1.0 AND LicenseRef-Copernicus-Land",
+    "written": "own work; OSM data ODbL-1.0; EU-DEM v1.1: Copernicus full, free and open data policy (Delegated Regulation (EU) No 1159/2013), modified (hillshade)",
+    "note": "own work on OSM data; the shaded relief from EU-DEM v1.1 (Copernicus Land Monitoring Service, free, full and open)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-21",
+   "verifiedBy": "maintainer",
+   "url": "https://maptheclouds.com/playground/30-day-map-challenge-2022/cluj-globe/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "historic-2022"
+   ],
+   "extracted": {
+    "first": "2026-10-26",
+    "last": "2026-10-26"
+   },
+   "licenseUrl": "https://land.copernicus.eu/en/data-policy",
+   "evidence": [
+    {
+     "file": "cluj.qgs.qgz (cluj.qgs line 37083), kept by the maintainer",
+     "read": "2026-11-21",
+     "says": "the 2022 Cluj QGIS project's layer hillshade = ../../../datasets/hillshade.tif, EPSG:3035, extent 5111675 2389075 5854850 2935675: the exact grid of datasets/ro_dem.tif (EU-DEM v1.1 Romania clip, 25 m, EPSG:3035, file of 15 Apr 2022); the project also loads EU_DEM_mosaic_1000K/eudem_dem_3035_europe.tif (line 17355)"
+    },
+    {
+     "file": "globe_cj_height3.png, kept by the maintainer",
+     "read": "2026-11-21",
+     "says": "the globe's height map, exported from the same QGIS template (PNG metadata Author=Brian Burns, Created=2019-10-13T14:32:03 = the project's metadata, cluj.qgs lines 57706-57707), matches ro_dem.tif per gray level at the quantization limit (residual 5.05 m std; Copernicus GLO-30 on the same grid 7.68 m)"
+    },
+    {
+     "url": "https://land.copernicus.eu/en/data-policy",
+     "read": "2026-11-21",
+     "says": "products made available on a principle of full, open and free access (Delegated Regulation (EU) No 1159/2013); inform the public of the source; state modifications; derivative products: Generated using European Union's Copernicus Land Monitoring Service information"
+    }
+   ]
+  },
+  {
+   "id": "own-photos-chei",
+   "kind": "credit",
+   "name": "Photos: Alexa Cristina (MapTheClouds) / cheileaiudului.ro",
+   "attribution": {
+    "en": "Photos: Alexa Cristina (MapTheClouds) / cheileaiudului.ro",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://maptheclouds.com/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "hyg",
+   "kind": "credit",
+   "name": "Stars: HYG Database v3, David Nash (astronexus.com)",
+   "attribution": {
+    "en": "Stars: HYG Database v3, David Nash (astronexus.com)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-SA-2.5",
+    "written": "CC BY-SA 2.5"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://github.com/astronexus/HYG-Database",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "http://creativecommons.org/licenses/by-sa/4.0/",
+   "evidence": [
+    {
+     "url": "https://raw.githubusercontent.com/astronexus/HYG-Database/main/LICENSE",
+     "read": "2026-11-20",
+     "says": "This work is licensed under a CC BY-SA 4.0 International License"
+    }
+   ]
+  },
+  {
+   "id": "iem",
+   "kind": "credit",
+   "name": "Fog observations: Iowa Environmental Mesonet, ASOS archive (Cluj airport)",
+   "attribution": {
+    "en": "Fog observations: Iowa Environmental Mesonet, ASOS archive (Cluj airport)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://mesonet.agron.iastate.edu/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://mesonet.agron.iastate.edu/disclaimer.php",
+   "evidence": [
+    {
+     "url": "https://mesonet.agron.iastate.edu/disclaimer.php",
+     "read": "2026-11-20",
+     "says": "The materials found on this website are in the public domain and may be used freely by anyone for any lawful purpose"
+    }
+   ]
+  },
+  {
+   "id": "igr-geology",
+   "kind": "credit",
+   "name": "Harta geologica a Romaniei 1:1.000.000 (Institutul Geologic al Romaniei, 1978; Sandulescu, Krautner et al.), data.gov.ro",
+   "attribution": {
+    "en": "Harta geologica a Romaniei 1:1.000.000 (Institutul Geologic al Romaniei, 1978; Sandulescu, Krautner et al.), data.gov.ro",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://data.gov.ro/dataset/harta-geologica-a-romaniei-scara-1-1-000-000",
+   "places": [
+    "cluj-napoca",
+    "floresti"
+   ],
+   "layers": [
+    "geo-timeline",
+    "geology"
+   ],
+   "extracted": {
+    "first": "2026-10-20",
+    "last": "2026-11-19"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://data.gov.ro/api/3/action/package_show?id=harta-geologica-a-romaniei-scara-1-1-000-000",
+     "read": "2026-11-20",
+     "says": "data.gov.ro license_id CC-BY-4.0, publisher Institutul Geologic al Romaniei"
+    }
+   ]
+  },
+  {
+   "id": "infp",
+   "kind": "credit",
+   "name": "INFP",
+   "attribution": {
+    "en": "Local magnitude and early estimates: National Institute for Earth Physics (INFP), as reported on infp.ro and in the press",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "Values quoted with their source, not redistributed",
+    "note": "values quoted with their source, not redistributed; no licence named"
+   },
+   "tier": "D",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "INFP",
+   "url": "https://www.infp.ro/",
+   "places": [
+    "romania"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.infp.ro/",
+     "read": "2026-11-20",
+     "says": "no licence or reuse terms on the site"
+    }
+   ]
+  },
+  {
+   "id": "ins-rpl",
+   "kind": "credit",
+   "name": "INS, censuses 2011 and 2021",
+   "attribution": {
+    "en": "INS, Population and Housing Census 2011 (table 3) and 2021 (table 1.22)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-INS-Reuse",
+    "written": "free reuse with the source",
+    "note": "free reuse with the source"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-21",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "INS, censuses 2011 and 2021",
+    "ro": "INS, recensămintele 2011 și 2021"
+   },
+   "url": "https://www.recensamantromania.ro/",
+   "overrides": {
+    "floresti": {
+     "attribution": "INS, Population and Housing Census 1992 (vol. I table 39), 2011 (tables 3 and 5) and 2021 (table 1.22)",
+     "short": {
+      "en": "INS, censuses 1992, 2011 and 2021",
+      "ro": "INS, recensămintele 1992, 2011 și 2021"
+     }
+    }
+   },
+   "places": [
+    "cluj-napoca",
+    "floresti",
+    "unire-1918"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.recensamantromania.ro/",
+     "read": "2026-11-20",
+     "says": "no licence on the page"
+    },
+    {
+     "url": "https://www.recensamantromania.ro/rezultate-rpl-2021/",
+     "read": "2026-11-20",
+     "says": "no licence on the page"
+    },
+    {
+     "url": "https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/",
+     "read": "2026-11-21",
+     "says": "no licence, copyright or reuse terms on the page; the tables are xls/xlsx under wp-content/uploads"
+    },
+    {
+     "url": "https://www.recensamantromania.ro/wp-content/uploads/2023/05/Tabel-1.22.xlsx",
+     "read": "2026-11-21",
+     "says": "footer line only: \"Sursa: INS, Recensământul populației și locuințelor din anul 2021, date definitive\"; no licence"
+    },
+    {
+     "url": "https://insse.ro/cms/ro/content/reutilizarea-statisticilor-sse",
+     "read": "2026-11-21",
+     "says": "\"INS Romania poate permite re-utilizarea informatiilor statistice pe care le produce cu respectarea conditiilor generale stipulate de Legea nr.299/2015 pentru modificarea si completarea Legii nr.109/2007\": new products and services, the source cited precisely (survey title and year), no distortion; \"Orice cerinta de re-utilizare a informatiilor statistice va fi adresata catre INS Romania, Directia de diseminare date statistice (email: datestat@insse.ro)\". No licence named; no commercial restriction written"
+    },
+    {
+     "url": "https://insse.ro/cms/ro/content/date-deschise",
+     "read": "2026-11-21",
+     "says": "links Legea 179/2022 and the INS list of domains and datasets (statistics domain, d) recensamantul populatiei); no licence for the census tables"
+    },
+    {
+     "url": "https://data.gov.ro/api/3/action/package_search?fq=organization:institutul-national-de-statistica",
+     "read": "2026-11-21",
+     "says": "50 INS datasets (47 CC-BY-4.0, 3 OGL-ROU-1.0); none is the RPL 2021 census"
+    },
+    {
+     "url": "https://legislatie.just.ro/Public/DetaliiDocument/256414",
+     "read": "2026-11-21",
+     "says": "Legea 179/2022: art. 3 documents reusable for commercial or non-commercial purposes; art. 9(1) reuse is free; art. 11(4) recommends CC BY 4.0 or CC0; annex pt. 8 d) recensamantul populatiei among the high-value dataset themes. No licence named for the RPL 2021 tables"
+    }
+   ]
+  },
+  {
+   "id": "km-alexander-cc0",
+   "kind": "credit",
+   "name": "K.M. Alexander",
+   "attribution": {
+    "en": "Mountain symbols: K.M. Alexander, Homann Cartography Brushes (CC0), traced to vector",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC0-1.0",
+    "written": "CC0 1.0",
+    "note": "K.M. Alexander, Homann Cartography Brushes: CC0 in the set's ReadMe; the hill symbols are traced to vector (a choice of style: the set copies a 1788 map)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": {
+    "en": "Mountain symbols: K.M. Alexander, CC0",
+    "ro": "Simboluri de munți: K.M. Alexander, CC0"
+   },
+   "url": "https://kmalexander.com/",
+   "places": [
+    "unire-1918"
+   ]
+  },
+  {
+   "id": "laki",
+   "kind": "credit",
+   "name": "Terrain: LAKI II DTM 0.5 m, ANCPI (geoportal.gov.ro), via Mapterhorn",
+   "attribution": {
+    "en": "Terrain: LAKI II DTM 0.5 m, ANCPI (geoportal.gov.ro), via Mapterhorn",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-OGL-ROU-1.0",
+    "written": "OGL-ROU-1.0",
+    "note": "Open Government Licence Romania 1.0 (no SPDX id)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://mapterhorn.com/attribution",
+   "places": [
+    "cheile-aiudului",
+    "cluj-napoca"
+   ],
+   "layers": [
+    "relief-shade"
+   ],
+   "extracted": {
+    "first": "2026-11-20",
+    "last": "2026-11-20"
+   },
+   "evidence": [
+    {
+     "url": "https://mapterhorn.com/attribution",
+     "read": "2026-11-20",
+     "says": "308 characters, no licence"
+    }
+   ],
+   "unverifiedReason": "mapterhorn.com/attribution renders its list with JavaScript; the plain page has no licence text"
+  },
+  {
+   "id": "landsat",
+   "kind": "credit",
+   "name": "Landsat Collection 2 Level-2 (U.S. Geological Survey), via the Microsoft Planetary Computer",
+   "attribution": {
+    "en": "Landsat Collection 2 Level-2 (U.S. Geological Survey), via the Microsoft Planetary Computer",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "Public domain (USGS)",
+    "note": "public domain (USGS)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+   "places": [
+    "floresti"
+   ],
+   "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "evidence": [
+    {
+     "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+     "read": "2026-11-20",
+     "says": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain"
+    },
+    {
+     "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2",
+     "read": "2026-11-20",
+     "says": "Media Sources/Usage: Public Domain"
+    }
+   ]
+  },
+  {
+   "id": "lowpoly-textures",
+   "kind": "credit",
+   "name": "Textures: Three.js in practice, Domenico Bruzzese (MIT); environment map: Poly Haven (CC0); style: my Day 9 Hexagons map, #30DayMapChallenge 2023",
+   "attribution": {
+    "en": "Textures: Three.js in practice, Domenico Bruzzese (MIT); environment map: Poly Haven (CC0); style: my Day 9 Hexagons map, #30DayMapChallenge 2023",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "MIT",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://github.com/Domenicobrz/Threejs-in-practice",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "mapillary",
+   "kind": "credit",
+   "name": "Mapillary",
+   "attribution": {
+    "en": "Mapillary contributors: street-level images and their structure-from-motion points",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-SA-4.0",
+    "written": "CC BY-SA 4.0",
+    "note": "share-alike on what is derived"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": {
+    "en": "Facades: Mapillary, CC BY-SA 4.0",
+    "ro": "Fațade: Mapillary, CC BY-SA 4.0"
+   },
+   "url": "https://www.mapillary.com/",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "mapn-ortho",
+   "kind": "credit",
+   "name": "Ortofoto 1:5000: MApN - Agentia de Informatii Geospatiale a Apararii, data.gov.ro",
+   "attribution": {
+    "en": "Ortofoto 1:5000: MApN - Agentia de Informatii Geospatiale a Apararii, data.gov.ro",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://data.gov.ro/dataset/ortofotoplan-scara-1-5000-pentru-teritoriul-romaniei",
+   "places": [
+    "cheile-aiudului",
+    "cluj-napoca"
+   ],
+   "layers": [
+    "ortho"
+   ],
+   "extracted": {
+    "first": "2026-10-15",
+    "last": "2026-11-14"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://data.gov.ro/api/3/action/package_show?id=ortofotoplan-scara-1-5000-pentru-teritoriul-romaniei",
+     "read": "2026-11-20",
+     "says": "data.gov.ro license_id CC-BY-4.0, publisher Ministerul Apararii Nationale"
+    }
+   ]
+  },
+  {
+   "id": "maptheclouds-map-2011",
+   "kind": "credit",
+   "name": "Reserve limits: Alexa Cristina (MapTheClouds), 2011 (cheileaiudului.ro)",
+   "attribution": {
+    "en": "Reserve limits: Alexa Cristina (MapTheClouds), 2011 (cheileaiudului.ro)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://maptheclouds.com/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "menu-press",
+   "kind": "credit",
+   "name": "Press on the dishes",
+   "attribution": {
+    "en": "Adevărul 2019 / 2022 (Lukács József); Zile și Nopți 2024 and 2025; Euronews 2026; In Your Pocket; Radio România Internațional; 444.hu 2015 (the kürtőskalács dispute); cited, not reproduced",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "cited, not reproduced",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "C",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": "Adevărul; Zile și Nopți; Euronews; In Your Pocket",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "mmap-arii",
+   "kind": "credit",
+   "name": "Ministry of Environment",
+   "attribution": {
+    "en": "Ministerul Mediului, Apelor si Padurilor, Arii naturale protejate Romania (data.gov.ro, 2025)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "Ministry of Environment (data.gov.ro, CC BY 4.0)",
+   "url": "https://data.gov.ro/dataset/arii-naturale-protejate-romania",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "protected"
+   ],
+   "extracted": {
+    "first": "2026-10-26",
+    "last": "2026-10-26"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://data.gov.ro/api/3/action/package_show?id=arii-naturale-protejate-romania",
+     "read": "2026-11-20",
+     "says": "data.gov.ro license_id CC-BY-4.0, publisher Ministerul Mediului, Apelor si Padurilor"
+    }
+   ]
+  },
+  {
+   "id": "mobility-model",
+   "kind": "credit",
+   "name": "Movement model",
+   "attribution": {
+    "en": "Movement: a model by MapTheClouds (walks on the OpenStreetMap network, an illustrative hourly profile), not tracked people",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "LicenseRef-OwnData AND ODbL-1.0 AND CC-BY-4.0",
+    "written": "own model on OpenStreetMap (ODbL-1.0) and the Eurostat GISCO census grid (CC BY 4.0)",
+    "note": "own model on OpenStreetMap and the Eurostat GISCO census grid"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Movement: a model, not tracked people (MapTheClouds)",
+    "ro": "Mișcarea: un model, nu oameni urmăriți (MapTheClouds)"
+   },
+   "url": "https://maptheclouds.com/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.openstreetmap.org/copyright",
+     "read": "2026-11-20",
+     "says": "ODbL"
+    },
+    {
+     "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/population-distribution/population-grids",
+     "read": "2026-11-20",
+     "says": "no licence of its own (see eurostat-census)"
+    }
+   ]
+  },
+  {
+   "id": "mta",
+   "kind": "credit",
+   "name": "MTA New York City Transit, static GTFS (subway)",
+   "attribution": {
+    "en": "MTA New York City Transit, static GTFS (subway)",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "MTA developer data terms (to confirm before publishing)",
+    "note": "MTA developer data terms, to confirm before publishing"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://www.mta.info/developers",
+   "places": [
+    "manhattan"
+   ],
+   "layers": [
+    "departures",
+    "segments",
+    "transit-schematic"
+   ],
+   "extracted": {
+    "first": "2026-10-27",
+    "last": "2026-10-27"
+   },
+   "evidence": [
+    {
+     "url": "https://www.mta.info/developers",
+     "read": "2026-11-20",
+     "says": "HTTP 403"
+    }
+   ],
+   "unverifiedReason": "mta.info answered 403 to every fetch (developers page and terms)"
+  },
+  {
+   "id": "mta-stations",
+   "kind": "credit",
+   "name": "MTA, Subway Stations (NY State Open Data)",
+   "attribution": {
+    "en": "MTA, Subway Stations (NY State Open Data)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-NY-State-Open-Data-Terms",
+    "written": "NY State Open Data Terms of Use",
+    "note": "NY State Open Data Terms of Use"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://data.ny.gov/d/39hk-dx4f",
+   "places": [
+    "manhattan"
+   ],
+   "layers": [
+    "stations-ada"
+   ],
+   "extracted": {
+    "first": "2026-12-03",
+    "last": "2026-12-03"
+   },
+   "evidence": [
+    {
+     "url": "https://data.ny.gov/api/views/39hk-dx4f.json",
+     "read": "2026-12-03",
+     "says": "license null; attribution Metropolitan Transportation Authority, attributionLink https://www.mta.info/open-data"
+    }
+   ],
+   "unverifiedReason": "the dataset metadata names no licence, only the MTA as attribution; NY State Open Data terms apply to the portal"
+  },
+  {
+   "id": "music-enescu",
+   "kind": "credit",
+   "name": "Music: G. Enescu, Romanian Rhapsody No. 1, Czech Philharmonic, C. Silvestri, 1956",
+   "attribution": {
+    "en": "Music: George Enescu, Romanian Rhapsody No. 1, Czech Philharmonic, Constantin Silvestri, 1956 (Supraphon); public domain in the EU (IMSLP724775)",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "public domain (EU); IMSLP: Non-PD US",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": {
+    "en": "Music: G. Enescu, Romanian Rhapsody No. 1, Czech Philharmonic, C. Silvestri, 1956",
+    "ro": "Muzică: G. Enescu, Rapsodia română nr. 1, Filarmonica Cehă, C. Silvestri, 1956"
+   },
+   "url": "https://imslp.org/wiki/2_Romanian_Rhapsodies,_Op.11_(Enescu,_George)",
+   "places": [
+    "unire-1918"
+   ]
+  },
+  {
+   "id": "nasa-svs",
+   "kind": "credit",
+   "name": "Sky: NASA/Goddard Space Flight Center Scientific Visualization Studio, Deep Star Maps (2014)",
+   "attribution": {
+    "en": "Sky: NASA/Goddard Space Flight Center Scientific Visualization Studio, Deep Star Maps (2014)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "NASA imagery, public",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://svs.gsfc.nasa.gov/3895",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://svs.gsfc.nasa.gov/help/",
+   "evidence": [
+    {
+     "url": "https://svs.gsfc.nasa.gov/help/",
+     "read": "2026-11-20",
+     "says": "All of our content is in the public domain (unless otherwise noted)"
+    }
+   ]
+  },
+  {
+   "id": "natural-earth",
+   "kind": "credit",
+   "name": "Natural Earth (land, shaded relief, ocean bottom)",
+   "attribution": {
+    "en": "Made with Natural Earth (1:110m land; Shaded Relief Basic, 1:50m; Ocean Bottom, 1:50m)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain",
+    "note": "public domain"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Natural Earth (land, shaded relief, ocean bottom)",
+    "ro": "Natural Earth (uscat, relief umbrit, fundul oceanului)"
+   },
+   "url": "https://www.naturalearthdata.com/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "evidence": [
+    {
+     "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+     "read": "2026-11-20",
+     "says": "All versions of Natural Earth raster + vector map data are in the public domain"
+    }
+   ]
+  },
+  {
+   "id": "natural-earth-lines",
+   "kind": "credit",
+   "name": "Natural Earth (coastlines, borders)",
+   "attribution": {
+    "en": "Made with Natural Earth (coastlines, land borders)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain",
+    "note": "public domain"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": {
+    "en": "Natural Earth (coastlines, borders)",
+    "ro": "Natural Earth (linii de coastă, granițe)"
+   },
+   "url": "https://www.naturalearthdata.com/",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "night-lights",
+   "kind": "credit",
+   "name": "NASA Black Marble",
+   "attribution": {
+    "en": "Night lights: NASA Black Marble 2016 (NASA Earth Observatory / GIBS)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain (NASA)",
+    "note": "public domain (NASA)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "NASA Black Marble",
+   "url": "https://earthobservatory.nasa.gov/features/NightLights",
+   "places": [
+    "romania"
+   ],
+   "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "evidence": [
+    {
+     "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+     "read": "2026-11-20",
+     "says": "NASA material generally not subject to copyright in the United States; NASA should be acknowledged as the source"
+    }
+   ]
+  },
+  {
+   "id": "noise-estimate",
+   "kind": "credit",
+   "name": "Roads: OpenStreetMap · noise: estimated by road class",
+   "attribution": {
+    "en": "Roads: OpenStreetMap · noise: estimated by road class",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "ODbL-1.0 AND LicenseRef-OwnData",
+    "written": "Roads and railways ODbL-1.0; the noise levels are our estimate by road class, not a measurement",
+    "note": "roads and railways from OSM; the noise levels are our estimate"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Roads: OpenStreetMap · noise: estimated by road class",
+    "ro": "Drumuri: OpenStreetMap · zgomot: estimat după clasa drumului"
+   },
+   "url": "https://www.openstreetmap.org/copyright",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "noise-agree",
+    "noise-bands"
+   ],
+   "extracted": {
+    "first": "2026-11-10",
+    "last": "2026-11-11"
+   },
+   "licenseUrl": "https://www.openstreetmap.org/copyright",
+   "evidence": [
+    {
+     "url": "https://www.openstreetmap.org/copyright",
+     "read": "2026-11-20",
+     "says": "OpenStreetMap is open data, licensed under the ODbL"
+    }
+   ]
+  },
+  {
+   "id": "ntl-harmonized",
+   "kind": "credit",
+   "name": "Harmonized night lights",
+   "attribution": {
+    "en": "Li, Zhou et al., Harmonization of DMSP and VIIRS nighttime light data 1992-2024 (figshare, CC BY 4.0)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "Harmonized night lights 2024 (Li, Zhou et al., CC BY 4.0)",
+   "url": "https://doi.org/10.6084/m9.figshare.9828827",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "light-vs-mapped"
+   ],
+   "extracted": {
+    "first": "2026-11-17",
+    "last": "2026-11-17"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://api.figshare.com/v2/articles/9828827",
+     "read": "2026-11-20",
+     "says": "license CC BY 4.0"
+    }
+   ]
+  },
+  {
+   "id": "nyc-311",
+   "kind": "credit",
+   "name": "NYC Open Data, 311 Service Requests",
+   "attribution": {
+    "en": "NYC Open Data, 311 Service Requests",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-NYC-Open-Data-Terms",
+    "written": "NYC Open Data Terms of Use",
+    "note": "NYC Open Data Terms of Use"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://data.cityofnewyork.us/d/erm2-nwe9",
+   "places": [
+    "manhattan"
+   ],
+   "layers": [
+    "noise-reports"
+   ],
+   "extracted": {
+    "first": "2026-11-10",
+    "last": "2026-11-10"
+   },
+   "evidence": [
+    {
+     "url": "https://data.cityofnewyork.us/api/views/erm2-nwe9.json",
+     "read": "2026-11-20",
+     "says": "license null"
+    }
+   ],
+   "unverifiedReason": "NYC Open Data terms page served without its text to a plain fetch; the dataset metadata names no licence"
+  },
+  {
+   "id": "nyc-nta",
+   "kind": "credit",
+   "name": "NYC Open Data, 2020 Neighborhood Tabulation Areas",
+   "attribution": {
+    "en": "NYC Open Data, 2020 Neighborhood Tabulation Areas",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-NYC-Open-Data-Terms",
+    "written": "NYC Open Data Terms of Use",
+    "note": "NYC Open Data Terms of Use"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://data.cityofnewyork.us/d/9nt8-h7nd",
+   "places": [
+    "manhattan"
+   ],
+   "layers": [
+    "subunits"
+   ],
+   "extracted": {
+    "first": "2026-10-27",
+    "last": "2026-10-27"
+   },
+   "evidence": [
+    {
+     "url": "https://data.cityofnewyork.us/api/views/9nt8-h7nd.json",
+     "read": "2026-11-20",
+     "says": "license null"
+    }
+   ],
+   "unverifiedReason": "NYC Open Data terms page served without its text to a plain fetch; the dataset metadata names no licence"
+  },
+  {
+   "id": "nyc-trees",
+   "kind": "credit",
+   "name": "NYC Parks, Forestry Tree Points",
+   "attribution": {
+    "en": "NYC Parks, Forestry Tree Points",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-NYC-Open-Data-Terms",
+    "written": "NYC Open Data Terms of Use",
+    "note": "NYC Open Data Terms of Use"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://data.cityofnewyork.us/d/hn5i-inap",
+   "places": [
+    "manhattan"
+   ],
+   "layers": [
+    "trees"
+   ],
+   "extracted": {
+    "first": "2026-10-27",
+    "last": "2026-10-27"
+   },
+   "evidence": [
+    {
+     "url": "https://data.cityofnewyork.us/api/views/hn5i-inap.json",
+     "read": "2026-11-20",
+     "says": "license null"
+    }
+   ],
+   "unverifiedReason": "NYC Open Data terms page served without its text to a plain fetch; the dataset metadata names no licence"
+  },
+  {
+   "id": "nypl-commons",
+   "kind": "credit",
+   "name": "Militargeographisches Institut, Spezialkarte 1:75,000, Kolozsvar (New York Public Library, Wikimedia Commons, CC0); georeferenced by MapTheClouds on the sheet corners",
+   "attribution": {
+    "en": "Militargeographisches Institut, Spezialkarte 1:75,000, Kolozsvar (New York Public Library, Wikimedia Commons, CC0); georeferenced by MapTheClouds on the sheet corners",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC0-1.0",
+    "written": "CC0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://commons.wikimedia.org/wiki/File:Kolozsvar_(Klausenburg)._NYPL1226708.tiff",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "historic-ah-75k"
+   ],
+   "extracted": {
+    "first": "2026-10-26",
+    "last": "2026-10-26"
+   },
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": [
+    {
+     "url": "https://commons.wikimedia.org/w/index.php?title=File:Kolozsvar_(Klausenburg)._NYPL1226708.tiff&action=raw",
+     "read": "2026-11-20",
+     "says": "licence template {{CC0}}"
+    }
+   ]
+  },
+  {
+   "id": "ohm",
+   "kind": "credit",
+   "name": "OpenHistoricalMap",
+   "attribution": {
+    "en": "Historical borders: OpenHistoricalMap contributors (CC0); Prut border from ANCPI via geo-spatial.org (CC BY 4.0)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC0-1.0",
+    "written": "CC0-1.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-23",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Historical borders: OpenHistoricalMap contributors (CC0); Prut border from ANCPI via geo-spatial.org (CC BY 4.0)",
+    "ro": "Granițe istorice: contribuitorii OpenHistoricalMap (CC0); granița pe Prut după ANCPI, prin geo-spatial.org (CC BY 4.0)"
+   },
+   "url": "https://www.openhistoricalmap.org/copyright",
+   "places": [
+    "unire-1918"
+   ],
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "evidence": [
+    {
+     "url": "https://www.openhistoricalmap.org/copyright",
+     "read": "2026-11-23",
+     "says": "OHM data is dedicated to the public domain by CC0; an element with another licence carries it in its license tag (none in the extract for this region)"
+    }
+   ]
+  },
+  {
+   "id": "ohsome",
+   "kind": "credit",
+   "name": "ohsome (HeiGIT)",
+   "attribution": {
+    "en": "ohsome (HeiGIT), OSM history",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "ODbL-1.0",
+    "written": "ODbL-1.0 (the OSM history it counts)",
+    "note": "the OSM history it counts"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "ohsome (HeiGIT)",
+   "url": "https://heigit.org/ohsome/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://ohsome.org/copyrights",
+   "evidence": [
+    {
+     "url": "https://ohsome.org/copyrights",
+     "read": "2026-11-20",
+     "says": "aggregated results can be considered facts; attribute HeiGIT; features ODbL 1.0 (CC BY-SA 2.0 before 12 Sep 2012)"
+    }
+   ]
+  },
+  {
+   "id": "open-meteo",
+   "kind": "credit",
+   "name": "Weather data by Open-Meteo.com",
+   "attribution": {
+    "en": "Weather data by Open-Meteo.com",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "data CC BY 4.0; the free API is for non-commercial use",
+    "note": "the data is CC BY 4.0; the free API is for non-commercial use only"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://open-meteo.com/",
+   "places": [
+    "bristol",
+    "cluj-napoca",
+    "floresti",
+    "manhattan"
+   ],
+   "env": [
+    {
+     "id": "open-meteo-forecast",
+     "title": "Forecast API: cloud cover, wind at 10 m, snow depth",
+     "license": "data CC BY 4.0; the free API is for non-commercial use",
+     "tier": "B",
+     "certainty": "modeled",
+     "domains": [
+      "weather",
+      "wind"
+     ],
+     "status": "in-use",
+     "ref": "pipeline/sources/clouds_openmeteo.py, pipeline/sources/wind_openmeteo.py",
+     "resolution": "one point, hourly"
+    },
+    {
+     "id": "open-meteo-era5",
+     "title": "Hourly wind at 10 m, one point at the city center (fx.windFlow)",
+     "license": "Open-Meteo archive, ERA5 reanalysis, CC BY 4.0; free API is non-commercial",
+     "tier": "B",
+     "certainty": "modeled",
+     "domains": [
+      "wind",
+      "weather"
+     ],
+     "status": "in-use",
+     "ref": "pipeline/sources/wind_flow_hours.py META",
+     "resolution": "one point, hourly"
+    }
+   ],
+   "licenseUrl": "https://open-meteo.com/en/licence",
+   "evidence": [
+    {
+     "url": "https://open-meteo.com/en/terms",
+     "read": "2026-11-20",
+     "says": "You may only use the free API services for non-commercial purposes. You accept the CC-BY 4.0 licence"
+    }
+   ]
+  },
+  {
+   "id": "openfreemap",
+   "kind": "credit",
+   "name": "OpenFreeMap",
+   "attribution": {
+    "en": "OpenFreeMap",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "ODbL-1.0",
+    "written": "see openfreemap.org",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://openfreemap.org",
+   "places": [
+    "alba-iulia",
+    "alexandria",
+    "arad",
+    "bacau",
+    "baia-mare",
+    "bistrita",
+    "botosani",
+    "braila",
+    "brasov",
+    "bristol",
+    "bucuresti",
+    "buzau",
+    "calarasi",
+    "cheile-aiudului",
+    "cluj-napoca",
+    "constanta",
+    "craiova",
+    "deva",
+    "drobeta-turnu-severin",
+    "floresti",
+    "focsani",
+    "galati",
+    "giurgiu",
+    "iasi",
+    "imprejurimi-cluj",
+    "manhattan",
+    "miercurea-ciuc",
+    "oradea",
+    "piatra-neamt",
+    "pitesti",
+    "ploiesti",
+    "ramnicu-valcea",
+    "resita",
+    "romania",
+    "satu-mare",
+    "sfantu-gheorghe",
+    "sibiu",
+    "slatina",
+    "slobozia",
+    "suceava",
+    "targoviste",
+    "targu-jiu",
+    "targu-mures",
+    "timisoara",
+    "tulcea",
+    "unire-1918",
+    "vaslui",
+    "zalau"
+   ],
+   "licenseUrl": "https://openfreemap.org/",
+   "evidence": [
+    {
+     "url": "https://openfreemap.org/",
+     "read": "2026-11-20",
+     "says": "The license of this project is MIT. Map data is from OpenStreetMap; attribution OpenFreeMap (c) OpenMapTiles Data from OpenStreetMap"
+    }
+   ]
+  },
+  {
+   "id": "openmaptiles",
+   "kind": "credit",
+   "name": "OpenMapTiles",
+   "attribution": {
+    "en": "OpenMapTiles",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "the OpenMapTiles schema and style: CC-BY 4.0 (openmaptiles.org)",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://openmaptiles.org/",
+   "places": [
+    "alba-iulia",
+    "alexandria",
+    "arad",
+    "bacau",
+    "baia-mare",
+    "bistrita",
+    "botosani",
+    "braila",
+    "brasov",
+    "bristol",
+    "bucuresti",
+    "buzau",
+    "calarasi",
+    "cheile-aiudului",
+    "cluj-napoca",
+    "constanta",
+    "craiova",
+    "deva",
+    "drobeta-turnu-severin",
+    "floresti",
+    "focsani",
+    "galati",
+    "giurgiu",
+    "iasi",
+    "imprejurimi-cluj",
+    "manhattan",
+    "miercurea-ciuc",
+    "oradea",
+    "piatra-neamt",
+    "pitesti",
+    "ploiesti",
+    "ramnicu-valcea",
+    "resita",
+    "romania",
+    "satu-mare",
+    "sfantu-gheorghe",
+    "sibiu",
+    "slatina",
+    "slobozia",
+    "suceava",
+    "targoviste",
+    "targu-jiu",
+    "targu-mures",
+    "timisoara",
+    "tulcea",
+    "unire-1918",
+    "vaslui",
+    "zalau"
+   ],
+   "unverifiedReason": ""
+  },
+  {
+   "id": "osm",
+   "kind": "credit",
+   "name": "(c) OpenStreetMap contributors",
+   "attribution": {
+    "en": "(c) OpenStreetMap contributors",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "ODbL-1.0",
+    "written": "ODbL-1.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://www.openstreetmap.org/copyright",
+   "overrides": {
+    "cluj-napoca": {
+     "short": "© OpenStreetMap contributors, ODbL"
+    },
+    "manhattan": {
+     "short": "© OpenStreetMap contributors, ODbL"
+    },
+    "romania": {
+     "short": "© OpenStreetMap contributors, ODbL"
+    },
+    "unire-1918": {
+     "short": {
+      "en": "© OpenStreetMap contributors, ODbL",
+      "ro": "© Contribuitorii OpenStreetMap, ODbL"
+     }
+    }
+   },
+   "places": [
+    "alba-iulia",
+    "alexandria",
+    "arad",
+    "bacau",
+    "baia-mare",
+    "bistrita",
+    "botosani",
+    "braila",
+    "brasov",
+    "bristol",
+    "bucuresti",
+    "buzau",
+    "calarasi",
+    "cheile-aiudului",
+    "cluj-napoca",
+    "constanta",
+    "craiova",
+    "deva",
+    "drobeta-turnu-severin",
+    "floresti",
+    "focsani",
+    "galati",
+    "giurgiu",
+    "iasi",
+    "imprejurimi-cluj",
+    "manhattan",
+    "miercurea-ciuc",
+    "oradea",
+    "piatra-neamt",
+    "pitesti",
+    "ploiesti",
+    "ramnicu-valcea",
+    "resita",
+    "romania",
+    "satu-mare",
+    "sfantu-gheorghe",
+    "sibiu",
+    "slatina",
+    "slobozia",
+    "suceava",
+    "targoviste",
+    "targu-jiu",
+    "targu-mures",
+    "timisoara",
+    "tulcea",
+    "unire-1918",
+    "vaslui",
+    "zalau"
+   ],
+   "layers": [
+    "aerialways",
+    "blocks",
+    "boundary",
+    "bridges",
+    "chimneys",
+    "citywalls",
+    "corridor",
+    "crossings",
+    "cyclelanes",
+    "density",
+    "districts",
+    "flagpoles",
+    "food-access",
+    "furniture",
+    "gazetteer",
+    "green",
+    "green-districts",
+    "helipads",
+    "hero-roof",
+    "hex",
+    "hiking",
+    "indoor",
+    "knots",
+    "lamps",
+    "landmarks",
+    "missing-trees",
+    "moto-roads",
+    "names",
+    "neighbours",
+    "noise",
+    "osm-things",
+    "outdoor",
+    "paving",
+    "peaks",
+    "play",
+    "pois",
+    "power",
+    "region",
+    "rivers",
+    "school-walk",
+    "services",
+    "shops",
+    "smell-green",
+    "stadiums",
+    "street-axes",
+    "street-index",
+    "streets",
+    "subunits",
+    "taste",
+    "tour-sights",
+    "transit",
+    "transit-schematic",
+    "trees",
+    "utopia",
+    "walk",
+    "water",
+    "waterlines"
+   ],
+   "extracted": {
+    "first": "2026-10-08",
+    "last": "2026-11-27"
+   },
+   "env": [
+    {
+     "id": "osm-water",
+     "title": "Rivers, streams, canals, lakes (water_osm, waterlines_osm, rivers_context)",
+     "license": "ODbL-1.0",
+     "tier": "A",
+     "certainty": "measured",
+     "domains": [
+      "hydrography"
+     ],
+     "status": "in-use",
+     "ref": "places/cluj-napoca/place.json credits.osm; pipeline/sources/water_osm.py",
+     "resolution": "as mapped"
+    }
+   ],
+   "licenseUrl": "https://www.openstreetmap.org/copyright",
+   "evidence": [
+    {
+     "url": "https://www.openstreetmap.org/copyright",
+     "read": "2026-11-20",
+     "says": "OpenStreetMap is open data, licensed under the ODbL by the OSMF"
+    }
+   ]
+  },
+  {
+   "id": "osrm-road",
+   "kind": "credit",
+   "name": "road time: OSRM on OpenStreetMap (ODbL), free-flow",
+   "attribution": {
+    "en": "Road time: OSRM v6.0.0 (car.lua) on OpenStreetMap of 8 October 2026, free-flow, theoretical, without traffic",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "ODbL-1.0",
+    "written": "ODbL 1.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "road time: OSRM on OpenStreetMap (ODbL), free-flow",
+   "url": "https://project-osrm.org/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://www.openstreetmap.org/copyright",
+   "evidence": [
+    {
+     "url": "https://project-osrm.org/",
+     "read": "2026-11-20",
+     "says": "OSRM is 2-clause BSD (software)"
+    },
+    {
+     "url": "https://www.openstreetmap.org/copyright",
+     "read": "2026-11-20",
+     "says": "the road data: ODbL"
+    }
+   ]
+  },
+  {
+   "id": "overture",
+   "kind": "credit",
+   "name": "Overture Maps Foundation",
+   "attribution": {
+    "en": "Overture Maps Foundation",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "ODbL-1.0",
+    "written": "ODbL-1.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://docs.overturemaps.org/attribution/",
+   "overrides": {
+    "cluj-napoca": {
+     "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+     "licenseWritten": "ODbL-1.0 (footprints and tags from OpenStreetMap); CDLA Permissive 2.0 (footprints detected from imagery)",
+     "spdx": "ODbL-1.0 AND CDLA-Permissive-2.0",
+     "short": "Overture Maps Foundation"
+    }
+   },
+   "places": [
+    "alba-iulia",
+    "alexandria",
+    "arad",
+    "bacau",
+    "baia-mare",
+    "bistrita",
+    "botosani",
+    "braila",
+    "brasov",
+    "bristol",
+    "bucuresti",
+    "buzau",
+    "calarasi",
+    "cluj-napoca",
+    "constanta",
+    "craiova",
+    "deva",
+    "drobeta-turnu-severin",
+    "floresti",
+    "focsani",
+    "galati",
+    "giurgiu",
+    "iasi",
+    "miercurea-ciuc",
+    "oradea",
+    "piatra-neamt",
+    "pitesti",
+    "ploiesti",
+    "ramnicu-valcea",
+    "resita",
+    "satu-mare",
+    "sfantu-gheorghe",
+    "sibiu",
+    "slatina",
+    "slobozia",
+    "suceava",
+    "targoviste",
+    "targu-jiu",
+    "targu-mures",
+    "timisoara",
+    "tulcea",
+    "vaslui",
+    "zalau"
+   ],
+   "layers": [
+    "buildings"
+   ],
+   "extracted": {
+    "first": "2026-10-09",
+    "last": "2026-11-18"
+   },
+   "licenseUrl": "https://docs.overturemaps.org/attribution/",
+   "evidence": [
+    {
+     "url": "https://docs.overturemaps.org/attribution/",
+     "read": "2026-11-20",
+     "says": "Buildings theme: ODbL (c) OpenStreetMap contributors; also Esri Community Maps CC BY 4.0, Microsoft ODbL, Google Open Buildings CC BY 4.0"
+    }
+   ]
+  },
+  {
+   "id": "own-gps",
+   "kind": "credit",
+   "name": "Own GPS track, the ends cut and clipped to the place",
+   "attribution": {
+    "en": "Own GPS track, the ends cut and clipped to the place",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-OwnData",
+    "written": "own data",
+    "note": "own data"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://maptheclouds.com/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "ride"
+   ],
+   "extracted": {
+    "first": "2026-10-28",
+    "last": "2026-10-28"
+   }
+  },
+  {
+   "id": "own-gps-chei",
+   "kind": "credit",
+   "name": "GPS track: Alexa Cristina (MapTheClouds), the ends cut and clipped to the place",
+   "attribution": {
+    "en": "GPS track: Alexa Cristina (MapTheClouds), the ends cut and clipped to the place",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://maptheclouds.com/",
+   "overrides": {
+    "cluj-napoca": {
+     "attribution": "Own GPS track, the ends cut and clipped to the place",
+     "licenseWritten": "own data"
+    }
+   },
+   "places": [
+    "cheile-aiudului",
+    "cluj-napoca"
+   ],
+   "layers": [
+    "ride"
+   ],
+   "extracted": {
+    "first": "2026-10-26",
+    "last": "2026-10-26"
+   },
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "id": "own-requests",
+   "kind": "credit",
+   "name": "Data requests: Alexa Cristina, own record",
+   "attribution": {
+    "en": "Data requests: Alexa Cristina, own record",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0",
+    "note": "the project owner's record of data requests, released under CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://maptheclouds.com/",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "paving-model",
+   "kind": "credit",
+   "name": "Paving: modelled after my photos (illustrative); OpenStreetMap surface=sett",
+   "attribution": {
+    "en": "Paving: modelled after my photos (illustrative); OpenStreetMap surface=sett",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "LicenseRef-OwnData AND ODbL-1.0",
+    "written": "own data; OSM ODbL",
+    "note": "own data on OSM"
+   },
+   "tier": "C",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Paving: modelled after my photos (illustrative); OpenStreetMap surface=sett",
+    "ro": "Pavaj: modelat după pozele mele (ilustrativ); OpenStreetMap surface=sett"
+   },
+   "url": "https://maptheclouds.com/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://www.openstreetmap.org/copyright",
+   "evidence": [
+    {
+     "url": "https://www.openstreetmap.org/copyright",
+     "read": "2026-11-20",
+     "says": "ODbL"
+    }
+   ]
+  },
+  {
+   "id": "power-sources",
+   "kind": "credit",
+   "name": "Grid: OpenStreetMap · yield: PVGIS · counter: city hall",
+   "attribution": {
+    "en": "Grid: OpenStreetMap · yield: PVGIS · counter: city hall",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "ODbL-1.0 AND LicenseRef-PVGIS AND CC-BY-4.0",
+    "written": "Grid ODbL-1.0 (OpenStreetMap); yield PVGIS (European Commission JRC), free use with attribution; counter: Cluj-Napoca city hall, CC BY 4.0",
+    "note": "grid OSM; yield PVGIS (free use with attribution); counter: city hall CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": {
+    "en": "Grid: OpenStreetMap · yield: PVGIS · counter: city hall",
+    "ro": "Rețea: OpenStreetMap · producție: PVGIS · contor: primărie"
+   },
+   "url": "https://data.e-primariaclujnapoca.ro/fotovoltaice.json",
+   "places": [
+    "cluj-napoca"
+   ],
+   "evidence": [
+    {
+     "url": "https://data.e-primariaclujnapoca.ro/",
+     "read": "2026-11-20",
+     "says": "no text without JavaScript"
+    }
+   ],
+   "unverifiedReason": "two of its three parts unconfirmed: PVGIS (no licence on its pages) and the city hall feed (data.e-primariaclujnapoca.ro renders with JavaScript)"
+  },
+  {
+   "id": "pvgis",
+   "kind": "credit",
+   "name": "PVGIS, European Commission JRC (solar yield)",
+   "attribution": {
+    "en": "PVGIS, European Commission JRC (solar yield)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PVGIS",
+    "written": "free use with attribution",
+    "note": "free use with attribution (European Commission JRC)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/",
+   "places": [
+    "bristol",
+    "cluj-napoca",
+    "floresti",
+    "manhattan"
+   ],
+   "evidence": [
+    {
+     "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/",
+     "read": "2026-11-20",
+     "says": "no licence text"
+    },
+    {
+     "url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en",
+     "read": "2026-11-20",
+     "says": "no licence text"
+    }
+   ],
+   "unverifiedReason": "the PVGIS tool and JRC PVGIS pages name no licence; no legal link on the tool"
+  },
+  {
+   "id": "ro-seismic",
+   "kind": "credit",
+   "name": "Romanian Seismic Network (INFP)",
+   "attribution": {
+    "en": "Romanian Seismic Network (RO), INFP, doi:10.7914/SN/RO",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "Open access, license not stated; shown with credit",
+    "note": "open access, licence not stated"
+   },
+   "tier": "C",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": "Romanian Seismic Network (INFP)",
+   "url": "https://doi.org/10.7914/SN/RO",
+   "places": [
+    "romania"
+   ],
+   "evidence": [
+    {
+     "url": "https://www.fdsn.org/networks/detail/RO/",
+     "read": "2026-11-20",
+     "says": "no licence text"
+    }
+   ],
+   "unverifiedReason": "the FDSN network page renders with JavaScript and the FDSN network API returns no licence field"
+  },
+  {
+   "id": "ro-wiki-delegates",
+   "kind": "credit",
+   "name": "Wikipedia contributors",
+   "attribution": {
+    "en": "Delegates by electoral district: ro.wikipedia list (CC BY-SA 4.0), checked against the Gazeta Oficiala of 1918",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-SA-4.0",
+    "written": "CC BY-SA 4.0",
+    "note": "ro.wikipedia list of the delegates of 1918, checked against the Gazeta Oficiala 1918 (public domain); derived files stay share-alike"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": {
+    "en": "Delegates: ro.wikipedia (CC BY-SA 4.0), Gazeta Oficială 1918",
+    "ro": "Delegați: ro.wikipedia (CC BY-SA 4.0), Gazeta Oficială 1918"
+   },
+   "url": "https://ro.wikipedia.org/wiki/Lista_delega%C8%9Bilor_la_Marea_Adunare_Na%C8%9Bional%C4%83_de_la_Alba_Iulia",
+   "places": [
+    "unire-1918"
+   ]
+  },
+  {
+   "id": "s2-2016",
+   "kind": "credit",
+   "name": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
+   "attribution": {
+    "en": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "CC BY 4.0",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-12-03",
+   "verifiedBy": "maintainer",
+   "url": "https://cloudless.eox.at",
+   "places": [
+    "cheile-aiudului"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://cloudless.eox.at/license-non-commercial",
+     "read": "2026-12-03",
+     "says": "the 2016 layer is CC BY 4.0, licence page attribution \"EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017)\"; the 2018-2025 layers are CC BY-NC-SA 4.0"
+    },
+    {
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/WMTSCapabilities.xml",
+     "read": "2026-12-03",
+     "says": "layer s2cloudless_3857 (the one the place loads) is the 2016 layer: abstract \"EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)\", CC BY 4.0"
+    }
+   ]
+  },
+  {
+   "id": "sensor-community",
+   "kind": "credit",
+   "name": "sensor.community, citizen air sensors",
+   "attribution": {
+    "en": "sensor.community, citizen air sensors",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "ODbL-1.0",
+    "written": "ODbL-1.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://sensor.community/",
+   "places": [
+    "bristol",
+    "cluj-napoca",
+    "manhattan"
+   ],
+   "layers": [
+    "air"
+   ],
+   "extracted": {
+    "first": "2026-10-13",
+    "last": "2026-10-13"
+   },
+   "licenseUrl": "https://opendatacommons.org/licenses/dbcl/1-0/",
+   "evidence": [
+    {
+     "url": "https://sensor.community/en/",
+     "read": "2026-11-20",
+     "says": "footer: DB Contents License = ODC DbCL 1.0"
+    }
+   ]
+  },
+  {
+   "id": "stereo70",
+   "kind": "credit",
+   "name": "Stereo70 grid (EPSG:3844), computed with PROJ",
+   "attribution": {
+    "en": "Stereo70 grid (EPSG:3844), computed with PROJ",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "computed, public domain",
+    "note": "computed, public domain"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://epsg.io/3844",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "stereo70"
+   ],
+   "extracted": {
+    "first": "2026-10-28",
+    "last": "2026-10-28"
+   },
+   "licenseUrl": "https://epsg.io/3844",
+   "evidence": [
+    {
+     "url": "https://epsg.io/3844",
+     "read": "2026-11-20",
+     "says": "EPSG:3844 parameters"
+    }
+   ]
+  },
+  {
+   "id": "telex-2025",
+   "kind": "credit",
+   "name": "Telex 2025",
+   "attribution": {
+    "en": "Telex / Transtelex, Gál László, 9 Nov 2025 (the history of the cabbage dish); cited, not reproduced",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "cited, not reproduced",
+    "note": "not read yet: add this source to LICENCES in tools/catalog/sources_registry.py"
+   },
+   "tier": "C",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "short": "Telex 2025",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "terrain",
+   "kind": "credit",
+   "name": "Terrain Tiles (Mapzen / AWS Open Data; SRTM, ETOPO1 and other open sources)",
+   "attribution": {
+    "en": "Terrain Tiles (Mapzen / AWS Open Data; SRTM, ETOPO1 and other open sources)",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "open data, attribution",
+    "note": "\"open data, attribution\": the tiles mix many sources, each with its own attribution list"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "overrides": {
+    "bristol": {
+     "attribution": "Terrain Tiles (AWS Open Data). Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration"
+    },
+    "cluj-napoca": {
+     "attribution": "Terrain Tiles (AWS Open Data). Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "short": {
+      "en": "Terrain: Copernicus, USGS, NOAA",
+      "ro": "Relief: Copernicus, USGS, NOAA"
+     }
+    },
+    "floresti": {
+     "attribution": "Terrain Tiles (AWS Open Data). Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration"
+    },
+    "imprejurimi-cluj": {
+     "attribution": "Terrain Tiles (AWS Open Data). Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration"
+    },
+    "manhattan": {
+     "attribution": "Terrain Tiles (AWS Open Data). United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "short": {
+      "en": "Terrain: USGS, NOAA",
+      "ro": "Relief: USGS, NOAA"
+     }
+    },
+    "romania": {
+     "attribution": "Terrain Tiles (AWS Open Data). Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "short": {
+      "en": "Terrain: Copernicus, USGS, NOAA",
+      "ro": "Relief: Copernicus, USGS, NOAA"
+     }
+    },
+    "unire-1918": {
+     "attribution": "Terrain Tiles (AWS Open Data). Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+     "short": {
+      "en": "Relief: AWS Terrain Tiles (Copernicus EU-DEM, USGS)",
+      "ro": "Relief: AWS Terrain Tiles (Copernicus EU-DEM, USGS)"
+     }
+    }
+   },
+   "places": [
+    "alba-iulia",
+    "alexandria",
+    "arad",
+    "bacau",
+    "baia-mare",
+    "bistrita",
+    "botosani",
+    "braila",
+    "brasov",
+    "bristol",
+    "bucuresti",
+    "buzau",
+    "calarasi",
+    "cluj-napoca",
+    "constanta",
+    "craiova",
+    "deva",
+    "drobeta-turnu-severin",
+    "floresti",
+    "focsani",
+    "galati",
+    "giurgiu",
+    "iasi",
+    "imprejurimi-cluj",
+    "manhattan",
+    "miercurea-ciuc",
+    "oradea",
+    "piatra-neamt",
+    "pitesti",
+    "ploiesti",
+    "ramnicu-valcea",
+    "resita",
+    "romania",
+    "satu-mare",
+    "sfantu-gheorghe",
+    "sibiu",
+    "slatina",
+    "slobozia",
+    "suceava",
+    "targoviste",
+    "targu-jiu",
+    "targu-mures",
+    "timisoara",
+    "tulcea",
+    "unire-1918",
+    "vaslui",
+    "zalau"
+   ],
+   "layers": [
+    "terrain",
+    "terrain-coverage",
+    "viewshed"
+   ],
+   "extracted": {
+    "first": "2026-10-20",
+    "last": "2026-11-17"
+   },
+   "licenseUrl": "https://raw.githubusercontent.com/tilezen/joerd/master/docs/attribution.md",
+   "evidence": [
+    {
+     "url": "https://raw.githubusercontent.com/tilezen/joerd/master/docs/attribution.md",
+     "read": "2026-11-20",
+     "says": "attribution required per provider (SRTM, ETOPO1, EU-DEM Copernicus, Open Government Licence Canada and others)"
+    }
+   ]
+  },
+  {
+   "id": "traffic-scenario",
+   "kind": "credit",
+   "name": "Traffic: scenario, Eclipse SUMO on OpenStreetMap, estimated",
+   "attribution": {
+    "en": "Traffic: a scenario simulated with Eclipse SUMO 1.28.0 on OpenStreetMap and the 2021 census (INS), not a measurement. Estimated (calibrated on published street speeds: Studiu de circulație Florești, UTCN, 2021)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "LicenseRef-OwnData AND ODbL-1.0",
+    "written": "Network and buildings ODbL-1.0 (OpenStreetMap); the simulated tracks and series are our own model, not a measurement; Eclipse SUMO is the simulator (EPL-2.0), none of its code is in the app",
+    "note": "own model on OpenStreetMap (ODbL): the project's SUMO traffic model on OSM road data; Eclipse SUMO is the simulator (EPL-2.0 / GPL-2.0-or-later), a tool, not a data licence"
+   },
+   "tier": "C",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-23",
+   "verifiedBy": "maintainer",
+   "short": {
+    "en": "Traffic: scenario, Eclipse SUMO on OpenStreetMap, estimated",
+    "ro": "Trafic: scenariu, Eclipse SUMO pe OpenStreetMap, estimat"
+   },
+   "url": "https://eclipse.dev/sumo/",
+   "places": [
+    "cluj-napoca"
+   ]
+  },
+  {
+   "id": "transparenta",
+   "kind": "credit",
+   "name": "transparenta.eu",
+   "attribution": {
+    "en": "Data: transparenta.eu (source: Ministry of Finance, ANAF), budget execution, expenditure, code 67.05.03; population: INS 2021 census, through the platform's UAT field",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "Used with the operator's written agreement and the attribution it asks for; the source (Ministry of Finance, ANAF) states no licence.",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "transparenta.eu (source: Ministry of Finance, ANAF)",
+   "url": "https://transparenta.eu/terms",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "budget-cities",
+    "budget-neighbors"
+   ],
+   "extracted": {
+    "first": "2026-11-16",
+    "last": "2026-11-16"
+   },
+   "licenseUrl": "https://transparenta.eu/terms",
+   "evidence": [
+    {
+     "url": "https://transparenta.eu/terms",
+     "read": "2026-11-20",
+     "says": "include a visible attribution of the data source and Transparenta.eu"
+    }
+   ]
+  },
+  {
+   "id": "uat-borders",
+   "kind": "credit",
+   "name": "UAT borders: ANCPI, geo-spatial.org (CC BY 4.0)",
+   "attribution": {
+    "en": "UAT borders: ANCPI (AU 20250324), geo-spatial.org lau_line; the shared border of Cluj-Napoca and Florești, from the graf-uat project",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "UAT borders: ANCPI, geo-spatial.org (CC BY 4.0)",
+   "url": "https://www.geo-spatial.org/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://www.geo-spatial.org/vechi/download/romania-seturi-vectoriale",
+   "evidence": [
+    {
+     "url": "https://www.geo-spatial.org/vechi/download/romania-seturi-vectoriale",
+     "read": "2026-11-20",
+     "says": "Datele se pot reutiliza sub termenii licentei pentru o Guvernare Deschisa"
+    },
+    {
+     "url": "https://data.gov.ro/api/3/action/package_show?id=unitati-administrativ-teritoriale-api",
+     "read": "2026-11-20",
+     "says": "data.gov.ro license_id CC-BY-4.0, publisher ANCPI"
+    }
+   ]
+  },
+  {
+   "id": "urban-atlas-bbh",
+   "kind": "credit",
+   "name": "Copernicus Urban Atlas",
+   "attribution": {
+    "en": "Contains modified Copernicus Land Monitoring Service information; Urban Atlas Building Block Height 2021, European Union",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-Copernicus-Land",
+    "written": "Copernicus Land Monitoring Service data policy: free, full and open access, with the attribution in the text",
+    "note": "Copernicus Land Monitoring Service data policy: free, full and open"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "Copernicus Urban Atlas Building Block Height 2021",
+   "url": "https://land.copernicus.eu/en/products/urban-atlas/building-block-height-2021",
+   "places": [
+    "cluj-napoca"
+   ],
+   "licenseUrl": "https://land.copernicus.eu/en/data-policy",
+   "evidence": [
+    {
+     "url": "https://land.copernicus.eu/++api++/en/data-policy",
+     "read": "2026-11-20",
+     "says": "full, open and free access, Commission Delegated Regulation (EU) No 1159/2013"
+    }
+   ]
+  },
+  {
+   "id": "usgs-comcat",
+   "kind": "credit",
+   "name": "USGS ComCat",
+   "attribution": {
+    "en": "Earthquakes: USGS Earthquake Hazards Program, ComCat (event us7000tyw8, the 1986 reference event, the Vrancea catalog since 1976)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain (US Government)",
+    "note": "public domain (US Government)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "USGS ComCat",
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "places": [
+    "romania"
+   ],
+   "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "evidence": [
+    {
+     "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+     "read": "2026-11-20",
+     "says": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain"
+    }
+   ]
+  },
+  {
+   "id": "usgs-dyfi",
+   "kind": "credit",
+   "name": "USGS DYFI",
+   "attribution": {
+    "en": "Felt reports: USGS Did You Feel It? (DYFI), 10 km cells, event us7000tyw8",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain (US Government)",
+    "note": "public domain (US Government)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "short": "USGS DYFI",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tyw8/dyfi",
+   "places": [
+    "romania"
+   ],
+   "layers": [
+    "quake"
+   ],
+   "extracted": {
+    "first": "2026-11-18",
+    "last": "2026-11-18"
+   },
+   "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "evidence": [
+    {
+     "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+     "read": "2026-11-20",
+     "says": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain"
+    }
+   ]
+  },
+  {
+   "id": "usgs-landsat",
+   "kind": "credit",
+   "name": "Landsat 8 / 9 Collection 2 Level-2 surface temperature, courtesy of the U.S. Geological Survey (via Microsoft Planetary Computer)",
+   "attribution": {
+    "en": "Landsat 8 / 9 Collection 2 Level-2 surface temperature, courtesy of the U.S. Geological Survey (via Microsoft Planetary Computer)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain (USGS)",
+    "note": "public domain (USGS)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "lst"
+   ],
+   "extracted": {
+    "first": "2026-10-26",
+    "last": "2026-10-26"
+   },
+   "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "evidence": [
+    {
+     "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+     "read": "2026-11-20",
+     "says": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain"
+    }
+   ]
+  },
+  {
+   "id": "usgs-vrancea",
+   "kind": "credit",
+   "name": "Earthquakes: USGS Earthquake Hazards Program, ComCat (Vrancea, 60-200 km, M4+ since 1976)",
+   "attribution": {
+    "en": "Earthquakes: USGS Earthquake Hazards Program, ComCat (Vrancea, 60-200 km, M4+ since 1976)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain (US Government)",
+    "note": "public domain (US Government)"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+   "places": [
+    "cluj-napoca"
+   ],
+   "layers": [
+    "vrancea"
+   ],
+   "extracted": {
+    "first": "2026-10-28",
+    "last": "2026-10-28"
+   },
+   "licenseUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+   "evidence": [
+    {
+     "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+     "read": "2026-11-20",
+     "says": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain"
+    }
+   ]
+  },
+  {
+   "id": "web-mercator",
+   "kind": "credit",
+   "name": "Web Mercator scale factors (EPSG:3857), computed with PROJ",
+   "attribution": {
+    "en": "Web Mercator scale factors (EPSG:3857), computed with PROJ",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "computed, public domain",
+    "note": "computed with PROJ (EPSG:3857 scale factors), public domain"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "url": "https://epsg.io/3857",
+   "places": [
+    "manhattan"
+   ]
+  },
+  {
+   "id": "open-meteo-icon-eu",
+   "kind": "candidate",
+   "name": "Wind on a small grid over the city (next step of fx.windFlow)",
+   "provider": "Open-Meteo (DWD ICON-EU)",
+   "attribution": {
+    "en": "Open-Meteo (DWD ICON-EU)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "data CC BY 4.0; the free API is for non-commercial use",
+    "note": "the data is CC BY 4.0; the free API is for non-commercial use only"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": "2026-10-15",
+   "verifiedBy": "reference",
+   "env": [
+    {
+     "id": "open-meteo-icon-eu",
+     "title": "Wind on a small grid over the city (next step of fx.windFlow)",
+     "license": "data CC BY 4.0; the free API is for non-commercial use",
+     "tier": "B",
+     "certainty": "modeled",
+     "domains": [
+      "wind"
+     ],
+     "status": "candidate",
+     "ref": "Open-Meteo free API = B",
+     "resolution": "~7 km, hourly",
+     "decision": "The wave plan calls this source tier A; through the free Open-Meteo API it is B (the open-meteo credit). A: DWD open data directly, or a self-hosted Open-Meteo."
+    }
+   ]
+  },
+  {
+   "id": "copernicus-era5",
+   "kind": "candidate",
+   "name": "ERA5 / ERA5-Land reanalysis, direct (the commercial profile of the wind)",
+   "provider": "Copernicus C3S",
+   "attribution": {
+    "en": "Copernicus C3S",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0 (Copernicus)",
+    "note": "Copernicus C3S"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-10-15",
+   "verifiedBy": "reference",
+   "env": [
+    {
+     "id": "copernicus-era5",
+     "title": "ERA5 / ERA5-Land reanalysis, direct (the commercial profile of the wind)",
+     "license": "CC BY 4.0 (Copernicus)",
+     "tier": "A",
+     "certainty": "modeled",
+     "domains": [
+      "wind",
+      "weather"
+     ],
+     "status": "candidate",
+     "ref": "pipeline/sources/clouds_openmeteo.py (COMMERCIAL takes ERA5)"
+    }
+   ]
+  },
+  {
+   "id": "noaa-gfs",
+   "kind": "candidate",
+   "name": "GFS 0.5 degree global wind (the Windy Sky format: u / v PNG + JSON)",
+   "provider": "NOAA NOMADS",
+   "attribution": {
+    "en": "NOAA NOMADS",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "public domain",
+    "note": "public domain"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-10-15",
+   "verifiedBy": "reference",
+   "env": [
+    {
+     "id": "noaa-gfs",
+     "title": "GFS 0.5 degree global wind (the Windy Sky format: u / v PNG + JSON)",
+     "license": "public domain",
+     "tier": "A",
+     "certainty": "modeled",
+     "domains": [
+      "wind",
+      "weather"
+     ],
+     "status": "candidate",
+     "ref": "my-map-challenges-2022/windy-sky",
+     "resolution": "0.5 degree, 3 hourly"
+    }
+   ]
+  },
+  {
+   "id": "aba-somes-tisa-flood",
+   "kind": "candidate",
+   "name": "Official flood maps of Cluj-Napoca",
+   "provider": "ABA Somes-Tisa (ANAR)",
+   "attribution": {
+    "en": "ABA Somes-Tisa (ANAR)",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "none stated (asked for, no answer)",
+    "note": "none stated (asked for, no answer)"
+   },
+   "tier": "D",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "env": [
+    {
+     "id": "aba-somes-tisa-flood",
+     "title": "Official flood maps of Cluj-Napoca",
+     "license": "none stated (asked for, no answer)",
+     "tier": "D",
+     "certainty": "modeled",
+     "domains": [
+      "hydrology"
+     ],
+     "status": "requested",
+     "ref": "a data request to the provider (no answer yet)"
+    }
+   ],
+   "unverifiedReason": "no public page; the request is unanswered"
+  },
+  {
+   "id": "anar-apsfr",
+   "kind": "candidate",
+   "name": "Floods Directive: APSFR, EPRI",
+   "provider": "ANAR",
+   "attribution": {
+    "en": "ANAR",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-10-15",
+   "verifiedBy": "reference",
+   "env": [
+    {
+     "id": "anar-apsfr",
+     "title": "Floods Directive: APSFR, EPRI",
+     "license": "CC BY 4.0",
+     "tier": "A",
+     "certainty": "modeled",
+     "domains": [
+      "hydrology"
+     ],
+     "status": "candidate",
+     "ref": "provider documentation"
+    }
+   ]
+  },
+  {
+   "id": "anar-hydrography",
+   "kind": "candidate",
+   "name": "Official rivers, names and basins of Romania",
+   "provider": "ANAR",
+   "attribution": {
+    "en": "ANAR",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-10-15",
+   "verifiedBy": "reference",
+   "env": [
+    {
+     "id": "anar-hydrography",
+     "title": "Official rivers, names and basins of Romania",
+     "license": "CC BY 4.0",
+     "tier": "A",
+     "certainty": "measured",
+     "domains": [
+      "hydrography"
+     ],
+     "status": "candidate",
+     "ref": "provider documentation"
+    }
+   ]
+  },
+  {
+   "id": "eu-hydro",
+   "kind": "candidate",
+   "name": "EU-Hydro river network",
+   "provider": "Copernicus Land Monitoring Service",
+   "attribution": {
+    "en": "Copernicus Land Monitoring Service",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-Copernicus-Land",
+    "written": "Copernicus data policy",
+    "note": "Copernicus data policy"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-10-15",
+   "verifiedBy": "reference",
+   "env": [
+    {
+     "id": "eu-hydro",
+     "title": "EU-Hydro river network",
+     "license": "Copernicus data policy",
+     "tier": "A",
+     "certainty": "measured",
+     "domains": [
+      "hydrography"
+     ],
+     "status": "candidate",
+     "ref": "provider documentation"
+    }
+   ]
+  },
+  {
+   "id": "hydrosheds",
+   "kind": "candidate",
+   "name": "HydroRIVERS, HydroBASINS",
+   "provider": "WWF / HydroSHEDS",
+   "attribution": {
+    "en": "WWF / HydroSHEDS",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-HydroSHEDS",
+    "written": "own licence: scientific, educational and commercial use",
+    "note": "own licence: scientific, educational and commercial use"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-10-15",
+   "verifiedBy": "reference",
+   "env": [
+    {
+     "id": "hydrosheds",
+     "title": "HydroRIVERS, HydroBASINS",
+     "license": "own licence: scientific, educational and commercial use",
+     "tier": "A",
+     "certainty": "modeled",
+     "domains": [
+      "hydrography",
+      "hydrology"
+     ],
+     "status": "candidate",
+     "ref": "provider documentation"
+    }
+   ]
+  },
+  {
+   "id": "ins-tempo",
+   "kind": "candidate",
+   "name": "INS, TEMPO-Online",
+   "provider": "Institutul National de Statistica",
+   "attribution": {
+    "en": "INS, TEMPO-Online",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-INS-Reuse",
+    "written": "INS open data, reuse with the source named",
+    "note": "same reading as ins-rpl; the TEMPO page names no licence id"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "http://statistici.insse.ro:8077/tempo-online/",
+   "layers": [
+    "tempo-series"
+   ]
+  },
+  {
+   "id": "clms-urban-atlas",
+   "kind": "candidate",
+   "name": "Copernicus Urban Atlas 2018 / 2021 (LCU, change, Street Tree Layer)",
+   "provider": "Copernicus Land Monitoring Service",
+   "attribution": {
+    "en": "Generated using European Union's Copernicus Land Monitoring Service information",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-Copernicus-Land",
+    "written": "CLMS data policy, Reg. (EU) 1159/2013: full, open and free access, source and modifications stated",
+    "note": "read on land.copernicus.eu/en/data-policy"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://land.copernicus.eu/en/products/urban-atlas",
+   "layers": [
+    "urban-atlas"
+   ]
+  },
+  {
+   "id": "clms-hrl",
+   "kind": "candidate",
+   "name": "Copernicus High Resolution Layers 2018, Imperviousness and Tree Cover Density",
+   "provider": "Copernicus Land Monitoring Service (EEA image service)",
+   "attribution": {
+    "en": "Generated using European Union's Copernicus Land Monitoring Service information",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-Copernicus-Land",
+    "written": "CLMS data policy, Reg. (EU) 1159/2013",
+    "note": "read on land.copernicus.eu/en/data-policy"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness",
+   "layers": [
+    "hrl"
+   ]
+  },
+  {
+   "id": "clms-egms",
+   "kind": "candidate",
+   "name": "Copernicus European Ground Motion Service, Ortho vertical",
+   "provider": "Copernicus Land Monitoring Service",
+   "attribution": {
+    "en": "Generated using European Union's Copernicus Land Monitoring Service information",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-Copernicus-Land",
+    "written": "CLMS data policy, Reg. (EU) 1159/2013",
+    "note": "download needs an EU Login; file not read yet"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://egms.land.copernicus.eu/",
+   "layers": [
+    "egms"
+   ]
+  },
+  {
+   "id": "if-timetable",
+   "kind": "candidate",
+   "name": "Informatica Feroviara, passenger train timetables 2025-2026",
+   "provider": "Informatica Feroviara (data.gov.ro)",
+   "attribution": {
+    "en": "Informatica Feroviara, train timetables 2025-2026 (data.gov.ro)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-OGL-ROU-1.0 AND CC-BY-4.0",
+    "written": "OGL-ROU-1.0 (six operators); CC BY 4.0 (Ferotrafic TFI)",
+    "note": "read on the data.gov.ro dataset pages"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://data.gov.ro/organization/sc-informatica-feroviara-sa",
+   "layers": [
+    "cfr-trains"
+   ]
+  },
+  {
+   "id": "cluj-opendata",
+   "kind": "candidate",
+   "name": "Cluj-Napoca city hall, building permits, planning certificates, payments (data.gov.ro)",
+   "provider": "Primaria Municipiului Cluj-Napoca",
+   "attribution": {
+    "en": "Primaria Municipiului Cluj-Napoca (data.gov.ro)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://data.gov.ro/organization/primaria-municipiului-cluj-napoca",
+   "layers": [
+    "cluj-opendata"
+   ]
+  },
+  {
+   "id": "timisoara-portal",
+   "kind": "candidate",
+   "name": "Timisoara city hall open data portal",
+   "provider": "Primaria Municipiului Timisoara",
+   "attribution": {
+    "en": "Primaria Municipiului Timisoara (data.primariatm.ro)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0 on 27 datasets, ODC-BY on 1; 8 datasets without a licence stay tier D",
+    "note": "per dataset in data/timisoara/portal-inventory.json"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://data.primariatm.ro/",
+   "layers": [
+    "timisoara-portal"
+   ]
+  },
+  {
+   "id": "sensor-community-archive",
+   "kind": "candidate",
+   "name": "sensor.community archive (daily files)",
+   "provider": "sensor.community",
+   "attribution": {
+    "en": "sensor.community",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "ODbL-1.0",
+    "written": "ODbL 1.0 (Open Data Commons), as the live API already in the registry"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://archive.sensor.community/",
+   "layers": [
+    "validation"
+   ]
+  },
+  {
+   "id": "ctp-iasi-gtfs",
+   "kind": "candidate",
+   "name": "CTP Iasi, GTFS static (and GTFS-RT through tranzy.ai)",
+   "provider": "Compania de Transport Public Iasi (C.T.P. Iasi S.A.)",
+   "attribution": {
+    "en": "Date transport public: Compania de Transport Public Iași (C.T.P. Iași S.A.), sctpiasi.ro/servicii/opendata, prin platforma tranzy.ai",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-SA-4.0",
+    "written": "CC BY-SA 4.0 (written reply 18971 of 18.11.2026)",
+    "note": "modified data: \"prelucrate după C.T.P. Iași S.A.\"; the realtime key stays on the server"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": true,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://sctpiasi.ro/servicii/opendata",
+   "layers": [
+    "transit-iasi"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "evidence": [
+    {
+     "url": "https://sctpiasi.ro/servicii/opendata",
+     "read": "2026-11-20",
+     "says": "datele pot fi utilizate, refolosite si redistribuite gratuit, supuse doar cerintei de atribuire si distribuirii in conditii similare"
+    },
+    {
+     "file": "ctp-iasi-raspuns-18971-18-nov.pdf, kept by the maintainer",
+     "read": "2026-11-20",
+     "says": "CC BY-SA 4.0; the attribution line to show; commercial and non-commercial use in public maps"
+    }
+   ]
+  },
+  {
+   "id": "isj-cluj-circumscriptii",
+   "kind": "candidate",
+   "name": "ISJ Cluj, school districts 2020-2021 to 2025-2026 and the school network 2026-2027",
+   "provider": "Inspectoratul Școlar Județean Cluj",
+   "attribution": {
+    "en": "Inspectoratul Școlar Județean Cluj (isjcluj.ro)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "reuse allowed with the source and a link to the official page; CC BY 4.0 recommended (written reply 12264 of 19.11.2026, Law 179/2022 art. 11)",
+    "note": "name the school year and the date read; past years only for comparison"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://isjcluj.ro/",
+   "layers": [
+    "school-districts"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "file": "isj-cluj-raspuns-12264-19-nov.pdf, kept by the maintainer",
+     "read": "2026-11-20",
+     "says": "reuse with the source \"Inspectoratul Scolar Judetean Cluj\" and a link to the official page; CC BY 4.0 one of the recommended licences"
+    }
+   ]
+  },
+  {
+   "id": "tursib-gtfs",
+   "kind": "candidate",
+   "name": "Tursib Sibiu, GTFS static",
+   "provider": "Tursib S.A.",
+   "attribution": {
+    "en": "Tursib S.A. (tursib.ro)",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "no licence named (written reply 6172 of 17.11.2026: the GTFS is public on tursib.ro/trasee)",
+    "note": "the page, the GTFS zip (feed v4.9) and the reply name no licence; realtime not given to third parties"
+   },
+   "tier": "D",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://tursib.ro/trasee",
+   "layers": [
+    "transit-sibiu"
+   ],
+   "evidence": [
+    {
+     "url": "https://tursib.ro/trasee",
+     "read": "2026-11-20",
+     "says": "no licence on the page"
+    },
+    {
+     "url": "https://tursib.ro/trasee/gtfs",
+     "read": "2026-11-20",
+     "says": "zip: agency, feed_info (v4.9), no licence file"
+    },
+    {
+     "file": "tursib-raspuns-6172-17-nov.pdf, kept by the maintainer",
+     "read": "2026-11-20",
+     "says": "GTFS public on tursib.ro/trasee; realtime not given to third parties; no licence named"
+    }
+   ]
+  },
+  {
+   "id": "gisco-urau-fua",
+   "kind": "candidate",
+   "name": "Eurostat GISCO, Urban Audit 2021, Functional Urban Areas (outlines)",
+   "provider": "Eurostat GISCO (boundaries (c) EuroGeographics)",
+   "attribution": {
+    "en": "(c) EuroGeographics for the administrative boundaries",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-GISCO-NonCommercial",
+    "written": "GISCO boundaries: the data will not be used for commercial purposes; the source acknowledged",
+    "note": "read on the GISCO administrative units page (the Urban Audit page answered 404)"
+   },
+   "tier": "B",
+   "nonCommercial": true,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://gisco-services.ec.europa.eu/distribution/v2/urau/geojson/URAU_RG_100K_2021_4326_FUA.geojson",
+   "layers": [
+    "fua"
+   ],
+   "licenseUrl": "https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units",
+   "evidence": [
+    {
+     "url": "https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units",
+     "read": "2026-11-20",
+     "says": "permission granted on condition that the data will not be used for commercial purposes; (c) EuroGeographics for the administrative boundaries"
+    }
+   ]
+  },
+  {
+   "id": "fema-nfhl",
+   "kind": "candidate",
+   "name": "FEMA, National Flood Hazard Layer (NFHL), Flood Hazard Zones",
+   "provider": "Federal Emergency Management Agency (FEMA), US Department of Homeland Security",
+   "attribution": {
+    "en": "FEMA, National Flood Hazard Layer (NFHL)",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-PublicDomain",
+    "written": "US government work: \"Most material on FEMA.gov is free of copyright and may be copied and distributed without permission\"",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-21",
+   "verifiedBy": "maintainer",
+   "url": "https://www.fema.gov/flood-maps/national-flood-hazard-layer",
+   "layers": [
+    "flood-zones"
+   ],
+   "licenseUrl": "https://www.fema.gov/about/website-information",
+   "evidence": [
+    {
+     "url": "https://www.fema.gov/about/website-information",
+     "read": "2026-11-21",
+     "says": "Reuse and Copyright: Most material on FEMA.gov is free of copyright and may be copied and distributed without permission; citation of FEMA.gov and a link back is much appreciated"
+    },
+    {
+     "url": "https://www.fema.gov/flood-maps/national-flood-hazard-layer",
+     "read": "2026-11-21",
+     "says": "The NFHL Database and NFHL GIS Services can be used in maps or applications; the NFHL for a county or state is downloaded from the MSC (Search All Products) in a GIS file format"
+    }
+   ]
+  },
+  {
+   "id": "eea-end-noise",
+   "kind": "candidate",
+   "name": "EEA, Environmental Noise Directive data (exposure and contours)",
+   "provider": "European Environment Agency",
+   "attribution": {
+    "en": "European Environment Agency, Environmental Noise Directive (END) data",
+    "ro": null
+   },
+   "license": {
+    "status": "licenseref",
+    "spdx": "LicenseRef-EEA-CC-BY",
+    "written": "EEA materials are published under the CC-BY license (the legal notice names no version)",
+    "note": ""
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-11-20",
+   "verifiedBy": "maintainer",
+   "url": "https://noise.eea.europa.eu/",
+   "layers": [
+    "noise-exposure"
+   ]
+  },
+  {
+   "id": "eurostat-urb",
+   "kind": "candidate",
+   "name": "Eurostat, City statistics (Urban Audit)",
+   "provider": "Eurostat (compiled from the national statistical offices by the national Urban Audit coordinators)",
+   "attribution": {
+    "en": "Eurostat, City statistics (urb_*)",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "Reuse of the statistical data published on the Eurostat website is authorised for any purpose, commercial included, provided the source is acknowledged",
+    "note": "For the city profile: 33 of the 41 cities (2 only as greater city), latest year 2018; one indicator reads it (companies, EC2021V, 2016), the verdict per gap is in pipeline/cityprofile/eurostat-map.json"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-12-04",
+   "verifiedBy": "maintainer",
+   "url": "https://ec.europa.eu/eurostat/web/cities/database",
+   "layers": [
+    "city-profile"
+   ],
+   "licenseUrl": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "evidence": [
+    {
+     "url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+     "read": "2026-12-04",
+     "says": "\"Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged.\" Editorial content CC BY 4.0. Non-commercial only: data identified as belonging to sources other than Eurostat, co-publications, non-EU/EFTA/candidate countries, Swiss / Liechtenstein and Austrian trade data; City statistics is not named"
+    },
+    {
+     "url": "https://ec.europa.eu/eurostat/cache/metadata/en/urb_esms.htm",
+     "read": "2026-12-04",
+     "says": "compiling agency: Eurostat; the variables come from the national statistical offices through the national Urban Audit coordinators; a small subset is collected by DG REGIO and the EEA and shared with Eurostat; the page names no other licence"
+    }
+   ]
+  },
+  {
+   "id": "meta-wri-canopy",
+   "kind": "global",
+   "name": "Meta / WRI canopy height 1 m",
+   "attribution": {
+    "en": "Meta and World Resources Institute (WRI) - 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM (c) 2016 Maxar. https://registry.opendata.aws/dataforgood-fb-forests/",
+    "ro": null
+   },
+   "license": {
+    "status": "spdx",
+    "spdx": "CC-BY-4.0",
+    "written": "CC BY 4.0"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-12-02",
+   "verifiedBy": "maintainer",
+   "url": "https://registry.opendata.aws/dataforgood-fb-forests/",
+   "layers": [
+    "trees",
+    "trees-canopy"
+   ],
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "evidence": [
+    {
+     "url": "https://registry.opendata.aws/dataforgood-fb-forests/",
+     "read": "2026-12-02",
+     "says": "CC BY 4.0, \"No AWS account required\"; citation \"Meta and World Resources Institute (WRI) - 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM (c) 2016 Maxar.\""
+    }
+   ]
+  },
+  {
+   "id": "terrarium",
+   "kind": "global",
+   "name": "Terrain tiles (Terrarium, AWS Open Data)",
+   "attribution": {
+    "en": "ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736; Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017; Austria terrain data © offene Daten Österreichs - Digitales Geländemodell (DGM) Österreich; Canada terrain data contains information licensed under the Open Government Licence - Canada; Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration; Mexico terrain data source: INEGI, Continental relief, 2016; New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved); Norway terrain data © Kartverket; United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved; United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.",
+    "ro": null
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "see the tiles' attribution (open data)",
+    "note": "the Terrain Tiles mix many open sources, each with its own terms; the attribution list of tilezen/joerd is required"
+   },
+   "tier": "A",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": "2026-12-03",
+   "verifiedBy": "maintainer",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "layers": [
+    "terrain"
+   ],
+   "licenseUrl": "https://raw.githubusercontent.com/tilezen/joerd/master/docs/attribution.md",
+   "evidence": [
+    {
+     "url": "https://raw.githubusercontent.com/tilezen/joerd/master/docs/attribution.md",
+     "read": "2026-12-03",
+     "says": "the required attribution list (ArcticDEM, Australia, Austria, Canada, Europe EU-DEM, ETOPO1, Mexico, New Zealand, Norway, United Kingdom, USGS 3DEP / GMTED2010 / SRTM); no single licence for the tiles: each project's own terms"
+    }
+   ]
+  },
+  {
+   "id": "user",
+   "kind": "user",
+   "name": "User-provided data",
+   "provider": "user",
+   "attribution": {
+    "en": "User-provided data, not verified",
+    "ro": "Date aduse de utilizator, neverificate"
+   },
+   "license": {
+    "status": "U",
+    "spdx": null,
+    "written": "declared by the user at load",
+    "note": "the licence the person declared, never verified"
+   },
+   "tier": "U",
+   "nonCommercial": false,
+   "shareAlike": false,
+   "verifiedAt": null,
+   "verifiedBy": null,
+   "notes": "Tier U: data a person brought; never verified, apart from D. The same fields as UserSource in apps/viewer/src/userdata/source.ts."
+  }
+ ]
+}

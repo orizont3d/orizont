@@ -1,0 +1,193 @@
+{
+  "id": "cybercity-posted",
+  "extends": null,
+  "mode": "dark",
+  "name": {
+    "ro": "Cybercity (original)",
+    "en": "Cybercity (original)"
+  },
+  "group": "graphic",
+  "palette": {
+    "bg": "#1a2230",
+    "ink": "#9ff7ff",
+    "accent": "#00e5ff",
+    "ramp": [
+      "#003a44",
+      "#00798a",
+      "#00c6e0",
+      "#9ff7ff"
+    ]
+  },
+  "fonts": {
+    "ui": "Inter, system-ui, sans-serif",
+    "mono": "'IBM Plex Mono', ui-monospace, monospace",
+    "labels": [
+      "Noto Sans Regular"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#1a2230"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#001c26"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#001114"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#020a0c"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#061216"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#08171c"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#0a1d24"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#02090c"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#9ff7ff",
+          "text-halo-color": "#1a2230"
+        }
+      }
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#02040a",
+      "horizon": "#07101a",
+      "fog": "#03060c"
+    },
+    "golden": {
+      "sky": "#02040a",
+      "horizon": "#0a1420",
+      "fog": "#03060c"
+    },
+    "day": {
+      "sky": "#03070e",
+      "horizon": "#0c1824",
+      "fog": "#050a12"
+    },
+    "atmosphere-blend": 0.9
+  },
+  "street": {
+    "asphalt": "#1a2230",
+    "footway": "#1a2230",
+    "kerb": "#00e5ff",
+    "marking": "#00e5ff",
+    "markingOpacity": 0.8,
+    "grain": 0,
+    "lanes": true,
+    "crossings": true
+  },
+  "lights": {
+    "floor": 1
+  },
+  "layers": {},
+  "effects": [
+    "carriageways",
+    "suburb-boxes"
+  ],
+  "a11y": {
+    "minContrast": 4.5,
+    "reducedMotion": {
+      "disable": []
+    },
+    "highContrastVariant": "civic"
+  },
+  "ui": {
+    "surface-map": "#040e14",
+    "surface-base": "#040e14",
+    "surface-panel": "rgba(4, 14, 20, 0.82)",
+    "surface-raised": "#0a1c26",
+    "surface-selected": "rgba(67, 217, 205, 0.10)",
+    "border-default": "#15323d",
+    "border-strong": "#1f5a66",
+    "text-primary": "#d2ffff",
+    "text-secondary": "#9fd3d6",
+    "text-muted": "#6f9ea3",
+    "accent-primary": "#43d9cd",
+    "accent-graphic": "#43d9cd",
+    "accent-secondary": "#8fb8e0",
+    "sun": "#ff952f",
+    "system": "#c8d4e6",
+    "life": "#d2fa23",
+    "sea": "#39a9ff",
+    "positive": "#8bd89b",
+    "warning": "#ffaa00",
+    "danger": "#ff6a00",
+    "focus": "#ff952f",
+    "glow-sun": "0 0 15px rgba(255, 209, 102, 0.4)",
+    "glow-system": "0 0 15px rgba(67, 217, 205, 0.4)",
+    "clip-accent": "#00f6ff"
+  },
+  "fx": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.8,
+      "radius": 0.5,
+      "threshold": 0.35
+    },
+    "edges": {
+      "enabled": true,
+      "color": "#00e5ff",
+      "opacity": 0.85
+    },
+    "extrusion": {
+      "opacity": 1,
+      "verticalGradient": false,
+      "mode": "mono",
+      "color": "#050a0c",
+      "unknownColor": "#03070a"
+    },
+    "windowLights": "off",
+    "traffic": "off",
+    "roadLamps": "off",
+    "streetLamps": {
+      "enabled": false
+    },
+    "cars": {
+      "enabled": false
+    },
+    "cyberCity": {
+      "enabled": true,
+      "mode": "auto"
+    }
+  },
+  "about": "The windows stay off unless a step turns them on.",
+  "hidden": true
+}

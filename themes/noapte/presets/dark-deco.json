@@ -1,0 +1,22 @@
+{
+  "palette": { "bg": "#e0643a", "ink": "#0a101c", "accent": "#0e1626", "ramp": ["#0e1626", "#141e33", "#1b2740", "#22304d"] },
+  "ui": { "surface-map": "#e0643a", "surface-base": "#0a101c", "accent-primary": "#f08a4b", "accent-graphic": "#f08a4b", "focus": "#f08a4b" },
+  "basemap": {
+    "overrides": [
+      { "match": "^(background|landuse_residential|park|landuse_park|landcover_wood|landcover_grass|water)$", "paint": { "background-color": "#d4532c", "fill-color": "#d4532c" } },
+      { "match": "^(highway_|railway)", "paint": { "line-color": "#c4492a" } },
+      { "match": "^(place_|highway_name_|water_name)", "paint": { "text-opacity": 0 } }
+    ]
+  },
+  "sky": {
+    "day": { "sky": "#e2683a", "horizon": "#f08a4b", "fog": "#e2683a" },
+    "golden": { "sky": "#e2683a", "horizon": "#f08a4b", "fog": "#e2683a" },
+    "night": { "sky": "#c14a26", "horizon": "#e2683a", "fog": "#c14a26" }
+  },
+  "effects": [],
+  "fx": {
+    "extrusion": { "mode": "ramp", "opacity": 1, "verticalGradient": false, "contactShadow": 0 },
+    "edges": { "opacity": 0 },
+    "light": { "exposure": 1 }
+  }
+}

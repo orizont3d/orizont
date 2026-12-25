@@ -1,0 +1,34 @@
+/* The ring of the 30 days on the start page (StartRing.tsx, lazy): its own stylesheet, out of the entry's. */
+.start-ring { position: absolute; inset: 0; z-index: 14; pointer-events: none; }
+.start-ring ol { list-style: none; margin: 0; padding: 0; }
+.start-ring li { position: absolute; pointer-events: auto; }
+.start-ring li > button { position: relative; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; overflow: hidden; background: #0b1220; border: 1px solid rgba(255,255,255,.28); border-radius: 3px; color: #fff; cursor: pointer; }
+.start-ring .is-past button { border-color: rgba(255,255,255,.55); }
+.start-ring .is-today button { border: 2px solid var(--accent-graphic); }
+.start-ring li > button[aria-disabled="true"] { cursor: default; }
+.start-ring li > button:focus-visible { outline: 2px solid var(--focus-ring, #fff); outline-offset: 2px; }
+.start-ring img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.start-ring b { position: absolute; left: 2px; top: 1px; padding: 0 3px; font-size: max(10px, calc(13px * var(--s, 1))); background: rgba(3,6,12,.7); }
+.start-ring .is-later b { position: static; font-size: max(11px, calc(18px * var(--s, 1))); background: none; }
+.start-ring-theme { position: absolute; bottom: calc(10px * var(--s, 1)); left: 6px; right: 6px; font-size: calc(11px * var(--s, 1)); line-height: 1.1; text-align: center; color: #fff; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.start-ring .start-ring-list { position: absolute; right: var(--gutter, 16px); bottom: var(--gutter, 16px); pointer-events: auto; }
+.app-shell.is-bare .bare-toggle, .app-shell.is-bare .start-ring .start-ring-list { opacity: 0; transition: opacity var(--motion-ui, 160ms); }
+.app-shell.is-bare .bare-toggle:hover, .app-shell.is-bare .bare-toggle:focus-visible, .app-shell.is-bare .start-ring .start-ring-list:hover, .app-shell.is-bare .start-ring .start-ring-list:focus-visible { opacity: 1; }
+/* The start folded to the globe and the ring (only=map): the panel, the bar and the weather go; the map stage to the top. */
+.app-shell.is-bare .home, .app-shell.is-bare .top-hud, .app-shell.is-bare .weather-card { display: none; }
+.app-shell.is-bare .map-stage { inset: 0; }
+.app-shell.is-bare .tech-badge { display: none; }
+.bare-toggle { position: absolute; left: var(--gutter, 16px); bottom: calc(var(--gutter, 16px) + 48px); z-index: 15; }
+.app-shell.is-home.is-narrow .bare-toggle { bottom: auto; top: var(--gutter, 12px); right: var(--gutter, 12px); left: auto; }
+.start-ring .is-small .start-ring-theme { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.start-ring-title { position: absolute; top: max(12px, 2.5vh); margin: 0; transform: translateX(-50%); white-space: nowrap; color: #fff; font-size: clamp(13px, 1.2vw, 22px); letter-spacing: .22em; text-shadow: 0 0 4px #03060c, 0 0 8px #03060c; pointer-events: none; }
+/* hover on a day card, a faint cyan edge and glow; the keyboard focus stays stronger (its own outline). Today's card keeps its full outline, only its glow grows. */
+.start-ring li > button:hover, .start-ring li > button:focus-visible { border-color: rgba(67,217,205,.35); box-shadow: 0 0 6px rgba(67,217,205,.18); }
+.start-ring .is-today > button:hover, .start-ring .is-today > button:focus-visible { border-color: var(--accent-graphic); box-shadow: 0 0 10px rgba(67,217,205,.35); }
+/* the hovered or focused card grows a little over its neighbours (today's, already 1.6x, less); no growth under reduced motion. */
+.start-ring li:hover, .start-ring li:focus-within { z-index: 200 !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .start-ring li > button { transition: border-color 150ms, box-shadow 150ms, transform 150ms; transform-origin: center; }
+  .start-ring li > button:hover, .start-ring li > button:focus-visible { transform: scale(1.08); }
+  .start-ring .is-today > button:hover, .start-ring .is-today > button:focus-visible { transform: scale(1.04); }
+}

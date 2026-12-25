@@ -1,0 +1,3 @@
+import { n, b, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'reliefLight', label: 'Relief with no light direction (fx.relief.mode light)', params: [n('fx.reliefLight.texture', 'texture shading weight', 0, 1, 0.05), n('fx.reliefLight.sky', 'sky view weight', 0, 1, 0.05), n('fx.reliefLight.hillshade', '16-azimuth hillshade weight', 0, 1, 0.05), n('fx.reliefLight.lo', 'shade from', 0, 1, 0.01), n('fx.reliefLight.hi', 'shade to', 0, 1, 0.01), n('fx.reliefLight.shadow', 'hollows darkening', 0, 1, 0.05), n('fx.reliefLight.light', 'ridges lift', 0, 1, 0.05), b('fx.reliefLight.lakes', 'lakes with a stylised depth tint (not bathymetry)'), n('fx.reliefLight.lakeDepth', 'depth tint strength', 0, 1, 0.05)] };

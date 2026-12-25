@@ -1,0 +1,27 @@
+{
+  "palette": { "bg": "#090505", "ink": "#b69d84", "accent": "#4a301c", "ramp": ["#2a1f16", "#45423f", "#4a301c", "#45423f"] },
+  "ui": { "surface-map": "#090505", "surface-base": "#0e0a09", "accent-primary": "#b69d84", "accent-graphic": "#b69d84", "focus": "#b69d84" },
+  "basemap": {
+    "overrides": [
+      { "match": "^background$", "paint": { "background-color": "#090505" } },
+      { "match": "^water$", "paint": { "fill-color": "#0e1a26" } },
+      { "match": "^(landuse_park|landcover_wood|park)$", "paint": { "fill-color": "#0f0c0a" } },
+      { "match": "^landuse_residential$", "paint": { "fill-color": "#0c0908" } },
+      { "match": "^(highway_path|highway_minor|highway_motorway_subtle|highway_major_subtle)$", "paint": { "line-color": "#2a1f16" } },
+      { "match": "^place_", "paint": { "text-color": "#b69d84", "text-halo-color": "#090505" } }
+    ]
+  },
+  "sky": {
+    "golden": { "sky": "#0e243a", "horizon": "#45423f", "fog": "#0e243a" },
+    "night": { "sky": "#0e243a", "horizon": "#2a1f16", "fog": "#0e1a26" }
+  },
+  "effects": ["carriageways", "street-halo", "suburb-boxes"],
+  "fx": {
+    "shopFronts": { "enabled": true, "color": "#f2c27a" },
+    "streetLamps": { "enabled": true, "scale": 1, "glow": 1 },
+    "extrusion": { "mode": "ramp", "opacity": 1, "verticalGradient": true },
+    "blueHour": { "enabled": true, "color": "#e8a865", "maxDepth": 4 },
+    "twilightSky": true,
+    "floodlit": { "enabled": true, "color": "#d6e6ff", "intensity": 1 }
+  }
+}

@@ -1,0 +1,40 @@
+name: A story does not play
+description: A story stops, skips a step, shows the wrong place or a text that does not match the map.
+labels: [story]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: The story's address
+      description: The address you opened, with its story id (the part after the question mark).
+      placeholder: "http://localhost:5173/?place=cluj-napoca&story=lab-hello-cluj"
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: The step
+      description: Which step goes wrong (its number, or its first words).
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you saw, what you expected, and any message in the browser console.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and system
+      placeholder: "Firefox 140 on Fedora 42"
+    validations:
+      required: true
+  - type: checkboxes
+    id: motion
+    attributes:
+      label: Settings
+      options:
+        - label: Reduced motion is on in my system
+        - label: The page is in 2D mode (`?mode=2d`, or the browser could not draw 3D)

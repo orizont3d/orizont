@@ -1,0 +1,35 @@
+{
+  "fx": {
+    "hypso": {
+      "enabled": true,
+      "ramp": "#8fa5a8,#a9bba3,#c9cfa5,#e3dcae,#f1e6c4,#faf3e2",
+      "stretch": true,
+      "clip": 2,
+      "opacity": 0.85,
+      "gamma": 1.1,
+      "steps": 12,
+      "multidirectional": true,
+      "colouredLight": true
+    },
+    "hillshade": {
+      "exaggeration": 0.45
+    }
+  },
+  "basemap": {
+    "overrides": [
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#b7ccd3"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#5b4636",
+          "text-halo-color": "#f6efe2"
+        }
+      }
+    ]
+  }
+}

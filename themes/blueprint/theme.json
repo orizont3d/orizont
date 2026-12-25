@@ -1,0 +1,132 @@
+{
+  "id": "blueprint",
+  "extends": "noapte",
+  "mode": "dark",
+  "name": {
+    "ro": "Blueprint",
+    "en": "Blueprint"
+  },
+  "group": "graphic",
+  "palette": {
+    "bg": "#123a6b",
+    "ink": "#eaf2ff",
+    "accent": "#ffffff",
+    "ramp": [
+      "#1d4f8a",
+      "#3b74b5",
+      "#7aa6d8",
+      "#eaf2ff"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#123a6b"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#0f3260"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#15406f"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#143d6e"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#8fb3e0"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#8fb3e0"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#e4ecf9"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#123a6b"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#f0f8ff",
+          "text-halo-color": "#123a6b"
+        }
+      }
+    ]
+  },
+  "street": {
+    "asphalt": "#123a6b",
+    "footway": "#123a6b",
+    "kerb": "#eaf2ff",
+    "marking": "#eaf2ff",
+    "grain": 0.2
+  },
+  "lights": {
+    "floor": 0
+  },
+  "fx": {
+    "ink": {
+      "enabled": true,
+      "paper": "#123a6b",
+      "lineColor": "#eaf2ff",
+      "tone": "hatch",
+      "toneScale": 5
+    },
+    "edges": {
+      "color": "#eaf2ff",
+      "opacity": 1
+    },
+    "extrusion": {
+      "mode": "mono",
+      "color": "#123a6b",
+      "unknownColor": "#102f58"
+    }
+  },
+  "effects": [
+    "carriageways",
+    "suburb-boxes"
+  ],
+  "sky": {
+    "night": {
+      "sky": "#0d2a4e",
+      "horizon": "#123a6b",
+      "fog": "#0f3260"
+    },
+    "golden": {
+      "sky": "#0d2a4e",
+      "horizon": "#1d4f8a",
+      "fog": "#123a6b"
+    },
+    "day": {
+      "sky": "#123a6b",
+      "horizon": "#1d4f8a",
+      "fog": "#143d6e"
+    },
+    "atmosphere-blend": 0.5
+  }
+}

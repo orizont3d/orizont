@@ -1,0 +1,18 @@
+{
+  "fx": {
+    "diorama": {
+      "showcase": true,
+      "showcaseOrbit": 20,
+      "plinth": true,
+      "clearWater": true,
+      "figures": true
+    },
+    "vitrine": {
+      "enabled": true,
+      "roughness": 0.03,
+      "ior": 1.5,
+      "frameColor": "#0e0e0e",
+      "frameWidth": 0.003
+    }
+  }
+}

@@ -1,0 +1,3 @@
+import { n, b, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'stars', label: 'Real stars at dusk', params: [b('fx.stars.enabled', 'on'), n('fx.stars.from', 'first stars at Sun altitude', -8, 0, 0.5), n('fx.stars.full', 'all out at', -18, -6, 0.5), n('fx.stars.glow', 'the city\'s glow 0..1', 0, 1, 0.05), b('fx.stars.moonDisc', 'the Moon as a disc among the stars'), b('fx.stars.glint', 'glint: soft halo, spikes on the brightest, twinkle'), n('fx.stars.boost', 'bigger and brighter x', 0.5, 3, 0.05), n('fx.stars.twinkle', 'twinkle +-', 0, 0.4, 0.01), b('fx.stars.figures', 'the constellations\' figures'), b('fx.stars.realistic', 'realistic stars: sharp points by magnitude, scintillation, extinction')] };

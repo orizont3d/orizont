@@ -1,0 +1,17 @@
+{
+  "palette": {
+    "accent": "#1aa6c9"
+  },
+  "ui": {
+    "accent-secondary": "#1aa6c9",
+    "accent-graphic": "#1aa6c9",
+    "warning": "#ff7a1a",
+    "positive": "#29d17d"
+  },
+  "fx": {
+    "hud": {
+      "tactical": true,
+      "tacticalMode": "normal"
+    }
+  }
+}

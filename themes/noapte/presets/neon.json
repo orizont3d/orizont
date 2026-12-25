@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "heat": { "ramp": "#ff2bd6, #8a5cff, #00e5ff, #eafffd", "radius": 1.25, "intensity": 1.3, "opacity": 1.05 }
+  }
+}

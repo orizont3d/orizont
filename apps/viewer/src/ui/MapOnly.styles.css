@@ -1,0 +1,14 @@
+/* "Map only": the frame's chrome hides; the map, MapLibre's attribution and scale (bottom corners) stay. */
+html.od-map-only .app-shell .top-hud,
+html.od-map-only .app-shell .panel,
+html.od-map-only .app-shell .tool-column,
+html.od-map-only .app-shell .edge-chips,
+html.od-map-only .app-shell .status-labels,
+html.od-map-only .app-shell .weather-card,
+html.od-map-only .app-shell .tech-badge,
+html.od-map-only .app-shell .play-hint,
+html.od-map-only .od-panels,
+html.od-map-only .app-shell .panel-fold-btn,
+html.od-map-only .maplibregl-ctrl-top-right { display: none !important; }
+.map-only-back { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 70; min-height: 44px; padding: 0 14px; display: inline-flex; gap: 8px; align-items: center; }
+.map-only-back kbd { font-family: var(--font-mono, monospace); font-size: 12px; padding: 0 4px; border: 1px solid var(--border-strong); border-radius: 4px; }

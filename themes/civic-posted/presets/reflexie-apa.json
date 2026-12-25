@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "reflections": { "enabled": true, "opacity": 0.5, "tint": "#1d2a33" }
+  }
+}

@@ -1,0 +1,7 @@
+/* The chosen building's actions, one row of rounded buttons under the card's name (ui/BuildingSelection.tsx); text at
+ * 14 px, targets 44 px, the panel's colors, the global focus ring. */
+.bld-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.bld-act { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--border-control, var(--border-default)); border-radius: 22px; background: transparent; color: var(--text-primary); font: 500 14px var(--font-ui, sans-serif); white-space: nowrap; cursor: pointer; }
+.bld-act:hover { background: var(--surface-selected, rgba(127, 127, 127, .14)); }
+.bld-act-said { font-size: 12px; color: var(--text-secondary); }
+.bld-act-said:empty { display: none; }

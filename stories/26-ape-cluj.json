@@ -1,0 +1,2953 @@
+{
+  "id": "26-ape-cluj",
+  "day": 26,
+  "place": "cluj-napoca",
+  "title": {
+    "ro": "Unde ajunge apa, pe harta oficială?",
+    "en": "Where does the water reach, on the official map?"
+  },
+  "objective": {
+    "ro": "Vezi unde ajunge apa Someșului în Cluj-Napoca pe hărțile oficiale de hazard la inundații: trei scenarii, de 1 la 10, 1 la 100 și 1 la 1 000 de ani. Sunt scenarii, nu prognoze, iar unde nu avem date oficiale nu desenăm nimic",
+    "en": "See where the Someș reaches in Cluj-Napoca on the official flood hazard maps: three scenarios, of 1 in 10, 1 in 100 and 1 in 1,000 years. They are scenarios, not forecasts, and where there is no official data we draw nothing"
+  },
+  "theme": "realism-max-cluj",
+  "modules": [
+    "relief",
+    "cladiri-3d"
+  ],
+  "flags": [
+    "apa-z26"
+  ],
+  "t": "2026-11-26T13:30",
+  "howToRead": [
+    {
+      "ro": "Albastrul e harta oficială de hazard la inundații a Administrației Naționale Apele Române (Directiva Inundații, ciclul II): un scenariu cu o probabilitate pe an, nu o prognoză și nu o inundație cu dată",
+      "en": "The blue is the official flood hazard map of the Romanian Waters Administration (Floods Directive, cycle II): a scenario with a probability per year, not a forecast and not a flood with a date"
+    },
+    {
+      "en": "Up close, the realistic water is our estimate: one water level fitted to the official depths, kept inside the official extent (its edge smoothed), with small waves and the sky of the hour. Where the official map does not model a tributary we draw nothing",
+      "ro": "De aproape, apa realistă e estimarea noastră: un singur nivel al apei potrivit pe adâncimile oficiale, ținut în extinderea oficială (cu marginea netezită), cu valuri mici și cerul orei. Acolo unde harta oficială nu modelează un afluent nu desenăm nimic"
+    },
+    {
+      "en": "On the wide views the three scenarios are shown in turn as three separate maps; up close, our estimate rises from one to the next. The buildings counted are those whose footprint touches the official extent",
+      "ro": "Pe vederile largi, cele trei scenarii apar pe rând ca trei hărți diferite; de aproape, estimarea noastră urcă de la unul la altul. Clădirile numărate sunt cele al căror contur atinge extinderea oficială"
+    }
+  ],
+  "steps": [
+    {
+      "cam": [
+        23.5825,
+        46.7722,
+        15.6,
+        62,
+        62
+      ],
+      "duration": 7.5,
+      "fx": {
+        "camFor": {
+          "4x5": [
+            23.5825,
+            46.7722,
+            15.3,
+            62,
+            60
+          ],
+          "9x16": [
+            23.5825,
+            46.7722,
+            15.1,
+            62,
+            60
+          ]
+        },
+        "extrusion": {
+          "mode": "mono"
+        },
+        "palettePerBuilding": {
+          "enabled": false
+        },
+        "cars": {
+          "enabled": false
+        },
+        "trafficScenario": {
+          "enabled": false
+        },
+        "transit": {
+          "enabled": false
+        },
+        "traffic": "off"
+      },
+      "title": {
+        "ro": "Someșul prin oraș",
+        "en": "The Someș through the city"
+      },
+      "chapter": {
+        "ro": "Pe unde curge Someșul?",
+        "en": "Where does the Someș run?"
+      },
+      "text": {
+        "ro": "Someșul Mic curge prin mijlocul orașului Cluj-Napoca. Unde ar ajunge apa lui la o inundație? Răspunsul îl dau hărțile oficiale de hazard, nu noi.",
+        "en": "The Someșul Mic runs through the middle of Cluj-Napoca. Where would its water reach in a flood? The official hazard maps answer that, not us."
+      },
+      "sub": {
+        "ro": "Someșul Mic curge prin mijlocul orașului Cluj-Napoca.",
+        "en": "The Someșul Mic runs through the middle of Cluj-Napoca."
+      },
+      "credits": [
+        "osm"
+      ],
+      "modules": [
+        "relief"
+      ]
+    },
+    {
+      "cam": [
+        23.588,
+        46.7745,
+        13.8,
+        20,
+        48
+      ],
+      "duration": 11,
+      "modules": [
+        "relief",
+        "inundatii-oficiale"
+      ],
+      "needs": [
+        "data:flood-anar"
+      ],
+      "fx": {
+        "camFor": {
+          "4x5": [
+            23.588,
+            46.7745,
+            13.5,
+            20,
+            46
+          ],
+          "9x16": [
+            23.588,
+            46.7745,
+            13.3,
+            20,
+            46
+          ]
+        },
+        "waterMirror": {
+          "enabled": true,
+          "extent": {
+            "rp": 100,
+            "depthTint": 0.4
+          },
+          "opacity": 0.72
+        },
+        "officialFlood": {
+          "enabled": true,
+          "show": 100,
+          "fill": 1,
+          "edge": 1.6
+        },
+        "floodWater": {
+          "enabled": true,
+          "waves": 0.15,
+          "bank": 0
+        },
+        "cars": {
+          "enabled": false
+        },
+        "trafficScenario": {
+          "enabled": false
+        },
+        "transit": {
+          "enabled": false
+        },
+        "traffic": "off"
+      },
+      "title": {
+        "ro": "Harta oficială, 1 la 100 de ani",
+        "en": "The official map, 1 in 100 years"
+      },
+      "chapter": {
+        "ro": "Unde ajunge apa pe harta oficială?",
+        "en": "Where does the official map put the water?"
+      },
+      "text": {
+        "ro": "Harta oficială de hazard (ANAR, Directiva Inundații, ciclul II) arată unde ajunge apa la o inundație de 1 la 100 de ani: {flood-anar.f100_area_km2} km² din oraș, până la {flood-anar.f100_buildings} clădiri atinse. E un scenariu cu o probabilitate pe an, nu o prognoză și nu o inundație cu dată.",
+        "en": "The official hazard map (ANAR, Floods Directive, cycle II) shows where the water reaches in a 1 in 100 year flood: {flood-anar.f100_area_km2} km² of the city, up to {flood-anar.f100_buildings} buildings reached. It is a scenario with a probability per year, not a forecast and not a flood with a date."
+      },
+      "sub": {
+        "ro": "Harta oficială de hazard: o inundație de 1 la 100 de ani. Un scenariu, nu o prognoză.",
+        "en": "The official hazard map: a 1 in 100 year flood. A scenario, not a forecast."
+      },
+      "key": {
+        "title": {
+          "ro": "Inundație pe harta oficială (ANAR)",
+          "en": "Flood on the official map (ANAR)"
+        },
+        "items": [
+          {
+            "color": "#2171b5",
+            "label": {
+              "ro": "șansă de 1 la 100 pe an",
+              "en": "a 1 in 100 chance each year"
+            },
+            "of": "legend:inundatii-oficiale:1"
+          }
+        ],
+        "note": {
+          "en": "A scenario, not a forecast. Relief ×1.3.",
+          "ro": "Scenariu, nu prognoză. Relief ×1,3."
+        },
+        "corner": "top-right"
+      },
+      "credits": [
+        "anar-hazard",
+        "osm",
+        "anar-depth"
+      ],
+      "fallback": {
+        "duration": 12,
+        "modules": [
+          "relief",
+          "cladiri-3d"
+        ],
+        "fx": {
+          "camFor": {
+            "4x5": [
+              23.588,
+              46.7745,
+              13.5,
+              20,
+              46
+            ],
+            "9x16": [
+              23.588,
+              46.7745,
+              13.3,
+              20,
+              46
+            ]
+          },
+          "cars": {
+            "enabled": false
+          },
+          "trafficScenario": {
+            "enabled": false
+          },
+          "transit": {
+            "enabled": false
+          },
+          "traffic": "off"
+        },
+        "key": null,
+        "credits": [
+          "osm"
+        ],
+        "text": {
+          "ro": "Harta oficială de hazard la inundații (ANAR) nu e încărcată pentru acest loc, așa că nu desenăm nicio inundație. Fără date oficiale, harta rămâne fără apă revărsată.",
+          "en": "The official flood hazard map (ANAR) is not loaded for this place, so we draw no flood. Without official data, the map shows no flood water."
+        },
+        "sub": {
+          "ro": "Harta oficială de hazard nu e încărcată aici, așa că nu desenăm nicio inundație.",
+          "en": "The official hazard map is not loaded here, so we draw no flood."
+        },
+        "short": [
+          {
+            "text": {
+              "ro": "Harta oficială de hazard nu e încărcată aici, așa că nu desenăm nicio inundație.",
+              "en": "The official hazard map is not loaded here, so we draw no flood."
+            },
+            "at": 0.8
+          },
+          {
+            "text": {
+              "ro": "Fără date oficiale, harta rămâne fără apă revărsată.",
+              "en": "Without official data, the map shows no flood water."
+            },
+            "at": 7
+          }
+        ]
+      },
+      "theme": "realism-max-cluj-alb"
+    },
+    {
+      "cam": [
+        23.59043,
+        46.77652,
+        17.65,
+        -128,
+        76
+      ],
+      "duration": 19.5,
+      "modules": [
+        "relief",
+        "cladiri-3d",
+        "inundatii-oficiale"
+      ],
+      "needs": [
+        "data:flood-anar",
+        "data:flood-scene"
+      ],
+      "fx": {
+        "camFor": {
+          "4x5": [
+            23.59043,
+            46.77652,
+            17.45,
+            -128,
+            74
+          ],
+          "9x16": [
+            23.59043,
+            46.77652,
+            17.25,
+            -128,
+            74
+          ]
+        },
+        "waterMirror": {
+          "enabled": true,
+          "extent": {
+            "rp": 10,
+            "depthTint": 0.4,
+            "cycle": {
+              "at": 3,
+              "lead": 8,
+              "run": 5,
+              "riseSeconds": 4,
+              "depthM": {
+                "10": 2.43,
+                "100": 3.56,
+                "1000": 3.56
+              },
+              "fromPrev": true
+            },
+            "sceneUrl": "data/cluj-napoca/flood-scene.geojson",
+            "flatAt": 334.02
+          },
+          "opacity": 0.72,
+          "layers": [],
+          "clouds": 0.6,
+          "near": 150,
+          "max": 300,
+          "targetScale": 0.25,
+          "liveMirror": false,
+          "shoreFade": 0.3,
+          "shallow": "#8fd0cf",
+          "depthRange": 2.2,
+          "foam": 0.7,
+          "foamWidth": 0.35,
+          "sky": "moment",
+          "wetAdd": 0.08,
+          "absorb": 0.35
+        },
+        "officialFlood": {
+          "enabled": true,
+          "show": "cycle",
+          "lead": 8,
+          "run": 5,
+          "fade": 0.4,
+          "fill": 0,
+          "edge": 0
+        },
+        "floodWater": {
+          "enabled": true,
+          "waves": 0.15,
+          "bank": 0
+        },
+        "scaleFigure": {
+          "enabled": false,
+          "shape": "fish",
+          "height": 4.5,
+          "at": [
+            23.59356,
+            46.77997
+          ],
+          "color": "#e07a2f",
+          "heading": 52
+        },
+        "osmTrees": {
+          "enabled": false,
+          "max": 10,
+          "radius": 90,
+          "at": [
+            23.58729,
+            46.77573
+          ]
+        },
+        "cars": {
+          "enabled": true,
+          "speed": 0,
+          "max": 300,
+          "realistic": true,
+          "lights": false,
+          "parked": [
+            {
+              "line": [
+                [
+                  23.593909,
+                  46.777572
+                ],
+                [
+                  23.593857,
+                  46.777675
+                ],
+                [
+                  23.593774,
+                  46.77752
+                ],
+                [
+                  23.59414,
+                  46.777611
+                ],
+                [
+                  23.595091,
+                  46.777866
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.597686,
+                  46.777533
+                ],
+                [
+                  23.597627,
+                  46.777597
+                ],
+                [
+                  23.597317,
+                  46.777951
+                ],
+                [
+                  23.597206,
+                  46.777939
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.596062,
+                  46.779794
+                ],
+                [
+                  23.596134,
+                  46.779567
+                ],
+                [
+                  23.596114,
+                  46.779518
+                ],
+                [
+                  23.596066,
+                  46.779495
+                ],
+                [
+                  23.595393,
+                  46.779422
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.594455,
+                  46.77956
+                ],
+                [
+                  23.594587,
+                  46.779128
+                ],
+                [
+                  23.594682,
+                  46.778784
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.596802,
+                  46.778428
+                ],
+                [
+                  23.596563,
+                  46.779202
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.596416,
+                  46.779764
+                ],
+                [
+                  23.597297,
+                  46.779843
+                ],
+                [
+                  23.597309,
+                  46.779661
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593392,
+                  46.77751
+                ],
+                [
+                  23.593429,
+                  46.777658
+                ],
+                [
+                  23.593482,
+                  46.777755
+                ],
+                [
+                  23.593553,
+                  46.777834
+                ],
+                [
+                  23.593656,
+                  46.777902
+                ],
+                [
+                  23.593817,
+                  46.777994
+                ],
+                [
+                  23.59401,
+                  46.778055
+                ],
+                [
+                  23.594091,
+                  46.778071
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.594613,
+                  46.77913
+                ],
+                [
+                  23.594973,
+                  46.779171
+                ],
+                [
+                  23.59549,
+                  46.779233
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.596006,
+                  46.780053
+                ],
+                [
+                  23.596058,
+                  46.780059
+                ],
+                [
+                  23.596212,
+                  46.780072
+                ],
+                [
+                  23.59715,
+                  46.780148
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.595665,
+                  46.780011
+                ],
+                [
+                  23.595954,
+                  46.780046
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.595534,
+                  46.780938
+                ],
+                [
+                  23.595664,
+                  46.780535
+                ],
+                [
+                  23.595715,
+                  46.780445
+                ],
+                [
+                  23.595929,
+                  46.780204
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593335,
+                  46.77724
+                ],
+                [
+                  23.593344,
+                  46.777311
+                ],
+                [
+                  23.593383,
+                  46.777475
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.594476,
+                  46.779581
+                ],
+                [
+                  23.595331,
+                  46.779692
+                ],
+                [
+                  23.595363,
+                  46.779705
+                ],
+                [
+                  23.595377,
+                  46.779718
+                ],
+                [
+                  23.595382,
+                  46.779737
+                ],
+                [
+                  23.595335,
+                  46.779866
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.595327,
+                  46.77996
+                ],
+                [
+                  23.595614,
+                  46.780004
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593269,
+                  46.779738
+                ],
+                [
+                  23.593721,
+                  46.779776
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593773,
+                  46.779781
+                ],
+                [
+                  23.594321,
+                  46.77983
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.594427,
+                  46.779569
+                ],
+                [
+                  23.594253,
+                  46.779505
+                ],
+                [
+                  23.593879,
+                  46.779458
+                ],
+                [
+                  23.593841,
+                  46.779439
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593814,
+                  46.779411
+                ],
+                [
+                  23.593806,
+                  46.779389
+                ],
+                [
+                  23.593879,
+                  46.779127
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591673,
+                  46.779605
+                ],
+                [
+                  23.591717,
+                  46.779604
+                ],
+                [
+                  23.592817,
+                  46.779699
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.592813,
+                  46.779681
+                ],
+                [
+                  23.592852,
+                  46.779488
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.594355,
+                  46.779815
+                ],
+                [
+                  23.594406,
+                  46.779705
+                ],
+                [
+                  23.594444,
+                  46.779595
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593081,
+                  46.780315
+                ],
+                [
+                  23.591969,
+                  46.780107
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591302,
+                  46.777475
+                ],
+                [
+                  23.591214,
+                  46.777151
+                ],
+                [
+                  23.591155,
+                  46.777053
+                ],
+                [
+                  23.59107,
+                  46.776933
+                ],
+                [
+                  23.59092,
+                  46.776802
+                ],
+                [
+                  23.590678,
+                  46.776635
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.590365,
+                  46.775805
+                ],
+                [
+                  23.590083,
+                  46.776021
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.590766,
+                  46.775903
+                ],
+                [
+                  23.590812,
+                  46.775942
+                ],
+                [
+                  23.590958,
+                  46.776065
+                ],
+                [
+                  23.591011,
+                  46.776101
+                ],
+                [
+                  23.591772,
+                  46.776583
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591956,
+                  46.776698
+                ],
+                [
+                  23.592202,
+                  46.776823
+                ],
+                [
+                  23.593045,
+                  46.777121
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.590969,
+                  46.77821
+                ],
+                [
+                  23.590639,
+                  46.778238
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591581,
+                  46.779146
+                ],
+                [
+                  23.591429,
+                  46.77818
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591506,
+                  46.778834
+                ],
+                [
+                  23.591175,
+                  46.778854
+                ],
+                [
+                  23.591144,
+                  46.778853
+                ],
+                [
+                  23.591121,
+                  46.778833
+                ],
+                [
+                  23.591069,
+                  46.778441
+                ],
+                [
+                  23.591077,
+                  46.778426
+                ],
+                [
+                  23.591101,
+                  46.778415
+                ],
+                [
+                  23.591147,
+                  46.778403
+                ],
+                [
+                  23.591435,
+                  46.778379
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.58829,
+                  46.775098
+                ],
+                [
+                  23.588237,
+                  46.775078
+                ],
+                [
+                  23.5881,
+                  46.775036
+                ],
+                [
+                  23.587671,
+                  46.77492
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591934,
+                  46.77848
+                ],
+                [
+                  23.592321,
+                  46.778432
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.592659,
+                  46.778405
+                ],
+                [
+                  23.592748,
+                  46.778649
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.587622,
+                  46.774907
+                ],
+                [
+                  23.587602,
+                  46.774901
+                ],
+                [
+                  23.587431,
+                  46.774826
+                ],
+                [
+                  23.587327,
+                  46.774761
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.590701,
+                  46.779208
+                ],
+                [
+                  23.590714,
+                  46.779208
+                ],
+                [
+                  23.591558,
+                  46.779166
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591586,
+                  46.779182
+                ],
+                [
+                  23.591622,
+                  46.779452
+                ],
+                [
+                  23.591635,
+                  46.779543
+                ],
+                [
+                  23.591644,
+                  46.779587
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.587635,
+                  46.77428
+                ],
+                [
+                  23.58748,
+                  46.774489
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.587899,
+                  46.773952
+                ],
+                [
+                  23.587756,
+                  46.774117
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591648,
+                  46.779623
+                ],
+                [
+                  23.591682,
+                  46.780035
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.587666,
+                  46.773363
+                ],
+                [
+                  23.58779,
+                  46.77344
+                ],
+                [
+                  23.587978,
+                  46.773564
+                ],
+                [
+                  23.58811,
+                  46.77366
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.587918,
+                  46.773718
+                ],
+                [
+                  23.587665,
+                  46.773539
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            }
+          ]
+        },
+        "clouds": {
+          "mode": "sprite",
+          "style": "puffs",
+          "coverage": 0.35,
+          "opacity": 0.5,
+          "shadows": 0.3
+        },
+        "floodSceneHit": {
+          "enabled": true,
+          "fill": false,
+          "foam": true,
+          "wet": false,
+          "wetColor": "#2f5f6b",
+          "edge": false,
+          "fillOpacity": 0.55,
+          "byScenario": {
+            "10": "#08306b",
+            "100": "#2171b5",
+            "1000": "#9ecae1"
+          },
+          "wire": true,
+          "wireCentre": [
+            23.59043,
+            46.77652
+          ],
+          "bands": {
+            "10": "#08306b",
+            "100": "#2171b5",
+            "1000": "#9ecae1"
+          },
+          "bandOpacity": 0.6,
+          "wetOpacity": 0.25,
+          "bank": true
+        },
+        "trafficScenario": {
+          "enabled": false
+        },
+        "transit": {
+          "enabled": false
+        },
+        "traffic": "off",
+        "grade": {
+          "suppressGreen": 0.15,
+          "live": true,
+          "lut": "film-golden"
+        },
+        "realismLight": {
+          "enabled": true,
+          "exposure": 0.62
+        },
+        "wetStreets": {
+          "enabled": true
+        },
+        "extrusion": {
+          "mode": "mono",
+          "color": "#d9d2c4"
+        },
+        "streetTrees": {
+          "enabled": false
+        },
+        "parkTrees": {
+          "enabled": false
+        },
+        "cityTrees": {
+          "enabled": false
+        },
+        "treeBalls": {
+          "enabled": false
+        },
+        "streetLamps": {
+          "enabled": false
+        },
+        "facadePlants": {
+          "enabled": false
+        },
+        "furniture": false,
+        "crossings": false
+      },
+      "credits": [
+        "anar-depth",
+        "anar-hazard",
+        "osm",
+        "terrain"
+      ],
+      "title": {
+        "en": "Up close, on the Someș in the center",
+        "ro": "De aproape, pe Someș, în centru"
+      },
+      "chapter": {
+        "en": "How high on the Someș bank?",
+        "ro": "Cât de sus, pe malul Someșului?"
+      },
+      "sub": {
+        "en": "The official extents, up close: our estimate of the water inside them.",
+        "ro": "Extinderile oficiale, de aproape: estimarea noastră a apei în interiorul lor."
+      },
+      "key": {
+        "title": {
+          "ro": "Inundație pe harta oficială (ANAR)",
+          "en": "Flood on the official map (ANAR)"
+        },
+        "items": [
+          {
+            "color": "#08306b",
+            "label": {
+              "en": "a 1 in 10 chance each year",
+              "ro": "șansă de 1 la 10 pe an"
+            },
+            "of": "legend:inundatii-oficiale:0"
+          },
+          {
+            "color": "#2171b5",
+            "label": {
+              "en": "a 1 in 100 chance each year",
+              "ro": "șansă de 1 la 100 pe an"
+            },
+            "of": "legend:inundatii-oficiale:1"
+          },
+          {
+            "color": "#9ecae1",
+            "label": {
+              "en": "a 1 in 1,000 chance each year",
+              "ro": "șansă de 1 la 1 000 pe an"
+            },
+            "of": "legend:inundatii-oficiale:2"
+          }
+        ],
+        "note": {
+          "en": "Our estimate: one level fitted to the official depths, inside the official extent; edge smoothed ({flood-scene.smooth_m} m), dry islands under {flood-scene.fill_holes_m2} m² filled.",
+          "ro": "Estimarea noastră: un nivel potrivit pe adâncimile oficiale, în extinderea oficială; margine netezită ({flood-scene.smooth_m} m), insule uscate sub {flood-scene.fill_holes_m2} m² umplute."
+        },
+        "corner": "top-left",
+        "noteFor": {
+          "4x5": {
+            "en": "Our estimate, inside the official extent.",
+            "ro": "Estimarea noastră, în extinderea oficială."
+          },
+          "9x16": {
+            "en": "Our estimate, inside the official extent.",
+            "ro": "Estimarea noastră, în extinderea oficială."
+          }
+        }
+      },
+      "fallback": {
+        "duration": 12,
+        "modules": [
+          "relief",
+          "cladiri-3d"
+        ],
+        "fx": {
+          "camFor": {
+            "4x5": [
+              23.59043,
+              46.77652,
+              17.45,
+              -128,
+              0
+            ],
+            "9x16": [
+              23.59043,
+              46.77652,
+              17.25,
+              -128,
+              0
+            ]
+          },
+          "cars": {
+            "enabled": false
+          },
+          "trafficScenario": {
+            "enabled": false
+          },
+          "transit": {
+            "enabled": false
+          },
+          "traffic": "off"
+        },
+        "key": null,
+        "credits": [
+          "osm"
+        ],
+        "text": {
+          "ro": "Harta oficială de hazard la inundații (ANAR) nu e încărcată pentru acest loc, așa că nu desenăm nicio inundație. Fără date oficiale, harta rămâne fără apă revărsată.",
+          "en": "The official flood hazard map (ANAR) is not loaded for this place, so we draw no flood. Without official data, the map shows no flood water."
+        },
+        "sub": {
+          "ro": "Harta oficială de hazard nu e încărcată aici, așa că nu desenăm nicio inundație.",
+          "en": "The official hazard map is not loaded here, so we draw no flood."
+        },
+        "short": [
+          {
+            "text": {
+              "ro": "Harta oficială de hazard nu e încărcată aici, așa că nu desenăm nicio inundație.",
+              "en": "The official hazard map is not loaded here, so we draw no flood."
+            },
+            "at": 0.8
+          },
+          {
+            "text": {
+              "ro": "Fără date oficiale, harta rămâne fără apă revărsată.",
+              "en": "Without official data, the map shows no flood water."
+            },
+            "at": 7
+          }
+        ]
+      },
+      "text": {
+        "en": "Up close, by the Someș in the center: our estimate. One water level, fitted to the official depths here, rises scenario by scenario (1 in 10, then 1 in 100, then 1 in 1,000 years), kept inside the official extent, its edge smoothed ({flood-scene.smooth_m} m). The parked cars give the scale. Here, the rarer flood spreads wider, not higher. The rise is an animation, not how the water moves.",
+        "ro": "De aproape, lângă Someș, în centru: estimarea noastră. Un singur nivel al apei, potrivit pe adâncimile oficiale de aici, urcă scenariu cu scenariu (1 la 10, apoi 1 la 100, apoi 1 la 1 000 de ani), ținut în extinderea oficială, cu marginea netezită ({flood-scene.smooth_m} m). Mașinile parcate dau scara. Aici, viitura mai rară se întinde mai larg, nu mai sus. Urcarea e o animație, nu felul în care se mișcă apa."
+      },
+      "flyMax": 3.5,
+      "reversal": "the frame for the rising water",
+      "t": "2026-11-26T16:20"
+    },
+    {
+      "cam": [
+        23.59195,
+        46.77847,
+        17.79,
+        -13,
+        70
+      ],
+      "duration": 10,
+      "modules": [
+        "relief",
+        "cladiri-3d",
+        "inundatii-oficiale"
+      ],
+      "needs": [
+        "data:flood-anar",
+        "data:flood-scene"
+      ],
+      "fx": {
+        "waterMirror": {
+          "enabled": true,
+          "extent": {
+            "rp": 1000,
+            "depthTint": 0.4,
+            "cycle": {
+              "at": 0,
+              "lead": 0,
+              "run": 0,
+              "riseSeconds": 0,
+              "depthM": {
+                "10": 2.43,
+                "100": 3.56,
+                "1000": 3.56
+              },
+              "fromPrev": true
+            },
+            "sceneUrl": "data/cluj-napoca/flood-scene.geojson",
+            "flatAt": 334.02
+          },
+          "opacity": 0.72,
+          "layers": [],
+          "clouds": 0.6,
+          "near": 150,
+          "max": 300,
+          "targetScale": 0.25,
+          "liveMirror": false,
+          "shoreFade": 0.3,
+          "shallow": "#8fd0cf",
+          "depthRange": 2.2,
+          "foam": 0.7,
+          "foamWidth": 0.35,
+          "sky": "moment",
+          "wetAdd": 0.08,
+          "absorb": 0.35
+        },
+        "officialFlood": {
+          "enabled": true,
+          "show": 1000,
+          "lead": 0,
+          "run": 0,
+          "fade": 0.4,
+          "fill": 0,
+          "edge": 0
+        },
+        "floodWater": {
+          "enabled": true,
+          "waves": 0.15,
+          "bank": 0
+        },
+        "scaleFigure": {
+          "enabled": false,
+          "shape": "fish",
+          "height": 4.5,
+          "at": [
+            23.59356,
+            46.77997
+          ],
+          "color": "#e07a2f",
+          "heading": 52
+        },
+        "osmTrees": {
+          "enabled": false,
+          "max": 10,
+          "radius": 90,
+          "at": [
+            23.58729,
+            46.77573
+          ]
+        },
+        "cars": {
+          "enabled": true,
+          "speed": 0,
+          "max": 300,
+          "realistic": true,
+          "lights": false,
+          "parked": [
+            {
+              "line": [
+                [
+                  23.593909,
+                  46.777572
+                ],
+                [
+                  23.593857,
+                  46.777675
+                ],
+                [
+                  23.593774,
+                  46.77752
+                ],
+                [
+                  23.59414,
+                  46.777611
+                ],
+                [
+                  23.595091,
+                  46.777866
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.597686,
+                  46.777533
+                ],
+                [
+                  23.597627,
+                  46.777597
+                ],
+                [
+                  23.597317,
+                  46.777951
+                ],
+                [
+                  23.597206,
+                  46.777939
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.596062,
+                  46.779794
+                ],
+                [
+                  23.596134,
+                  46.779567
+                ],
+                [
+                  23.596114,
+                  46.779518
+                ],
+                [
+                  23.596066,
+                  46.779495
+                ],
+                [
+                  23.595393,
+                  46.779422
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.594455,
+                  46.77956
+                ],
+                [
+                  23.594587,
+                  46.779128
+                ],
+                [
+                  23.594682,
+                  46.778784
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.596802,
+                  46.778428
+                ],
+                [
+                  23.596563,
+                  46.779202
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.596416,
+                  46.779764
+                ],
+                [
+                  23.597297,
+                  46.779843
+                ],
+                [
+                  23.597309,
+                  46.779661
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593392,
+                  46.77751
+                ],
+                [
+                  23.593429,
+                  46.777658
+                ],
+                [
+                  23.593482,
+                  46.777755
+                ],
+                [
+                  23.593553,
+                  46.777834
+                ],
+                [
+                  23.593656,
+                  46.777902
+                ],
+                [
+                  23.593817,
+                  46.777994
+                ],
+                [
+                  23.59401,
+                  46.778055
+                ],
+                [
+                  23.594091,
+                  46.778071
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.594613,
+                  46.77913
+                ],
+                [
+                  23.594973,
+                  46.779171
+                ],
+                [
+                  23.59549,
+                  46.779233
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.596006,
+                  46.780053
+                ],
+                [
+                  23.596058,
+                  46.780059
+                ],
+                [
+                  23.596212,
+                  46.780072
+                ],
+                [
+                  23.59715,
+                  46.780148
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.595665,
+                  46.780011
+                ],
+                [
+                  23.595954,
+                  46.780046
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.595534,
+                  46.780938
+                ],
+                [
+                  23.595664,
+                  46.780535
+                ],
+                [
+                  23.595715,
+                  46.780445
+                ],
+                [
+                  23.595929,
+                  46.780204
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593335,
+                  46.77724
+                ],
+                [
+                  23.593344,
+                  46.777311
+                ],
+                [
+                  23.593383,
+                  46.777475
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.594476,
+                  46.779581
+                ],
+                [
+                  23.595331,
+                  46.779692
+                ],
+                [
+                  23.595363,
+                  46.779705
+                ],
+                [
+                  23.595377,
+                  46.779718
+                ],
+                [
+                  23.595382,
+                  46.779737
+                ],
+                [
+                  23.595335,
+                  46.779866
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.595327,
+                  46.77996
+                ],
+                [
+                  23.595614,
+                  46.780004
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593269,
+                  46.779738
+                ],
+                [
+                  23.593721,
+                  46.779776
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593773,
+                  46.779781
+                ],
+                [
+                  23.594321,
+                  46.77983
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.594427,
+                  46.779569
+                ],
+                [
+                  23.594253,
+                  46.779505
+                ],
+                [
+                  23.593879,
+                  46.779458
+                ],
+                [
+                  23.593841,
+                  46.779439
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593814,
+                  46.779411
+                ],
+                [
+                  23.593806,
+                  46.779389
+                ],
+                [
+                  23.593879,
+                  46.779127
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591673,
+                  46.779605
+                ],
+                [
+                  23.591717,
+                  46.779604
+                ],
+                [
+                  23.592817,
+                  46.779699
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.592813,
+                  46.779681
+                ],
+                [
+                  23.592852,
+                  46.779488
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.594355,
+                  46.779815
+                ],
+                [
+                  23.594406,
+                  46.779705
+                ],
+                [
+                  23.594444,
+                  46.779595
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.593081,
+                  46.780315
+                ],
+                [
+                  23.591969,
+                  46.780107
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591302,
+                  46.777475
+                ],
+                [
+                  23.591214,
+                  46.777151
+                ],
+                [
+                  23.591155,
+                  46.777053
+                ],
+                [
+                  23.59107,
+                  46.776933
+                ],
+                [
+                  23.59092,
+                  46.776802
+                ],
+                [
+                  23.590678,
+                  46.776635
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.590365,
+                  46.775805
+                ],
+                [
+                  23.590083,
+                  46.776021
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.590766,
+                  46.775903
+                ],
+                [
+                  23.590812,
+                  46.775942
+                ],
+                [
+                  23.590958,
+                  46.776065
+                ],
+                [
+                  23.591011,
+                  46.776101
+                ],
+                [
+                  23.591772,
+                  46.776583
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591956,
+                  46.776698
+                ],
+                [
+                  23.592202,
+                  46.776823
+                ],
+                [
+                  23.593045,
+                  46.777121
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.590969,
+                  46.77821
+                ],
+                [
+                  23.590639,
+                  46.778238
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591581,
+                  46.779146
+                ],
+                [
+                  23.591429,
+                  46.77818
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591506,
+                  46.778834
+                ],
+                [
+                  23.591175,
+                  46.778854
+                ],
+                [
+                  23.591144,
+                  46.778853
+                ],
+                [
+                  23.591121,
+                  46.778833
+                ],
+                [
+                  23.591069,
+                  46.778441
+                ],
+                [
+                  23.591077,
+                  46.778426
+                ],
+                [
+                  23.591101,
+                  46.778415
+                ],
+                [
+                  23.591147,
+                  46.778403
+                ],
+                [
+                  23.591435,
+                  46.778379
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.58829,
+                  46.775098
+                ],
+                [
+                  23.588237,
+                  46.775078
+                ],
+                [
+                  23.5881,
+                  46.775036
+                ],
+                [
+                  23.587671,
+                  46.77492
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591934,
+                  46.77848
+                ],
+                [
+                  23.592321,
+                  46.778432
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.592659,
+                  46.778405
+                ],
+                [
+                  23.592748,
+                  46.778649
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.587622,
+                  46.774907
+                ],
+                [
+                  23.587602,
+                  46.774901
+                ],
+                [
+                  23.587431,
+                  46.774826
+                ],
+                [
+                  23.587327,
+                  46.774761
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.590701,
+                  46.779208
+                ],
+                [
+                  23.590714,
+                  46.779208
+                ],
+                [
+                  23.591558,
+                  46.779166
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591586,
+                  46.779182
+                ],
+                [
+                  23.591622,
+                  46.779452
+                ],
+                [
+                  23.591635,
+                  46.779543
+                ],
+                [
+                  23.591644,
+                  46.779587
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.587635,
+                  46.77428
+                ],
+                [
+                  23.58748,
+                  46.774489
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.587899,
+                  46.773952
+                ],
+                [
+                  23.587756,
+                  46.774117
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.591648,
+                  46.779623
+                ],
+                [
+                  23.591682,
+                  46.780035
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.587666,
+                  46.773363
+                ],
+                [
+                  23.58779,
+                  46.77344
+                ],
+                [
+                  23.587978,
+                  46.773564
+                ],
+                [
+                  23.58811,
+                  46.77366
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            },
+            {
+              "line": [
+                [
+                  23.587918,
+                  46.773718
+                ],
+                [
+                  23.587665,
+                  46.773539
+                ]
+              ],
+              "offset": 4,
+              "gap": 6.5,
+              "crawl": 0
+            }
+          ]
+        },
+        "clouds": {
+          "mode": "sprite",
+          "style": "puffs",
+          "coverage": 0.35,
+          "opacity": 0.5,
+          "shadows": 0.3
+        },
+        "floodSceneHit": {
+          "enabled": true,
+          "fill": false,
+          "foam": true,
+          "wet": false,
+          "wetColor": "#2f5f6b",
+          "edge": false,
+          "fillOpacity": 0.55,
+          "byScenario": {
+            "10": "#08306b",
+            "100": "#2171b5",
+            "1000": "#9ecae1"
+          },
+          "wire": true,
+          "wireCentre": [
+            23.59043,
+            46.77652
+          ],
+          "bands": {
+            "10": "#08306b",
+            "100": "#2171b5",
+            "1000": "#9ecae1"
+          },
+          "bandOpacity": 0.6,
+          "wetOpacity": 0.25,
+          "bank": true
+        },
+        "trafficScenario": {
+          "enabled": false
+        },
+        "transit": {
+          "enabled": false
+        },
+        "traffic": "off",
+        "grade": {
+          "suppressGreen": 0.15,
+          "live": true,
+          "lut": "film-golden"
+        },
+        "realismLight": {
+          "enabled": true,
+          "exposure": 0.62
+        },
+        "wetStreets": {
+          "enabled": true
+        },
+        "camFor": {
+          "4x5": [
+            23.59195,
+            46.77847,
+            17.59,
+            -13,
+            68
+          ],
+          "9x16": [
+            23.59195,
+            46.77847,
+            17.39,
+            -13,
+            68
+          ]
+        },
+        "extrusion": {
+          "mode": "mono",
+          "color": "#d9d2c4"
+        },
+        "streetTrees": {
+          "enabled": false
+        },
+        "parkTrees": {
+          "enabled": false
+        },
+        "cityTrees": {
+          "enabled": false
+        },
+        "treeBalls": {
+          "enabled": false
+        },
+        "streetLamps": {
+          "enabled": false
+        },
+        "facadePlants": {
+          "enabled": false
+        },
+        "furniture": false,
+        "crossings": false
+      },
+      "credits": [
+        "anar-depth",
+        "anar-hazard",
+        "osm",
+        "terrain"
+      ],
+      "title": {
+        "en": "The 1 in 1,000 year water, seen along the Someș",
+        "ro": "Apa de 1 la 1 000 de ani, văzută în lungul Someșului"
+      },
+      "chapter": {
+        "en": "How high on the Someș bank?",
+        "ro": "Cât de sus, pe malul Someșului?"
+      },
+      "sub": {
+        "en": "The official 1 in 1,000 year extent, up close.",
+        "ro": "Extinderea oficială de 1 la 1 000 de ani, de aproape."
+      },
+      "key": {
+        "title": {
+          "ro": "Inundație pe harta oficială (ANAR)",
+          "en": "Flood on the official map (ANAR)"
+        },
+        "items": [
+          {
+            "color": "#08306b",
+            "label": {
+              "en": "a 1 in 10 chance each year",
+              "ro": "șansă de 1 la 10 pe an"
+            },
+            "of": "legend:inundatii-oficiale:0"
+          },
+          {
+            "color": "#2171b5",
+            "label": {
+              "en": "a 1 in 100 chance each year",
+              "ro": "șansă de 1 la 100 pe an"
+            },
+            "of": "legend:inundatii-oficiale:1"
+          },
+          {
+            "color": "#9ecae1",
+            "label": {
+              "en": "a 1 in 1,000 chance each year",
+              "ro": "șansă de 1 la 1 000 pe an"
+            },
+            "of": "legend:inundatii-oficiale:2"
+          }
+        ],
+        "note": {
+          "en": "Our estimate: one level fitted to the official depths, inside the official extent; edge smoothed ({flood-scene.smooth_m} m), dry islands under {flood-scene.fill_holes_m2} m² filled.",
+          "ro": "Estimarea noastră: un nivel potrivit pe adâncimile oficiale, în extinderea oficială; margine netezită ({flood-scene.smooth_m} m), insule uscate sub {flood-scene.fill_holes_m2} m² umplute."
+        },
+        "corner": "top-left",
+        "noteFor": {
+          "4x5": {
+            "en": "Our estimate, inside the official extent.",
+            "ro": "Estimarea noastră, în extinderea oficială."
+          },
+          "9x16": {
+            "en": "Our estimate, inside the official extent.",
+            "ro": "Estimarea noastră, în extinderea oficială."
+          }
+        }
+      },
+      "fallback": {
+        "duration": 12,
+        "modules": [
+          "relief",
+          "cladiri-3d"
+        ],
+        "fx": {
+          "camFor": {
+            "4x5": [
+              23.59043,
+              46.77652,
+              17.45,
+              -128,
+              0
+            ],
+            "9x16": [
+              23.59043,
+              46.77652,
+              17.25,
+              -128,
+              0
+            ]
+          },
+          "cars": {
+            "enabled": false
+          },
+          "trafficScenario": {
+            "enabled": false
+          },
+          "transit": {
+            "enabled": false
+          },
+          "traffic": "off"
+        },
+        "key": null,
+        "credits": [
+          "osm"
+        ],
+        "text": {
+          "ro": "Harta oficială de hazard la inundații (ANAR) nu e încărcată pentru acest loc, așa că nu desenăm nicio inundație. Fără date oficiale, harta rămâne fără apă revărsată.",
+          "en": "The official flood hazard map (ANAR) is not loaded for this place, so we draw no flood. Without official data, the map shows no flood water."
+        },
+        "sub": {
+          "ro": "Harta oficială de hazard nu e încărcată aici, așa că nu desenăm nicio inundație.",
+          "en": "The official hazard map is not loaded here, so we draw no flood."
+        },
+        "short": [
+          {
+            "text": {
+              "ro": "Harta oficială de hazard nu e încărcată aici, așa că nu desenăm nicio inundație.",
+              "en": "The official hazard map is not loaded here, so we draw no flood."
+            },
+            "at": 0.8
+          },
+          {
+            "text": {
+              "ro": "Fără date oficiale, harta rămâne fără apă revărsată.",
+              "en": "Without official data, the map shows no flood water."
+            },
+            "at": 7
+          }
+        ]
+      },
+      "text": {
+        "en": "Rare, not impossible: on the official map, a 1 in 1,000 year flood would reach {flood-scene.buildings_f1000} buildings within {flood-scene.window_half_km} km of this bend of the Someș. A scenario, not a forecast.",
+        "ro": "Rar, dar nu imposibil: pe harta oficială, o inundație de 1 la 1 000 de ani ar atinge {flood-scene.buildings_f1000} de clădiri la cel mult {flood-scene.window_half_km} km de acest cot al Someșului. Un scenariu, nu o prognoză."
+      },
+      "flyMax": 3.5,
+      "t": "2026-11-26T16:20",
+      "reversal": "after the rise, the camera turns to the view along the Someș (-128 to -13)"
+    },
+    {
+      "cam": [
+        23.6,
+        46.772,
+        13.4,
+        -10,
+        55
+      ],
+      "duration": 6.5,
+      "clip": false,
+      "theme": "teren-cald",
+      "modules": [
+        "relief",
+        "ape",
+        "inundatie"
+      ],
+      "title": {
+        "ro": "Scenariu de cotă, nu hartă oficială",
+        "en": "Height scenario, not an official map"
+      },
+      "chapter": {
+        "ro": "Și un scenariu făcut doar din relief?",
+        "en": "And a scenario made from the relief alone?"
+      },
+      "text": {
+        "ro": "Scenariu, nu hartă oficială. Dacă apa ar urca cu câțiva metri peste râu, ce ar acoperi, socotit doar pe relief (modelul de teren Copernicus, la 30 m): apa urcă la fel peste tot, fără debit, diguri sau canalizare. Nu e zona inundabilă oficială și nu spune cât de probabil e. Referința rămâne harta oficială de hazard.",
+        "en": "A scenario, not an official map. If the water rose a few meters above the river, what it would cover, worked out on the relief alone (the Copernicus terrain model, at 30 m): the water rises evenly, with no flow, levees or sewers. It is not the official flood zone and says nothing of how likely it is. The official hazard map stays the reference."
+      },
+      "sub": {
+        "ro": "Scenariu de cotă, nu hartă oficială: apa urcă la fel peste tot, doar pe relief.",
+        "en": "A height scenario, not an official map: the water rises evenly, on the relief alone."
+      },
+      "credits": [
+        "copernicus-dem",
+        "osm"
+      ],
+      "fx": {
+        "cars": {
+          "enabled": false
+        },
+        "trafficScenario": {
+          "enabled": false
+        },
+        "transit": {
+          "enabled": false
+        },
+        "traffic": "off"
+      }
+    },
+    {
+      "cam": [
+        23.6,
+        46.776,
+        12.6,
+        5,
+        35
+      ],
+      "duration": 11.5,
+      "modules": [
+        "relief",
+        "inundatii-oficiale"
+      ],
+      "needs": [
+        "data:flood-anar"
+      ],
+      "fx": {
+        "camFor": {
+          "4x5": [
+            23.6,
+            46.776,
+            12.2,
+            5,
+            35
+          ],
+          "9x16": [
+            23.6,
+            46.776,
+            12,
+            5,
+            35
+          ]
+        },
+        "officialFlood": {
+          "enabled": true,
+          "show": "cycle",
+          "lead": 4.6,
+          "run": 2.7,
+          "fade": 0.4,
+          "fill": 1,
+          "edge": 1
+        },
+        "cars": {
+          "enabled": false
+        },
+        "trafficScenario": {
+          "enabled": false
+        },
+        "transit": {
+          "enabled": false
+        },
+        "traffic": "off"
+      },
+      "title": {
+        "ro": "Cele trei scenarii oficiale",
+        "en": "The three official scenarios"
+      },
+      "chapter": {
+        "ro": "Cât de des și cât de departe?",
+        "en": "How often, and how far?"
+      },
+      "text": {
+        "ro": "Din nou deasupra orașului, comparăm cele trei extinderi oficiale: hărți separate, nu desfășurarea unei singure viituri. Cele trei scenarii ale hărții oficiale, pe rând: o inundație de 1 la 10 ani acoperă {flood-anar.f10_area_km2} km² din oraș, una de 1 la 100 de ani {flood-anar.f100_area_km2} km², una de 1 la 1 000 de ani {flood-anar.f1000_area_km2} km² și până la {flood-anar.f1000_buildings} clădiri. Sunt trei hărți diferite, nu o apă care urcă: fiecare e apa cea mai întinsă a scenariului ei.",
+        "en": "Back above the city, we compare the three official extents: separate maps, not the timeline of one flood. The official map's three scenarios, one after the other: a 1 in 10 year flood covers {flood-anar.f10_area_km2} km² of the city, a 1 in 100 year flood {flood-anar.f100_area_km2} km², a 1 in 1,000 year flood {flood-anar.f1000_area_km2} km² and up to {flood-anar.f1000_buildings} buildings. They are three separate maps, not one water that rises: each is the widest water of its own scenario."
+      },
+      "sub": {
+        "ro": "Cele trei scenarii oficiale: 1 la 10, 1 la 100 și 1 la 1 000 de ani.",
+        "en": "The three official scenarios: 1 in 10, 1 in 100 and 1 in 1,000 years."
+      },
+      "key": {
+        "title": {
+          "ro": "Inundație pe harta oficială (ANAR)",
+          "en": "Flood on the official map (ANAR)"
+        },
+        "items": [
+          {
+            "color": "#08306b",
+            "label": {
+              "ro": "șansă de 1 la 10 pe an",
+              "en": "a 1 in 10 chance each year"
+            },
+            "of": "legend:inundatii-oficiale:0",
+            "value": "{flood-anar.f10_buildings}",
+            "growAt": 0.5
+          },
+          {
+            "color": "#2171b5",
+            "label": {
+              "ro": "șansă de 1 la 100 pe an",
+              "en": "a 1 in 100 chance each year"
+            },
+            "of": "legend:inundatii-oficiale:1",
+            "value": "{flood-anar.f100_buildings}",
+            "growAt": 4.7
+          },
+          {
+            "color": "#9ecae1",
+            "label": {
+              "ro": "șansă de 1 la 1 000 pe an",
+              "en": "a 1 in 1,000 chance each year"
+            },
+            "of": "legend:inundatii-oficiale:2",
+            "value": "{flood-anar.f1000_buildings}",
+            "growAt": 7.4
+          }
+        ],
+        "note": {
+          "en": "Buildings reached, up to, per scenario. Scenarios, not forecasts. Relief ×1.3.",
+          "ro": "Clădiri atinse, până la, pe scenariu. Scenarii, nu prognoze. Relief ×1,3."
+        },
+        "corner": "top-right",
+        "barSeconds": 1.2,
+        "scale": 0.85
+      },
+      "credits": [
+        "anar-hazard",
+        "osm",
+        "anar-depth"
+      ],
+      "fallback": {
+        "clip": false,
+        "modules": [
+          "relief",
+          "cladiri-3d"
+        ],
+        "fx": {
+          "cars": {
+            "enabled": false
+          },
+          "trafficScenario": {
+            "enabled": false
+          },
+          "transit": {
+            "enabled": false
+          },
+          "traffic": "off"
+        },
+        "key": null,
+        "credits": [
+          "osm"
+        ],
+        "text": {
+          "ro": "Harta oficială de hazard la inundații (ANAR) nu e încărcată pentru acest loc, așa că nu desenăm nicio inundație. Fără date oficiale, harta rămâne fără apă revărsată.",
+          "en": "The official flood hazard map (ANAR) is not loaded for this place, so we draw no flood. Without official data, the map shows no flood water."
+        },
+        "sub": {
+          "ro": "Harta oficială de hazard nu e încărcată aici, așa că nu desenăm nicio inundație.",
+          "en": "The official hazard map is not loaded here, so we draw no flood."
+        },
+        "short": [
+          {
+            "text": {
+              "ro": "Harta oficială de hazard nu e încărcată aici, așa că nu desenăm nicio inundație.",
+              "en": "The official hazard map is not loaded here, so we draw no flood."
+            },
+            "at": 0.8
+          }
+        ]
+      },
+      "flyMax": 4,
+      "reversal": "back to the wide view after the frame on the Someș (-128 to 5)",
+      "theme": "realism-max-cluj-alb"
+    },
+    {
+      "cam": [
+        23.6,
+        46.776,
+        12.9,
+        5,
+        35
+      ],
+      "duration": 7,
+      "modules": [
+        "relief",
+        "inundatii-oficiale"
+      ],
+      "needs": [
+        "data:flood-anar"
+      ],
+      "fx": {
+        "camFor": {
+          "4x5": [
+            23.6,
+            46.776,
+            12.5,
+            5,
+            35
+          ],
+          "9x16": [
+            23.6,
+            46.776,
+            12.3,
+            5,
+            35
+          ]
+        },
+        "officialFlood": {
+          "enabled": true,
+          "show": 1000,
+          "lead": 0,
+          "run": 0,
+          "fade": 0.4,
+          "fill": 0.35,
+          "edge": 1
+        },
+        "cars": {
+          "enabled": false
+        },
+        "trafficScenario": {
+          "enabled": false
+        },
+        "transit": {
+          "enabled": false
+        },
+        "traffic": "off"
+      },
+      "title": {
+        "en": "The three scenarios, side by side",
+        "ro": "Cele trei scenarii, alături"
+      },
+      "text": {
+        "en": "The three official scenarios side by side: up to {flood-anar.f10_buildings}, {flood-anar.f100_buildings} and {flood-anar.f1000_buildings} buildings reached. Scenarios with a probability per year, not forecasts.",
+        "ro": "Cele trei scenarii oficiale alături: până la {flood-anar.f10_buildings}, {flood-anar.f100_buildings} și {flood-anar.f1000_buildings} de clădiri atinse. Scenarii cu o probabilitate pe an, nu prognoze."
+      },
+      "credits": [
+        "anar-hazard",
+        "osm",
+        "anar-depth"
+      ],
+      "fallback": {
+        "clip": false,
+        "modules": [
+          "relief",
+          "cladiri-3d"
+        ],
+        "fx": {
+          "cars": {
+            "enabled": false
+          },
+          "trafficScenario": {
+            "enabled": false
+          },
+          "transit": {
+            "enabled": false
+          },
+          "traffic": "off"
+        },
+        "key": null,
+        "credits": [
+          "osm"
+        ],
+        "text": {
+          "ro": "Harta oficială de hazard la inundații (ANAR) nu e încărcată pentru acest loc, așa că nu desenăm nicio inundație. Fără date oficiale, harta rămâne fără apă revărsată.",
+          "en": "The official flood hazard map (ANAR) is not loaded for this place, so we draw no flood. Without official data, the map shows no flood water."
+        },
+        "sub": {
+          "ro": "Harta oficială de hazard nu e încărcată aici, așa că nu desenăm nicio inundație.",
+          "en": "The official hazard map is not loaded here, so we draw no flood."
+        },
+        "short": [
+          {
+            "text": {
+              "ro": "Harta oficială de hazard nu e încărcată aici, așa că nu desenăm nicio inundație.",
+              "en": "The official hazard map is not loaded here, so we draw no flood."
+            },
+            "at": 0.8
+          }
+        ]
+      },
+      "chart": "flood-anar.buildings_by_scenario",
+      "chartHeadline": {
+        "en": "Up to {flood-anar.f1000_buildings} buildings in the widest scenario",
+        "ro": "Până la {flood-anar.f1000_buildings} clădiri în scenariul cel mai larg"
+      },
+      "chartDek": {
+        "en": "Buildings the official line reaches, in each scenario: 1 in 10, 100 and 1,000 years. ANAR hazard maps; scenarios, not forecasts.",
+        "ro": "Clădirile atinse de linia oficială, pe scenarii: 1 la 10, 100 și 1 000 de ani. Hărțile de hazard ANAR; scenarii, nu prognoze."
+      },
+      "info": {
+        "en": "ANAR · buildings reached, up to",
+        "ro": "ANAR · clădiri atinse, până la"
+      },
+      "chartIn": 2.6,
+      "sub": {
+        "en": "Buildings reached, up to, in each official scenario. Scenarios, not forecasts.",
+        "ro": "Clădiri atinse, până la, în fiecare scenariu oficial. Scenarii, nu prognoze."
+      },
+      "clip": false,
+      "theme": "realism-max-cluj-alb"
+    },
+    {
+      "cam": [
+        23.59,
+        46.77,
+        10.2,
+        0,
+        0
+      ],
+      "duration": 8.5,
+      "modules": [],
+      "fx": {
+        "scaleBar": false,
+        "cars": {
+          "enabled": false
+        },
+        "trafficScenario": {
+          "enabled": false
+        },
+        "transit": {
+          "enabled": false
+        },
+        "traffic": "off"
+      },
+      "title": {
+        "ro": "Strada ta",
+        "en": "Your street"
+      },
+      "chapter": {
+        "ro": "Ce spune harta despre strada ta?",
+        "en": "What does the map say about your street?"
+      },
+      "text": {
+        "ro": "Tu știi ce arată harta oficială pentru strada ta? O găsești pe inundatii.ro, la hărțile de hazard.",
+        "en": "Do you know what the official map shows for your street? You can find it on inundatii.ro, under the hazard maps."
+      },
+      "sub": {
+        "ro": "Tu știi ce arată harta oficială pentru strada ta?",
+        "en": "Do you know what the official map shows for your street?"
+      },
+      "credits": [
+        "osm"
+      ],
+      "reversal": "the last turn back to north after the frame on the Someș"
+    }
+  ]
+}

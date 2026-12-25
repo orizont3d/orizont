@@ -1,0 +1,330 @@
+{
+  "id": "cluj-napoca",
+  "type": "oras",
+  "name": {
+    "ro": "Cluj-Napoca",
+    "en": "Cluj-Napoca"
+  },
+  "codes": {
+    "siruta": "54975"
+  },
+  "country": "RO",
+  "adminRegion": "RO11",
+  "center": [
+    23.5899,
+    46.7697
+  ],
+  "bbox": [
+    23.47,
+    46.71,
+    23.72,
+    46.82
+  ],
+  "camera": {
+    "zoom": 13.2,
+    "pitch": 55,
+    "bearing": -20
+  },
+  "visible": true,
+  "timezone": "Europe/Bucharest",
+  "osmExtract": "europe/romania",
+  "osmBoundary": 3277038,
+  "subunits": [],
+  "sources": {
+    "crossings": {
+      "kind": "geojson",
+      "url": "data/cluj-napoca/crossings.geojson",
+      "credit": "osm"
+    },
+    "furniture": {
+      "kind": "geojson",
+      "url": "data/cluj-napoca/furniture.geojson",
+      "credit": "osm"
+    },
+    "buildings": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/buildings-cf.pmtiles",
+      "credit": "overture"
+    },
+    "trees": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/trees.pmtiles",
+      "credit": "osm",
+      "seriesCredit": {
+        "mapped_by_year": "ohsome"
+      }
+    },
+    "missing-trees": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/missing-trees.pmtiles",
+      "credit": "osm"
+    },
+    "transit": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/transit.pmtiles",
+      "credit": "osm"
+    },
+    "terrain": {
+      "kind": "raster-dem",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+      "credit": "terrain"
+    },
+    "noise": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/noise.pmtiles",
+      "credit": "osm"
+    },
+    "water": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/water.pmtiles",
+      "credit": "osm"
+    },
+    "flood": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/flood.pmtiles",
+      "credit": "copernicus-dem"
+    },
+    "flood-anar": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/flood-anar.pmtiles",
+      "credit": "anar-hazard"
+    },
+    "geology": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/geology.pmtiles",
+      "credit": "igr-geology"
+    },
+    "landmarks": {
+      "kind": "geojson",
+      "url": "data/cluj-napoca/landmarks.geojson",
+      "credit": "osm"
+    },
+    "citywalls": {
+      "kind": "geojson",
+      "url": "data/cluj-napoca/citywalls.geojson",
+      "credit": "osm"
+    },
+    "districts": {
+      "kind": "geojson",
+      "url": "data/cluj-napoca/districts.geojson",
+      "credit": "osm"
+    },
+    "paving": {
+      "kind": "geojson",
+      "url": "data/cluj-napoca/paving.geojson",
+      "credit": "osm"
+    },
+    "ortho": {
+      "kind": "pmtiles-raster",
+      "url": "data/cluj-napoca/ortho.pmtiles",
+      "credit": "mapn-ortho"
+    },
+    "s2": {
+      "kind": "pmtiles-raster",
+      "url": "data/cluj-napoca/s2.pmtiles",
+      "credit": "copernicus-s2"
+    },
+    "weather": {
+      "kind": "geojson",
+      "url": "data/cluj-napoca/weather-stations.geojson",
+      "credit": "anm"
+    }
+  },
+  "modules": [
+    "geologie",
+    "cladiri-3d",
+    "copaci-lipsa",
+    "copaci-lipsa-umbra",
+    "relief-real",
+    "relief",
+    "zgomot",
+    "marea-sunet",
+    "ape",
+    "inundatie",
+    "inundatii-oficiale",
+    "ortofoto",
+    "satelit"
+  ],
+  "defaultTheme": "civic",
+  "layerCredits": {
+    "dish-places": "osm",
+    "hiking-around": [
+      "osm",
+      "copernicus-dem"
+    ],
+    "tour-zones": [
+      "osm",
+      "copernicus-dem"
+    ],
+    "trail-bands": "osm",
+    "weather-grid": "anm",
+    "ortho-mapn": "mapn-ortho",
+    "ski": "osm",
+    "tour-labels": "osm",
+    "walk-iso-areas": "osm",
+    "access-osm": "osm",
+    "canal": "osm",
+    "data-check": "osm",
+    "green_districts": "osm",
+    "lamps-coverage": "osm",
+    "mountains": "osm",
+    "osm-then-now": "osm",
+    "pavaj": "osm",
+    "tallest": "osm",
+    "flood-walls": "anar-hazard",
+    "hex-relief": "terrain",
+    "isovist": "overture",
+    "noise-grid": [
+      "noise-estimate",
+      "overture"
+    ]
+  },
+  "credits": {
+    "noise-estimate": {
+      "text": "Roads: OpenStreetMap · noise: estimated by road class",
+      "short": {
+        "en": "Roads: OpenStreetMap · noise: estimated by road class",
+        "ro": "Drumuri: OpenStreetMap · zgomot: estimat după clasa drumului"
+      },
+      "license": "Roads and railways ODbL-1.0; the noise levels are our estimate by road class, not a measurement",
+      "url": "https://www.openstreetmap.org/copyright",
+      "tier": "A"
+    },
+    "chm": {
+      "text": "Meta and World Resources Institute (WRI) - 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Accessed 26 October 2026 from https://registry.opendata.aws/dataforgood-fb-forests/",
+      "short": {
+        "ro": "Coronament: Meta & WRI, CC BY 4.0",
+        "en": "Canopy: Meta & WRI, CC BY 4.0"
+      },
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forests/",
+      "tier": "A"
+    },
+    "osm": {
+      "text": "(c) OpenStreetMap contributors",
+      "short": "© OpenStreetMap contributors, ODbL",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "tier": "A",
+      "name": "OpenStreetMap"
+    },
+    "igr-geology": {
+      "text": "Harta geologica a Romaniei 1:1.000.000 (Institutul Geologic al Romaniei, 1978; Sandulescu, Krautner et al.), data.gov.ro",
+      "license": "CC BY 4.0",
+      "url": "https://data.gov.ro/dataset/harta-geologica-a-romaniei-scara-1-1-000-000",
+      "tier": "A"
+    },
+    "openfreemap": {
+      "text": "OpenFreeMap",
+      "license": "see openfreemap.org",
+      "url": "https://openfreemap.org",
+      "tier": "A"
+    },
+    "overture": {
+      "text": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "short": "Overture Maps Foundation",
+      "license": "ODbL-1.0 (footprints and tags from OpenStreetMap); CDLA Permissive 2.0 (footprints detected from imagery)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "tier": "A"
+    },
+    "terrain": {
+      "text": "Terrain Tiles (AWS Open Data). Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers. United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration",
+      "short": {
+        "ro": "Relief: Copernicus, USGS, NOAA",
+        "en": "Terrain: Copernicus, USGS, NOAA"
+      },
+      "license": "open data, attribution",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "tier": "A"
+    },
+    "esa-worldcover": {
+      "text": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "tier": "A"
+    },
+    "copernicus-dem": {
+      "text": "Copernicus DEM GLO-30 (c) DLR / Airbus, provided under COPERNICUS by the EU and ESA",
+      "license": "free use with attribution",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "tier": "A",
+      "provider": "copernicus",
+      "part": "Copernicus DEM GLO-30 (c) DLR / Airbus"
+    },
+    "anar-hazard": {
+      "text": "Source: National Administration \"Romanian Waters\", datasets «Hazard 10% - ciclul II», «Hazard 1% - ciclul II», «Hazard 0.1% - ciclul II», licensed under CC BY 4.0.",
+      "textRo": "Sursa: Administrația Națională „Apele Române”, seturile de date «Hazard 10% - ciclul II», «Hazard 1% - ciclul II», «Hazard 0.1% - ciclul II», licențiate sub CC BY 4.0.",
+      "short": {
+        "en": "National Administration \"Romanian Waters\", «Hazard 10% / 1% / 0.1% - ciclul II», CC BY 4.0",
+        "ro": "Administrația Națională „Apele Române”, «Hazard 10% / 1% / 0.1% - ciclul II», CC BY 4.0"
+      },
+      "license": "CC BY 4.0",
+      "url": "https://harticiclul2.inundatii.ro/",
+      "tier": "A",
+      "name": "ANAR"
+    },
+    "paving-model": {
+      "text": "Paving: modelled after my photos (illustrative); OpenStreetMap surface=sett",
+      "short": {
+        "en": "Paving: modeled after my photos (illustrative); OpenStreetMap surface=sett",
+        "ro": "Pavaj: modelat după pozele mele (ilustrativ); OpenStreetMap surface=sett"
+      },
+      "license": "CC BY 4.0; the OpenStreetMap part ODbL-1.0",
+      "url": "https://maptheclouds.com/",
+      "tier": "A"
+    },
+    "mapn-ortho": {
+      "text": "Ortofoto 1:5000: MApN - Agentia de Informatii Geospatiale a Apararii, data.gov.ro",
+      "license": "CC BY 4.0",
+      "url": "https://data.gov.ro/dataset/ortofotoplan-scara-1-5000-pentru-teritoriul-romaniei",
+      "tier": "A"
+    },
+    "copernicus-s2": {
+      "text": "Contains modified Copernicus Sentinel data 2025 (Sentinel-2 L2A true colour, June-August 2025), via Earth Search (Element84, AWS open data)",
+      "short": {
+        "en": "Contains modified Copernicus Sentinel data 2025",
+        "ro": "Conține date Copernicus Sentinel modificate, 2025"
+      },
+      "license": "Copernicus Sentinel data, free and open",
+      "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+      "tier": "A"
+    },
+    "anm": {
+      "text": "Weather and climate: ANM, Meteo Romania, Date deschise (opendata.geo.meteoromania.ro)",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.geo.meteoromania.ro/",
+      "tier": "A"
+    }
+  },
+  "creditProviders": {
+    "copernicus": {
+      "ro": "{parts}, furnizate prin COPERNICUS de UE și ESA",
+      "en": "{parts}, provided under COPERNICUS by the EU and ESA"
+    }
+  },
+  "inferGables": true,
+  "demolished": {
+    "ids": [
+      "ov/ea5aadc6-5e03-4d27-927f-46032d8fcc69",
+      "ov/6172c34e-d118-457e-926f-ff90d912ae56",
+      "ov/846484b4-593f-46cf-813b-9ef964b90a81",
+      "ov/0851b2f3-0a50-4457-8fa5-ff65333cc584"
+    ],
+    "source": "checked on site, Nov 2026",
+    "note": ""
+  },
+  "buildingOverrides": {
+    "ov/ff076f31-bb91-4102-b0f3-30fa078a2bd4": {
+      "h": 4,
+      "roof": "flat"
+    },
+    "ov/393b34cd-3281-40c6-a2eb-cadf22153669": {
+      "roof": "flat"
+    },
+    "ov/dcbd3fdc-1fa5-4ff3-865e-eba9831c1b47": {
+      "h": 5.2,
+      "base": 4.6,
+      "roof": "flat"
+    }
+  }
+}

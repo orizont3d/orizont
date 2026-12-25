@@ -1,0 +1,6 @@
+{
+  "fx": {
+    "diorama": { "showcase": true, "showcaseOrbit": 20, "plinth": true, "plinthColor": "#3a2a1c", "showcaseLight": "#f2dcb0", "showcaseBackground": "#2a1f18" },
+    "vitrine": { "enabled": true, "roughness": 0.03, "ior": 1.5, "frameColor": "#b58a3a", "frameWidth": 0.006 }
+  }
+}

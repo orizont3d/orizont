@@ -1,0 +1,45 @@
+// The browser smoke of the public CI: the example story of the README plays on a map with no data and no network
+// host (stand-in manifest and basemap style, e2e/serve.mjs and helpers.mjs). It checks that the page loads without a
+// console error, that every step of the story can be reached with the Next step button, and axe at WCAG 2.2 AA
+// (no serious or critical violation) on the first view and on each step.
+// Run after `npm run build`, with the README's story saved as stories/<id>.json (the build bundles the stories folder).
+import { test, expect } from 'playwright/test';
+import { existsSync, readFileSync } from 'node:fs';
+import { APP, TOUR_SEEN, axe, blocking, mapIdle, offline, say } from './helpers.mjs';
+
+const root = new URL('../../../', import.meta.url);
+const readme = readFileSync(new URL('README.md', root), 'utf8');
+const story = JSON.parse(/```json\n([\s\S]*?)\n```/.exec(readme)[1]);
+const n = story.steps.length;
+const pad = (i) => String(i).padStart(2, '0');
+
+test('the README example story plays step by step, with no console error and no serious accessibility violation', async ({ context }) => {
+  expect(existsSync(new URL(`stories/${story.id}.json`, root)), `save the README example as stories/${story.id}.json, then build`).toBe(true);
+  await offline(context);
+  await context.addInitScript(TOUR_SEEN);
+  const page = await context.newPage();
+  // The harness refuses every request that leaves the machine (net::ERR_BLOCKED_BY_CLIENT): that is not an app error.
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('ERR_BLOCKED_BY_CLIENT')) errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(`uncaught: ${e.message}`));
+
+  await page.goto(`${APP}/?place=${story.place}&story=${story.id}&l=en`, { waitUntil: 'load' });
+  await page.locator('#root *').first().waitFor({ timeout: 30000 });
+  await mapIdle(page);
+  await page.getByRole('button', { name: new RegExp(story.title.en) }).first().click();
+
+  // The live counter of the player (the steps list repeats the same numbers).
+  const counter = page.locator('.play-count');
+  const violations = [];
+  for (let i = 1; i <= n; i++) {
+    await expect(counter).toHaveText(`${pad(i)} / ${pad(n)}`);
+    await expect(page.locator(`button[aria-label=${JSON.stringify(`${i} of ${n}: ${story.steps[i - 1].text.en}`)}]`)).toBeAttached();
+    const vs = await axe(page);
+    console.log(say(`step ${i} of ${n}`, vs));
+    violations.push(...blocking(vs).map((v) => `step ${i}: ${v.id} ${v.targets.join(' | ')}`));
+    if (i < n) await page.getByRole('button', { name: 'Next step' }).click();
+  }
+  await expect(page.getByRole('button', { name: 'Next step' })).toBeDisabled();
+  expect(violations, 'serious or critical accessibility violations').toEqual([]);
+  expect(errors, 'console errors').toEqual([]);
+});

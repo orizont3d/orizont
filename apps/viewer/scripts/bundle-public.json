@@ -1,0 +1,15 @@
+{
+ "measuredOn": "2026-12-25",
+ "measured": {
+  "firstScreenJs": 1350847,
+  "firstScreenCss": 32051,
+  "allJs": 3531248,
+  "largestLazy": 185993
+ },
+ "limits": {
+  "firstScreenJs": 1419264,
+  "firstScreenCss": 33792,
+  "allJs": 3707904,
+  "largestLazy": 195584
+ }
+}

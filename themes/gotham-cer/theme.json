@@ -1,0 +1,104 @@
+{
+  "id": "gotham-cer",
+  "extends": "gotham",
+  "mode": "dark",
+  "name": {
+    "ro": "Windy sky: un ton plat (ziua 25)",
+    "en": "Windy sky: one flat tone"
+  },
+  "group": "graphic",
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^(?!fx:)",
+        "paint": {},
+        "layout": {
+          "visibility": "none"
+        }
+      },
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#1b1b1f"
+        },
+        "layout": {
+          "visibility": "visible"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge|trunk)_inner$",
+        "paint": {
+          "line-color": "#ffffff",
+          "line-opacity": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            8,
+            0,
+            10,
+            0.18
+          ],
+          "line-width": 0.6
+        },
+        "layout": {
+          "visibility": "visible"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "fx": {
+    "light": {
+      "nightIntensity": 0
+    },
+    "extrusion": {
+      "enabled": false
+    },
+    "windows": {
+      "glow": 0
+    },
+    "terrain": {
+      "enabled": false
+    }
+  },
+  "palette": {
+    "bg": "#1b1b1f",
+    "ink": "#d8dde6",
+    "accent": "#f0d759",
+    "ramp": [
+      "#1b1b1f",
+      "#1b1b1f",
+      "#1b1b1f",
+      "#ffffff"
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#1b1b1f",
+      "horizon": "#1b1b1f",
+      "fog": "#1b1b1f"
+    },
+    "golden": {
+      "sky": "#1b1b1f",
+      "horizon": "#1b1b1f",
+      "fog": "#1b1b1f"
+    },
+    "day": {
+      "sky": "#1b1b1f",
+      "horizon": "#1b1b1f",
+      "fog": "#1b1b1f"
+    },
+    "atmosphere-blend": 0
+  },
+  "fonts": {
+    "ui": "Gelasio, Georgia, serif",
+    "mono": "Gelasio, Georgia, serif",
+    "display": "Gelasio, Georgia, serif"
+  }
+}

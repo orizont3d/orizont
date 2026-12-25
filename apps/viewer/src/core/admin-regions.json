@@ -1,0 +1,38 @@
+{
+ "RO11": {
+  "name": "Nord-Vest",
+  "source": "GISCO NUTS 2024 (pipeline/cityprofile/units-ro.json)"
+ },
+ "RO12": {
+  "name": "Centru",
+  "source": "GISCO NUTS 2024 (pipeline/cityprofile/units-ro.json)"
+ },
+ "RO21": {
+  "name": "Nord-Est",
+  "source": "GISCO NUTS 2024 (pipeline/cityprofile/units-ro.json)"
+ },
+ "RO22": {
+  "name": "Sud-Est",
+  "source": "GISCO NUTS 2024 (pipeline/cityprofile/units-ro.json)"
+ },
+ "RO31": {
+  "name": "Sud-Muntenia",
+  "source": "GISCO NUTS 2024 (pipeline/cityprofile/units-ro.json)"
+ },
+ "RO32": {
+  "name": "București-Ilfov",
+  "source": "GISCO NUTS 2024 (pipeline/cityprofile/units-ro.json)"
+ },
+ "RO41": {
+  "name": "Sud-Vest Oltenia",
+  "source": "GISCO NUTS 2024 (pipeline/cityprofile/units-ro.json)"
+ },
+ "RO42": {
+  "name": "Vest",
+  "source": "GISCO NUTS 2024 (pipeline/cityprofile/units-ro.json)"
+ },
+ "US-NY": {
+  "name": "New York",
+  "source": "US Census FIPS state code (place codes.fips)"
+ }
+}

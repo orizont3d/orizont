@@ -1,0 +1,154 @@
+{
+  "palette": {
+    "bg": "#0a1122"
+  },
+  "ui": {
+    "surface-map": "#0a1122"
+  },
+  "basemap": {
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#0a1122"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#050913"
+        }
+      },
+      {
+        "match": "^waterway",
+        "paint": {
+          "line-color": "#07101f"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#111a31",
+          "fill-opacity": 0.7
+        }
+      },
+      {
+        "match": "^landcover_wood$",
+        "paint": {
+          "fill-color": "#0c1a24",
+          "fill-opacity": 0.6
+        }
+      },
+      {
+        "match": "^(landuse_park|park)$",
+        "paint": {
+          "fill-color": "#0d1d22"
+        }
+      },
+      {
+        "match": "^building$",
+        "paint": {
+          "fill-color": "#141e36",
+          "fill-outline-color": "#1f2c4c"
+        }
+      },
+      {
+        "match": "^(highway_path|highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#1b2746"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway)_inner$",
+        "paint": {
+          "line-color": "#2a3a66"
+        }
+      },
+      {
+        "match": "^(highway_major_casing|highway_motorway_casing)$",
+        "paint": {
+          "line-color": "#141e36"
+        }
+      },
+      {
+        "match": "^place_",
+        "paint": {
+          "text-color": "#6f80ad",
+          "text-halo-color": "#050913"
+        }
+      },
+      {
+        "match": "^highway_name",
+        "paint": {
+          "text-color": "#56658f",
+          "text-halo-color": "#050913"
+        }
+      },
+      {
+        "match": "^(landuse_pitch|pitch)$",
+        "paint": {
+          "fill-color": "#3a403c"
+        }
+      }
+    ]
+  },
+  "fx": {
+    "extrusion": {
+      "mode": "hue",
+      "opacity": 0.82,
+      "verticalGradient": true,
+      "unknownColor": "#5f646d",
+      "contactShadow": 0,
+      "hue": {
+        "turn": 0.003,
+        "offset": 0.62,
+        "saturation": 0.72,
+        "value": 0.92,
+        "step": 15,
+        "maxH": 330,
+        "glow": 0,
+        "glowWidth": 10,
+        "emissive": 0.06,
+        "bloom": 0.8
+      },
+      "shader": true
+    },
+    "bloom": {
+      "enabled": true,
+      "strength": 0.35,
+      "radius": 0.5,
+      "threshold": 0.2,
+      "resolution": 0.5
+    },
+    "stadiums": {
+      "enabled": true,
+      "color": "#eef3ff",
+      "seat": "#bcd0ff",
+      "roof": true,
+      "roofOpacity": 0.6,
+      "rim": true,
+      "glow": 0.55,
+      "masts": false,
+      "hideBuildings": true
+    },
+    "roofs": {
+      "enabled": false
+    },
+    "windowLights": "off",
+    "traffic": "off",
+    "roadLamps": "off",
+    "streetLamps": {
+      "enabled": false
+    },
+    "cars": {
+      "enabled": false
+    }
+  },
+  "sky": {
+    "night": {
+      "sky": "#101a2c",
+      "horizon": "#2a3a56",
+      "fog": "#1a2438"
+    }
+  }
+}

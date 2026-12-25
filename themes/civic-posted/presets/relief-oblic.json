@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "planOblique": { "enabled": true, "lines": 70, "samples": 140, "lift": 0.7, "exaggeration": 1, "fill": "#f3f6f7", "line": "#06141b" }
+  }
+}

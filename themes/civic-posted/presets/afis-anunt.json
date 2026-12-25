@@ -1,0 +1,17 @@
+{
+  "palette": { "bg": "#7a5ad6", "ink": "#ffffff", "accent": "#ff5fa8" },
+  "ui": { "surface-map": "#7a5ad6", "accent-graphic": "#c2186b", "accent-primary": "#a3125a" },
+  "basemap": {
+    "overrides": [
+      { "match": "^(background|water|park|landuse_residential|landcover_wood|landcover_grass|landuse_park)$", "paint": { "background-color": "#7a5ad6", "fill-color": "#7a5ad6" } },
+      { "match": "^(highway_|railway)", "paint": { "line-color": "#8a6ce0" } },
+      { "match": "^(place_|highway_name_|water_name)", "paint": { "text-opacity": 0 } }
+    ]
+  },
+  "fx": {
+    "extrusion": { "mode": "mono", "color": "#8f74e3", "unknownColor": "#8f74e3", "opacity": 1 },
+    "edges": { "opacity": 0 },
+    "sceneTitle": { "enabled": true, "color": "#ffffff", "opacity": 1, "distance": 500, "height": 220, "condense": 0.6 },
+    "gloss": { "enabled": true, "color": "#ff5fa8", "radius": 14, "max": 400, "pill": true }
+  }
+}

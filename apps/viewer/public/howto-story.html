@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://stories.maptheclouds.com/howto-story" />
+  <title>Open a story | MapTheClouds Map Stories · OpenCity</title>
+  <meta name="description" content="How to open a map story in MapTheClouds Map Stories, play it, step through it and stop it." />
+  <style>
+    :root { --bg:#ffffff; --ink:#1d2329; --muted:#4a5560; --accent:#0b5f75; --edge:#c9d1d8; --mark-bg:#fff4d6; --mark-ink:#4d3a00; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0c1220; --ink:#e8eef5; --muted:#b4c0cc; --accent:#8fd8ff; --edge:#33414f; --mark-bg:#3a2f08; --mark-ink:#ffe9a8; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Inter, system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 16px 16px 64px; }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .skip { position:absolute; left:-9999px; top:8px; background:var(--ink); color:var(--bg); padding:8px 12px; }
+    .skip:focus { left: 8px; }
+    nav.top { display:flex; gap:8px 16px; flex-wrap:wrap; padding:16px; max-width:760px; margin:0 auto; }
+    nav.top a { min-height: 44px; display:inline-flex; align-items:center; }
+    h1 { font-size: 2rem; line-height:1.15; margin: .4em 0; } h2 { font-size: 1.3rem; margin: 1.6em 0 .4em; }
+    li { margin: .4em 0; }
+    kbd { font: .92em ui-monospace, monospace; border: 1px solid var(--edge); border-radius: 4px; padding: 0 4px; }
+    .muted { color: var(--muted); }
+    ul.pages a { display:inline-flex; align-items:center; min-height:44px; font-size:1.1rem; }
+    .next { border-top: 1px solid var(--edge); margin-top: 40px; padding-top: 8px; }
+    .next a { display:inline-flex; align-items:center; min-height:44px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the content</a>
+  <nav class="top" aria-label="Site">
+    <a href="./">MapTheClouds Map Stories · OpenCity</a><a href="howto.html">How-to guides</a><a href="about.html">How it is made</a><a href="accessibility.html">Accessibility</a>
+  </nav>
+  <main id="content">
+    <h1>Open a story</h1>
+    <p>A story is a short guided tour of a place on the map, told in steps. Each step moves the map and shows a few lines of text.</p>
+    <h2>Steps</h2>
+    <ol>
+      <li>On the start screen, pick a place: click it on the globe, or use the list of places (each place is a button).</li>
+      <li>The place card opens with the stories it recommends. Press <strong>Play</strong> on one of them.</li>
+      <li>To see every story of the place, press the <strong>All stories</strong> button on the card (it shows how many), or open <strong>Stories</strong> in the top bar.</li>
+      <li>While a story plays, press <kbd>Space</kbd> to pause it and again to play on.</li>
+      <li>Press <kbd>Esc</kbd> to stop. The map stays where the story was, and you can look around yourself.</li>
+    </ol>
+    <h2>Step by step instead of Play</h2>
+    <p>In a story you can also move one step at a time: <kbd>Right</kbd>, <kbd>Down</kbd> or <kbd>Page Down</kbd> for the next step, <kbd>Left</kbd>, <kbd>Up</kbd> or <kbd>Page Up</kbd> for the previous one, <kbd>Home</kbd> and <kbd>End</kbd> for the first and the last.</p>
+    <p class="muted">If your system asks for reduced motion, the map jumps between steps instead of flying.</p>
+    <p class="next"><a href="howto.html">All how-to guides</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "fx": {
+    "realismMax": {
+      "wetness": 0.75,
+      "wetSource": "manual"
+    },
+    "streetSurface": {
+      "gloss": 1.2
+    }
+  }
+}

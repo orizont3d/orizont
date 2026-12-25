@@ -1,0 +1,231 @@
+{
+  "id": "realism-max-cluj",
+  "extends": "realism-max",
+  "mode": "light",
+  "name": {
+    "ro": "Realism maxim, Cluj",
+    "en": "Maximum realism, Cluj"
+  },
+  "about": "the colours measured as medians on the photos (roofs, facades, paving, stone, under an overcast sky) and lifted to a plausible albedo for the clip's real Sun, the hue kept: red clay tile roofs, pastel plastered facades (cream, straw yellow, salmon, ochre, beige), grey metal domes, St Michael's beige-grey sandstone and dark red tile; the facade shader technique (windows, surrounds, stucco) with this palette, no exposed brick. The ground under the square in the grey of its granite setts (OSM surface=sett; the street layer has no sett texture yet). The mapped trees round the square as 3D trees (EZ-Tree, fx.streetTrees, OSM points only, no illustrative rows; heights 14-20 m illustrative). No path outlines drawn over the paving from zoom 17. Their walls and roofs from the same measured palette (plaster, stone, grey metal domes, tile), illustrative. The trees cast no round blots; the buildings' shadows stay. No shrubs round the statue, the green strip as it is. The discreet neighborhood names in #5d6167, 4.7:1 on the paper, the same gray family.",
+  "palette": {
+    "bg": "#e6dfd2",
+    "ink": "#1d2329",
+    "accent": "#8a4a1f",
+    "ramp": [
+      "#efe4c8",
+      "#dcc39a",
+      "#c79f6c",
+      "#a97a45"
+    ]
+  },
+  "fx": {
+    "labels": {
+      "color": "#5d6167"
+    },
+    "facadeShader": {
+      "colour": 0,
+      "brick": 0,
+      "soot": 0.15,
+      "grime": 0.2,
+      "party": 0,
+      "roof": 0,
+      "ac": 0,
+      "mechEvery": 0
+    },
+    "roofs": {
+      "color": "#a0614f",
+      "vary": 1
+    },
+    "maquettes": {
+      "walls": {
+        "sf-mihail": "#b3a58c",
+        "matei-corvin-placeholder": "#c4bba9",
+        "catedrala-ortodoxa": "#ddd0b6",
+        "teatrul-national": "#e3cfb0",
+        "bastionul-croitorilor": "#b3a58c",
+        "biserica-reformata": "#c4bba9"
+      },
+      "roofs": {
+        "sf-mihail": "#7a4a3e",
+        "catedrala-ortodoxa": "#8a8d8f",
+        "teatrul-national": "#8a8d8f",
+        "bastionul-croitorilor": "#a0614f",
+        "biserica-reformata": "#7a4a3e"
+      },
+      "show": [
+        "matei-corvin-placeholder",
+        "teren-bollard_row-1",
+        "teren-planter-*",
+        "teren-street_lamp-*",
+        "teren-step_edge-1",
+        "osm-*"
+      ]
+    },
+    "paving": {
+      "enabled": true
+    },
+    "streetTrees": {
+      "enabled": true,
+      "real": [
+        "osm"
+      ],
+      "classes": [],
+      "centre": [
+        23.5898,
+        46.7697
+      ],
+      "radius": 220,
+      "height": [
+        14,
+        20
+      ],
+      "max": 120,
+      "autumn": 0.85
+    },
+    "palettePerBuilding": {
+      "enabled": true,
+      "colors": [
+        "#e8dcae",
+        "#e3cfb0",
+        "#e2b49a",
+        "#d6ad6b",
+        "#ddd0b6",
+        "#e9dfc4",
+        "#e6c8a6",
+        "#efe9dc"
+      ]
+    },
+    "cityTrees": {
+      "color": "#b39a52"
+    },
+    "cycleLanes": {
+      "enabled": true
+    },
+    "sunShadows": {
+      "trees": false,
+      "dapple": 0
+    },
+    "waterMirror": {
+      "flow": 0.33
+    }
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#a39f98"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#5f7d8c"
+        }
+      },
+      {
+        "match": "^waterway$",
+        "paint": {
+          "line-color": "#5f7d8c"
+        }
+      },
+      {
+        "match": "^building$",
+        "paint": {
+          "fill-color": "#d9d2c4",
+          "fill-outline-color": "#c4bcac"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#8a8c8e"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#7f8284"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#6a6c6e"
+        }
+      },
+      {
+        "match": "^railway",
+        "paint": {
+          "line-color": "#7a7570"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#32363b",
+          "text-halo-color": "#efeae0"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-opacity": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            16,
+            0.9,
+            17,
+            0
+          ]
+        }
+      },
+      {
+        "match": "^label_city$",
+        "paint": {},
+        "minzoom": 5,
+        "maxzoom": 12
+      },
+      {
+        "match": "^label_town$",
+        "paint": {},
+        "minzoom": 8,
+        "maxzoom": 13
+      },
+      {
+        "match": "^label_village$",
+        "paint": {},
+        "minzoom": 10,
+        "maxzoom": 15
+      },
+      {
+        "match": "^(water_name_line_label|waterway_line_label)$",
+        "paint": {},
+        "minzoom": 12
+      },
+      {
+        "match": "^water_name_point_label$",
+        "paint": {},
+        "minzoom": 15
+      },
+      {
+        "match": "^highway-name-major$",
+        "paint": {},
+        "minzoom": 15
+      },
+      {
+        "match": "^(label_other|airport|highway-shield-non-us|highway-shield-us-interstate|road_shield_us|poi.*)$",
+        "paint": {},
+        "layout": {
+          "visibility": "none"
+        }
+      }
+    ]
+  }
+}

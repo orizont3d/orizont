@@ -1,0 +1,4 @@
+import { n, c, b, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'bridges', label: 'Bridges with volume', params: [b('fx.bridges.enabled', 'on'), b('fx.bridges.never', 'never, whatever the detail level'), c('fx.bridges.color', 'colour (empty = concrete)'), n('fx.bridges.pierSpacing', 'pier spacing (m)', 10, 80, 5), n('fx.bridges.levelHeight', 'height per OSM level (m)', 3, 12, 0.5), b('fx.bridges.parapets', 'parapets on road decks'), n('fx.bridges.parapetHeight', 'parapet height (m)', 0.6, 1.6, 0.1),
+    b('fx.bridges.truss', 'truss girders over the long bridges (a generic drawing)'), n('fx.bridges.trussFrom', 'from length (m)', 30, 1000, 10), b('fx.bridges.trussNamed', 'only the ways named as a bridge'), n('fx.bridges.trussHeight', 'truss height at mid-span (m)', 3, 30, 0.5), c('fx.bridges.trussColor', 'truss colour')] };

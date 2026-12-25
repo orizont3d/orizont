@@ -1,0 +1,117 @@
+{
+  "id": "crosshatch",
+  "extends": "civic",
+  "mode": "light",
+  "name": {
+    "ro": "Crosshatch",
+    "en": "Crosshatch"
+  },
+  "group": "graphic",
+  "palette": {
+    "bg": "#fbf9f4",
+    "ink": "#2a2420",
+    "accent": "#2a2420",
+    "ramp": [
+      "#efe9dc",
+      "#c8bfae",
+      "#7d7368",
+      "#2a2420"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.18
+    },
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#fbf9f4"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#e9e3d6"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#f3efe4"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#f8f5ee"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#241e1a"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#241e1a"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#241e1a"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#fbf9f4"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#241e1a",
+          "text-halo-color": "#fbf9f4"
+        }
+      }
+    ]
+  },
+  "street": {
+    "asphalt": "#fbf9f4",
+    "footway": "#fbf9f4",
+    "kerb": "#2a2420",
+    "marking": "#2a2420",
+    "grain": 0.1
+  },
+  "lights": {
+    "floor": 0
+  },
+  "fx": {
+    "ink": {
+      "enabled": true,
+      "paper": "#fbf9f4",
+      "lineColor": "#2a2420",
+      "tone": "cross",
+      "toneScale": 5,
+      "lineWidth": 1.4
+    },
+    "edges": {
+      "color": "#2a2420",
+      "opacity": 1
+    },
+    "extrusion": {
+      "mode": "mono",
+      "color": "#fbf9f4",
+      "unknownColor": "#efe9dc"
+    }
+  },
+  "effects": [
+    "carriageways",
+    "suburb-boxes"
+  ]
+}

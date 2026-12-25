@@ -1,0 +1,101 @@
+{
+  "palette": {
+    "bg": "#07090c",
+    "ink": "#e8d8bc",
+    "accent": "#ffb454"
+  },
+  "ui": {
+    "surface-map": "#07090c",
+    "surface-base": "#0b0e12",
+    "accent-primary": "#ffb454",
+    "accent-graphic": "#ffb454",
+    "focus": "#ffb454"
+  },
+  "basemap": {
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#07090c"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#05070a"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#0b0f0c"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#0a0c10"
+        }
+      },
+      {
+        "match": "^(highway_path|highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#161a20"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#2a2f38"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#07090c"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#e8d8bc",
+          "text-halo-color": "#07090c"
+        }
+      }
+    ],
+    "hillshade": {
+      "opacity": 0.5
+    }
+  },
+  "fx": {
+    "hillshade": {
+      "exaggeration": 0.9
+    },
+    "terrain": {
+      "exaggeration": 1.4
+    },
+    "extrusion": {
+      "mode": "mono",
+      "color": "#0d1117",
+      "unknownColor": "#0d1117",
+      "verticalGradient": false,
+      "opacity": 1,
+      "contactShadow": 0.2
+    },
+    "streetLamps": {
+      "enabled": true,
+      "scale": 1.6,
+      "glow": 1.6
+    },
+    "bloom": {
+      "enabled": true,
+      "strength": 0.9,
+      "radius": 0.5,
+      "threshold": 0.2,
+      "resolution": 0.5
+    },
+    "edges": {
+      "enabled": false
+    }
+  }
+}

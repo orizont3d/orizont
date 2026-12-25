@@ -1,0 +1,6 @@
+{
+  "fx": {
+    "cones": { "enabled": true, "shape": "round", "color": "#3e4a2a", "spacing": 16, "height": 11, "radius": 4.2, "max": 20000, "maxAltitude": 1750, "maxSlope": 38, "shadow": 0.28 },
+    "terrain": { "exaggeration": 1.2 }
+  }
+}

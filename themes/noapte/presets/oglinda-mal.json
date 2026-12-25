@@ -1,0 +1,12 @@
+{
+  "fx": {
+    "twilightSky": true,
+    "waterMirror": {
+      "enabled": true, "sky": "moment", "mirrorSky": true, "reachCull": true, "facadeLight": "moment",
+      "cityFromZoom": 15.5, "near": 150, "max": 600, "facadeStretch": 1,
+      "color": "#0e1a24", "sun": "#ffd6a0", "reflect": 0.9, "distortion": 0.014, "blur": 0.35,
+      "facadeShade": 0.7, "facadeGradient": 0.5, "roofLine": 0.6, "windows": 0.3, "windowColor": "#ffd28a",
+      "ripple": 0.5, "rippleSize": 1.4, "shoreFade": 2, "levelRadius": 600
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "palette": { "bg": "#b9a98f", "ink": "#2f3a2a", "accent": "#2f3a2a", "ramp": ["#9aa3a8", "#8f989d", "#848d92", "#7a8388"] },
+  "ui": { "surface-map": "#b9a98f", "surface-base": "#e9e3d8", "accent-primary": "#2f3a2a", "accent-graphic": "#2f3a2a", "focus": "#2f3a2a", "sun": "#6b4f1d" },
+  "basemap": {
+    "overrides": [
+      { "match": "^(background|landuse_residential|park|landuse_park|landcover_wood|landcover_grass)$", "paint": { "background-color": "#b9a98f", "fill-color": "#b9a98f" } },
+      { "match": "^water$", "paint": { "fill-color": "#9aa3a8" } },
+      { "match": "^(highway_|railway)", "paint": { "line-color": "#a8987e" } },
+      { "match": "^place_", "paint": { "text-color": "#2f3a2a", "text-halo-color": "#b9a98f" } }
+    ]
+  },
+  "sky": {
+    "day": { "sky": "#c9c3b6", "horizon": "#d8d2c6", "fog": "#cfc9bc" },
+    "golden": { "sky": "#c9c3b6", "horizon": "#d8d2c6", "fog": "#cfc9bc" }
+  },
+  "fx": {
+    "relief": { "mode": "hachures", "opacity": 0.85 },
+    "hillshade": { "exaggeration": 0.35 },
+    "terrain": { "exaggeration": 1.4 },
+    "fog": { "groundBlend": 0.9, "horizonBlend": 0.98, "skyHorizonBlend": 0.9 },
+    "fogHeight": { "enabled": true, "whenReal": true, "color": "#d8d2c6", "thickness": 160, "density": 0.012, "falloff": 3 },
+    "extrusion": { "mode": "mono", "color": "#9aa3a8", "unknownColor": "#9aa3a8" }
+  }
+}

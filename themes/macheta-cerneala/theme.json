@@ -1,0 +1,29 @@
+{
+  "id": "macheta-cerneala",
+  "extends": "macheta",
+  "mode": "light",
+  "name": {
+    "ro": "Macheta, ramă de cerneală",
+    "en": "Maquette, ink frame"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#f6f6f4",
+    "ink": "#1d2329",
+    "accent": "#2b2f36",
+    "ramp": [
+      "#f2ebe2",
+      "#e6dccd",
+      "#d4c5b0",
+      "#a84030"
+    ]
+  },
+  "ui": {
+    "data-viewshed": "#1f6fb3"
+  },
+  "effects": [
+    "carriageways",
+    "suburb-boxes"
+  ],
+  "about": "The generated Manhattan stories' palette (option A of G9): the frame and titles in ink, the visible area in the blue of the model theme, the growth reds stay the data. The model theme's effects, named."
+}

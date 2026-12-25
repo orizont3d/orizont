@@ -1,0 +1,267 @@
+{
+ "privateDirs": {},
+ "privateContent": {
+  "stories/proposed": ""
+ },
+ "htmlEntries": {
+  "index.html": "the app",
+  "about.html": "How it is made / about"
+ },
+ "strip": {
+  "apps/viewer/src/ui/TunePanel.tsx": "",
+  "apps/viewer/src/ui/EpociPanel.tsx": "",
+  "apps/viewer/src/ui/FlowPanel.tsx": "",
+  "apps/viewer/src/ui/PinsPanel.tsx": "",
+  "apps/viewer/src/ui/SimulatorHud.tsx": "",
+  "apps/viewer/src/ui/XrStatue.tsx": "",
+  "apps/viewer/src/three/gpu/GpuLayersHost.tsx": "",
+  "apps/viewer/src/map/unire.ts": "",
+  "apps/viewer/src/map/dish-morph.ts": "",
+  "apps/viewer/src/ui/ModuleDataNotice.tsx": ""
+ },
+ "stripUnless": {
+  "apps/viewer/src/adopt/conturi/AccountMenu.tsx": {
+   "env": "VITE_ACCOUNTS_URL"
+  }
+ },
+ "replace": {
+  "apps/viewer/src/ui/clip-overlay/harta1918-frame.ts": {
+   "with": "apps/viewer/src/ui/clip-overlay/harta1918-frame.public.ts"
+  }
+ },
+ "flags": {
+  "fix-osm-flag.ts": {
+   "flag": "osm",
+   "status": "on"
+  },
+  "howto-flag.ts": {
+   "flag": "howto",
+   "status": "on"
+  },
+  "gpu-tier-flag.ts": {
+   "flag": "gpu-tier",
+   "status": "on"
+  },
+  "layer-cascade-flag.ts": {
+   "flag": "cascada",
+   "status": "on"
+  },
+  "lite-auto-flag.ts": {
+   "flag": "lite-auto",
+   "status": "on"
+  },
+  "mode-switch-flag.ts": {
+   "flag": "mod-2d",
+   "status": "on"
+  },
+  "story-generalize-flag.ts": {
+   "flag": "prag-poveste",
+   "status": "on"
+  },
+  "globfp-flag.ts": {
+   "flag": "globfp",
+   "status": "on"
+  },
+  "poduri-flag.ts": {
+   "flag": "poduri",
+   "status": "pending"
+  },
+  "cautare-extinsa-flag.ts": {
+   "flag": "cautare-extinsa",
+   "status": "pending"
+  },
+  "globe-f2-flag.ts": {
+   "flag": "glob-f2",
+   "status": "pending"
+  },
+  "globe-sea-flag.ts": {
+   "flag": "mare-glob",
+   "status": "pending"
+  },
+  "drape-flag.ts": {
+   "flag": "drapare",
+   "status": "pending"
+  },
+  "slope-buildings-flag.ts": {
+   "flag": "cladiri-panta",
+   "status": "pending"
+  },
+  "story-blocks-flag.ts": {
+   "flag": "story-blocks",
+   "status": "pending"
+  },
+  "pavaj-flag.ts": {
+   "flag": "pavaj (?m=)",
+   "status": "pending"
+  },
+  "regional-flag.ts": {
+   "flag": "regional",
+   "status": "pending"
+  },
+  "loc-flag.ts": {
+   "flag": "loc",
+   "status": "on"
+  },
+  "access-flag.ts": {
+   "flag": "acces",
+   "status": "stripped",
+   "modules": [
+    "stories/proposed/"
+   ]
+  },
+  "epoci-flag.ts": {
+   "flag": "epoci",
+   "status": "stripped",
+   "modules": [
+    "apps/viewer/src/ui/EpociPanel.tsx"
+   ]
+  },
+  "flow-flag.ts": {
+   "flag": "curgere",
+   "status": "stripped",
+   "modules": [
+    "apps/viewer/src/ui/FlowPanel.tsx"
+   ]
+  },
+  "pins-flag.ts": {
+   "flag": "pini",
+   "status": "stripped",
+   "modules": [
+    "apps/viewer/src/ui/PinsPanel.tsx"
+   ]
+  },
+  "module-checks-flag.ts": {
+   "flag": "verificari-module",
+   "status": "stripped",
+   "modules": [
+    "apps/viewer/src/ui/ModuleDataNotice.tsx"
+   ]
+  },
+  "dish-morph-flag.ts": {
+   "flag": "zi23-fel",
+   "status": "stripped",
+   "modules": [
+    "apps/viewer/src/map/dish-morph.ts",
+    "apps/viewer/src/three/dish-morph-layer.ts"
+   ]
+  },
+  "generator-flag.ts": {
+   "flag": "generator",
+   "status": "on"
+  },
+  "no-rules-flag.ts": {
+   "flag": "no-rules",
+   "status": "stripped",
+   "modules": []
+  },
+  "debug-flags.ts": {
+   "flag": "fxdebug",
+   "status": "infra"
+  },
+  "flags.ts": {
+   "flag": "-",
+   "status": "infra"
+  },
+  "toothpick-flag.ts": {
+   "flag": "-",
+   "status": "infra"
+  },
+  "globe-ip-flag.ts": {
+   "flag": "glob-ip",
+   "status": "pending"
+  },
+  "sabloane-30-flag.ts": {
+   "flag": "sabloane-30",
+   "status": "off"
+  },
+  "licence/outputs-flag.ts": {
+   "flag": "licente-iesiri",
+   "status": "pending"
+  },
+  "google-signin-flag.ts": {
+   "flag": "google",
+   "status": "on"
+  },
+  "story-page-flag.ts": {
+   "flag": "story-vechi",
+   "status": "on"
+  },
+  "fisierul-tau-flag.ts": {
+   "flag": "fisierul-tau",
+   "status": "pending"
+  }
+ },
+ "keepFx": {
+  "outline": "public until 16 Dec (the Manhattan stories used it); the public repository keeps it"
+ },
+ "lazyOnly": {
+  "apps/viewer/src/ui/VideoExport.tsx": ""
+ },
+ "decided": {
+  "rows": [
+   {
+    "re": "^apps/viewer/src/(adopt/conturi/gate\\.ts|core/google-signin-flag\\.ts)$"
+   },
+   {
+    "re": "^apps/viewer/src/(app/|App\\.tsx$|main\\.tsx$|AppCore\\.tsx$|main-core\\.tsx$)"
+   },
+   {
+    "re": "^apps/viewer/(src/about/|about\\.html$)"
+   },
+   {
+    "re": "^apps/viewer/src/(ui/VideoExport\\.tsx|app/ExportView\\.tsx|app/use-video-export\\.ts)$"
+   },
+   {
+    "re": "^apps/viewer/src/privacy/"
+   },
+   {
+    "re": "^apps/viewer/src/adopt/conturi/",
+    "when": "VITE_ACCOUNTS_URL"
+   },
+   {
+    "re": "^apps/viewer/src/ui/StoryPanel\\.tsx$"
+   },
+   {
+    "re": "^apps/viewer/src/ui/incubator-tools\\.ts$"
+   },
+   {
+    "re": "^apps/viewer/src/core/prelaunch\\.ts$"
+   },
+   {
+    "re": "^pipeline/cityprofile/(decisions|module-chapters)\\.json$"
+   },
+   {
+    "re": "^apps/viewer/src/(ui/StoryboardGrid\\.tsx|core/storyboard-grid\\.ts|ui/storyboard-stills\\.ts)$"
+   },
+   {
+    "re": "^apps/viewer/src/ui/AnyCity\\.tsx$"
+   },
+   {
+    "re": "^apps/viewer/src/(ui/ProfileTool\\.tsx|core/height-profile\\.ts)$",
+    "mustShip": [
+     "apps/viewer/src/ui/ProfileTool.tsx"
+    ]
+   },
+   {
+    "re": "^apps/viewer/src/(ui/(AskPanel|AskAnswerView|SearchAsk)\\.tsx|core/(ask|ask-api|ask-clip|search-ask)\\.ts)$",
+    "mustShip": [
+     "apps/viewer/src/ui/AskPanel.tsx",
+     "apps/viewer/src/core/ask.ts"
+    ]
+   },
+   {
+    "re": "^apps/viewer/src/userdata/(YourFile\\.tsx|open-file\\.ts|free-worker\\.ts|file-panel-state\\.ts|keep\\.ts|your-data-step\\.ts|registry\\.ts|map-layer\\.ts|style-auto\\.ts|sync\\.ts|table\\.ts|userdata\\.css)$",
+    "mustShip": [
+     "apps/viewer/src/userdata/YourFile.tsx"
+    ]
+   },
+   {
+    "re": "^packages/story-scene/src/scene/host\\.tsx$",
+    "mustShip": [
+     "packages/story-scene/src/scene/host.tsx"
+    ]
+   }
+  ]
+ },
+ "pendingIn": {}
+}

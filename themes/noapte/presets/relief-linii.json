@@ -1,0 +1,13 @@
+{
+  "fx": {
+    "joy": {
+      "rows": 80,
+      "scale": 5,
+      "ramp": "#1f3b4d,#2e6f73,#5fa37a,#c9c27a,#f1e3c2,#ffffff",
+      "colorBy": "height",
+      "dark": true,
+      "text": false,
+      "lineWidth": 1.4
+    }
+  }
+}

@@ -1,0 +1,70 @@
+/* The quiz on the map, in the walking map's look (its styles.css tokens), with the development map's list, the
+ * walkthrough's pill and dialog, and the scroll story's table. */
+.qt { --qt-ink: #0f2a3a; --qt-ink2: #3d5566; --qt-sea: #0e7c86; --qt-sea-d: #0b6b74; --qt-coral: #e2603c; --qt-paper: #fffdf8; --qt-line: #d9d2c3;
+  --qt-shadow: 0 8px 28px rgba(15, 42, 58, 0.18); --qt-blue: #1f6fd1; --qt-walk: #1e5a61; --qt-walk-paper: #f6efe2;
+  font-family: Inter, system-ui, sans-serif; color: var(--qt-ink); }
+.qt :focus-visible { outline: 3px solid var(--qt-blue); outline-offset: 2px; }
+.qt-card { background: var(--qt-paper); border-radius: 20px; box-shadow: var(--qt-shadow); padding: 14px 16px; }
+.qt-eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--qt-sea-d); font-weight: 700; }
+.qt-btn { display: block; width: 100%; border: 1px solid var(--qt-line); background: #fff; color: var(--qt-ink); border-radius: 999px;
+  padding: 11px 18px; font: 650 15px Inter, system-ui, sans-serif; cursor: pointer; min-height: 44px; text-align: left; }
+.qt-btn--primary { background: var(--qt-sea-d); border-color: var(--qt-sea-d); color: #fff; text-align: center; }
+.qt-btn[aria-pressed="true"].is-right, .qt-btn.is-right { background: var(--qt-sea-d); border-color: var(--qt-sea-d); color: #fff; }
+.qt-btn.is-wrong { background: #fff; border-color: var(--qt-coral); color: var(--qt-ink2); }
+.qt-btn .k { color: var(--qt-sea-d); font-weight: 800; margin-right: 10px; }
+.qt-btn.is-right .k { color: #fff; }
+.qt-start { position: fixed; inset: 0; display: grid; place-items: center; z-index: 12; pointer-events: none; }
+.qt-start .qt-card { pointer-events: auto; width: min(92vw, 380px); text-align: center; padding: 26px 24px; border-radius: 22px; }
+.qt-start h2 { font: 600 28px 'Source Serif 4', 'Noto Serif', Georgia, serif; margin: 6px 0 16px; }
+.qt-top { position: fixed; z-index: 12; top: calc(var(--hud-height, 64px) + 12px); right: 16px; display: flex; gap: 12px; align-items: center; padding: 10px 16px; border-radius: 16px; }
+.qt-top b { display: block; font-size: 16px; } .qt-top span { font-size: 13px; color: var(--qt-ink2); }
+.qt-dots { display: flex; gap: 6px; } .qt-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--qt-line); display: block; } .qt-dots i.on { background: var(--qt-sea); }
+.qt-pill { position: fixed; z-index: 12; top: calc(var(--hud-height, 64px) + 12px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
+  background: var(--qt-walk); color: var(--qt-walk-paper); border-radius: 999px; padding: 4px; box-shadow: var(--qt-shadow); }
+.qt-pill button { background: transparent; color: inherit; border: 0; border-radius: 999px; padding: 8px 14px; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; min-height: 40px; }
+.qt-pill button:disabled { opacity: 0.45; cursor: default; }
+.qt-pill output { font: 600 14px Inter, system-ui, sans-serif; padding: 0 8px; }
+.qt-options { position: fixed; z-index: 12; left: 16px; bottom: 120px; width: min(90vw, 360px); display: grid; gap: 10px; }
+.qt-options legend { font: 700 13px Inter, system-ui, sans-serif; color: var(--qt-ink); background: var(--qt-paper); padding: 6px 12px; border-radius: 999px; box-shadow: var(--qt-shadow); margin-bottom: 4px; }
+.qt-options fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.qt-feedback { font-weight: 700; }
+.qt-side { position: fixed; z-index: 12; right: 16px; bottom: 24px; width: min(92vw, 420px); display: grid; gap: 10px; }
+.qt-stop { display: flex; gap: 12px; align-items: flex-start; background: #fff; border-left: 6px solid var(--qt-coral); }
+.qt-num { width: 40px; height: 40px; border-radius: 50%; background: var(--qt-ink); color: #fff; font-weight: 800; display: grid; place-items: center; flex: none; }
+.qt-num.coral { background: var(--qt-coral); } .qt-num.sea { background: var(--qt-sea-d); }
+.qt-stop h3 { margin: 2px 0 6px; font-size: 19px; line-height: 1.2; } .qt-stop p { margin: 0; color: var(--qt-ink2); font-size: 15px; line-height: 1.45; }
+.qt-near { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; } .qt-near li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.qt-near .h { color: var(--qt-blue); font-weight: 700; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; margin-top: 8px; }
+.qt-next { display: flex; align-items: center; gap: 12px; }
+.qt-next .d { margin-left: auto; text-align: right; font-weight: 750; font-size: 18px; white-space: nowrap; } .qt-next .d small { display: block; font-weight: 500; font-size: 12px; color: var(--qt-ink2); }
+.qt-list { position: fixed; z-index: 12; left: 16px; top: calc(var(--hud-height, 64px) + 230px); width: 260px; padding: 8px; }
+.qt-list ol { list-style: none; margin: 0; padding: 0; } .qt-list button { display: flex; gap: 10px; align-items: center; width: 100%; background: none; border: 0; padding: 6px; border-radius: 10px; cursor: pointer; font: 550 14px Inter, system-ui, sans-serif; color: var(--qt-ink); text-align: left; min-height: 36px; }
+.qt-list button[aria-current="step"] { font-weight: 750; background: rgba(226, 96, 60, 0.10); }
+.qt-list .qt-num { width: 24px; height: 24px; font-size: 12px; }
+.qt-inside { border: 0; padding: 0; width: min(96vw, 1200px); aspect-ratio: 16 / 9; background: #14202e; border-radius: 16px; overflow: hidden; }
+.qt-inside::backdrop { background: rgba(10, 16, 24, 0.7); }
+.qt-inside canvas { width: 100%; height: 100%; display: block; }
+.qt-inside .bar { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 8px; }
+.qt-inside .bar button, .qt-inside .close { border-radius: 999px; border: 1px solid rgba(246,239,226,0.7); background: rgba(246,239,226,0.14); color: #f6efe2; padding: 8px 14px; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; min-height: 40px; }
+.qt-inside .bar button[aria-pressed="true"] { background: #f6efe2; color: #17242b; }
+.qt-inside .close { position: absolute; right: 16px; top: 16px; }
+.qt-results { position: fixed; z-index: 12; right: 16px; top: calc(var(--hud-height, 64px) + 90px); width: min(92vw, 420px); }
+.qt-results table { width: 100%; border-collapse: collapse; font-size: 14px; } .qt-results caption { text-align: left; font-weight: 700; color: var(--qt-sea-d); padding-bottom: 6px; }
+.qt-results th, .qt-results td { padding: 6px 4px; border-bottom: 1px solid var(--qt-line); text-align: left; } .qt-results td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.qt-bar { height: 6px; background: #008485; border-radius: 3px; display: block; }
+@media (prefers-reduced-motion: reduce) { .qt * { transition: none !important; animation: none !important; } }
+@media (--compact) { .qt-list { display: none; } .qt-options { bottom: 220px; } }
+
+/* the walkthrough's panel and tag (its styles.css: terra #c8643b, paper #f6efe2, serif titles), darker terra for AA */
+.qt-wt { background: #f6efe2; border-left-color: #c8643b; }
+.qt-thumb { width: 100%; height: auto; border-radius: 14px; display: block; margin-bottom: 10px; }
+.qt-kicker { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #a84f2c; font-weight: 700; }
+.qt-serif { font-family: 'Source Serif 4', 'Noto Serif', 'Iowan Old Style', Georgia, serif; font-weight: 600; }
+.qt-wt h3.qt-serif { font-size: 26px; margin: 4px 0 8px; }
+.qt-btn--terra { background: #a84f2c; border-color: #a84f2c; color: #fff; text-align: center; margin-top: 12px; }
+.qt-link { background: none; border: 0; padding: 8px 0 0; color: #17242b; text-decoration: underline; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; }
+.qt-tag { position: fixed; z-index: 12; left: 16px; top: calc(var(--hud-height, 64px) + 12px); pointer-events: none; }
+.qt-tag p { display: inline-block; margin: 0 0 6px; background: rgba(23, 36, 43, 0.85); color: #f6e7b8; border-radius: 999px; padding: 4px 12px; font: 700 12px Inter, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+.qt-tag h1 { margin: 0; font-size: 40px; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
+.qt-restart { position: fixed; z-index: 12; top: calc(var(--hud-height, 64px) + 70px); right: 16px; border-radius: 999px; border: 0; background: rgba(23, 36, 43, 0.85); color: #f6efe2; padding: 8px 14px; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; min-height: 36px; }
+.qt-list { top: calc(var(--hud-height, 64px) + 120px); }

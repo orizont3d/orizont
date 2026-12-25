@@ -1,0 +1,9 @@
+/* The one line on a place's first view, centred under the top bar, never a target (a click anywhere takes it
+ * away). The panel's own colours, so its contrast is the theme's checked one; 14 px. */
+.place-hint { position: absolute; z-index: 11; top: var(--space-3, 12px); left: 50%; transform: translateX(-50%); max-width: min(520px, calc(100% - 2 * var(--gutter, 16px))); margin: 0; padding: 8px 14px; border-radius: 999px; color: var(--text-primary); font: 500 14px/1.35 var(--font-ui); text-align: center; pointer-events: none; }
+/* Over an open Stories list or a story, the line has no place */
+.app-shell.is-playing .place-hint, html.od-map-only .place-hint, .app-shell.is-photo .place-hint,
+.app-shell:has(#od-panel-stories:not([hidden])) .place-hint { display: none; }
+@media (prefers-reduced-motion: no-preference) { .place-hint { animation: place-hint-in .24s ease-out; } }
+html.still .place-hint { animation: none; }
+@keyframes place-hint-in { from { opacity: 0; } to { opacity: 1; } }

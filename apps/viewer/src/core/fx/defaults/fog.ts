@@ -1,0 +1,1 @@
+export const fog = () => ({ groundBlend: 0.6, horizonBlend: 0.75, skyHorizonBlend: 0.6, silhouette: 0, /** MapLibre's fog (the ground's haze) a neutral grey darkening with the Sun, the warm horizon kept in the sky only. */ neutral: false });

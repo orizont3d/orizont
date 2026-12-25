@@ -1,0 +1,146 @@
+{
+  "id": "realism-max-cluj-alb",
+  "extends": "realism-max-cluj",
+  "mode": "light",
+  "name": {
+    "ro": "Realism maxim Cluj, alb",
+    "en": "Maximum realism Cluj, white"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#e6dfd2",
+    "ink": "#1d2329",
+    "accent": "#8a4a1f",
+    "ramp": ["#efe4c8", "#dcc39a", "#c79f6c", "#a97a45"]
+  },
+  "about": "the same theme on a near-white ground, so the official flood's blues read: ground #f7f5f1, land cover a touch darker, roads and rail light gray, water pale gray-blue (the flood's blues stay the only strong color), hillshade 0.1, labels gray on white halos. Only the wide flood steps; the close-up keeps the realistic theme.",
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.1
+    },
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#f7f5f1"
+        }
+      },
+      {
+        "match": "^(landcover|landuse|park)",
+        "paint": {
+          "fill-color": "#f1efea",
+          "fill-opacity": 0.6
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#c3ced4"
+        }
+      },
+      {
+        "match": "^waterway$",
+        "paint": {
+          "line-color": "#c3ced4"
+        }
+      },
+      {
+        "match": "^building$",
+        "paint": {
+          "fill-color": "#ebe7e0",
+          "fill-outline-color": "#ddd8cf"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#dedcd8"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#d6d4d0"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#cac8c4"
+        }
+      },
+      {
+        "match": "^railway",
+        "paint": {
+          "line-color": "#d2ccc5"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#5a5e63",
+          "text-halo-color": "#ffffff"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-opacity": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            16,
+            0.9,
+            17,
+            0
+          ]
+        }
+      },
+      {
+        "match": "^label_city$",
+        "paint": {},
+        "minzoom": 5,
+        "maxzoom": 12
+      },
+      {
+        "match": "^label_town$",
+        "paint": {},
+        "minzoom": 8,
+        "maxzoom": 13
+      },
+      {
+        "match": "^label_village$",
+        "paint": {},
+        "minzoom": 10,
+        "maxzoom": 15
+      },
+      {
+        "match": "^(water_name_line_label|waterway_line_label)$",
+        "paint": {},
+        "minzoom": 12
+      },
+      {
+        "match": "^water_name_point_label$",
+        "paint": {},
+        "minzoom": 15
+      },
+      {
+        "match": "^highway-name-major$",
+        "paint": {},
+        "minzoom": 15
+      },
+      {
+        "match": "^(label_other|airport|highway-shield-non-us|highway-shield-us-interstate|road_shield_us|poi.*)$",
+        "paint": {},
+        "layout": {
+          "visibility": "none"
+        }
+      }
+    ]
+  }
+}

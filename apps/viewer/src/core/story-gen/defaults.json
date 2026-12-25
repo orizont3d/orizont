@@ -1,0 +1,16 @@
+{
+  "note": "Read by extract.ts / score.ts / generate.ts / load-node.ts / gen-story.mts. Nothing in the app imports the generator.",
+  "countOnTierAIsMeasured": true,
+  "tierMapOverlay": true,
+  "rarityOtherKinds": "peak-bands",
+  "estimatedSentenceIsModelled": true,
+  "rejectedKeysFile": "stories/decisions/rejected-keys.json",
+  "heroEffect": true,
+  "places": ["cluj-napoca", "manhattan"],
+  "freeAppAdmitsB": true,
+  "themes": ["macheta"],
+  "themeWeights": [1],
+  "placeThemes": { "note": "A place listed here draws from its own themes; any other place from themes.", "manhattan": ["macheta-cerneala"] },
+  "studioThemes": { "note": "the default is a PUBLIC theme.", "ids": ["macheta-studio", "macheta-studio-noapte"] },
+  "aboutLine": { "en": "Composed from open data.", "ro": "Compus din date deschise." }
+}

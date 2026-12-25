@@ -1,0 +1,19 @@
+{
+  // The build of the npm tarball (node ../build-dist.mjs): src/ without its tests, into dist/ with the .d.ts
+  // files. @orizont3d/core is read from its own dist/ (built first), so its files are not emitted here a second time.
+  // The type check of the package stays tsconfig.json (noEmit); the app reads src/, never dist/.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "paths": {
+      "@orizont3d/core/*": ["../core/dist/*"],
+      "react": ["../../apps/viewer/node_modules/@types/react/index.d.ts"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}

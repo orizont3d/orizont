@@ -1,0 +1,3 @@
+import { n, b, sel, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'solarPanels', label: 'Solar modules on one roof (an illustrative layout)', params: [b('fx.solarPanels.enabled', 'on'), n('fx.solarPanels.delay', 'first row after (s)', 0, 5, 0.1), n('fx.solarPanels.seconds', 'rows come in over (s)', 0, 10, 0.1), n('fx.solarPanels.tilt', 'tilt (degrees, facing south)', 0, 35, 1), n('fx.solarPanels.reflection', 'glass: sky given back', 0, 1, 0.05), n('fx.solarPanels.glint', 'glass: the sun\'s highlight', 0, 2, 0.05), sel('fx.solarPanels.spacing', 'rows: no shade on 21 Dec', ['window', 'noon']), sel('fx.solarPanels.orientation', 'facing', ['south', 'east-west'])] };

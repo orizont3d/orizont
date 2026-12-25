@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or its methods, please cite it as below."
+type: software
+title: "Orizont"
+abstract: "An open-source 3D city platform on open data. A place is described in a place.json, a visual style in a theme.json, and every layer is a module that also answers a question in plain words and ships an accessible list view."
+authors:
+  - family-names: Alexa
+    given-names: Cristina
+    affiliation: "MapTheClouds"
+repository-code: "https://github.com/orizont3d/orizont"
+version: 0.1.0
+date-released: 2026-12-25
+url: "https://maptheclouds.com"
+license: Apache-2.0
+keywords:
+  - 3D maps
+  - open data
+  - digital twin
+  - cartography
+  - WebGL
+  - OpenStreetMap
+  - accessibility

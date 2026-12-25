@@ -1,0 +1,278 @@
+{
+  "id": "zi-copaci",
+  "extends": "realism-today",
+  "mode": "light",
+  "name": {
+    "ro": "Zi de vară, copaci",
+    "en": "Summer day, trees"
+  },
+  "group": "propuse",
+  "about": "A clear summer day between realism and abstraction. The sky, the sun and a few real clouds with their shadows; neutral buildings, no facades and no haze, so the trees and the shade read. A heatwave day, strong high sun, a warm haze low on the horizon, the shade a little cooler and deeper; the data colors are not touched. The buildings in one neutral color with light shading, no roofs, textures or facades: the colors are only the data. The light at sunset golden, not reddish: the sun light-gold (fx.light.sunColor #ffe2a8; the parent's ui.sun, a dark amber kept for the interface's contrast, tinted the light), the haze and the glow near neutral, the ground bounce grey, exposure 1.12; the street red stays the only red. The river in the theme's water color, no mirror of the sky (the parent's waterMirror tinted the Somes red-brown). From our theme teren-cald: the ground its bg (#f3ead6), the buildings between its ramp's #efe3c8 and #dcc48a (#e6d3a8), paler parks, cool blue-violet shade (buildings #3b3a78, trees #2f6b88); the ambient light up (hemi 0.62) so the buildings stay sand in the low sun, never navy. The buildings as flat light adobe (no extrusion shader, which kept them dark), a pale warm sky, discreet sun rays, a single stray cloud (7 %). The walls light at noon (MapLibre light intensity 0.12: its intensity is the walls' contrast, the high sun had left them navy), the parks a pale sage close to the sand (#e2e5cb). Golden, not khaki: ground #f2e2c0, buildings #ebd3a0, sun #ffe6b0 (hues 40-41 degrees), no day-photo LUT (it pulled toward green), green suppressed 0.35; the shade cooler but softer (#4a4a7c / #3f6a86, opacity 0.36). The base map's labels, POIs, shields, airports, railways, borders, ice, tunnels and piers are not drawn at all (visibility none, not text-opacity 0: hidden text is still laid out). The buildings a golden sand (#e8c98a). The buildings more toward yellow (#efd47a, hue 46). The buildings yellow toward sand (#ead39a, hue 43, less saturated). No AgX tone curve (it turned the yellow sand olive under the warm light) and no green suppression; the colors are the theme's own. None of the parent's map effects (carriageways, traffic, suburb boxes, lit windows): ~55 layers and the windows' three.js layer gone. No second hillshade from the base map (the relief module draws its own), no 2D tree dots under the 3D trees.",
+  "fx": {
+    "realFacade": {
+      "enabled": false
+    },
+    "fogHeight": {
+      "enabled": false,
+      "base": -1,
+      "thickness": 220,
+      "density": 0.0009,
+      "falloff": 3.2,
+      "slices": 8,
+      "color": "#f4e4c4",
+      "aerial": true,
+      "sunGlow": 0.35,
+      "sunGlowColor": "#fff1cc",
+      "sunGlowPower": 5,
+      "clearNear": 700
+    },
+    "godRays": {
+      "enabled": false,
+      "intensity": 0.35,
+      "threshold": 0.6,
+      "radius": 0.45,
+      "color": "#fff0cc",
+      "core": 0.02,
+      "halo": 0.2
+    },
+    "lensFlare": {
+      "enabled": false
+    },
+    "clouds": {
+      "mode": "sprite",
+      "style": "puffs",
+      "source": "auto",
+      "sky": "scattered",
+      "coverage": 0.07,
+      "altitude": 1600,
+      "rim": 1.0,
+      "shadows": 0.35
+    },
+    "sunShadows": {
+      "enabled": true,
+      "softness": 1.2,
+      "heightField": true,
+      "opacity": 0.36,
+      "color": "#4a4a7c",
+      "maxLength": 600,
+      "trees": true,
+      "dapple": 0.4,
+      "minAltitude": 0.5,
+      "treeColor": "#3f6a86",
+      "unknownHeights": true
+    },
+    "grade": {
+      "tone": "",
+      "toneExposure": 1.0,
+      "toneMix": 0,
+      "suppressGreen": 0,
+      "lut": "",
+      "vignette": 0.06
+    },
+    "cityTrees": {
+      "enabled": false
+    },
+    "light": {
+      "hemiSky": "#cfe0ee",
+      "hemiGround": "#d9c7a4",
+      "hemiIntensity": 0.62,
+      "rakingBoost": 0,
+      "sunColor": "#ffe6b0",
+      "dayIntensity": 0.12,
+      "dayGain": 0.05
+    },
+    "detail": "schematic",
+    "extrusion": {
+      "mode": "mono",
+      "color": "#ead39a",
+      "unknownColor": "#ead39a",
+      "shader": false,
+      "opacity": 1,
+      "verticalGradient": false,
+      "contactShadow": 0.15,
+      "contactWidth": 4
+    },
+    "realismLight": {
+      "enabled": false
+    },
+    "groundTones": {
+      "enabled": false
+    },
+    "roofs": {
+      "enabled": false
+    },
+    "waterMirror": {
+      "enabled": false
+    },
+    "kerbs": {
+      "enabled": false
+    },
+    "streetSurface": {
+      "enabled": false
+    },
+    "transit": {
+      "enabled": false
+    },
+    "cars": {
+      "enabled": false
+    },
+    "bridges": {
+      "enabled": false
+    },
+    "grass": {
+      "enabled": false
+    },
+    "farFocus": {
+      "enabled": false
+    },
+    "bounce": {
+      "enabled": false
+    },
+    "rooms": {
+      "enabled": false
+    },
+    "lightsOn": {
+      "enabled": false
+    },
+    "lightMap": {
+      "enabled": false
+    },
+    "maquettes": {
+      "enabled": false
+    },
+    "contactShadow": {
+      "enabled": false
+    },
+    "aerial": {
+      "enabled": false
+    },
+    "edges": {
+      "enabled": false
+    },
+    "generalize": {
+      "detailMinZoom": 0,
+      "buildingColor": {
+        "light": "#ead39a",
+        "dark": "#ead39a"
+      }
+    }
+  },
+  "palette": {
+    "bg": "#f2e2c0",
+    "ink": "#1d2329",
+    "accent": "#8a4a1f",
+    "ramp": [
+      "#e6dfd0",
+      "#cdb892",
+      "#9a8a66",
+      "#6e5a3e"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#f2e2c0"
+        }
+      },
+      {
+        "match": "^(landcover_grass|landcover_wood|landuse_park|park|landcover)",
+        "paint": {
+          "fill-color": "#e2e5cb",
+          "fill-opacity": 1
+        }
+      },
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#f2e2c0"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#5f7d8c"
+        }
+      },
+      {
+        "match": "^waterway$",
+        "paint": {
+          "line-color": "#5f7d8c"
+        }
+      },
+      {
+        "match": "^building$",
+        "paint": {
+          "fill-color": "#d9d2c4",
+          "fill-outline-color": "#c4bcac"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#d8d1c2"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#8a8c8e"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#7f8284"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#6a6c6e"
+        }
+      },
+      {
+        "match": "^railway",
+        "paint": {
+          "line-color": "#7a7570"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#3a3f45",
+          "text-halo-color": "#efeae0"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^highway_name|^airport|^place_|^poi|_name|shield|^housenumber|^water_name|^aeroway|^railway|^boundary|^landcover_(ice|glacier)|^tunnel_|^road_(area_)?pier",
+        "paint": {},
+        "layout": {
+          "visibility": "none"
+        }
+      }
+    ]
+  },
+  "sky": {
+    "day": {
+      "sky": "#cfe4f2",
+      "horizon": "#f6ead2",
+      "fog": "#f4e8d4"
+    },
+    "golden": {
+      "sky": "#bcd6ea",
+      "horizon": "#ffe2a8",
+      "fog": "#f6e4c4"
+    },
+    "night": {
+      "sky": "#0a1420",
+      "horizon": "#2a3a4c",
+      "fog": "#1a2430"
+    },
+    "atmosphere-blend": 0.7
+  },
+  "effects": []
+}

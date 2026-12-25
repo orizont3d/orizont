@@ -1,0 +1,1439 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orizont3d.com/schemas/v1/place.schema.json",
+  "title": "Orizont place",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "country",
+    "center",
+    "bbox",
+    "camera",
+    "timezone",
+    "sources",
+    "modules",
+    "defaultTheme",
+    "credits"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "type": {
+      "enum": [
+        "oras",
+        "comuna",
+        "zona",
+        "tara"
+      ]
+    },
+    "hazards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["events"],
+      "description": "the hazard events of the place (places/<id>/hazards/<event>.json), read by the pipeline step hazard-quake and the module hazarde",
+      "properties": { "events": { "type": "array", "items": { "type": "string" } } }
+    },
+    "name": {
+      "type": "object",
+      "required": [
+        "ro",
+        "en"
+      ],
+      "properties": {
+        "ro": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "codes": {
+      "type": "object",
+      "properties": {
+        "siruta": {
+          "type": "string"
+        },
+        "fips": {
+          "type": "string"
+        }
+      }
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "adminRegion": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}([0-9]{1,2}|-[A-Z0-9]{1,3})$",
+      "description": "the place's region for the place list (country > region > place): a NUTS-2 code (RO11) or an ISO 3166-2 code (US-NY), written by apps/viewer/scripts/place-regions.mjs from data; names in apps/viewer/src/core/admin-regions.json"
+    },
+    "county": {
+      "type": "string"
+    },
+    "center": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "bbox": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "boundary": {
+      "type": "string"
+    },
+    "camera": {
+      "type": "object",
+      "required": [
+        "zoom",
+        "pitch",
+        "bearing"
+      ],
+      "properties": {
+        "zoom": {
+          "type": "number"
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 85
+        },
+        "bearing": {
+          "type": "number"
+        }
+      }
+    },
+    "visible": {
+      "type": "boolean",
+      "description": "Shown on the start globe and in the panel's list; false until the place's day comes (a direct link, a story or the tour still reach it). Missing = true."
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "subunits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "name"
+        ]
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "kind",
+          "url"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "pmtiles",
+              "pmtiles-raster",
+              "geojson",
+              "json",
+              "parquet",
+              "cog",
+              "raster-dem",
+              "gpx",
+              "arcgis",
+              "raster-clip",
+              "image"
+            ],
+            "description": "arcgis: a FeatureServer / MapServer layer URL read live in the browser (/query, GeoJSON, paged); raster-clip: an XYZ template or a WMS base URL (with wms) clipped to its coverage polygon"
+          },
+          "url": {
+            "type": "string"
+          },
+          "alsoCredits": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "the other credits of a layer that holds values of several sources (the data catalog gives the layer the weakest of their levels)"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "title": {
+            "type": "object"
+          },
+          "forests": {
+            "type": "object",
+            "description": "trees-canopy: the forests it draws, named in the trees' legend ({ro, en})"
+          },
+          "year": {
+            "type": "string"
+          },
+          "tileSize": {
+            "enum": [
+              256,
+              512
+            ]
+          },
+          "maxzoom": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "seriesCredit": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "A series of the layer's manifest counted from another source, by series id: its credit key (mapped_by_year: ohsome)"
+          },
+          "private": {
+            "type": "boolean",
+            "description": "Local only: publish.py never copies this source's file (data under an unanswered licence)"
+          },
+          "flag": {
+            "type": "string",
+            "description": "the source is offered only on a visit with ?f=<flag> (apps/viewer/src/core/flagged-modules.ts); off by default"
+          },
+          "unconfirmed": {
+            "type": "boolean",
+            "description": "the source's licence is not confirmed for publishing yet: story steps that need it play their fallback (core/licence-gate.ts)"
+          },
+          "wms": {
+            "type": "string",
+            "description": "raster-clip: the WMS layer name; url is then the WMS base (GetMap 1.3.0, EPSG:3857)"
+          },
+          "coverage": {
+            "type": "string",
+            "description": "raster-clip: the coverage polygon (GeoJSON, a data path): tiles outside it are never requested, tiles across it are cut"
+          },
+          "keyWhite": {
+            "type": "boolean",
+            "description": "raster-clip: the server fills no-data with white: made transparent on the edge tiles"
+          },
+          "minzoom": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "fadeIn": {
+            "type": "boolean",
+            "description": "raster-clip: its raster layers cross-fade in over one zoom level from minzoom (over the base below)"
+          },
+          "coordinates": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            },
+            "description": "the picture's four corners (lng, lat), top left, top right, bottom right, bottom left."
+          }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "defaultTheme": {
+      "type": "string"
+    },
+    "airfield": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "runway"
+      ],
+      "description": "The place's airport: the runway's two ends from OSM, for the landing approach",
+      "properties": {
+        "icao": {
+          "type": "string",
+          "description": "ICAO code of the airport"
+        },
+        "elevation_m": {
+          "type": "number",
+          "description": "Elevation of the airfield above the sea, m"
+        },
+        "name": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        },
+        "runway": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "census": {
+      "type": "object",
+      "description": "The official population, typed once from the census tables and cited; the pipeline step `census` writes it to the manifest.",
+      "required": [
+        "population",
+        "year",
+        "source",
+        "url",
+        "license"
+      ],
+      "properties": {
+        "population": {
+          "type": "integer"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "growth_since_2011": {
+          "type": "integer"
+        },
+        "source": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "corridor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "to"
+      ],
+      "description": "The city this commune is joined to: the corridor step counts the roads and lanes across the border",
+      "properties": {
+        "to": {
+          "type": "string"
+        }
+      }
+    },
+    "splats": {
+      "type": "array",
+      "description": "",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "lon",
+          "lat",
+          "url",
+          "captured"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "object",
+            "required": [
+              "ro",
+              "en"
+            ],
+            "properties": {
+              "ro": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            }
+          },
+          "lon": {
+            "type": "number"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "\\.(spz|splat|ply|ksplat)$"
+          },
+          "work": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "author"
+            ],
+            "properties": {
+              "author": {
+                "type": "string"
+              },
+              "authorDied": {
+                "type": "integer"
+              }
+            }
+          },
+          "permission": {
+            "type": "string"
+          },
+          "captured": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        }
+      }
+    },
+    "credits": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "text",
+          "license",
+          "tier"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "textRo": {
+            "type": "string",
+            "description": "the full credit in Romanian when the provider asks for its own wording (the source registry attribution.ro)"
+          },
+          "short": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "ro",
+                  "en"
+                ],
+                "properties": {
+                  "ro": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ],
+            "description": "The on-screen form of the credit (the clip's source line, the end card), one for both languages or {ro, en}; text stays the full credit."
+          },
+          "compact": {
+            "oneOf": [{ "type": "string" }, { "type": "object", "required": ["ro", "en"], "properties": { "ro": { "type": "string" }, "en": { "type": "string" } }, "additionalProperties": false }],
+            "description": "the least on-frame form the source's licence asks for, checked at the source; used in the clip's source row only where the line does not fit, and only for a story with clip.creditCompact"
+          },
+          "name": {
+            "type": "string",
+            "description": "the source's bare name for a short on-frame credit ('Data: transparenta.eu, OpenStreetMap, ...'; cutClips.x.creditShort)"
+          },
+          "tier": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "description": "A open (CC0 / CC BY / ODbL), B non-commercial, C proprietary API under its terms, D licence not confirmed (citation only until confirmed)"
+          },
+          "license": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string",
+            "description": "the key in creditProviders of the provider this dataset comes from; the end card on the silhouette merges a day's credits of one provider into one line (core/credit-merge.ts)"
+          },
+          "part": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "ro",
+                  "en"
+                ],
+                "properties": {
+                  "ro": {
+                    "type": "string"
+                  },
+                  "en": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ],
+            "description": "the dataset's name inside its provider's merged line ({parts}); its on-screen form otherwise"
+          }
+        }
+      }
+    },
+    "layerCredits": {
+      "description": "the credits of the manifest layers no map source names (results, computed layers): one credit id or several (the layer is as good as the weakest). Read by tools/catalog/build_stac.py for the layer's STAC level.",
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "string" },
+          { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        ]
+      }
+    },
+    "creditProviders": {
+      "type": "object",
+      "description": "one line per provider on the end card on the silhouette: the line in each language, {parts} the datasets' `part` joined by commas; used only when two or more of the day's credits name the provider",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "ro",
+          "en"
+        ],
+        "properties": {
+          "ro": {
+            "type": "string",
+            "pattern": "\\{parts\\}"
+          },
+          "en": {
+            "type": "string",
+            "pattern": "\\{parts\\}"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "departuresGtfs": {
+      "type": "string",
+      "description": "A static GTFS feed (zip URL) for the departures step"
+    },
+    "osmExtract": {
+      "type": "string",
+      "pattern": "^[a-z0-9/-]+$",
+      "description": "Geofabrik region path, e.g. europe/romania or north-america/us/new-york"
+    },
+    "firesRegion": {
+      "type": "object",
+      "description": "Pipeline only: the NASA FIRMS yearly country files read and the box they are cut to",
+      "additionalProperties": false,
+      "required": [
+        "countries",
+        "years",
+        "bbox"
+      ],
+      "properties": {
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z_]+$"
+          },
+          "minItems": 1
+        },
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 2012
+          },
+          "minItems": 1
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "osmBoundary": {
+      "description": "OSM relation id of the outline, or several to be joined (a region of counties).",
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "buildingFlags": {
+      "type": "array",
+      "description": "Per-building flags from an analysis, into the buildings tiles (step building-flags, then buildings): key, the viewpoint (ground dsm), facades counted or not",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "viewpoint"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "viewpoint": {
+            "type": "string"
+          },
+          "facades": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "scanFlags": {
+      "type": "object",
+      "description": ""
+    },
+    "inferGables": {
+      "type": "boolean",
+      "description": "Gabled roofs inferred on the small houses without a roof shape in OSM (pipeline/sources/buildings_3d.py; roof_src 'inferred')"
+    },
+    "isovists": {
+      "type": "array",
+      "description": "Street-level isovists: what a person sees among the buildings from a point, 2D rays at eye height (pipeline step isovist)",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "lon",
+          "lat",
+          "eye",
+          "radius",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "object"
+          },
+          "lon": {
+            "type": "number"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "eye": {
+            "type": "number",
+            "description": "Eye height above the ground, m"
+          },
+          "radius": {
+            "oneOf": [
+              {
+                "type": "number"
+              },
+              {
+                "const": "auto"
+              }
+            ],
+            "description": "How far the rays go, m; auto (with a field): twice the longest ray found, iterated"
+          },
+          "rays": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "const": "auto"
+              }
+            ],
+            "description": "Rays round the point (720 as the app's tool); auto: the arc at the longest ray no wider than the grid"
+          },
+          "extraObstacles": {
+            "type": "string",
+            "description": "A GeoJSON file beside place.json: obstacles the buildings tiles miss (polygons with h and their sources)"
+          },
+          "field": {
+            "type": "object",
+            "description": "Benedikt's isovist field: the isovist from every grid point of an OSM area; the shown one from the point nearest the median",
+            "required": [
+              "osm",
+              "grid_m"
+            ],
+            "properties": {
+              "osm": {
+                "type": "string",
+                "description": "r<id> or w<id>"
+              },
+              "grid_m": {
+                "type": "number"
+              }
+            }
+          },
+          "source": {
+            "type": "string",
+            "description": "Why this point, and where its position comes from"
+          }
+        }
+      }
+    },
+    "viewpoints": {
+      "type": "array",
+      "description": "Places to look from: name, position and observer height above ground, in metres",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "lon",
+          "lat",
+          "height"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "object"
+          },
+          "lon": {
+            "type": "number"
+          },
+          "lat": {
+            "type": "number"
+          },
+          "height": {
+            "type": "number"
+          },
+          "clip": {
+            "enum": [
+              "boundary"
+            ],
+            "description": "The area seen clipped to the place's outline (boundary.geojson); the radius is the outline's farthest point"
+          },
+          "sunDate": {
+            "type": "string",
+            "description": "A date (YYYY-MM-DD): the Sun's late rise and early set over the real horizon, against NOAA's almanac, into the manifest"
+          },
+          "ground": {
+            "enum": [
+              "bare",
+              "surface",
+              "dsm"
+            ],
+            "description": "The viewshed on bare ground (Terrain Tiles), on the surface model (GLO-30, the default) or, for a raised viewpoint in a city, on the ground plus the buildings (dsm)"
+          },
+          "dsm": {
+            "type": "object",
+            "description": "ground dsm: the grid (res_m), the unknown buildings' height (unknown_m), the ground tiles' zoom (ground_zoom)"
+          },
+          "source": {
+            "type": "string",
+            "description": "Where the point and its height come from"
+          },
+          "probes": {
+            "type": "array",
+            "description": "Named targets checked seen / hidden from this viewpoint on the same surface model, with the target's height above ground and where that height comes from",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "lon",
+                "lat",
+                "height",
+                "source"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "object"
+                },
+                "lon": {
+                  "type": "number"
+                },
+                "lat": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "historic": {
+      "type": "array",
+      "description": "Old maps: open-licensed georeferenced sheets, world file numbers in EPSG:3857",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "year",
+          "source",
+          "license"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "object"
+          },
+          "year": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": "string"
+          },
+          "pixelSize": {
+            "type": "number"
+          },
+          "upperLeft": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "source": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "description": "file name inside data/_cache/historic/<place>/ (downloaded by hand), instead of url"
+          }
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "description": "The wider box of the middle scale: the network the excursion times are computed on.",
+      "required": [
+        "bbox"
+      ],
+      "properties": {
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "additionalProperties": false
+    },
+    "rideDemoRef": {
+      "type": "string",
+      "description": "OSM ref of the road used as a demo ride until a real GPS track exists."
+    },
+    "vedute": {
+      "type": "array",
+      "description": "Old city views: a public-domain engraving or painting, the camera that sees the city from its angle, and the landmarks found in both.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "year",
+          "commons",
+          "credit",
+          "url",
+          "cam",
+          "landmarks"
+        ],
+        "properties": {
+          "width": {
+            "type": "integer",
+            "minimum": 800,
+            "maximum": 8000,
+            "description": "the width the view is fetched at (px; default 2400)"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "ro",
+              "en"
+            ],
+            "properties": {
+              "ro": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "year": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "commons": {
+            "type": "string",
+            "pattern": "^File:"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "cam": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 5
+          },
+          "camNote": {
+            "type": "object",
+            "required": [
+              "ro",
+              "en"
+            ],
+            "properties": {
+              "ro": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "landmarks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "img",
+                "lng",
+                "lat",
+                "sure"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "object",
+                  "required": [
+                    "ro",
+                    "en"
+                  ],
+                  "properties": {
+                    "ro": {
+                      "type": "string"
+                    },
+                    "en": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "img": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "lng": {
+                  "type": "number"
+                },
+                "lat": {
+                  "type": "number"
+                },
+                "sure": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "description": "Old photos projected from where the photographer stood: the file, its credit and licence, and ground points matched in the photo and on the map",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "year",
+          "url",
+          "width",
+          "height",
+          "credit",
+          "license",
+          "source",
+          "points"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "ro",
+              "en"
+            ],
+            "properties": {
+              "ro": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "year": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "credit": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "eye": {
+            "type": "number",
+            "minimum": 0
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "px",
+                "lnglat"
+              ],
+              "properties": {
+                "px": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "lnglat": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "h": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "spheres": {
+      "type": "array",
+      "description": "360 views taken at points: a still equirectangular photo or a 360 film, with its credit and licence",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "lnglat",
+          "url",
+          "kind",
+          "credit",
+          "license"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "object",
+            "required": [
+              "ro",
+              "en"
+            ],
+            "properties": {
+              "ro": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "lnglat": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "url": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "photo",
+              "video"
+            ]
+          },
+          "credit": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "placeholder": {
+            "type": "boolean",
+            "description": "A labelled test image standing in until the real capture; shown as such, never published as real"
+          }
+        }
+      }
+    },
+    "walk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "along",
+        "title"
+      ],
+      "description": "A walking tour along a named line in OSM: the walk step joins its ways into the route and takes the named places near it as stops",
+      "properties": {
+        "along": {
+          "type": "string"
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 300
+        },
+        "title": {
+          "type": "object",
+          "required": [
+            "ro",
+            "en"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "ro": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "beacon": {
+      "type": "object",
+      "required": [
+        "at",
+        "name",
+        "color",
+        "onWater",
+        "source"
+      ],
+      "description": "One real light for the evening-in-fog look: a light the data records (e.g. an OSM seamark), its colour, whether it stands on water, and its source",
+      "properties": {
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "name": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "onWater": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "treesInPark": {
+      "type": "string",
+      "description": "The OSM park (by name) whose trees in the tree source are counted (trees.stats.in_park), to say what a street tree register leaves out"
+    },
+    "floodlit": {
+      "type": "array",
+      "description": "Buildings really floodlit at night, each with the public source that says so (OSM has no lighting tags for them)",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "at",
+          "source"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "at": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "challenge": {
+      "type": "object",
+      "description": "The driving challenge: start and finish gates at two real places",
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "object",
+          "required": [
+            "name",
+            "at"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "to": {
+          "type": "object",
+          "required": [
+            "name",
+            "at"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "at": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        }
+      }
+    },
+    "rideClips": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[\\w.-]+$"
+      },
+      "description": ""
+    },
+    "speciesDownloads": {
+      "type": "object",
+      "description": "The GBIF downloads (zip names in GBIF_DOWNLOADS, default date-brute/gbif-cluj-2026) with their DOIs, `all` and `a` (CC0 / CC BY)",
+      "properties": {
+        "all": {
+          "type": "object",
+          "required": [
+            "file",
+            "doi"
+          ],
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "doi": {
+              "type": "string"
+            }
+          }
+        },
+        "a": {
+          "type": "object",
+          "required": [
+            "file",
+            "doi"
+          ],
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "doi": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "all",
+        "a"
+      ],
+      "additionalProperties": false
+    },
+    "car": {
+      "enum": [
+        "generic",
+        "dacia-1300",
+        "taxi-ny"
+      ],
+      "description": "The car the drive uses here (F23): a local, recognisable shape built from primitives, the app's own model; generic by default"
+    },
+    "demolished": {
+      "type": "object",
+      "description": "Buildings gone since the footprint sources were made, confirmed on site; hidden from the 3D layers everywhere (map/footbridges.ts, three-layers/maquettes.ts setDemolished)",
+      "required": [
+        "ids"
+      ],
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "buildingOverrides": {
+      "type": "object",
+      "description": "What the footprint sources get wrong about a building checked on site, by building id: a height, a flat roof, the underside of a canopy (core/building-overrides.ts)",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "h": {
+            "type": "number"
+          },
+          "base": {
+            "type": "number"
+          },
+          "roof": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

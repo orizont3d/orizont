@@ -1,0 +1,21 @@
+/* The app's header over the Map Stories page (the third allowed difference, with the loading and the list): its brand
+   and the way back to the stories. The page's own layout is the examples', untouched: the body becomes the box its
+   fixed parts are placed in (layout containment), under the header, so the step cards, the dots, the legend box and
+   the map keep their places relative to it. In the Video the header steps aside and the page has the whole window, as
+   in the examples. The header's surface is the page's cards' (examples.css `--sp-panel`: the video's card). */
+:root.oc-story-page { --oc-header: 44px; }
+:root.oc-story-page:not(.is-story-video):not([data-clip]) body { position: fixed; inset: var(--oc-header) 0 0 0; margin: 0; contain: layout; overflow: visible; }
+.oc-story-header {
+  position: fixed; z-index: 1100; left: 0; right: 0; top: calc(-1 * var(--oc-header)); height: var(--oc-header);
+  display: flex; align-items: center; gap: 12px; padding: 0 8px; box-sizing: border-box;
+  background: var(--sp-panel); color: var(--sp-fg); border-bottom: var(--card-border-width, 1px) solid var(--sp-line);
+  font: 15px/1.2 var(--font-ui, system-ui, sans-serif);
+}
+:root.is-story-video .oc-story-header, :root[data-clip] .oc-story-header { display: none; }
+.oc-story-back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: 6px;
+  color: var(--sp-fg); font-weight: 600; text-decoration: none;
+}
+.oc-story-back:focus-visible { outline: 2px solid var(--sp-focus, #b3006b); outline-offset: 2px; }
+.oc-story-brand { margin-left: auto; padding-right: 8px; color: var(--sp-muted); font-size: 14px; }
+.oc-story-back:hover { text-decoration: underline; background: color-mix(in srgb, var(--sp-fg) 8%, transparent); }

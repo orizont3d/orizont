@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
+
+    /* The workspace packages (tools/monorepo/packages.json), read from their sources: nothing is linked or installed.
+       A package has no node_modules of its own, so the npm packages its files import are named here too.
+       The last entry reads any package from the app's node_modules. */
+    "paths": {
+      "@orizont3d/core/*": ["../../packages/core/src/*"],
+      "@orizont3d/data/*": ["../../packages/data/src/*"],
+      "@od/story-scene/scene/host": ["../../packages/story-scene/src/scene/host.d.ts"],
+      "@od/story-scene/*": ["../../packages/story-scene/src/*"],
+      "@orizont3d/maplibre-story/layout/*": ["../../packages/story-scene/vendor/maplibre-story/layout/*"],
+      "@opencity/viewer/*": ["./src/*"],
+      "@opencity/modules/*": ["../../modules/*"],
+      "@opencity/themes/*": ["../../themes/*"],
+      "@opencity/schemas/*": ["../../schemas/*"],
+      "geojson": ["./node_modules/@types/geojson/index.d.ts"],
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "vitest": ["./node_modules/vitest/dist/index.d.ts"],
+      "ajv/dist/2020": ["./node_modules/ajv/dist/2020.d.ts"],
+      "ajv-formats": ["./node_modules/ajv-formats/dist/index.d.ts"],
+      "three/webgpu": ["./node_modules/@types/three/build/three.webgpu.d.ts"],
+      "three/tsl": ["./node_modules/@types/three/build/three.tsl.d.ts"],
+      "three/addons/*": ["./node_modules/@types/three/examples/jsm/*"],
+      "*": ["./node_modules/@types/*", "./node_modules/*"]
+    },
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src", "../../modules", "../../engines", "../../packages/core/src", "../../packages/data/src", "../../packages/story-scene/src"]
+}

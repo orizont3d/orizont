@@ -1,0 +1,22 @@
+/* The welcome card's steps (3.2): loaded with the card, so the entry stylesheet stays under its budget. */
+.intro-step-title { margin: 0 0 8px; font-size: 1.5rem; }
+.intro-who { border: 0; padding: 0; margin: 0 0 16px; display: flex; gap: 16px; flex-wrap: wrap; }
+.intro-radio { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; }
+.intro-radio input { width: 20px; height: 20px; }
+.intro-actions { gap: 12px; align-items: center; flex-wrap: wrap; }
+.intro-actions .primary-action { width: auto; margin: 0; }
+
+@media (--compact) {
+  .intro-card-backdrop { align-items: end; padding: 0; background: transparent; }
+  .intro-card.panel { position: relative; width: 100%; max-width: none; max-height: 50dvh; overflow: auto; padding: 16px; border-radius: 12px 12px 0 0; border-width: 1px 0 0; box-sizing: border-box; }
+  .intro-card h1 { font-size: 28px; margin-bottom: 4px; }
+  .intro-means, .intro-line, .intro-who legend, .intro-radio, .intro-actions .text-button, .intro-actions .primary-action { font-size: 16px; }
+  .intro-means { margin-bottom: 8px; }
+  .intro-line { margin-bottom: 12px; }
+  .intro-step-title { font-size: 20px; margin-bottom: 4px; }
+  .intro-card .eyebrow { font-size: 12px; }
+  .intro-who { margin-bottom: 8px; gap: 0 16px; }
+  .intro-radio { min-height: 44px; }
+  .intro-actions .primary-action, .intro-actions .text-button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; }
+  .intro-actions .primary-action { flex: 1 1 100%; }
+}

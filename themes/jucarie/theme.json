@@ -1,0 +1,168 @@
+{
+  "id": "jucarie",
+  "extends": "civic",
+  "mode": "light",
+  "name": {
+    "ro": "Jucarie",
+    "en": "Toy town"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#eef7ea",
+    "ink": "#3e4649",
+    "accent": "#f5bf2d",
+    "ramp": [
+      "#d5d0c1",
+      "#8cd483",
+      "#2fc6dd",
+      "#f5bf2d"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.1
+    },
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#86ce7d"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#29c0d7"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#66c558"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#a9d59a"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#e6ead9"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#c4d3be"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#c4d3be"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#9faa95"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#3e4649",
+          "text-halo-color": "#eef7ea"
+        }
+      }
+    ]
+  },
+  "ui": {
+    "surface-map": "#8cd483",
+    "surface-base": "#eef7ea",
+    "surface-panel": "rgba(238, 247, 234, 0.96)",
+    "surface-raised": "#ffffff",
+    "surface-selected": "rgba(245, 191, 45, 0.16)",
+    "border-default": "#c4d3be",
+    "border-strong": "#5f8254",
+    "text-primary": "#3e4649",
+    "text-secondary": "#4e6066",
+    "text-muted": "#57784d",
+    "accent-primary": "#8a6a00",
+    "accent-graphic": "#ab861f",
+    "accent-secondary": "#1f8fa0",
+    "sun": "#b7791f",
+    "system": "#1f8fa0",
+    "life": "#3f7a2a",
+    "sea": "#1f8fa0",
+    "positive": "#2f7545",
+    "warning": "#8b5a00",
+    "danger": "#9f363e",
+    "focus": "#1f8fa0",
+    "glow-sun": "0 0 0 3px rgba(183, 121, 31, 0.18)",
+    "glow-system": "0 0 0 3px rgba(31, 143, 160, 0.18)"
+  },
+  "sky": {
+    "night": {
+      "sky": "#1e2a44",
+      "horizon": "#3e4649",
+      "fog": "#2c3a52"
+    },
+    "golden": {
+      "sky": "#9de1ff",
+      "horizon": "#ffe2b0",
+      "fog": "#f4e6cf"
+    },
+    "day": {
+      "sky": "#9de1ff",
+      "horizon": "#c4e7ec",
+      "fog": "#eef7ea"
+    },
+    "atmosphere-blend": 0.2
+  },
+  "street": {
+    "asphalt": "#c4d3be",
+    "footway": "#e6ead9",
+    "kerb": "#9faa95",
+    "marking": "#ffffff",
+    "grain": 0
+  },
+  "effects": [
+    "carriageways",
+    "suburb-boxes"
+  ],
+  "fx": {
+    "light": {
+      "dayIntensity": 0.5,
+      "dayGain": 0.4
+    },
+    "edges": {
+      "opacity": 0
+    },
+    "fog": {
+      "groundBlend": 0.1,
+      "horizonBlend": 0.7,
+      "skyHorizonBlend": 0.3
+    },
+    "hillshade": {
+      "exaggeration": 0.15
+    },
+    "extrusion": {
+      "opacity": 1,
+      "verticalGradient": true,
+      "mode": "mono",
+      "color": "#d5d0c1",
+      "unknownColor": "#c5bc9e"
+    },
+    "clouds": {
+      "style": "slabs",
+      "mode": "sprite",
+      "coverage": 0.35,
+      "opacity": 0.5
+    }
+  }
+}

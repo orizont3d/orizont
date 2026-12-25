@@ -1,0 +1,9 @@
+{
+  "_about": "Her decisions 19 and 20, behind?f=cautare-extinsa. One line per word (folded: no diacritics, lower case). Each word lists its shop kinds in tiers: the first tier is listed first, each tier by distance. A word here wins over core/buy-words.json and is never asked back. To answer 'paine' with bakeries only: \"paine\": [[\"shop/bakery\"]]. To ask 'alimente' back as before: delete its line.",
+  "groups": {
+    "alimente": [["shop/supermarket", "shop/convenience"]],
+    "groceries": [["shop/supermarket", "shop/convenience"]],
+    "paine": [["shop/bakery"], ["shop/supermarket", "shop/convenience"]],
+    "bread": [["shop/bakery"], ["shop/supermarket", "shop/convenience"]]
+  }
+}

@@ -1,0 +1,25 @@
+/* ToolPanels: where the tool column stood, the map's controls, then the panel buttons with their names; the
+ * open panel unfolds to the left of them. */
+.od-panels { position: absolute; z-index: 12; top: var(--gutter); right: calc(var(--inspector-width) + var(--gutter) + var(--space-3)); display: grid; gap: 8px; justify-items: end; }
+.app-shell.layers-hidden .od-panels { right: var(--gutter); }
+.app-shell.is-home .od-panels, .app-shell.is-photo .od-panels { display: none; }
+.od-mapctl { display: grid; gap: 4px; }
+.od-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.od-nav-button { width: 100%; min-width: 64px; max-width: 128px; box-sizing: border-box; overflow-wrap: break-word; min-height: 48px; display: grid; justify-items: center; align-content: center; gap: 2px; padding: 4px 2px; font: inherit; font-size: max(11px, var(--text-floor, 0px)); line-height: 1.1; text-align: center; background: var(--surface-panel); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: var(--radius-sm); cursor: pointer; }
+.od-nav-button:hover { border-color: var(--border-strong); }
+.od-nav-button[aria-expanded='true'] { color: var(--accent-primary); border-color: var(--accent-graphic); background: var(--surface-selected); }
+.od-panel { position: absolute; top: 0; right: calc(100% + 8px); width: min(300px, calc(100vw - 120px)); max-height: calc(100vh - 2 * var(--gutter) - var(--hud-height, 64px)); overflow: auto; padding: var(--space-3, 12px); display: grid; gap: var(--space-3, 12px); align-content: start; }
+.od-panel[hidden] { display: none; }
+.od-panel h2 { margin: 0; font-size: 15px; }
+.od-section { display: grid; gap: 4px; }
+.od-section h3 { margin: 0 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+.od-tool, .od-slot > button { min-height: 44px; display: flex; gap: 8px; align-items: center; padding: 0 10px; font: inherit; text-align: left; background: transparent; color: var(--text-primary); border: 1px solid var(--border-default); border-radius: var(--radius-sm); cursor: pointer; }
+.od-tool:hover, .od-slot > button:hover { border-color: var(--border-strong); }
+.od-tool[aria-pressed='true'], .od-slot > button[aria-pressed='true'] { color: var(--accent-primary); border-color: var(--accent-graphic); background: var(--surface-selected); }
+.od-tool svg { flex: none; }
+.od-slot { display: grid; gap: 4px; }
+.od-slot:empty { display: none; }
+/* "Nothing here" only when the section has neither its own tools nor an adopted one */
+.od-section:has(> .od-tool) > .od-empty, .od-section:has(> .od-slot:not(:empty)) > .od-empty { display: none; }
+.od-empty { margin: 0; }
+@media (--compact) { .od-panels { top: var(--space-2); right: var(--space-2); } .od-panel { right: calc(100% + 4px); } }

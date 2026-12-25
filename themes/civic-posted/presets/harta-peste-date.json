@@ -1,0 +1,7 @@
+{
+  "fx": {
+    "cards": {
+      "split": { "enabled": true, "mode": "data-vs-map", "orientation": "auto", "rawFirst": false, "ratio": 0.5, "labels": true }
+    }
+  }
+}

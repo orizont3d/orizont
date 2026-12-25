@@ -1,0 +1,7 @@
+{
+  "fx": {
+    "diorama": { "shape": "circle", "plinth": false, "label": false },
+    "vitrine": { "enabled": false },
+    "island": { "enabled": true, "golden": false, "haze": 0, "aerial": 0.6, "aerialColor": "#ced3dd" }
+  }
+}

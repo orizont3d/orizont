@@ -1,0 +1,71 @@
+{
+  "id": "gotham-cer-noapte",
+  "extends": "oras-noaptea",
+  "mode": "dark",
+  "name": {
+    "ro": "Noaptea zilei 25: marea vizibila",
+    "en": "The sea visible"
+  },
+  "group": "graphic",
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^(?!fx:)",
+        "paint": {},
+        "layout": {
+          "visibility": "none"
+        }
+      },
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#0b1219"
+        },
+        "layout": {
+          "visibility": "visible"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#16405a",
+          "fill-opacity": 1
+        },
+        "layout": {
+          "visibility": "visible"
+        }
+      }
+    ]
+  },
+  "palette": {
+    "bg": "#0b1219",
+    "ink": "#d2ffff",
+    "accent": "#00f6ff",
+    "ramp": [
+      "#0c2a3a",
+      "#1f6f86",
+      "#39a9ff",
+      "#ffd166"
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#0b1219",
+      "horizon": "#0b1219",
+      "fog": "#0b1219"
+    },
+    "golden": {
+      "sky": "#0b1219",
+      "horizon": "#0b1219",
+      "fog": "#0b1219"
+    },
+    "day": {
+      "sky": "#0b1219",
+      "horizon": "#0b1219",
+      "fog": "#0b1219"
+    },
+    "atmosphere-blend": 0
+  }
+}

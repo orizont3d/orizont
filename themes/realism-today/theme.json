@@ -1,0 +1,315 @@
+{
+  "id": "realism-today",
+  "extends": "civic",
+  "mode": "light",
+  "name": {
+    "ro": "Realism, azi",
+    "en": "Realism, today"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#e8e2d4",
+    "ink": "#1d2329",
+    "accent": "#8a4a1f",
+    "ramp": [
+      "#e6dfd0",
+      "#cdb892",
+      "#9a8a66",
+      "#6e5a3e"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.3
+    },
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#c9c3a6"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#5f7d8c"
+        }
+      },
+      {
+        "match": "^waterway$",
+        "paint": {
+          "line-color": "#5f7d8c"
+        }
+      },
+      {
+        "match": "^building$",
+        "paint": {
+          "fill-color": "#d9d2c4",
+          "fill-outline-color": "#c4bcac"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#d8d1c2"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#8a8c8e"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#7f8284"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#6a6c6e"
+        }
+      },
+      {
+        "match": "^railway",
+        "paint": {
+          "line-color": "#7a7570"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#3a3f45",
+          "text-halo-color": "#efeae0"
+        }
+      }
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#0a1420",
+      "horizon": "#2a3a4c",
+      "fog": "#1a2430"
+    },
+    "golden": {
+      "sky": "#86a3c0",
+      "horizon": "#f2b56a",
+      "fog": "#d9c7ae"
+    },
+    "day": {
+      "sky": "#9fc3df",
+      "horizon": "#eef1ee",
+      "fog": "#dfe3e0"
+    },
+    "atmosphere-blend": 0.7
+  },
+  "street": {
+    "asphalt": "#6f7275",
+    "footway": "#cfc9bd",
+    "kerb": "#d8d3c8",
+    "marking": "#f1eee4",
+    "markingOpacity": 0.8,
+    "grain": 0.45
+  },
+  "effects": [
+    "carriageways",
+    "traffic",
+    "suburb-boxes",
+    "windows"
+  ],
+  "ui": {
+    "surface-map": "#e3ddd0",
+    "surface-base": "#f1ece2",
+    "surface-panel": "rgba(246, 242, 234, 0.96)",
+    "surface-selected": "rgba(138, 74, 31, 0.10)",
+    "border-default": "#d3cbbb",
+    "border-strong": "#8f8778",
+    "text-primary": "#1d2329",
+    "text-secondary": "#4a4f55",
+    "text-muted": "#5e6268",
+    "accent-primary": "#8a4a1f",
+    "accent-graphic": "#8a4a1f",
+    "accent-secondary": "#2f5f8a",
+    "sun": "#9a6a12",
+    "system": "#2f5f8a",
+    "life": "#3f5a1c",
+    "sea": "#2f6f82",
+    "danger": "#b51a2b",
+    "focus": "#2f5f8a",
+    "glow-sun": "0 0 0 3px rgba(154, 106, 18, 0.18)",
+    "glow-system": "0 0 0 3px rgba(47, 95, 138, 0.18)"
+  },
+  "fx": {
+    "detail": "street",
+    "twilightSky": "full",
+    "quality": {
+      "auto": true
+    },
+    "light": {
+      "hemiSky": "#9ec5e8",
+      "hemiGround": "#6b5a44",
+      "hemiIntensity": 0.4,
+      "rakingBoost": 0.25
+    },
+    "edges": {
+      "enabled": false
+    },
+    "extrusion": {
+      "shader": true,
+      "opacity": 1,
+      "verticalGradient": true,
+      "contactShadow": 0.25,
+      "contactWidth": 6
+    },
+    "realFacade": {
+      "enabled": true,
+      "typeMix": true,
+      "glassFromH": 0,
+      "groundFloor": 4.2,
+      "plinth": 0.6,
+      "plinthHeight": 0.9,
+      "plinthColor": "#6e665c",
+      "cornice": 0.5
+    },
+    "aerial": {
+      "enabled": false
+    },
+    "contactShadow": {
+      "enabled": true
+    },
+    "realismLight": {
+      "enabled": true
+    },
+    "sunShadows": {
+      "enabled": true,
+      "softness": 1.5,
+      "heightField": true,
+      "opacity": 0.38,
+      "color": "#2c3a5a",
+      "maxLength": 600,
+      "trees": true,
+      "dapple": 0.4,
+      "minAltitude": 0.5
+    },
+    "groundTones": {
+      "enabled": true
+    },
+    "godRays": {
+      "enabled": true,
+      "intensity": 0.7,
+      "threshold": 0.55,
+      "radius": 0.5,
+      "color": "#ffe2b8",
+      "core": 0.03,
+      "halo": 0.25
+    },
+    "lensFlare": {
+      "enabled": true,
+      "strength": 0.45
+    },
+    "grade": {
+      "tone": "agx",
+      "toneExposure": 1.25,
+      "toneMix": 0.7,
+      "suppressGreen": 0.2,
+      "lut": "day-photo",
+      "live": true,
+      "vignette": 0.14
+    },
+    "fogHeight": {
+      "enabled": true,
+      "base": -1,
+      "thickness": 280,
+      "density": 0.0014,
+      "falloff": 3.2,
+      "slices": 10,
+      "color": "",
+      "aerial": true,
+      "sunGlow": 0.7,
+      "sunGlowColor": "#ffd2a0",
+      "sunGlowPower": 6,
+      "clearNear": 500
+    },
+    "clouds": {
+      "mode": "sprite",
+      "style": "puffs",
+      "source": "auto",
+      "sky": "scattered",
+      "altitude": 1600,
+      "rim": 1.0,
+      "shadows": 0.3
+    },
+    "cityTrees": {
+      "enabled": true
+    },
+    "treeLod": {
+      "enabled": true,
+      "fullPx": 90
+    },
+    "kerbs": {
+      "enabled": true
+    },
+    "streetSurface": {
+      "enabled": true,
+      "gloss": 1.0
+    },
+    "transit": {
+      "enabled": true,
+      "carShare": 0.35
+    },
+    "cars": {
+      "enabled": true,
+      "realistic": true,
+      "share": 0.35,
+      "engine": true,
+      "exhaust": true
+    },
+    "waterMirror": {
+      "enabled": true,
+      "sky": "moment",
+      "mirrorSky": true,
+      "reflect": 0.6,
+      "blur": 0.4,
+      "ripple": 0.8,
+      "rippleSize": 1.2,
+      "shoreFade": 2,
+      "facadeShade": 0.7,
+      "facadeGradient": 0.5,
+      "roofLine": 0.6,
+      "levelRadius": 1200,
+      "facadeStretch": 1,
+      "reachCull": true,
+      "facadeLight": "moment"
+    },
+    "bridges": {
+      "enabled": true,
+      "parapets": true
+    },
+    "grass": {
+      "ao": 0.6,
+      "backscatter": 0.5
+    },
+    "farFocus": {
+      "enabled": true
+    },
+    "bounce": {
+      "enabled": true
+    },
+    "rooms": {
+      "enabled": true
+    },
+    "lightsOn": {
+      "enabled": true
+    },
+    "lightMap": {
+      "enabled": true
+    },
+    "maquettes": {
+      "enabled": true,
+      "plaster": true
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "gridCage": { "enabled": true, "half": 1000, "spacing": 250, "height": 300, "color": "#1d2329", "opacity": 0.6 }
+  }
+}

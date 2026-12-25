@@ -1,0 +1,127 @@
+{
+ "_why": "Changes the page keeps over the source city's output, applied by tools/build.mts after each build. Legends: say only what the page's data has (the Cluj trees carry no trunk size; the page's relief is shaded, not a 3D terrain). Steps: the page's own pacing. Paint: the public power lines carry no voltage, so their width follows the line's kind.",
+ "cluj-napoca": {
+  "legends": {
+   "copaci": {
+    "0": {
+     "label": {
+      "ro": "un copac cartografiat",
+      "en": "a mapped tree"
+     }
+    }
+   },
+   "relief": {
+    "0": {
+     "label": {
+      "ro": "relief umbrit",
+      "en": "shaded relief"
+     }
+    }
+   },
+   "energie": {
+    "0": {
+     "label": {
+      "ro": "linii electrice (grosimea = tipul: linie, cablu, linie minora)",
+      "en": "power lines (width = kind: line, cable, minor line)"
+     }
+    }
+   }
+  },
+  "steps": {
+   "04-clustere-cluj": {
+    "3": {
+     "x-hold": 4
+    }
+   },
+   "30-generic-cluj": {
+    "0": {
+     "x-hold": 0
+    },
+    "1": {
+     "x-hold": 0
+    },
+    "2": {
+     "x-hold": 0
+    },
+    "3": {
+     "x-hold": 0
+    },
+    "4": {
+     "x-hold": 0
+    },
+    "5": {
+     "x-hold": 0
+    },
+    "6": {
+     "x-hold": 0
+    },
+    "7": {
+     "x-hold": 0
+    },
+    "8": {
+     "x-hold": 0
+    },
+    "9": {
+     "x-hold": 0
+    },
+    "10": {
+     "x-hold": 0
+    },
+    "11": {
+     "x-hold": 0
+    },
+    "12": {
+     "x-hold": 0
+    },
+    "13": {
+     "x-hold": 0
+    },
+    "14": {
+     "x-hold": 0
+    },
+    "15": {
+     "x-hold": 0
+    },
+    "16": {
+     "x-hold": 0
+    },
+    "17": {
+     "x-hold": 0
+    },
+    "18": {
+     "x-hold": 0
+    }
+   }
+  },
+  "paint": {
+   "energie::energie-halo": {
+    "line-width": [
+     "match",
+     [
+      "get",
+      "kind"
+     ],
+     "line",
+     10,
+     "cable",
+     7,
+     4
+    ]
+   },
+   "energie::energie": {
+    "line-width": [
+     "match",
+     [
+      "get",
+      "kind"
+     ],
+     "line",
+     2,
+     "cable",
+     1.4,
+     0.8
+    ]
+   }
+  }
+ }
+}

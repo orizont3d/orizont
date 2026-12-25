@@ -1,0 +1,141 @@
+{
+  "id": "realism-street-quiet",
+  "extends": "realism-max-noapte",
+  "mode": "dark",
+  "name": {
+    "ro": "Strada liniștită, de aproape, noaptea",
+    "en": "The quiet street, up close, at night"
+  },
+  "group": "propuse",
+  "about": "Dim warm light, a few golden windows (windows.shareScale), a light drawn mist low along the street drifting slowly (cyberCity.mist), one rare slow cycle (cyberCity.density, timeScale), a little warm light on the walls' feet (bounce) and a dark blue-grey least luminance (cyberCity.floor): the street and the buildings stay readable, nothing pure black. The class colours are the preset's own (cyberCity.colors); a story's legend takes the same values. The street light reaches the walls (cyberCity.facadeSpill, facadeFall) and their corners and top edges (cyberCity.rim, rimWidth): the cheap version, a tint by the height over the street, not by the distance to a ribbon. A step tunes the curve with its own fx. The mist and the light level are drawn, a model, not data.",
+  "palette": {
+    "bg": "#141b24",
+    "ink": "#e8e2d6",
+    "accent": "#d9a860",
+    "ramp": [
+      "#2c3138",
+      "#3b3e45",
+      "#4e4e54",
+      "#d9a860"
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#141c2b",
+      "horizon": "#28324a",
+      "fog": "#1f2737"
+    }
+  },
+  "fx": {
+    "cyberCity": {
+      "enabled": true,
+      "mode": "night",
+      "gain": 0.4,
+      "core": 0.12,
+      "halo": 0.28,
+      "width": 1.0,
+      "timeScale": 0.7,
+      "lengthScale": 0.4,
+      "tail": 28,
+      "density": 0.1,
+      "minPx": 1.2,
+      "metres": 0.8,
+      "lanes": 2,
+      "laneTint": 0.15,
+      "headK": 8,
+      "pulseTail": 4,
+      "spill": 0.12,
+      "spillReach": 9,
+      "spillFall": 3,
+      "mist": 0.2,
+      "mistColor": "#8c8e96",
+      "mistDrift": 0.12,
+      "mistScale": 30,
+      "floor": 0.045,
+      "floorColor": "#1c2330",
+      "colors": {
+        "main": "#ff7a5c",
+        "connecting": "#ffc857",
+        "local": "#e8b46a"
+      },
+      "facadeSpill": 0.1,
+      "facadeFall": 4,
+      "rim": 0.08,
+      "rimWidth": 0.45,
+      "lightColor": "#ffc890"
+    },
+    "windowLights": "on",
+    "windows": {
+      "glow": 0.32,
+      "coolShare": 0,
+      "kelvinWarm": 2500,
+      "shareScale": 0.3,
+      "farGain": 0.8,
+      "flicker": 0
+    },
+    "bloom": {
+      "enabled": true,
+      "strength": 0.25,
+      "radius": 0.6,
+      "threshold": 0.78
+    },
+    "bounce": {
+      "enabled": true,
+      "strength": 0.14,
+      "band": 5,
+      "color": "#ffc890"
+    },
+    "lightMap": {
+      "enabled": true,
+      "gain": 0.4
+    },
+    "contactShadow": {
+      "enabled": true,
+      "strength": 0.3
+    },
+    "fogHeight": {
+      "enabled": true,
+      "thickness": 24,
+      "density": 0.008,
+      "falloff": 2.6,
+      "aerial": true,
+      "color": "#2c3342",
+      "glow": "#c89060",
+      "glowGain": 0.2,
+      "glowFalloff": 3.5,
+      "clearNear": 0
+    },
+    "streetSurface": {
+      "enabled": true,
+      "fromZoom": 18.2,
+      "gloss": 0.7
+    },
+    "realismMax": {
+      "wetness": 0.4
+    },
+    "light": {
+      "hemiSky": "#2a3858",
+      "hemiGround": "#3a3034"
+    },
+    "grade": {
+      "lut": "film-night",
+      "exposure": 0.86,
+      "warmth": 0.16,
+      "vignette": 0.2,
+      "grain": 0.04
+    },
+    "edges": {
+      "enabled": false
+    },
+    "cars": {
+      "enabled": false
+    },
+    "transit": {
+      "enabled": false
+    },
+    "traffic": "off",
+    "timecode": {
+      "enabled": false
+    }
+  }
+}

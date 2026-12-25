@@ -1,0 +1,175 @@
+{
+  "id": "cerneala",
+  "extends": "civic",
+  "mode": "light",
+  "name": {
+    "ro": "Cerneala",
+    "en": "Ink"
+  },
+  "group": "oras",
+  "palette": {
+    "bg": "#faf8f2",
+    "ink": "#111111",
+    "accent": "#111111",
+    "ramp": [
+      "#faf8f2",
+      "#d9d6cf",
+      "#8c8a85",
+      "#111111"
+    ]
+  },
+  "ui": {
+    "surface-map": "#faf8f2",
+    "surface-base": "#faf8f2",
+    "surface-panel": "rgba(250, 248, 242, 0.97)",
+    "surface-raised": "#ffffff",
+    "surface-selected": "rgba(17, 17, 17, 0.08)",
+    "border-default": "#c9c6bf",
+    "border-strong": "#111111",
+    "text-primary": "#111111",
+    "text-secondary": "#3a3a3a",
+    "text-muted": "#555555",
+    "accent-primary": "#111111",
+    "accent-graphic": "#111111",
+    "accent-secondary": "#3a3a3a",
+    "sun": "#111111",
+    "system": "#3a3a3a",
+    "life": "#3a3a3a",
+    "sea": "#3a3a3a",
+    "positive": "#2f5a3a",
+    "warning": "#5a4300",
+    "danger": "#8a1020",
+    "focus": "#111111",
+    "glow-sun": "0 0 0 3px rgba(17, 17, 17, 0.14)",
+    "glow-system": "0 0 0 3px rgba(17, 17, 17, 0.14)"
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#f4f2ec"
+        }
+      },
+      {
+        "match": "^(landuse_residential|road_area_pier|landcover_ice_shelf|landcover_glacier)$",
+        "paint": {
+          "fill-color": "#f4f2ec"
+        }
+      },
+      {
+        "match": "^(landcover_wood|landcover_grass|park|landuse_park)$",
+        "paint": {
+          "fill-color": "#f1efe6"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#ebe9e2",
+          "fill-outline-color": "#0b0b0b"
+        }
+      },
+      {
+        "match": "^waterway$",
+        "paint": {
+          "line-color": "#0b0b0b"
+        }
+      },
+      {
+        "match": "^building",
+        "paint": {
+          "fill-color": "#f4f2ec",
+          "fill-outline-color": "#0b0b0b"
+        }
+      },
+      {
+        "match": "^highway_(path|minor|major_subtle|motorway_subtle)$",
+        "paint": {
+          "line-color": "#0b0b0b"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#0b0b0b"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#f4f2ec"
+        }
+      },
+      {
+        "match": "^road_pier$",
+        "paint": {
+          "line-color": "#0b0b0b"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi",
+        "paint": {
+          "text-color": "#0b0b0b",
+          "text-halo-color": "#f4f2ec"
+        }
+      }
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#d9d6cf",
+      "horizon": "#ebe9e2",
+      "fog": "#e4e1d9"
+    },
+    "golden": {
+      "sky": "#efece4",
+      "horizon": "#faf8f2",
+      "fog": "#efece4"
+    },
+    "day": {
+      "sky": "#f4f2eb",
+      "horizon": "#faf8f2",
+      "fog": "#f4f2eb"
+    },
+    "atmosphere-blend": 0.3
+  },
+  "street": {
+    "asphalt": "#faf8f2",
+    "footway": "#faf8f2",
+    "kerb": "#111111",
+    "marking": "#111111",
+    "markingOpacity": 0.9,
+    "grain": 0,
+    "lanes": true,
+    "crossings": true
+  },
+  "lights": {
+    "floor": 0
+  },
+  "fx": {
+    "ink": {
+      "enabled": true
+    },
+    "edges": {
+      "color": "#111111",
+      "opacity": 1
+    },
+    "light": {
+      "dayIntensity": 0.05,
+      "dayGain": 0.05,
+      "nightIntensity": 0.05,
+      "nightColor": "#ffffff"
+    },
+    "labels": {
+      "size": 10.5,
+      "letterSpacing": 0.14
+    }
+  },
+  "effects": [
+    "carriageways",
+    "suburb-boxes"
+  ]
+}

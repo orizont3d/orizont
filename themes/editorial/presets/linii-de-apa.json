@@ -1,0 +1,9 @@
+{
+  "fx": {
+    "water": {
+      "lines": {
+        "enabled": true
+      }
+    }
+  }
+}

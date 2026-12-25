@@ -1,0 +1,3 @@
+import { n, c, b, txt, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'sightLine', label: 'The line of sight to a probe, computed on bare ground', params: [b('fx.sightLine.enabled', 'on'), txt('fx.sightLine.probe', 'probe id (place.json viewpoints[0].probes)'), n('fx.sightLine.width', 'width px', 1, 8, 0.5), n('fx.sightLine.opacity', 'opacity', 0.2, 1, 0.05), c('fx.sightLine.color', 'line colour (empty = accent)'), b('fx.sightLine.scan', 'the scan (a head running to the target)'), n('fx.sightLine.period', 'scan pass (s)', 0.5, 10, 0.1), n('fx.sightLine.head', 'scan head (share of the line)', 0.05, 0.5, 0.01), txt('fx.sightLine.target', 'target building (tiles id)'), c('fx.sightLine.targetColor', 'target colour (empty = line)')] };

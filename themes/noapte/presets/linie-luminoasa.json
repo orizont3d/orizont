@@ -1,0 +1,6 @@
+{
+  "fx": {
+    "routeRibbon": { "enabled": true, "ref": "35", "from": "#ff2d8a", "to": "#ff9b2f" },
+    "bloom": { "enabled": true, "threshold": 0.7, "strength": 0.7 }
+  }
+}

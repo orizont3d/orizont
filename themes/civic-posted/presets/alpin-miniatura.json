@@ -1,0 +1,87 @@
+{
+  "palette": {
+    "bg": "#f3f0e2",
+    "accent": "#c62f36"
+  },
+  "ui": {
+    "surface-map": "#b9b78a",
+    "surface-base": "#f7f4e8",
+    "accent-primary": "#b0262d",
+    "accent-graphic": "#c62f36",
+    "focus": "#b0262d"
+  },
+  "basemap": {
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#b9b78a"
+        }
+      },
+      {
+        "match": "^(landcover_grass|landuse_park|park)$",
+        "paint": {
+          "fill-color": "#c3c195"
+        }
+      },
+      {
+        "match": "^landcover_wood$",
+        "paint": {
+          "fill-color": "#8e9566"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#9db4ad"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#cdc7a8"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle|highway_path)$",
+        "paint": {
+          "line-color": "#eee7d2"
+        }
+      }
+    ]
+  },
+  "fx": {
+    "cones": {
+      "enabled": true,
+      "color": "#3f6a3a"
+    },
+    "relief": {
+      "mode": "rock",
+      "opacity": 0.85
+    },
+    "hillshade": {
+      "exaggeration": 0.22,
+      "lowSunBoost": 0
+    },
+    "terrain": {
+      "exaggeration": 1.3
+    },
+    "fog": {
+      "groundBlend": 0.18,
+      "horizonBlend": 0.55
+    },
+    "grade": {
+      "grain": 0.12,
+      "vignette": 0.12
+    },
+    "chapter": {
+      "enabled": true
+    },
+    "hud": {
+      "status": false
+    },
+    "lifts": {
+      "enabled": true
+    }
+  }
+}

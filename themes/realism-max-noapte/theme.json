@@ -1,0 +1,142 @@
+{
+  "id": "realism-max-noapte",
+  "extends": "realism-facades-noapte",
+  "mode": "dark",
+  "name": {
+    "ro": "Realism maxim, noaptea",
+    "en": "Maximum realism, at night"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#0b1118",
+    "ink": "#e9e4d8",
+    "accent": "#e0b25a",
+    "ramp": [
+      "#2a2f36",
+      "#3d4048",
+      "#55545a",
+      "#e0b25a"
+    ]
+  },
+  "fx": {
+    "detail": "max",
+    "realismMax": {
+      "relief": 1,
+      "plaster": 0.6,
+      "splash": 0.6,
+      "streaks": 0.7,
+      "wetness": 0.75,
+      "tar": 1,
+      "oil": 1,
+      "gum": 0.35,
+      "wetSource": "real"
+    }
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "hillshade": {
+      "opacity": 0.12
+    },
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#0e1216"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#0a141c"
+        }
+      },
+      {
+        "match": "^waterway$",
+        "paint": {
+          "line-color": "#0a141c"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#101814"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#121519"
+        }
+      },
+      {
+        "match": "^building$",
+        "paint": {
+          "fill-color": "#1b1f25",
+          "fill-outline-color": "#171a1f"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#1f232a"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#262a30"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#2c3037"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#0e1216"
+        }
+      },
+      {
+        "match": "^railway",
+        "paint": {
+          "line-color": "#2a2c30"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#cfc8ba",
+          "text-halo-color": "#0e1216"
+        }
+      },
+      {
+        "match": "^aeroway\\-(runway|taxiway)",
+        "paint": {
+          "line-color": "#2a3448"
+        }
+      },
+      {
+        "match": "^aeroway\\-area$",
+        "paint": {
+          "fill-color": "#1f2838"
+        }
+      },
+      {
+        "match": "^(landuse_pitch|pitch)$",
+        "paint": {
+          "fill-color": "#3a403c"
+        }
+      }
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#101a2c",
+      "horizon": "#2a3a56",
+      "fog": "#1a2438"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+/* The first screen on a phone: the start card is a sheet that covers at most half the screen, text at 16 px, every
+ * control 44 px. Loaded with the start card, so the entry stylesheet is not touched. */
+@media (--compact) {
+  /* At most 45 % of the screen, so the globe stays the larger part at 360 px. */
+  .panel.home { max-height: 45dvh; padding: var(--space-3, 12px); gap: var(--space-2, 8px); font-size: 16px; }
+  .panel.home h1 { font-size: 24px; }
+  .panel.home .lead, .panel.home p, .panel.home .small, .panel.home label, .panel.home li, .panel.home .home-place .name { font-size: 16px; }
+  .panel.home .home-place .name small { font-size: 16px; }
+  .panel.home .eyebrow { font-size: 12px; }
+  .panel.home .home-place, .panel.home .primary-action, .panel.home .chip { min-height: 44px; }
+  .panel.home .icon-button { min-width: 44px; min-height: 44px; }
+  .panel.home .home-moment input[type='datetime-local'], .panel.home .home-moment select { min-height: 44px; font-size: 16px; }
+  .panel.home .home-moment ol { font-size: 16px; }
+  .panel.home .home-moment summary { min-height: 44px; display: flex; align-items: center; }
+  /* L4: the credit is one small line and the legal links a small row (one click from every page, Law 365/2002 art. 5),
+     each link still a 24 px target (WCAG 2.5.8). The corner credit repeats it, so it waits while the panel shows it. */
+  .panel.home p.home-credit { font-size: 12px; line-height: 1.4; }
+  .panel.home .site-footer, .panel.home .site-footer li { font-size: 13px; }
+  .panel.home .site-footer a { display: inline-block; min-height: 24px; line-height: 24px; }
+  :root:has(.panel.home:not(.has-card) .home-credit) .sg-credit { display: none; }
+}
+
+/* The public build's start screen: the place card. Desktop: a card at the right; phone: a bottom sheet that covers at
+ * most half the screen, with a 44 px close button. Not modal: the globe stays visible and alive. */
+.home-start { gap: var(--space-2, 8px); }
+.home-start .home-place { min-height: 44px; }
+/* A 44 px button with its text under the places, its status line under it (empty until asked). */
+.home-near { display: grid; gap: 4px; justify-items: start; }
+.home-near-button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; font-size: 14px; }
+.home-near-status { margin: 0; font-size: 12px; }
+.home-near-status:empty { display: none; }
+.home-start .home-count { margin: 0; font-size: 14px; }
+.home-start .home-count-note { margin: 0; font-size: 12px; }
+/* The global view's switch under the places ("Live layers"): the layers panel's own switch (index.css .gl-switch, 44
+ * px, the focus ring, no motion) and one line that says where the layers are read from. */
+.home-live { display: grid; gap: 2px; }
+.home-live .home-live-switch { padding-left: 0; }
+.home-live .home-live-hint { margin: 0; font-size: 12px; }
+.start-card { position: fixed; z-index: 30; right: 16px; top: 88px; width: min(380px, calc(100vw - 32px)); max-height: calc(100dvh - 120px); overflow: auto; display: grid; gap: 8px; padding: 16px; }
+.start-card h2 { margin: 0; font-size: 20px; }
+.start-card h2:focus { outline: none; }
+.start-card h2:focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 2px; }
+.start-card-grip { display: none; }
+.start-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.start-card-close { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; background: transparent; border: 1px solid var(--border-control, currentColor); border-radius: 8px; color: inherit; cursor: pointer; }
+.start-stories { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.start-stories li { display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; }
+.start-stories img, .start-thumb { width: 64px; height: 40px; object-fit: cover; border-radius: 4px; background: var(--surface-2, rgba(128,128,128,.25)); }
+.start-story-text { display: grid; gap: 2px; min-width: 0; font-size: 14px; }
+.start-story-text .small { font-size: 12px; }
+/* The card's main action at body size, 14 px (16 px on a phone, below), not 12 px. */
+.start-play { width: auto; min-width: 64px; min-height: 44px; padding: 0 16px; font-size: 14px; }
+.start-all { min-height: 44px; justify-self: start; font-size: 14px; }
+@media (--compact) {
+  .start-card { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 50dvh; border-radius: 16px 16px 0 0; padding: 8px 16px 16px; }
+  /* The handle is a control, as Play's: a full-width strip at the card's top edge (24 px handles, the bar 40 x 4 px);
+   * a tap or a drag makes the card taller or shorter, a drag down from low closes it */
+  .start-card-grip { display: grid; place-items: center; justify-self: stretch; min-height: 28px; margin: -8px -16px -4px; padding: 12px 0 8px; border: 0; border-radius: 16px 16px 0 0; background: transparent; color: inherit; cursor: grab; touch-action: none; }
+  .start-card-grip:active { cursor: grabbing; }
+  .start-card-grip span { display: block; width: 40px; height: 4px; border-radius: 2px; background: currentColor; opacity: .7; }
+  .start-card.is-tall { height: 85dvh; max-height: 85dvh; }
+  .panel.home.has-card { display: none; }
+  .start-story-text { font-size: 16px; }
+  .start-play { font-size: 16px; }
+}
+/* From 1200 px the card stands where the places' panel stands (the left panel, the same size), the list waits behind
+ * it and "Back to places" brings it back; under 1200 px it stays as it was. */
+.start-card-back { display: none; }
+@media (--large-up) {
+  .panel.home.has-card { display: none; }
+  .start-card { position: absolute; left: var(--gutter, 24px); top: var(--gutter, 24px); right: auto; width: min(420px, calc(100% - 2 * var(--gutter, 24px))); max-height: calc(100% - 2 * var(--gutter, 24px)); padding: var(--space-5, 20px); }
+  .start-card-back { display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 44px; font-size: 14px; }
+  .start-card-close { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) { .start-card { animation: start-card-in .18s ease-out; } }
+@media (--compact) and (prefers-reduced-motion: no-preference) { .start-card { transition: max-height .2s ease-out; } }
+@keyframes start-card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* The language in the footer's row reads as one of its links (the accent colour, underlined, 24 px high). */
+.site-footer-lang { display: inline-block; min-height: 24px; padding: 0; border: 0; background: none; color: var(--accent-primary); font: inherit; line-height: 24px; text-decoration: underline; cursor: pointer; }
+/* Each place a card, the picture of its first recommended story over the name and the count; the dot stays
+ * the globe's key. The button keeps its border, its focus and its 44 px. */
+.home-place.has-cover { padding: 0 var(--space-3, 12px) 10px; overflow: hidden; }
+.home-place.has-cover .home-place-cover { grid-column: 1 / -1; display: block; width: calc(100% + 2 * var(--space-3, 12px)); height: auto; aspect-ratio: 16 / 9; margin: 0 calc(-1 * var(--space-3, 12px)) 2px; object-fit: cover; }
+/* The first story leads the place card, its picture 16:9 over the width, Play at the body size over the full width
+ * under the title; the two others stay rows. */
+.start-stories.is-lead li.start-lead { grid-template-columns: 1fr; gap: 6px; }
+.start-stories.is-lead li.start-lead img, .start-stories.is-lead li.start-lead .start-thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; }
+.start-stories.is-lead li.start-lead .start-story-text strong { font-size: 16px; }
+.start-stories.is-lead li.start-lead .start-play { width: 100%; font-size: 16px; }

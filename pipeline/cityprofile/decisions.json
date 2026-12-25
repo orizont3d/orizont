@@ -1,0 +1,42 @@
+{
+ "decisions": {
+  "name": {
+   "value": {
+    "ro": "Orașul, pe scurt",
+    "en": "The city at a glance"
+   },
+   "recommended": {
+    "ro": "Orașul, pe scurt",
+    "en": "The city at a glance"
+   }
+  },
+  "indicator_list": {
+   "value": "as_built",
+   "recommended": "as_built"
+  },
+  "null_reason_not_published": {
+   "value": true,
+   "recommended": true
+  },
+  "tempo_mark": {
+   "value": "file_only",
+   "recommended": "file_only"
+  },
+  "layout": {
+   "value": "spec",
+   "recommended": "spec",
+   "paths": {
+    "spec": {
+     "catalog": "data/ro/profile-indicators.json",
+     "profile": "data/{place}/profile.json",
+     "index": "data/ro/profiles-index.json"
+    },
+    "city-profile": {
+     "catalog": "data/city-profile/indicators.json",
+     "profile": "data/city-profile/{place}/profile.json",
+     "index": "data/city-profile/ro/profiles-index.json"
+    }
+   }
+  }
+ }
+}

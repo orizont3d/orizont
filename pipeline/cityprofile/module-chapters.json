@@ -1,0 +1,134 @@
+{
+ "note": "M6 of the city profile: every module of a place in exactly one chapter, or listed outside the profile with the reason. The page shows \"See on the map\" for a module only in its chapter and lists the chapter's other modules under its table. A place not listed here keeps the catalog's links (the indicator's own module).",
+ "places": {
+  "cluj-napoca": {
+   "chapters": {
+    "D00": [
+     "limite-uat",
+     "relief"
+    ],
+    "D15": [
+     "geologie",
+     "ape",
+     "relief-real"
+    ],
+    "D02": [
+     "crestere",
+     "cladiri-3d",
+     "acoperire",
+     "cladiri-timewalk"
+    ],
+    "D01": [
+     "recensamant"
+    ],
+    "D04": [
+     "servicii"
+    ],
+    "D05": [
+     "transport"
+    ],
+    "D06": [
+     "goluri",
+     "scoli",
+     "sanatate",
+     "cultura",
+     "terenuri",
+     "acces-mancare"
+    ],
+    "D07": [
+     "energie"
+    ],
+    "D08": [
+     "spatii-verzi-uat",
+     "copaci",
+     "copaci-lipsa",
+     "copaci-lipsa-umbra",
+     "osm-verde",
+     "osm-verde-ani",
+     "arii-protejate",
+     "arii-in-oras",
+     "viata-deschis",
+     "viata",
+     "aer",
+     "zgomot",
+     "zgomot-benzi",
+     "zgomot-oficial",
+     "zgomot-acord",
+     "zgomot-linistit"
+    ],
+    "D09": [
+     "caldura",
+     "vreme"
+    ],
+    "D10": [
+     "inundatii-oficiale",
+     "inundatie",
+     "incendii"
+    ],
+    "D12": [
+     "bani-orase",
+     "bani-vecini",
+     "cetateni"
+    ],
+    "D13": [
+     "istorie",
+     "istorie-veche",
+     "istorie-200k",
+     "istorie-100k",
+     "istorie-75k",
+     "istorie-50k",
+     "nume"
+    ],
+    "D14": [
+     "extindere",
+     "limite-admin"
+    ]
+   },
+   "outside": {
+    "a second view of a module bound above": [
+     "limite-uat-tema",
+     "cartiere-verzi",
+     "hexagoane",
+     "harta-2022",
+     "ortofoto",
+     "satelit"
+    ],
+    "an art or listening piece, not a figure about the city": [
+     "voxeli",
+     "vedere",
+     "utopie",
+     "marea-sunet",
+     "suprafata-sunet",
+     "gust",
+     "paine-ursus",
+     "lumina-cartata",
+     "liniste-stele-oras",
+     "copaci-lumina",
+     "varfuri"
+    ],
+    "the sky above the city, live, not about the city itself": [
+     "zboruri",
+     "rute-aeriene"
+    ],
+    "one building inside, not the city": [
+     "interior"
+    ],
+    "the Cheile Aiudului tour, outside the city's UAT": [
+     "trasee",
+     "trasee-tur",
+     "drum-gopro",
+     "ortofoto-lin",
+     "izocrone-mers",
+     "locuri-tur",
+     "drumuri-moto",
+     "activitati",
+     "poze-chei",
+     "sectiune-chei",
+     "partii",
+     "etichete-tur",
+     "rezolutie-teren"
+    ]
+   }
+  }
+ }
+}

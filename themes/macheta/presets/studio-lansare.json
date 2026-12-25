@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "diorama": { "studio": true, "studioEnv": "softbox", "studioMood": 0.45, "studioShadow": 0.01, "reflect": 0.45, "reflectFalloff": 2.5 }
+  }
+}

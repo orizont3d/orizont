@@ -1,0 +1,14 @@
+{
+  "fx": {
+    "chromaticHillshade": {
+      "enabled": true,
+      "azimuth": -1,
+      "spread": 120,
+      "altitude": 35,
+      "colors": "#ff7a59,#ffc857,#b07cff",
+      "base": "",
+      "blend": "screen",
+      "strength": 0.6
+    }
+  }
+}

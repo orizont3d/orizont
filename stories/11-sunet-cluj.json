@@ -1,0 +1,592 @@
+{
+  "id": "11-sunet-cluj",
+  "day": 11,
+  "place": "cluj-napoca",
+  "title": {
+    "ro": "Orașul, cu ochii închiși",
+    "en": "The city, eyes closed"
+  },
+  "objective": {
+    "ro": "Două ferestre, o întrebare: ce auzi de la geam?",
+    "en": "Two windows, one question: what do you hear from yours?"
+  },
+  "theme": "noapte",
+  "modules": [
+    "cladiri-3d",
+    "marea-sunet"
+  ],
+  "t": "2026-11-11T03:00",
+  "howToRead": [
+    {
+      "en": "The color of a street is its estimated level, from its road class in OpenStreetMap and its 30 km/h zones: red is higher in the model, green is lower in the model. Road-class estimate, not a measurement",
+      "ro": "Culoarea unei străzi e nivelul ei estimat, după clasa drumului din OpenStreetMap și zonele de 30 km/h: roșu e mai sus în model, verde mai jos în model. Estimare după clasa drumului, nu o măsurătoare"
+    },
+    {
+      "en": "The haze follows the estimate from 03:00 to 06:30, by an illustrative hourly profile, and the sea of sound stands as a relief of it (24 m for each dB above 50, a visual convention); its shapes are decorative.",
+      "ro": "Ceața urmează estimarea de la 03:00 la 06:30, după un profil orar ilustrativ, iar marea de sunet stă ca un relief al ei (24 m pentru fiecare dB peste 50, convenție vizuală); formele ei sunt decorative."
+    }
+  ],
+  "steps": [
+    {
+      "cam": [
+        23.58916,
+        46.77081,
+        18.07,
+        -117,
+        75
+      ],
+      "duration": 3,
+      "title": {
+        "en": "The window",
+        "ro": "Fereastra"
+      },
+      "text": {
+        "en": "What do you hear from your window? A window on Strada Regele Ferdinand, the street running down to Piața Unirii and St Michael's, with the estimated noise of its roads.",
+        "ro": "Ce auzi tu de la geam? O fereastră pe Strada Regele Ferdinand, strada care coboară spre Piața Unirii și Sfântul Mihail, cu zgomotul estimat al drumurilor."
+      },
+      "sub": {
+        "en": "What do you hear from your window?",
+        "ro": "Ce auzi tu de la geam?"
+      },
+      "modules": [
+        "zgomot",
+        "marea-sunet",
+        "cladiri-3d"
+      ],
+      "credits": [
+        "noise-estimate"
+      ],
+      "fx": {
+        "windows": {
+          "glow": 0.15,
+          "shareScale": 0.35,
+          "farGain": 1.6
+        },
+        "soundSweep": {
+          "from": 80,
+          "to": 45,
+          "at": 0,
+          "seconds": 1.5
+        },
+        "soundLegend": {
+          "kind": "estimate"
+        },
+        "streetLamps": {
+          "enabled": false
+        },
+        "extrusion": {
+          "shader": true,
+          "mode": "mono",
+          "color": "#6f7c8a",
+          "unknownColor": "#6f7c8a",
+          "fallback": "mesh"
+        },
+        "cars": {
+          "enabled": false,
+          "realistic": true,
+          "share": 0.5
+        },
+        "clipMap": {
+          "labels": "nothing"
+        },
+        "noiseVolume": {
+          "form": "blanket",
+          "opacity": 0.3,
+          "sparkleGlow": true,
+          "sparkleGlowSize": 3.5
+        },
+        "maquettes": {
+          "enabled": true
+        },
+        "windowLights": "on",
+        "lightColor": "#d8d6d0",
+        "traffic": "on",
+        "roadLamps": "off",
+        "trafficGain": 0.45,
+        "timecode": {
+          "enabled": false
+        }
+      }
+    },
+    {
+      "cam": [
+        23.5897,
+        46.7697,
+        17,
+        230,
+        62
+      ],
+      "duration": 5.2,
+      "title": {
+        "en": "Piața Unirii",
+        "ro": "Piața Unirii"
+      },
+      "text": {
+        "en": "Piața Unirii, where the roads from Mărăști, the station and Mănăștur meet: primary roads, at about 72 dB in the estimate (road class, not a measurement).",
+        "ro": "Piața Unirii, unde se întâlnesc drumurile dinspre Mărăști, gară și Mănăștur: drumuri principale, la circa 72 dB în estimare (clasa drumului, nu o măsurătoare)."
+      },
+      "sub": {
+        "en": "Piața Unirii, where three roads meet. Higher modeled noise.",
+        "ro": "Piața Unirii, unde se întâlnesc trei drumuri. Mai mult zgomot în model."
+      },
+      "credits": [
+        "noise-estimate"
+      ],
+      "fx": {
+        "windows": {
+          "glow": 0.15,
+          "shareScale": 0.35,
+          "farGain": 1.6
+        },
+        "soundEmph": {
+          "min": 70,
+          "dim": 0.35
+        },
+        "soundLegend": {
+          "kind": "estimate",
+          "mark": 70
+        },
+        "noiseVolume": {
+          "form": "blanket",
+          "opacity": 0.3,
+          "sparkleGlow": true,
+          "sparkleGlowSize": 3.5
+        },
+        "maquettes": {
+          "enabled": true
+        },
+        "extrusion": {
+          "shader": true,
+          "mode": "mono",
+          "color": "#6f7c8a",
+          "unknownColor": "#6f7c8a",
+          "fallback": "mesh"
+        },
+        "streetLamps": {
+          "enabled": false
+        },
+        "cars": {
+          "enabled": false,
+          "realistic": true,
+          "share": 0.5
+        },
+        "clipMap": {
+          "labels": "nothing"
+        },
+        "windowLights": "on",
+        "lightColor": "#d8d6d0",
+        "traffic": "on",
+        "roadLamps": "off",
+        "trafficGain": 0.45,
+        "timecode": {
+          "enabled": false
+        }
+      },
+      "modules": [
+        "zgomot",
+        "marea-sunet",
+        "cladiri-3d"
+      ]
+    },
+    {
+      "cam": [
+        23.5899,
+        46.7697,
+        14.4,
+        295,
+        58
+      ],
+      "duration": 6.2,
+      "title": {
+        "en": "The rule",
+        "ro": "Regula"
+      },
+      "text": {
+        "en": "The camera rises over the city. The rule of the whole map: every street gets a level from its road class in OpenStreetMap. An estimate, not a measurement.",
+        "ro": "Camera se ridică deasupra orașului. Regula întregii hărți: fiecare stradă primește un nivel după clasa ei din OpenStreetMap. O estimare, nu o măsurătoare."
+      },
+      "sub": {
+        "en": "Road-class estimate. Not a measurement.",
+        "ro": "Estimare după clasa drumului. Nu măsurătoare."
+      },
+      "credits": [
+        "noise-estimate"
+      ],
+      "fx": {
+        "windows": {
+          "glow": 0.15,
+          "shareScale": 0.35,
+          "farGain": 1.6
+        },
+        "soundSweep": {
+          "from": 75,
+          "to": 45,
+          "at": 0.4,
+          "seconds": 3.2
+        },
+        "soundLegend": {
+          "kind": "estimate"
+        },
+        "noiseVolume": {
+          "form": "blanket",
+          "opacity": 0.3,
+          "metresPerDb": 0.5,
+          "sparkleGlow": true,
+          "sparkleGlowSize": 3.5
+        },
+        "cars": {
+          "enabled": false,
+          "realistic": true,
+          "share": 0.5
+        },
+        "clipMap": {
+          "labels": "nothing"
+        },
+        "extrusion": {
+          "shader": true,
+          "mode": "mono",
+          "color": "#6f7c8a",
+          "unknownColor": "#6f7c8a",
+          "fallback": "mesh"
+        },
+        "maquettes": {
+          "enabled": true
+        },
+        "streetLamps": {
+          "enabled": false
+        },
+        "windowLights": "on",
+        "lightColor": "#d8d6d0",
+        "traffic": "on",
+        "roadLamps": "off",
+        "trafficGain": 0.45,
+        "timecode": {
+          "enabled": false
+        }
+      },
+      "modules": [
+        "zgomot",
+        "marea-sunet",
+        "cladiri-3d"
+      ]
+    },
+    {
+      "cam": [
+        23.621987,
+        46.769443,
+        18,
+        330,
+        66
+      ],
+      "duration": 8.5,
+      "title": {
+        "en": "Gheorgheni, Micro 1-2",
+        "ro": "Gheorgheni, Micro 1-2"
+      },
+      "text": {
+        "en": "The camera comes down to Gheorgheni, Micro 1-2, Aleea Băișoara. The streets between the blocks are lower in the model (road class and 30 km/h zones). A model, not a measurement.",
+        "ro": "Camera coboară în Gheorgheni, Micro 1-2, Aleea Băișoara. Străzile dintre blocuri sunt mai jos în model (clasa drumului și zonele de 30 km/h). Un model, nu o măsurătoare."
+      },
+      "sub": {
+        "en": "Gheorgheni, Micro 1-2. Lower in the model.",
+        "ro": "Gheorgheni, Micro 1-2. Mai jos în model."
+      },
+      "credits": [
+        "noise-estimate"
+      ],
+      "fx": {
+        "windows": {
+          "glow": 0.15,
+          "shareScale": 0.35,
+          "farGain": 1.6
+        },
+        "soundEmph": {
+          "below": 53,
+          "dim": 0.3
+        },
+        "soundLegend": {
+          "kind": "estimate",
+          "mark": 53
+        },
+        "streetLamps": {
+          "enabled": false
+        },
+        "extrusion": {
+          "shader": true,
+          "mode": "mono",
+          "color": "#6f7c8a",
+          "unknownColor": "#6f7c8a",
+          "fallback": "mesh"
+        },
+        "cars": {
+          "enabled": false,
+          "realistic": true,
+          "share": 0.5
+        },
+        "clipMap": {
+          "labels": "nothing"
+        },
+        "noiseVolume": {
+          "form": "blanket",
+          "opacity": 0.3,
+          "sparkleGlow": true,
+          "sparkleGlowSize": 3.5
+        },
+        "maquettes": {
+          "enabled": true
+        },
+        "windowLights": "on",
+        "lightColor": "#d8d6d0",
+        "traffic": "on",
+        "roadLamps": "off",
+        "trafficGain": 0.45,
+        "timecode": {
+          "enabled": false
+        }
+      },
+      "modules": [
+        "zgomot",
+        "marea-sunet",
+        "cladiri-3d"
+      ]
+    },
+    {
+      "cam": [
+        23.5899,
+        46.7697,
+        13.3,
+        -25,
+        62
+      ],
+      "duration": 17.5,
+      "title": {
+        "en": "A sea of sound",
+        "ro": "Marea de sunet"
+      },
+      "text": {
+        "en": "The sea of sound: the estimate on {noise-grid.cells} cells of 25 m, raised as a relief over the city from 03:00 to 06:30 by an illustrative hourly profile, not traffic counts. Road-class estimate, not a measurement: the height is the estimated level, 24 m for each dB above 50 (a visual convention); the cells are lightly smoothed, the swell is decorative.",
+        "ro": "Marea de sunet: estimarea pe {noise-grid.cells} de celule de 25 m, ridicată ca un relief peste oraș, de la 03:00 la 06:30, după un profil orar ilustrativ, nu numărători de trafic. Estimare după clasa drumului, nu măsurătoare: înălțimea = nivelul estimat, 24 m pentru fiecare dB peste 50 (convenție vizuală); celulele sunt netezite ușor, valul e decorativ."
+      },
+      "sub": {
+        "en": "A sea of sound: {noise-grid.cells} cells of 25 m.",
+        "ro": "Marea de sunet: {noise-grid.cells} de celule de 25 m."
+      },
+      "theme": "noapte",
+      "modules": [
+        "marea-sunet",
+        "cladiri-3d"
+      ],
+      "t": "2026-11-11T03:00",
+      "t2": "2026-11-11T06:30",
+      "credits": [
+        "noise-estimate"
+      ],
+      "fx": {
+        "windows": {
+          "glow": 0.15,
+          "shareScale": 0.35,
+          "farGain": 1.6
+        },
+        "soundCity": {
+          "from": 3,
+          "to": 6.5,
+          "seconds": 10
+        },
+        "soundLegend": {
+          "kind": "estimate"
+        },
+        "soundRelief": {
+          "enabled": true,
+          "height": 600,
+          "delay": 0.6,
+          "seconds": 3,
+          "linesAt": 0,
+          "opacity": 0.6,
+          "form": "surface",
+          "softBands": 5,
+          "softLight": 0.7,
+          "blur": 2
+        },
+        "extrusion": {
+          "shader": true,
+          "mode": "mono",
+          "color": "#6f7c8a",
+          "unknownColor": "#6f7c8a",
+          "fallback": "mesh"
+        },
+        "windowLights": "on",
+        "lightColor": "#d8d6d0",
+        "traffic": "on",
+        "streetLamps": {
+          "enabled": false
+        },
+        "roadLamps": "off",
+        "trafficGain": 0.45,
+        "maquettes": {
+          "enabled": true
+        },
+        "cars": {
+          "enabled": false,
+          "realistic": true,
+          "share": 0.5
+        },
+        "timecode": {
+          "enabled": true
+        }
+      },
+      "fly": 0.5
+    },
+    {
+      "cam": [
+        23.5899,
+        46.7697,
+        13.8,
+        -25,
+        0
+      ],
+      "duration": 7.5,
+      "title": {
+        "en": "Roads and rail",
+        "ro": "Drumuri și calea ferată"
+      },
+      "text": {
+        "en": "Kilometers by road class, estimated: roads at 70 dB or more, the railway on its own bar.",
+        "ro": "Kilometri pe clase de drum, estimat: drumurile de 70 dB sau mai mult, calea ferată în bara ei."
+      },
+      "sub": {
+        "en": "Roads at 70 dB or more: {noise.loud_streets_km} km · railway apart: {noise.rail_km} km",
+        "ro": "Drumuri de 70 dB sau mai mult: {noise.loud_streets_km} km · calea ferată separat: {noise.rail_km} km"
+      },
+      "modules": [
+        "zgomot",
+        "cladiri-3d"
+      ],
+      "chart": "noise.km_by_class",
+      "credits": [
+        "noise-estimate"
+      ],
+      "fx": {
+        "windows": {
+          "glow": 0.15,
+          "shareScale": 0.35,
+          "farGain": 1.6
+        },
+        "soundEmph": {
+          "min": 70,
+          "rail": true,
+          "dim": 0.15
+        },
+        "soundLegend": {
+          "kind": "estimate",
+          "mark": 70
+        },
+        "extrusion": {
+          "shader": true,
+          "mode": "mono",
+          "color": "#6f7c8a",
+          "unknownColor": "#6f7c8a",
+          "fallback": "mesh"
+        },
+        "windowLights": "on",
+        "lightColor": "#d8d6d0",
+        "traffic": "on",
+        "streetLamps": {
+          "enabled": false
+        },
+        "roadLamps": "off",
+        "trafficGain": 0.45,
+        "maquettes": {
+          "enabled": true
+        },
+        "cars": {
+          "enabled": false,
+          "realistic": true,
+          "share": 0.5
+        },
+        "timecode": {
+          "enabled": false
+        }
+      },
+      "fly": 0.5,
+      "chartScale": {
+        "16x9": 1.55,
+        "4x5": 1
+      },
+      "chartShare": 0.75,
+      "t": "2026-11-11T06:30"
+    },
+    {
+      "cam": [
+        23.5535,
+        46.768,
+        16.6,
+        -25,
+        70
+      ],
+      "duration": 3.5,
+      "title": {
+        "en": "What do you hear?",
+        "ro": "Ce auzi?"
+      },
+      "text": {
+        "en": "What do you hear from your window? Day 11 of 30.",
+        "ro": "Ce auzi tu de la geam? Ziua 11 din 30."
+      },
+      "sub": {
+        "en": "What do you hear from your window?",
+        "ro": "Ce auzi tu de la geam?"
+      },
+      "theme": "noapte",
+      "modules": [
+        "zgomot",
+        "marea-sunet",
+        "cladiri-3d"
+      ],
+      "fx": {
+        "legendNone": "The closing question: the rule keeps the last step free of the legend; the layers were read on the steps before.",
+        "windows": {
+          "glow": 0.15,
+          "shareScale": 0.35,
+          "farGain": 1.6
+        },
+        "extrusion": {
+          "shader": true,
+          "mode": "mono",
+          "color": "#6f7c8a",
+          "unknownColor": "#6f7c8a",
+          "fallback": "mesh"
+        },
+        "windowLights": "on",
+        "noiseVolume": {
+          "form": "blanket",
+          "opacity": 0.3,
+          "metresPerDb": 0.5,
+          "sparkleGlow": true,
+          "sparkleGlowSize": 3.5
+        },
+        "lightColor": "#d8d6d0",
+        "traffic": "on",
+        "streetLamps": {
+          "enabled": false
+        },
+        "roadLamps": "off",
+        "trafficGain": 0.45,
+        "maquettes": {
+          "enabled": true
+        },
+        "cars": {
+          "enabled": false,
+          "realistic": true,
+          "share": 0.5
+        },
+        "timecode": {
+          "enabled": false
+        }
+      },
+      "credits": [
+        "noise-estimate"
+      ],
+      "t": "2026-11-11T06:30"
+    }
+  ]
+}

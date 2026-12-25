@@ -1,0 +1,118 @@
+{
+  "palette": {
+    "bg": "#121110",
+    "ink": "#eee2b3",
+    "accent": "#a38559",
+    "ramp": [
+      "#2b2a27",
+      "#534530",
+      "#604e2e",
+      "#a38559"
+    ]
+  },
+  "ui": {
+    "surface-map": "#121110",
+    "surface-base": "#151412",
+    "accent-primary": "#eee2b3",
+    "accent-graphic": "#a38559",
+    "focus": "#eee2b3"
+  },
+  "basemap": {
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#121110"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#1b1a17"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|park)$",
+        "paint": {
+          "fill-color": "#1a1914"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#161512"
+        }
+      },
+      {
+        "match": "^(highway_path|highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#2b2a27"
+        }
+      },
+      {
+        "match": "^(highway_major_inner|highway_motorway_inner)$",
+        "paint": {
+          "line-color": "#534530"
+        }
+      },
+      {
+        "match": "^place_",
+        "paint": {
+          "text-color": "#eee2b3",
+          "text-halo-color": "#121110"
+        }
+      }
+    ]
+  },
+  "sky": {
+    "golden": {
+      "sky": "#604e2e",
+      "horizon": "#eee2b3",
+      "fog": "#a38559"
+    }
+  },
+  "effects": [
+    "carriageways",
+    "street-halo",
+    "suburb-boxes"
+  ],
+  "fx": {
+    "streetLamps": {
+      "enabled": true,
+      "scale": 1,
+      "glow": 1
+    },
+    "extrusion": {
+      "mode": "ramp",
+      "opacity": 1,
+      "verticalGradient": true
+    },
+    "fog": {
+      "groundBlend": 0.75,
+      "horizonBlend": 0.95,
+      "skyHorizonBlend": 0.8
+    },
+    "fogHeight": {
+      "enabled": true,
+      "color": "#a38559",
+      "thickness": 260,
+      "density": 0.0035,
+      "falloff": 1
+    },
+    "bloom": {
+      "enabled": true,
+      "threshold": 0.85,
+      "strength": 0.6
+    },
+    "floodlit": {
+      "enabled": true,
+      "color": "#d6e6ff",
+      "intensity": 1
+    },
+    "reflections": {
+      "enabled": true,
+      "opacity": 0.55,
+      "tint": "#3a2c1c"
+    }
+  }
+}

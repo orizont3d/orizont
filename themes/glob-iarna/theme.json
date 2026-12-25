@@ -1,0 +1,379 @@
+{
+  "id": "glob-iarna",
+  "extends": "realism-today",
+  "mode": "light",
+  "name": {
+    "ro": "Globul de iarnă",
+    "en": "Winter globe"
+  },
+  "group": "propuse",
+  "about": "No sun shadows. Only the place names stay, discreet.",
+  "fx": {
+    "realFacade": {
+      "enabled": false
+    },
+    "fogHeight": {
+      "enabled": false,
+      "base": -1,
+      "thickness": 220,
+      "density": 0.0009,
+      "falloff": 3.2,
+      "slices": 8,
+      "color": "#f4e4c4",
+      "aerial": true,
+      "sunGlow": 0.35,
+      "sunGlowColor": "#fff1cc",
+      "sunGlowPower": 5,
+      "clearNear": 700
+    },
+    "godRays": {
+      "enabled": false,
+      "intensity": 0.35,
+      "threshold": 0.6,
+      "radius": 0.45,
+      "color": "#fff0cc",
+      "core": 0.02,
+      "halo": 0.2
+    },
+    "lensFlare": {
+      "enabled": false
+    },
+    "clouds": {
+      "mode": "sprite",
+      "style": "puffs",
+      "source": "auto",
+      "sky": "scattered",
+      "coverage": 0,
+      "altitude": 1600,
+      "rim": 1.0,
+      "shadows": 0.35
+    },
+    "sunShadows": {
+      "enabled": false,
+      "softness": 1.2,
+      "heightField": true,
+      "opacity": 0.36,
+      "color": "#4a4a7c",
+      "maxLength": 600,
+      "trees": true,
+      "dapple": 0.4,
+      "minAltitude": 0.5,
+      "treeColor": "#3f6a86",
+      "unknownHeights": true
+    },
+    "grade": {
+      "tone": "",
+      "toneExposure": 1.0,
+      "toneMix": 0,
+      "suppressGreen": 0,
+      "lut": "",
+      "vignette": 0.06
+    },
+    "cityTrees": {
+      "enabled": false
+    },
+    "light": {
+      "hemiSky": "#e6f4fa",
+      "hemiGround": "#d9e4e8",
+      "hemiIntensity": 0.62,
+      "rakingBoost": 0,
+      "sunColor": "#ffffff",
+      "dayIntensity": 0.12,
+      "dayGain": 0.05
+    },
+    "detail": "schematic",
+    "extrusion": {
+      "mode": "mono",
+      "color": "#e3d9c9",
+      "unknownColor": "#e3d9c9",
+      "shader": true,
+      "opacity": 1,
+      "verticalGradient": false,
+      "contactShadow": 0.15,
+      "contactWidth": 4
+    },
+    "realismLight": {
+      "enabled": true,
+      "exposure": 0.62,
+      "anchors": [
+        -30,
+        -18,
+        4,
+        20
+      ]
+    },
+    "groundTones": {
+      "about": "on only for the two fills the seasons paint (map/season-paint.ts), positron having no city grass; the tones here are the winter's, the step's season paints over them.",
+      "enabled": true,
+      "ground": "#f4fbfc",
+      "grass": "#e6f3f6",
+      "wood": "#c4dbdf",
+      "farmland": "#e6f3f6",
+      "wetland": "#e6f3f6",
+      "sand": "#f4fbfc",
+      "rock": "#f4fbfc",
+      "built": "#f4fbfc",
+      "industrial": "#eef2f4",
+      "green": "#e6f3f6",
+      "park": "#e6f3f6",
+      "shadow": "",
+      "highlight": "",
+      "accent": "",
+      "opacity": 1
+    },
+    "roofs": {
+      "enabled": false
+    },
+    "waterMirror": {
+      "enabled": false
+    },
+    "kerbs": {
+      "enabled": false
+    },
+    "streetSurface": {
+      "enabled": false
+    },
+    "transit": {
+      "enabled": false
+    },
+    "cars": {
+      "enabled": false
+    },
+    "bridges": {
+      "enabled": false
+    },
+    "grass": {
+      "enabled": false
+    },
+    "farFocus": {
+      "enabled": false
+    },
+    "bounce": {
+      "enabled": false
+    },
+    "rooms": {
+      "enabled": false
+    },
+    "lightsOn": {
+      "enabled": false
+    },
+    "lightMap": {
+      "enabled": false
+    },
+    "maquettes": {
+      "enabled": false
+    },
+    "contactShadow": {
+      "enabled": false
+    },
+    "aerial": {
+      "enabled": false
+    },
+    "edges": {
+      "enabled": false
+    },
+    "generalize": {
+      "detailMinZoom": 0,
+      "buildingColor": {
+        "light": "#e3d9c9",
+        "dark": "#e3d9c9"
+      }
+    },
+    "stateKeys": [
+      "glassDome",
+      "clouds",
+      "snow",
+      "leaves",
+      "frameNote",
+      "weatherDance",
+      "seasonTrees",
+      "petals",
+      "fogHeight",
+      "discRain",
+      "godRays",
+      "seasonWind",
+      "windFlow",
+      "maquettes"
+    ]
+  },
+  "palette": {
+    "bg": "#f4fbfc",
+    "ink": "#3b4751",
+    "accent": "#4d7aae",
+    "ramp": [
+      "#e7f9f9",
+      "#9fcfdc",
+      "#5f8fb0",
+      "#2f4f78"
+    ]
+  },
+  "seasons": {
+    "about": "the base colors inside the disc per season, eased on the clip's clock by the step's fx.weatherDance.season (core/season-paint.ts, map/season-paint.ts). Illustrative seasons, not the weather of real days.",
+    "winter": {
+      "ground": "#f4fbfc",
+      "grass": "#e6f3f6",
+      "wood": "#c4dbdf",
+      "lake": "#eef6f8",
+      "river": "#b9dce8",
+      "path": "#ffffff",
+      "minor": "#eef2f4",
+      "major": "#dfe5e9",
+      "casing": "#c3cbd0",
+      "building": "#e3d9c9",
+      "extrusion": "#e3d9c9"
+    },
+    "spring": {
+      "ground": "#eef1e4",
+      "grass": "#b6d985",
+      "wood": "#8cbd68",
+      "lake": "#86cbc4",
+      "river": "#79c0b9",
+      "path": "#f2ecdc",
+      "minor": "#9a9894",
+      "major": "#8e8c88",
+      "casing": "#76736f",
+      "building": "#e3d9c9",
+      "extrusion": "#e3d9c9"
+    },
+    "summer": {
+      "ground": "#e7eadb",
+      "grass": "#6e9a48",
+      "wood": "#4a7737",
+      "lake": "#3d84c6",
+      "river": "#3a7cbd",
+      "path": "#ebe2ca",
+      "minor": "#97958f",
+      "major": "#8b8985",
+      "casing": "#74716c",
+      "building": "#e3d9c9",
+      "extrusion": "#e3d9c9"
+    },
+    "autumn": {
+      "ground": "#ede7d7",
+      "grass": "#9d9a66",
+      "wood": "#a6763e",
+      "lake": "#8c9fa6",
+      "river": "#84979f",
+      "path": "#e5d8be",
+      "minor": "#96938e",
+      "major": "#8a8783",
+      "casing": "#73706b",
+      "building": "#e3d9c9",
+      "extrusion": "#e3d9c9"
+    }
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#f4fbfc"
+        }
+      },
+      {
+        "match": "^(landcover_grass|landcover_wood|landuse_park|park|landcover)",
+        "paint": {
+          "fill-color": "#d9f0f2",
+          "fill-opacity": 1
+        }
+      },
+      {
+        "match": "^landcover_wood",
+        "paint": {
+          "fill-color": "#a5c7c7",
+          "fill-opacity": 1
+        }
+      },
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#f4fbfc"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#aedeee"
+        }
+      },
+      {
+        "match": "^waterway$",
+        "paint": {
+          "line-color": "#97cfde"
+        }
+      },
+      {
+        "match": "^building$",
+        "paint": {
+          "fill-color": "#dddddd",
+          "fill-outline-color": "#cfcfcf"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#ffffff"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#f2f2f2"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#ffffff"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#c3c3c3"
+        }
+      },
+      {
+        "match": "^railway",
+        "paint": {
+          "line-color": "#bbbbbb"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#3b4751",
+          "text-halo-color": "#f2ffff"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^highway_name|^airport|^poi|_name|shield|^housenumber|^water_name|^aeroway|^railway|^boundary|^landcover_(ice|glacier)|^tunnel_|^road_(area_)?pier",
+        "paint": {},
+        "layout": {
+          "visibility": "none"
+        }
+      }
+    ]
+  },
+  "sky": {
+    "day": {
+      "sky": "#add8e6",
+      "horizon": "#d8f2ff",
+      "fog": "#ffffff"
+    },
+    "golden": {
+      "sky": "#add8e6",
+      "horizon": "#d8f2ff",
+      "fog": "#ffffff"
+    },
+    "night": {
+      "sky": "#0a1420",
+      "horizon": "#2a3a4c",
+      "fog": "#1a2430"
+    },
+    "atmosphere-blend": 0
+  },
+  "effects": []
+}

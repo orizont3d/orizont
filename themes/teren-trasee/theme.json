@@ -1,0 +1,114 @@
+{
+  "id": "teren-trasee",
+  "extends": "teren-cald",
+  "mode": "light",
+  "name": {
+    "ro": "Teren cu trasee",
+    "en": "Terrain with trails"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#f4efe4",
+    "ink": "#2f2a22",
+    "accent": "#a8471f",
+    "ramp": [
+      "#f6f6f2",
+      "#e2e6dc",
+      "#c9d2c2",
+      "#a8471f"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.12
+    },
+    "overrides": [
+      {
+        "match": "^label_other$|^label_village$|^water_name|^waterway_line_label|^poi",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#f4efe4"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#cfdde6",
+          "fill-outline-color": "#a9bfcc"
+        }
+      },
+      {
+        "match": "^waterway",
+        "paint": {
+          "line-color": "#a9cbe0"
+        }
+      },
+      {
+        "match": "^(landcover_wood)$",
+        "paint": {
+          "fill-color": "#dfe6d2"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#efece0"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#ebe5d8"
+        }
+      },
+      {
+        "match": "^highway-name|^highway-shield|^road_shield|^airport$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "_label|^label_|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#4a4f55",
+          "text-halo-color": "#ffffff",
+          "text-halo-width": 1.6
+        }
+      }
+    ]
+  },
+  "fx": {
+    "labels": {
+      "boxes": false
+    },
+    "contourLines": {
+      "enabled": true,
+      "labels": false,
+      "opacity": 0.3,
+      "color": "#c9a98a"
+    },
+    "hillshade": {
+      "shadow": "#c3ceda",
+      "highlight": "#ffffff",
+      "accent": "#d9e0e7",
+      "exaggeration": 0.1
+    },
+    "fieldMosaic": {
+      "enabled": false
+    },
+    "cones": {
+      "enabled": false
+    },
+    "clouds": {
+      "mode": "off"
+    }
+  }
+}

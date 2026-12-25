@@ -1,0 +1,7 @@
+/* Share controls (3.1), loaded with the panel (a lazy stylesheet): it hangs from the top bar, never over the attribution; every action is 24 px or more (WCAG 2.5.8). */
+.share-panel { position: absolute; top: calc(100% + 6px); right: 0; width: min(340px, 90vw); padding: 12px; z-index: 30; display: grid; gap: 8px; text-transform: none; letter-spacing: 0; }
+.share-panel-title, .share-status { margin: 0; font-size: 1rem; }
+.share-action { display: inline-flex; align-items: center; gap: 8px; min-height: 24px; justify-self: start; }
+.share-embed { display: grid; gap: 4px; }
+.share-embed textarea { width: 100%; font: max(11px, var(--text-floor, 0px))/1.4 var(--font-mono, monospace); color: inherit; background: transparent; border: 1px solid var(--border-default); padding: 6px; }
+.share-status { color: var(--accent-primary); font-size: inherit; }

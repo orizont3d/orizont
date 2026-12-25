@@ -1,0 +1,1 @@
+export const windows = () => ({ storey: 3.2, spacing: 3, width: 1.4, height: 1.5, sill: 0.9, coolShare: 0.18, glow: 0.55, glowFalloff: 9, flicker: 0.15, farGain: 1.25, kelvinWarm: 0, kelvinCool: 0, shareScale: 1, knownOnly: false, candle: false });

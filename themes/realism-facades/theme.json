@@ -1,0 +1,85 @@
+{
+  "id": "realism-facades",
+  "extends": "realism-detail",
+  "mode": "light",
+  "name": {
+    "ro": "Realism, fațade New York",
+    "en": "Realism, New York facades"
+  },
+  "palette": {
+    "bg": "#e8e2d4",
+    "ink": "#1d2329",
+    "accent": "#8a4a1f",
+    "ramp": [
+      "#e6dfd0",
+      "#cdb892",
+      "#9a8a66",
+      "#6e5a3e"
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#060c1a",
+      "horizon": "#182640",
+      "fog": "#0c1424"
+    },
+    "golden": {
+      "sky": "#2c568c",
+      "horizon": "#ebd1b5",
+      "fog": "#dcc5ae"
+    },
+    "day": {
+      "sky": "#225ea8",
+      "horizon": "#c8dff5",
+      "fog": "#c6dcf2"
+    }
+  },
+  "fx": {
+    "facadeShader": {
+      "enabled": true,
+      "colour": 1,
+      "brick": 1,
+      "soot": 1,
+      "beltEvery": 6,
+      "sash": 1,
+      "ac": 0.12,
+      "grime": 1,
+      "party": 1,
+      "roof": 1,
+      "mechEvery": 16,
+      "towers": 0
+    },
+    "windows": {
+      "spacing": 2.6,
+      "storey": 3.7,
+      "width": 1.3,
+      "height": 2.146,
+      "sill": 0.777
+    },
+    "realFacade": {
+      "groundFloor": 0,
+      "plinth": 0,
+      "cornice": 0,
+      "ao": 0.56,
+      "aoHeight": 68,
+      "contact": 0.22,
+      "bounce": 0.25
+    },
+    "buildingDetail": {
+      "parapet": "tagged",
+      "corniceHeight": 0.55,
+      "palette": "real",
+      "clutter": 0.35
+    },
+    "light": {
+      "hemiSky": "#aad2ff",
+      "hemiGround": "#b89678"
+    },
+    "grade": {
+      "lut": "film-day",
+      "exposure": 1,
+      "warmth": 0.19,
+      "vignette": 0.12
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  // The build of the npm tarball (node ../build-dist.mjs): src/ without its tests, into dist/ with the .d.ts
+  // files. The type check of the package stays tsconfig.json (noEmit); the app reads src/, never dist/.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/project-storage/fixtures.ts", "src/project-storage/memory-idb.ts"]
+}

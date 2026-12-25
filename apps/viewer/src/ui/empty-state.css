@@ -1,0 +1,7 @@
+/* Empty states: a title, a hint, one action. */
+.empty-state-box { display: grid; gap: 6px; justify-items: start; padding: var(--space-3, 12px) 0; }
+.empty-state-box .empty-hint { color: var(--text-secondary); }
+@media (--compact) {
+  .empty-state-box, .empty-state-box .empty-title, .empty-state-box .empty-hint { font-size: 16px; text-transform: none; letter-spacing: 0; }
+  .empty-state-box .empty-action { min-height: 44px; min-width: 44px; padding: 10px 16px; font-size: 16px; }
+}

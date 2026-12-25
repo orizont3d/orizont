@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How MapTheClouds Map Stories is made</title>
+  <meta name="description" content="Cartography-oriented 3D maps for the web: symbolised, fast and light, built on open data. How the data becomes a map." />
+  <style>
+    :root { --bg: #070a1f; --bg2: #1b1240; --ink: #e9ecff; --muted: #a9b0d6; --accent: #8fd8ff; --warm: #ffc27a; --glass: rgba(255, 255, 255, 0.06); --edge: rgba(143, 216, 255, 0.45); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: radial-gradient(120% 80% at 50% 0%, var(--bg2), var(--bg) 60%) fixed, var(--bg); color: var(--ink); font: 17px/1.55 Inter, system-ui, sans-serif; overflow-x: hidden; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
+    .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--bg); padding: 6px 10px; z-index: 10; }
+    .skip:focus { left: 8px; }
+    #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+    header.top { display: flex; justify-content: space-between; align-items: center; padding: 16px; max-width: 1100px; margin: 0 auto; font-size: 0.9rem; }
+    header.top nav { display: flex; gap: 14px; flex-wrap: wrap; }
+    main { max-width: 1100px; margin: 0 auto; padding: 0 16px 80px; }
+    section { min-height: 70vh; padding: 12vh 0 4vh; position: relative; }
+    .eyebrow { letter-spacing: 0.32em; text-transform: uppercase; font-size: 0.75rem; color: var(--muted); }
+    h1, h2 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.02; margin: 0.2em 0 0.4em; }
+    h1 { font-size: clamp(2.6rem, 9vw, 6.5rem); }
+    h2 { font-size: clamp(1.9rem, 5vw, 3.4rem); }
+    .ghost { position: absolute; inset: 6vh auto auto -4vw; font-weight: 800; font-size: clamp(4rem, 15vw, 15rem); line-height: 0.85; color: rgba(255, 255, 255, 0.045); pointer-events: none; user-select: none; white-space: nowrap; z-index: -1; }
+    .subtitle { margin: -0.4em 0 0.8em; font-size: clamp(1rem, 2vw, 1.25rem); letter-spacing: 0.08em; }
+    .lede { font-size: clamp(1.1rem, 2.4vw, 1.45rem); max-width: 40ch; }
+    .tally { font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.18em; color: var(--warm); margin-top: 1.5em; }
+    .earth { width: min(60vw, 340px); aspect-ratio: 1; border-radius: 50%; margin: 6vh auto 0; background: radial-gradient(circle at 35% 30%, #4d7fb8, #10304f 55%, #061428 75%); box-shadow: 0 0 60px 12px rgba(143, 216, 255, 0.28), inset -30px -20px 60px rgba(0, 0, 0, 0.55); }
+    .glass { background: var(--glass); border: 1px solid var(--edge); border-radius: 14px; padding: 20px; backdrop-filter: blur(8px); box-shadow: 0 0 24px rgba(143, 216, 255, 0.12); }
+    .chain { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); position: relative; margin-top: 4vh; }
+    .stage .big { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: clamp(2rem, 5vw, 3rem); color: var(--warm); display: block; line-height: 1.1; }
+    .stage h3 { margin: 0.2em 0; font-size: 1.05rem; }
+    .stage p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .flow { height: 3px; margin: 24px 0 0; background: linear-gradient(90deg, transparent, var(--accent), var(--warm), transparent); background-size: 200% 100%; transform-origin: left; transform: scaleX(var(--p, 0)); }
+    .sky { position: relative; height: 380px; margin-top: 3vh; }
+    .sky svg { width: 100%; height: 100%; }
+    .tiers { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 2vh; }
+    .tiers ul { margin: 0.4em 0 0; padding-left: 1.1em; color: var(--muted); font-size: 0.92rem; }
+    .days { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); list-style: none; padding: 0; margin: 3vh 0 0; }
+    .days li { padding: 10px; font-size: 0.85rem; }
+    .days b { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--warm); display: block; font-size: 1.2rem; }
+    .credits { columns: 2 280px; font-size: 0.9rem; color: var(--muted); }
+    .credits li { break-inside: avoid; margin-bottom: 0.4em; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.is-in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .flow { transform: none; } }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 40px 16px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the content</a>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <header class="top">
+    <a href="./">MapTheClouds Map Stories · OpenCity</a>
+    <nav aria-label="Sections">
+      <a href="#chain">The chain</a><a href="#sources">Sources</a><a href="#days">The days</a><a href="#read">Reading</a><a href="#open">Open</a>
+      <a href="?lang=ro" id="lang-switch" hreflang="ro">Romana</a>
+    </nav>
+  </header>
+  <main id="content"></main>
+  <footer id="foot"></footer>
+  <script type="module" src="/src/about/main.ts"></script>
+</body>
+</html>

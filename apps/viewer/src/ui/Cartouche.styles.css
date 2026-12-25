@@ -1,0 +1,6 @@
+/* Cartouche's own rules (the entry stylesheet's budget): loaded with it. */
+.cartouche-instruments { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--text-primary); }
+.cartouche-scale { display: grid; grid-template-columns: auto auto auto; grid-template-rows: auto auto; gap: 2px 8px; align-items: center; }
+.cartouche-north { display: grid; justify-items: center; gap: 0; }
+.cartouche-sources { padding: 6px 10px; }
+.cartouche-sources ul { list-style: none; margin: 2px 0 0; padding: 0; }

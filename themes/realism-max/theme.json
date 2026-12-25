@@ -1,0 +1,34 @@
+{
+  "id": "realism-max",
+  "extends": "realism-facades",
+  "mode": "light",
+  "name": {
+    "ro": "Realism maxim",
+    "en": "Maximum realism"
+  },
+  "palette": {
+    "bg": "#e8e2d4",
+    "ink": "#1d2329",
+    "accent": "#8a4a1f",
+    "ramp": [
+      "#e6dfd0",
+      "#cdb892",
+      "#9a8a66",
+      "#6e5a3e"
+    ]
+  },
+  "fx": {
+    "detail": "max",
+    "realismMax": {
+      "relief": 1,
+      "plaster": 0.6,
+      "splash": 0.6,
+      "streaks": 0.7,
+      "wetness": 0.75,
+      "tar": 1,
+      "oil": 1,
+      "gum": 0.35,
+      "wetSource": "real"
+    }
+  }
+}

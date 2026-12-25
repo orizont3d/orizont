@@ -1,0 +1,5 @@
+/* A step's numbers as buttons (MarkText.tsx, lazy). */
+.mark-no { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; height: 1.5em; margin: 0 0.15em; padding: 0 0.3em; border: 1px solid var(--accent-graphic, currentColor); border-radius: 999px; background: transparent; color: inherit; font: 600 0.8em/1 var(--font-mono, monospace); vertical-align: 0.1em; cursor: pointer; }
+.mark-no:hover, .mark-no.is-marked { background: var(--accent-graphic, currentColor); color: var(--surface-base, #fff); }
+.mark-no:focus-visible { outline: 2px solid var(--accent-graphic, currentColor); outline-offset: 2px; }
+.mark-no:disabled { cursor: default; opacity: 0.7; }

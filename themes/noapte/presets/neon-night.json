@@ -1,0 +1,6 @@
+{
+  "fx": {
+    "extrusion": { "mode": "mono", "color": "#161a2b", "opacity": 1 },
+    "buildingStyle": { "style": "neon" }
+  }
+}

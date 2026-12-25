@@ -1,0 +1,129 @@
+{
+  "id": "lake-posted",
+  "extends": null,
+  "mode": "light",
+  "name": {
+    "ro": "Lacuri (film) (original)",
+    "en": "Lake (original)"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#f3f6f7",
+    "ink": "#06141b",
+    "accent": "#0b6f86",
+    "ramp": [
+      "#e3eef2",
+      "#8ec5d6",
+      "#1f6fb3",
+      "#0c2a3a"
+    ]
+  },
+  "fonts": {
+    "ui": "Inter, system-ui, sans-serif",
+    "mono": "'IBM Plex Mono', ui-monospace, monospace",
+    "labels": [
+      "Noto Sans Regular"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#0d1419"
+        }
+      },
+      {
+        "match": "^(?!od:|fx:|background$).*",
+        "paint": {
+          "fill-opacity": 0,
+          "line-opacity": 0,
+          "text-opacity": 0,
+          "icon-opacity": 0,
+          "fill-extrusion-opacity": 0,
+          "circle-opacity": 0,
+          "raster-opacity": 0
+        }
+      }
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#4f7598",
+      "horizon": "#b4c6d3",
+      "fog": "#b4c6d3"
+    },
+    "golden": {
+      "sky": "#4f7598",
+      "horizon": "#b4c6d3",
+      "fog": "#b4c6d3"
+    },
+    "day": {
+      "sky": "#4f7598",
+      "horizon": "#b4c6d3",
+      "fog": "#b4c6d3"
+    },
+    "atmosphere-blend": 0.5
+  },
+  "street": {
+    "asphalt": "#7a7d80",
+    "footway": "#d3cfc5",
+    "kerb": "#e9e5da",
+    "marking": "#f6f4ec",
+    "markingOpacity": 0.85,
+    "grain": 0.35,
+    "lanes": true,
+    "crossings": true
+  },
+  "lights": {
+    "floor": 0
+  },
+  "layers": {},
+  "effects": [],
+  "a11y": {
+    "minContrast": 4.5,
+    "reducedMotion": {
+      "disable": []
+    }
+  },
+  "ui": {
+    "surface-map": "#e6edf0",
+    "surface-base": "#f3f6f7",
+    "surface-panel": "rgba(247, 250, 251, 0.97)",
+    "surface-raised": "#ffffff",
+    "surface-selected": "rgba(10, 138, 168, 0.10)",
+    "border-default": "#cfdce1",
+    "border-strong": "#8fa6ae",
+    "text-primary": "#06141b",
+    "text-secondary": "#3f5661",
+    "text-muted": "#55707b",
+    "accent-primary": "#0b6f86",
+    "accent-graphic": "#0a8aa8",
+    "accent-secondary": "#1f6fb3",
+    "sun": "#b7791f",
+    "system": "#1f6fb3",
+    "life": "#4e6412",
+    "sea": "#1f6f82",
+    "positive": "#2f7545",
+    "warning": "#8b5a00",
+    "danger": "#c20026",
+    "focus": "#0a8aa8",
+    "glow-sun": "0 0 0 3px rgba(183, 121, 31, 0.18)",
+    "glow-system": "0 0 0 3px rgba(10, 138, 168, 0.18)"
+  },
+  "about": "Only the imagery on the relief, no basemap drawn (roads, labels, land use hidden), the sky from its shader (top #4f7598, horizon and fog #b4c6d3, below #1a2229), the page #0d1419, white Inter captions and labels with a soft shadow. The Sentinel-2 mosaic carries the film's grade (pipeline sentinel2).",
+  "imageryFog": "#b4c6d3",
+  "fx": {
+    "imagery": {
+      "brightnessMax": 1,
+      "saturation": 0,
+      "contrast": 0,
+      "farSaturation": 0,
+      "farZoom": 12,
+      "nearZoom": 16
+    }
+  },
+  "hidden": true
+}

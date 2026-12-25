@@ -1,0 +1,18 @@
+Orizont
+Copyright 2026 Alexa Cristina (MapTheClouds)
+
+This product includes software developed by MapTheClouds (https://maptheclouds.com), licensed under the Apache
+License, Version 2.0 (see LICENSE). If you redistribute this work or a work derived from it, keep this NOTICE file
+with it, as section 4(d) of the License asks.
+
+The project's own content (example stories, texts, numbers and derived layers made by this project, and the
+documentation) is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0); see
+LICENSE-DATA. Credit: "MapTheClouds, Orizont".
+
+This repository also contains or uses work by others, under their own licenses:
+- ATTRIBUTION.md: data sources, fonts, images and code credits, with the license and the credit line to show.
+- THIRD_PARTY.md: the notices of vendored code and of every runtime package.
+- docs/DATA-SOURCES.md: one row per data source of the example, with license, tier and attribution.
+
+Map data: (C) OpenStreetMap contributors, available under the Open Database License (ODbL 1.0),
+https://www.openstreetmap.org/copyright. Data derived from OpenStreetMap stays under the ODbL.

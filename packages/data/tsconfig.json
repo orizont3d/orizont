@@ -1,0 +1,34 @@
+{
+  // The package by itself: only its own sources (and the files of @orizont3d/core they import), so a file that reaches into
+  // the viewer does not compile here.
+  // The package has no node_modules of its own yet: the npm packages its files import are read from the viewer's.
+  // `vite/client` gives the type of import.meta.env (data.ts, data-integrity.ts).
+  // Run from apps/viewer:  npx tsc -p ../../packages/data/tsconfig.json --noEmit
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "typeRoots": ["../../apps/viewer/node_modules/@types", "../../apps/viewer/node_modules"],
+    "types": ["node", "vite/client"],
+    "skipLibCheck": true,
+    "paths": {
+      "@orizont3d/core/*": ["../core/src/*"],
+      "react": ["../../apps/viewer/node_modules/@types/react/index.d.ts"],
+      "vitest": ["../../apps/viewer/node_modules/vitest/dist/index.d.ts"]
+    },
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}

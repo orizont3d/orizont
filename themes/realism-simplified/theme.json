@@ -1,0 +1,37 @@
+{
+  "id": "realism-simplified",
+  "extends": "realism-max-cluj",
+  "mode": "light",
+  "name": {
+    "ro": "Realism simplificat",
+    "en": "Realism simplified"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#e6dfd2",
+    "ink": "#1d2329",
+    "accent": "#8a4a1f",
+    "ramp": [
+      "#efe4c8",
+      "#dcc39a",
+      "#c79f6c",
+      "#a97a45"
+    ]
+  },
+  "fx": {
+    "detail": "schematic",
+    "realismMax": {
+      "enabled": false
+    },
+    "buildingDetail": {
+      "enabled": false
+    },
+    "facadePlants": {
+      "enabled": false
+    },
+    "cityTrees": {
+      "color": "#b39a52"
+    }
+  },
+  "about": "realism-max-cluj with its colours, light, facades (the facade shader, the pastel per building, the tile roofs) and maquettes kept; only the detail is off: the weathering and wet ground (realismMax), the building details and the facade plants."
+}

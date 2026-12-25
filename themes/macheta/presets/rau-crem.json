@@ -1,0 +1,13 @@
+{
+  "palette": {
+    "bg": "#e9e5dd",
+    "ink": "#1f2512",
+    "accent": "#2f9aa6"
+  },
+  "fx": {
+    "diorama": {
+      "clay": "#828277",
+      "plinthColor": "#d3cfc6"
+    }
+  }
+}

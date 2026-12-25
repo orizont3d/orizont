@@ -1,0 +1,27 @@
+{
+  "sky": {
+    "golden": {
+      "sky": "#2c568c",
+      "horizon": "#ebd1b5",
+      "fog": "#dcc5ae"
+    },
+    "day": {
+      "sky": "#2c568c",
+      "horizon": "#ebd1b5",
+      "fog": "#dcc5ae"
+    }
+  },
+  "fx": {
+    "windowLights": "on",
+    "light": {
+      "hemiSky": "#9abbe6",
+      "hemiGround": "#c88a62"
+    },
+    "grade": {
+      "lut": "film-golden",
+      "exposure": 1.04,
+      "warmth": 0.56,
+      "vignette": 0.12
+    }
+  }
+}

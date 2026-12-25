@@ -1,0 +1,89 @@
+{
+  "id": "teren-cald",
+  "extends": "macheta",
+  "mode": "light",
+  "name": {
+    "ro": "Teren cald",
+    "en": "Warm terrain"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#f3ead6",
+    "ink": "#2f2a22",
+    "accent": "#a8471f",
+    "ramp": [
+      "#efe3c8",
+      "#dcc48a",
+      "#b9a46a",
+      "#a8471f"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#e9ddc2"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#b8d4e6"
+        }
+      },
+      {
+        "match": "^(landcover_wood)$",
+        "paint": {
+          "fill-color": "#c5d3a8"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#d5e2c0"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#eadcbf"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#4a4438",
+          "text-halo-color": "#f3eee6"
+        }
+      }
+    ]
+  },
+  "fx": {
+    "fieldMosaic": {
+      "enabled": true
+    },
+    "cones": {
+      "enabled": true,
+      "color": "#6f7d3e"
+    },
+    "extrusion": {
+      "mode": "mono",
+      "color": "#fcfcfc",
+      "unknownColor": "#f7f3ec",
+      "verticalGradient": true,
+      "opacity": 0.85,
+      "contactShadow": 0.18
+    },
+    "light": {
+      "dayIntensity": 0.15,
+      "dayGain": 0.1,
+      "minAltitude": 45
+    },
+    "edges": {
+      "color": "#b4ab97",
+      "opacity": 0.55
+    }
+  }
+}

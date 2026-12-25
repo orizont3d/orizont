@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "grade": { "vignette": 0.28, "vignetteRadius": 0.55, "vignetteLive": true }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "palette": {
+    "bg": "#f0e4cf",
+    "ink": "#2b2118",
+    "accent": "#9a4a22"
+  },
+  "fx": {
+    "hillshade": {
+      "exaggeration": 0.9
+    },
+    "terrain": {
+      "exaggeration": 1.8
+    },
+    "edges": {
+      "opacity": 0.2
+    },
+    "extrusion": {
+      "mode": "mono",
+      "color": "#f6efe2",
+      "unknownColor": "#ece2cf",
+      "verticalGradient": true,
+      "opacity": 1,
+      "contactShadow": 0.45,
+      "contactWidth": 9
+    },
+    "diorama": {
+      "studio": true
+    }
+  }
+}

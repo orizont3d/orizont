@@ -1,0 +1,3 @@
+import { n, b, sel, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'sheetLife', label: 'The 1955 sheet\'s elements as layers (mass, houses, trees)', params: [b('fx.sheetLife.enabled', 'on'), n('fx.sheetLife.height', 'mass height (m)', 0, 40, 1), n('fx.sheetLife.opacity', 'mass opacity', 0, 1, 0.05), n('fx.sheetLife.outline', 'outline (px)', 0, 4, 0.5), n('fx.sheetLife.markSize', 'marks (px)', 0, 6, 0.2), n('fx.sheetLife.markOpacity', 'marks opacity', 0, 1, 0.05), sel('fx.sheetLife.style', 'style', ['ink', 'engraving']), n('fx.sheetLife.hatch', 'hatch spacing (px)', 2, 16, 1), n('fx.sheetLife.hatchInk', 'hatch ink', 0, 1, 0.05)] };

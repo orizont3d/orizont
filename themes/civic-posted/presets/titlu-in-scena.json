@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "sceneTitle": { "enabled": true, "text": "", "distance": 700, "height": 240, "opacity": 0.92, "condense": 0.6 }
+  }
+}

@@ -1,0 +1,5 @@
+/* RevealCounter's own rules (the entry stylesheet's budget): loaded with it. */
+
+/* The reveal's year counter (M3): big, top centre of the map stage. */
+.reveal-counter { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 6; display: grid; justify-items: center; gap: 2px; padding: 4px 18px 8px; background: var(--surface-panel, var(--surface-raised)); border: 1px solid var(--border-default); border-radius: var(--radius-sm); color: var(--text-primary); pointer-events: none; }
+.reveal-counter strong { font-size: 1em; line-height: 1; font-weight: 700; letter-spacing: 0.02em; }

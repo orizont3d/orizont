@@ -1,0 +1,6 @@
+{
+  "fx": {
+    "buildingStyle": { "style": "brick" },
+    "balloons": { "enabled": true }
+  }
+}

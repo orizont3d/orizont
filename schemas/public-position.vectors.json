@@ -1,0 +1,263 @@
+{
+ "about": "Cases the app (apps/viewer/src/privacy/public-position.test.ts) and the Python twin (privacy/tests/test_public_position.py) both check. Synthetic points round Piata Unirii, Cluj-Napoca, made for the test, not data. cells: the H3 res 9 cell of each point, from h3-js 4.1.0.",
+ "now": "2026-11-21T12:00:00Z",
+ "res": 9,
+ "kMin": 5,
+ "delayMinutes": 60,
+ "cellOf": [
+  {
+   "lat": 46.776515,
+   "lng": 23.584537,
+   "cell": "891e0b3814fffff"
+  },
+  {
+   "lat": 46.776377,
+   "lng": 23.5893,
+   "cell": "891e0b3817bffff"
+  },
+  {
+   "lat": 46.76045,
+   "lng": 23.583503,
+   "cell": "891e0b3832bffff"
+  },
+  {
+   "lat": 46.77116,
+   "lng": 23.584192,
+   "cell": "891e0b383a3ffff"
+  },
+  {
+   "lat": 46.773769,
+   "lng": 23.586746,
+   "cell": "891e0b383b7ffff"
+  }
+ ],
+ "points": [
+  {
+   "lat": 46.776515,
+   "lng": 23.584537,
+   "time": "2026-11-21T09:00:00Z",
+   "group": "birds"
+  },
+  {
+   "lat": 46.776665,
+   "lng": 23.584537,
+   "time": "2026-11-21T09:00:00Z",
+   "group": "birds"
+  },
+  {
+   "lat": 46.776365,
+   "lng": 23.584537,
+   "time": "2026-11-21T09:00:00Z",
+   "group": "birds"
+  },
+  {
+   "lat": 46.776515,
+   "lng": 23.584737,
+   "time": "2026-11-21T09:00:00Z",
+   "group": "birds"
+  },
+  {
+   "lat": 46.776515,
+   "lng": 23.584337,
+   "time": "2026-11-21T09:00:00Z",
+   "group": "birds"
+  },
+  {
+   "lat": 46.776615,
+   "lng": 23.584637,
+   "time": "2026-11-21T09:00:00Z",
+   "group": "insects"
+  },
+  {
+   "lat": 46.776377,
+   "lng": 23.5893,
+   "time": "2026-10-01T08:00:00Z"
+  },
+  {
+   "lat": 46.776527,
+   "lng": 23.5893,
+   "time": "2026-10-01T08:00:00Z"
+  },
+  {
+   "lat": 46.776227,
+   "lng": 23.5893,
+   "time": "2026-10-01T08:00:00Z"
+  },
+  {
+   "lat": 46.776377,
+   "lng": 23.5895,
+   "time": "2026-10-01T08:00:00Z"
+  },
+  {
+   "lat": 46.76045,
+   "lng": 23.583503,
+   "time": "2026-11-21T11:01:00Z"
+  },
+  {
+   "lat": 46.7606,
+   "lng": 23.583503,
+   "time": "2026-11-20T10:00:00Z"
+  },
+  {
+   "lat": 46.7603,
+   "lng": 23.583503,
+   "time": "2026-11-20T10:00:00Z"
+  },
+  {
+   "lat": 46.76045,
+   "lng": 23.583703,
+   "time": "2026-11-20T10:00:00Z"
+  },
+  {
+   "lat": 46.76045,
+   "lng": 23.583303,
+   "time": "2026-11-20T10:00:00Z"
+  },
+  {
+   "lat": 46.77116,
+   "lng": 23.584192,
+   "time": null
+  },
+  {
+   "lat": 46.77131,
+   "lng": 23.584192,
+   "time": null
+  },
+  {
+   "lat": 46.77101,
+   "lng": 23.584192,
+   "time": null
+  },
+  {
+   "lat": 46.77116,
+   "lng": 23.584392,
+   "time": null
+  },
+  {
+   "lat": 46.77116,
+   "lng": 23.583992,
+   "time": null
+  },
+  {
+   "lat": 46.773769,
+   "lng": 23.586746,
+   "time": "2026-11-21T11:00:00Z"
+  },
+  {
+   "lat": 46.773919,
+   "lng": 23.586746,
+   "time": "2026-11-21T11:00:00Z"
+  },
+  {
+   "lat": 46.773619,
+   "lng": 23.586746,
+   "time": "2026-11-21T11:00:00Z"
+  },
+  {
+   "lat": 46.773769,
+   "lng": 23.586946,
+   "time": "2026-11-21T11:00:00Z"
+  },
+  {
+   "lat": 46.773769,
+   "lng": 23.586546,
+   "time": "2026-11-21T11:00:00Z"
+  },
+  {
+   "lat": null,
+   "lng": 23.58,
+   "time": "2026-11-01T00:00:00Z"
+  },
+  {
+   "lat": 46.77,
+   "lng": null,
+   "time": "2026-11-01T00:00:00Z"
+  }
+ ],
+ "expected": {
+  "historical": {
+   "cells": [
+    {
+     "h3": "891e0b3814fffff",
+     "n": 6,
+     "points": 6,
+     "by": {
+      "birds": 5,
+      "insects": null
+     }
+    },
+    {
+     "h3": "891e0b383a3ffff",
+     "n": 5,
+     "points": 5
+    },
+    {
+     "h3": "891e0b383b7ffff",
+     "n": 5,
+     "points": 5
+    }
+   ],
+   "stats": {
+    "input": 27,
+    "noPosition": 2,
+    "fresh": 1,
+    "noTime": 0,
+    "kept": 24,
+    "cells": 3,
+    "suppressedCells": 2,
+    "suppressedPoints": 8
+   }
+  },
+  "live": {
+   "cells": [
+    {
+     "h3": "891e0b3814fffff",
+     "n": 6,
+     "points": 6,
+     "by": {
+      "birds": 5,
+      "insects": null
+     }
+    },
+    {
+     "h3": "891e0b383b7ffff",
+     "n": 5,
+     "points": 5
+    }
+   ],
+   "stats": {
+    "input": 27,
+    "noPosition": 2,
+    "fresh": 1,
+    "noTime": 5,
+    "kept": 19,
+    "cells": 2,
+    "suppressedCells": 2,
+    "suppressedPoints": 8
+   }
+  }
+ },
+ "edgeMeters": {
+  "mean": {
+   "8": 461,
+   "9": 174,
+   "10": 66
+  },
+  "clujRes9": [
+   199,
+   207,
+   207,
+   207,
+   207,
+   199
+  ],
+  "manhattanRes9": [
+   206,
+   196,
+   205,
+   205,
+   196,
+   206
+  ]
+ }
+}

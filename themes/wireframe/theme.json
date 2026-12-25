@@ -1,0 +1,140 @@
+{
+  "id": "wireframe",
+  "extends": "noapte",
+  "mode": "dark",
+  "name": {
+    "ro": "Schita",
+    "en": "Wireframe"
+  },
+  "group": "oras",
+  "palette": {
+    "bg": "#060b16",
+    "ink": "#d8e0ee",
+    "accent": "#ffc53d",
+    "ramp": [
+      "#1a2436",
+      "#3a4a66",
+      "#7f8fae",
+      "#d8e0ee"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#060b16"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#060b16"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landuse_residential)$",
+        "paint": {
+          "fill-color": "#060b16"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#141e30"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle)$",
+        "paint": {
+          "line-color": "#223050"
+        }
+      },
+      {
+        "match": "^highway_major_subtle$",
+        "paint": {
+          "line-color": "#2c3c5e"
+        }
+      },
+      {
+        "match": "^(highway_major_inner|highway_motorway_inner)$",
+        "paint": {
+          "line-color": "#3a4a6e"
+        }
+      },
+      {
+        "match": "^(highway_major_casing|highway_motorway_casing)$",
+        "paint": {
+          "line-color": "#060b16"
+        }
+      },
+      {
+        "match": "^(place_|highway_name_|water_name$)",
+        "paint": {
+          "text-color": "#8a8a8a",
+          "text-halo-color": "#060b16"
+        }
+      }
+    ]
+  },
+  "fx": {
+    "edges": {
+      "enabled": true,
+      "color": "#aab4c6",
+      "opacity": 0.75
+    },
+    "extrusion": {
+      "opacity": 1,
+      "verticalGradient": false,
+      "mode": "mono",
+      "color": "#060b16",
+      "unknownColor": "#060b16"
+    },
+    "bloom": {
+      "enabled": false
+    },
+    "gridFloor": {
+      "enabled": true,
+      "spacing": 50,
+      "color": "#1a2436",
+      "opacity": 0.35,
+      "width": 0.75
+    },
+    "chosen": {
+      "style": "accent",
+      "fill": 0.22,
+      "edge": 3
+    }
+  },
+  "effects": [
+    "carriageways",
+    "suburb-boxes"
+  ],
+  "ui": {
+    "surface-map": "#040e14",
+    "surface-base": "#040e14",
+    "surface-panel": "rgba(4, 14, 20, 0.82)",
+    "surface-raised": "#0a1c26",
+    "surface-selected": "rgba(67, 217, 205, 0.10)",
+    "border-default": "#15323d",
+    "border-strong": "#1f5a66",
+    "text-primary": "#d2ffff",
+    "text-secondary": "#9fd3d6",
+    "text-muted": "#6f9ea3",
+    "accent-primary": "#d8e0ee",
+    "accent-graphic": "#ffc53d",
+    "accent-secondary": "#aab4c6",
+    "sun": "#c9d3e3",
+    "system": "#aab4c6",
+    "life": "#7fd99a",
+    "sea": "#39a9ff",
+    "positive": "#8bd89b",
+    "warning": "#ff9a5c",
+    "danger": "#ff6a00",
+    "focus": "#d8e0ee",
+    "glow-sun": "0 0 0 3px rgba(201, 211, 227, 0.2)",
+    "glow-system": "0 0 0 3px rgba(170, 180, 198, 0.2)"
+  }
+}

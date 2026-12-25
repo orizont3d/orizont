@@ -1,0 +1,8 @@
+NASA imagery
+
+The images marked with this identifier come from NASA (Visible Earth, Earth Observatory, and the Goddard Space Flight
+Center Scientific Visualization Studio). NASA material is generally not subject to copyright in the United States and
+may be used without permission; NASA asks for credit and that its insignia and logos are not used to suggest
+endorsement.
+
+The exact source of each image is listed in ATTRIBUTION.md and THIRD_PARTY.md.

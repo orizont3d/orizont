@@ -1,0 +1,22 @@
+# gitleaks configuration (read by the CI job and by `gitleaks git .` / `gitleaks dir .` run from the repository root).
+# The default rules stay on; the rules below add the key shapes of the map services this project talks to.
+title = "repository key scan"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "mapbox-token"
+description = "Mapbox public or secret access token"
+regex = '''\b[ps]k\.eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}'''
+keywords = ["pk.eyj", "sk.eyj"]
+
+[[rules]]
+id = "env-assignment-secret"
+description = "an assigned value for a name that ends in KEY, SECRET or TOKEN in a tracked file (use .env, which is not tracked)"
+regex = '''(?i)\b[A-Z0-9_]*(API_KEY|SECRET|TOKEN)[A-Z0-9_]*\s*[:=]\s*["']?[A-Za-z0-9_\-./+=]{24,}'''
+keywords = ["key", "secret", "token"]
+
+[allowlist]
+description = "a placeholder in .env.example and a test fixture are not keys"
+paths = ['''(^|/)\.env\.example$''']

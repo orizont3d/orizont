@@ -1,0 +1,8 @@
+{
+  // The package is checked with the app (apps/viewer/tsconfig.app.json includes its src): this file gives the folder the
+  // app's compiler options (the JSX runtime, the paths of the npm packages and of @opencity/viewer); nothing is installed
+  // here. After the next step of the plan (the scene's drawing modules moved in) it gets its own, like packages/data.
+  "extends": "../../apps/viewer/tsconfig.app.json",
+  "compilerOptions": { "tsBuildInfoFile": "../../apps/viewer/node_modules/.tmp/tsconfig.story-scene.tsbuildinfo" },
+  "include": ["src"]
+}

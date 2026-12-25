@@ -1,0 +1,534 @@
+{
+  "id": "pen-paper-posted",
+  "extends": null,
+  "mode": "light",
+  "name": {
+    "ro": "Peniță și hârtie (original)",
+    "en": "Pen and paper (original)"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#cbc8bd",
+    "ink": "#4a4740",
+    "accent": "#a8471f",
+    "ramp": [
+      "#cbc8bd",
+      "#9b988f",
+      "#78756c",
+      "#a8471f"
+    ]
+  },
+  "fonts": {
+    "ui": "'EB Garamond', Georgia, serif",
+    "mono": "'IBM Plex Mono', ui-monospace, monospace",
+    "labels": [
+      "EB Garamond Medium"
+    ],
+    "display": "'EB Garamond', Georgia, serif"
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.22
+    },
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^park$",
+        "paint": {
+          "fill-color": "#b5bc98",
+          "fill-outline-color": "#b5bc98"
+        }
+      },
+      {
+        "match": "^landcover_wood$",
+        "paint": {
+          "fill-color": "#b5bc98",
+          "fill-outline-color": "#b5bc98"
+        }
+      },
+      {
+        "match": "^landcover_grass$",
+        "paint": {
+          "fill-color": "#b5bc98",
+          "fill-outline-color": "#b5bc98"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#c4c0b4",
+          "fill-outline-color": "#c4c0b4"
+        }
+      },
+      {
+        "match": "^landcover_ice_shelf$",
+        "paint": {
+          "fill-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^landcover_glacier$",
+        "paint": {
+          "fill-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#aabbc2",
+          "fill-outline-color": "#aabbc2"
+        }
+      },
+      {
+        "match": "^waterway$",
+        "paint": {
+          "line-color": "#8fa9b8"
+        }
+      },
+      {
+        "match": "^building$",
+        "paint": {
+          "fill-color": "#8f8878",
+          "fill-outline-color": "#8f8878",
+          "fill-opacity": 0.95
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#9a968d"
+        }
+      },
+      {
+        "match": "^highway_minor$",
+        "paint": {
+          "line-color": "#6d6962"
+        }
+      },
+      {
+        "match": "^highway_major_casing$",
+        "paint": {
+          "line-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^highway_major_inner$",
+        "paint": {
+          "line-color": "#4a4740"
+        }
+      },
+      {
+        "match": "^highway_major_subtle$",
+        "paint": {
+          "line-color": "#6d6962"
+        }
+      },
+      {
+        "match": "^highway_motorway_casing$",
+        "paint": {
+          "line-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^highway_motorway_inner$",
+        "paint": {
+          "line-color": "#4a4740"
+        }
+      },
+      {
+        "match": "^highway_motorway_subtle$",
+        "paint": {
+          "line-color": "#6d6962"
+        }
+      },
+      {
+        "match": "^highway_motorway_bridge_casing$",
+        "paint": {
+          "line-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^highway_motorway_bridge_inner$",
+        "paint": {
+          "line-color": "#4a4740"
+        }
+      },
+      {
+        "match": "^tunnel_motorway_casing$",
+        "paint": {
+          "line-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^tunnel_motorway_inner$",
+        "paint": {
+          "line-color": "#6d6962"
+        }
+      },
+      {
+        "match": "^railway$",
+        "paint": {
+          "line-color": "#5a5650"
+        }
+      },
+      {
+        "match": "^railway_dashline$",
+        "paint": {
+          "line-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^railway_transit$",
+        "paint": {
+          "line-color": "#5a5650"
+        }
+      },
+      {
+        "match": "^railway_transit_dashline$",
+        "paint": {
+          "line-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^railway_service$",
+        "paint": {
+          "line-color": "#6d6962"
+        }
+      },
+      {
+        "match": "^railway_service_dashline$",
+        "paint": {
+          "line-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^boundary_3$",
+        "paint": {
+          "line-color": "#6d6962"
+        }
+      },
+      {
+        "match": "^boundary_2$",
+        "paint": {
+          "line-color": "#4a4740"
+        }
+      },
+      {
+        "match": "^boundary_disputed$",
+        "paint": {
+          "line-color": "#6d6962"
+        }
+      },
+      {
+        "match": "^aeroway\\-taxiway$",
+        "paint": {
+          "line-color": "#6d6962"
+        }
+      },
+      {
+        "match": "^aeroway\\-runway\\-casing$",
+        "paint": {
+          "line-color": "#6d6962"
+        }
+      },
+      {
+        "match": "^aeroway\\-area$",
+        "paint": {
+          "fill-color": "#cbc8bd",
+          "fill-outline-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^aeroway\\-runway$",
+        "paint": {
+          "line-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^road_area_pier$",
+        "paint": {
+          "fill-color": "#cbc8bd",
+          "fill-outline-color": "#cbc8bd"
+        }
+      },
+      {
+        "match": "^road_pier$",
+        "paint": {
+          "line-color": "#6d6962"
+        }
+      },
+      {
+        "match": "^waterway_line_label$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^water_name_point_label$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^water_name_line_label$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^highway\\-name\\-path$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^highway\\-name\\-minor$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^highway\\-name\\-major$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^highway\\-shield\\-non\\-us$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^highway\\-shield\\-us\\-interstate$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^road_shield_us$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^airport$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^label_other$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^label_village$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^label_town$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^label_state$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^label_city$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^label_city_capital$",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^label_country_3$",
+        "paint": {
+          "text-color": "#4a4740",
+          "text-halo-color": "#cbc8bd",
+          "text-halo-width": 1.2
+        }
+      },
+      {
+        "match": "^label_country_2$",
+        "paint": {
+          "text-color": "#4a4740",
+          "text-halo-color": "#cbc8bd",
+          "text-halo-width": 1.2
+        }
+      },
+      {
+        "match": "^label_country_1$",
+        "paint": {
+          "text-color": "#4a4740",
+          "text-halo-color": "#cbc8bd",
+          "text-halo-width": 1.2
+        }
+      }
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#3a362f",
+      "horizon": "#6d6962",
+      "fog": "#4a4740"
+    },
+    "golden": {
+      "sky": "#e0ddd3",
+      "horizon": "#e8e5db",
+      "fog": "#dad7cc"
+    },
+    "day": {
+      "sky": "#e0ddd3",
+      "horizon": "#e8e5db",
+      "fog": "#dad7cc"
+    },
+    "atmosphere-blend": 0.6
+  },
+  "street": {
+    "asphalt": "#7a7d80",
+    "footway": "#d3cfc5",
+    "kerb": "#e9e5da",
+    "marking": "#f6f4ec",
+    "markingOpacity": 0.85,
+    "grain": 0.35,
+    "lanes": true,
+    "crossings": true
+  },
+  "lights": {
+    "floor": 0
+  },
+  "layers": {},
+  "effects": [
+    "carriageways",
+    "traffic",
+    "suburb-boxes"
+  ],
+  "a11y": {
+    "minContrast": 4.5,
+    "reducedMotion": {
+      "disable": []
+    }
+  },
+  "ui": {
+    "surface-map": "#e6edf0",
+    "surface-base": "#f3f6f7",
+    "surface-panel": "rgba(247, 250, 251, 0.97)",
+    "surface-raised": "#ffffff",
+    "surface-selected": "rgba(10, 138, 168, 0.10)",
+    "border-default": "#cfdce1",
+    "border-strong": "#8fa6ae",
+    "text-primary": "#06141b",
+    "text-secondary": "#3f5661",
+    "text-muted": "#55707b",
+    "accent-primary": "#0b6f86",
+    "accent-graphic": "#0a8aa8",
+    "accent-secondary": "#1f6fb3",
+    "sun": "#b7791f",
+    "system": "#1f6fb3",
+    "life": "#4e6412",
+    "sea": "#1f6f82",
+    "positive": "#2f7545",
+    "warning": "#8b5a00",
+    "danger": "#c20026",
+    "focus": "#0a8aa8",
+    "glow-sun": "0 0 0 3px rgba(183, 121, 31, 0.18)",
+    "glow-system": "0 0 0 3px rgba(10, 138, 168, 0.18)"
+  },
+  "fx": {
+    "extrusion": {
+      "mode": "mono",
+      "color": "#bbb8ad",
+      "unknownColor": "#b0ada2",
+      "verticalGradient": true,
+      "opacity": 0.9
+    },
+    "edges": {
+      "color": "#4a4740",
+      "opacity": 0.35
+    },
+    "light": {
+      "dayIntensity": 0.15,
+      "dayGain": 0.1,
+      "minAltitude": 45,
+      "neutral": true
+    },
+    "hillshade": {
+      "opacity": 0.3,
+      "shadow": "#4a4740",
+      "highlight": "#e4e1d7",
+      "accent": "#6d6962",
+      "module": 0.3
+    },
+    "atmosphere": {
+      "rimA": "#a8a398",
+      "rimB": "#a8a398",
+      "power": 4,
+      "intensity": 0.25,
+      "width": 1.03,
+      "clouds": 0,
+      "cloudTurn": 0,
+      "nightRim": 0.15,
+      "mie": 0,
+      "lightsGlow": 0,
+      "skyMap": false
+    },
+    "drawn": {
+      "enabled": true,
+      "inkColor": "#4a4740",
+      "line": 1.1,
+      "washOpacity": 0.55,
+      "paper": "#cbc8bd",
+      "fibres": 0.75,
+      "buildingsFlat": true,
+      "buildingsMono": false,
+      "washGreen": true,
+      "greenClasses": [
+        "park",
+        "wood",
+        "forest",
+        "orchard",
+        "garden"
+      ],
+      "greenColor": "#a9ad74",
+      "treesAsSigns": true,
+      "treeOutline": false,
+      "roadsEven": true
+    }
+  },
+  "hidden": true
+}

@@ -1,0 +1,14 @@
+{
+  "palette": { "bg": "#ffffff" },
+  "basemap": {
+    "overrides": [
+      { "match": "^(background|landuse_residential|park|landuse_park|landcover_wood|landcover_grass)$", "paint": { "background-color": "#ffffff", "fill-color": "#ffffff" } },
+      { "match": "^water$", "paint": { "fill-color": "#e8f1f7" } },
+      { "match": "^(place_|highway_name_|water_name)", "paint": { "text-opacity": 0 } }
+    ]
+  },
+  "fx": {
+    "extrusion": { "mode": "use", "opacity": 1, "verticalGradient": false },
+    "edges": { "opacity": 0 }
+  }
+}

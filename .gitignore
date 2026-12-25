@@ -1,0 +1,10 @@
+node_modules/
+dist/
+# Data is built or downloaded, never committed: see docs/DATA.md
+data/
+# ... except the workspace package of that name (@orizont3d/data): sources, not data
+!/packages/data/
+*.pmtiles
+.env*
+.DS_Store
+__pycache__/

@@ -1,0 +1,424 @@
+{
+  "id": "null-zi",
+  "extends": "realism-max-cluj",
+  "mode": "light",
+  "name": {
+    "ro": "Null, TimeWalk",
+    "en": "Null, TimeWalk"
+  },
+  "group": "propuse",
+  "about": "its style taken whole, the parchment ground #efe6d2 / #e7dbc2, streets #f4ecdb, water #7f9fa6, ink #2a211a, muted #6b5d50, the panels cream with a #e2d6c1 border, the accent #1d3c78, Cormorant Garamond for titles and the year, Inter (as 'Inter TimeWalk') for the text, its five eras and the gold of the last 15 years in the year step (three/reveal-layer.ts 'timewalk'). Ours on top: maximum realism only where the map knows the height (fx.realFacade.onlySources), matte for the Urban Atlas block value, white glass for no height (fx.ghost); no per-building pastel.",
+  "fx": {
+    "realFacade": {
+      "onlyDated": true,
+      "onlySources": []
+    },
+    "ghost": {
+      "enabled": true,
+      "height": 9,
+      "color": "#ffffff",
+      "wallOpacity": 0.38,
+      "edgeOpacity": 0.55
+    },
+    "light": {},
+    "streetTrees": {
+      "enabled": true,
+      "radius": 700,
+      "nearDated": 10,
+      "max": 60
+    },
+    "cityTrees": {
+      "enabled": false
+    },
+    "cars": {
+      "enabled": false
+    },
+    "transit": {
+      "enabled": false
+    },
+    "traffic": {
+      "enabled": false
+    },
+    "parkTrees": {
+      "enabled": false
+    },
+    "treeLod": {
+      "enabled": false
+    },
+    "treeBalls": {
+      "enabled": false
+    },
+    "grass": {
+      "enabled": false
+    },
+    "furniture": false,
+    "streetLamps": {
+      "enabled": false
+    },
+    "facadePlants": {
+      "enabled": false
+    },
+    "roofGarden": {
+      "enabled": false
+    },
+    "crows": {
+      "enabled": false
+    },
+    "maquettes": {
+      "enabled": false
+    },
+    "paving": {
+      "enabled": false
+    },
+    "cycleLanes": {
+      "enabled": false
+    },
+    "roofs": {
+      "enabled": false
+    },
+    "facades": {
+      "enabled": false
+    },
+    "snow": {
+      "cover": "off"
+    },
+    "sunShadows": {
+      "enabled": false
+    },
+    "shadows": {
+      "enabled": false
+    },
+    "contactShadow": {
+      "enabled": false
+    },
+    "navMarks": {
+      "enabled": false
+    },
+    "fieldDetails": {
+      "enabled": false
+    },
+    "squareObjects": {
+      "enabled": false
+    },
+    "crossings": {
+      "enabled": false
+    },
+    "bridges": {
+      "enabled": false,
+      "never": true
+    },
+    "helipads": {
+      "enabled": false
+    },
+    "pitches": {
+      "enabled": false
+    },
+    "kerbs": {
+      "enabled": false
+    },
+    "shopSigns": {
+      "enabled": false
+    },
+    "shopFronts": {
+      "enabled": false
+    },
+    "busStops": {
+      "enabled": false
+    },
+    "benches": {
+      "enabled": false
+    },
+    "bollards": {
+      "enabled": false
+    },
+    "fences": {
+      "enabled": false
+    },
+    "streetSurface": {
+      "enabled": false
+    },
+    "carriageways": {
+      "enabled": false
+    },
+    "floodlit": {
+      "enabled": false
+    },
+    "stadiums": {
+      "enabled": false
+    },
+    "windows": {
+      "enabled": false
+    },
+    "windowLights": {
+      "enabled": false
+    },
+    "roofSolar": {
+      "enabled": false
+    },
+    "groundGlow": {
+      "enabled": false
+    },
+    "sceneTitle": {
+      "enabled": false
+    },
+    "labelHalo": {
+      "enabled": false
+    },
+    "extrusion": {
+      "contactShadow": 0
+    },
+    "street": {
+      "enabled": false
+    },
+    "lamps": {
+      "enabled": false
+    },
+    "lights": {
+      "enabled": false
+    },
+    "gi": {
+      "enabled": false
+    },
+    "reflections": {
+      "enabled": false
+    },
+    "wetStreets": {
+      "enabled": false
+    },
+    "rainGardens": {
+      "enabled": false
+    },
+    "riverBanks": {
+      "enabled": false
+    },
+    "shoreHalo": {
+      "enabled": false
+    },
+    "relief": {
+      "enabled": false
+    },
+    "reliefLight": {
+      "enabled": false
+    },
+    "chromaticHillshade": {
+      "enabled": false
+    },
+    "hypso": {
+      "enabled": false
+    },
+    "terrain": {
+      "exaggeration": 1
+    },
+    "roadLamps": {
+      "enabled": false
+    },
+    "edges": {
+      "enabled": false
+    },
+    "poiLabels": {
+      "enabled": false
+    },
+    "pins": {
+      "enabled": false
+    },
+    "flags": {
+      "enabled": false
+    },
+    "chimneys": {
+      "enabled": false
+    },
+    "cones": {
+      "enabled": false
+    },
+    "lifts": {
+      "enabled": false
+    },
+    "driveSigns": {
+      "enabled": false
+    },
+    "vehicle": {
+      "enabled": false
+    },
+    "trails": {
+      "enabled": false
+    },
+    "arcs": {
+      "enabled": false
+    },
+    "waterlines": {
+      "enabled": false
+    },
+    "pulses": {
+      "enabled": false
+    },
+    "detail": "schematic",
+    "groundTones": {
+      "enabled": false
+    },
+    "waterMirror": {
+      "enabled": false
+    }
+  },
+  "palette": {
+    "bg": "#d8c8a6",
+    "ink": "#1d2329",
+    "accent": "#8a4a1f",
+    "ramp": [
+      "#efe4c8",
+      "#dcc39a",
+      "#c79f6c",
+      "#a97a45"
+    ]
+  },
+  "fonts": {
+    "ui": "'Inter TimeWalk', Inter, system-ui, sans-serif",
+    "display": "'Cormorant Garamond', Georgia, serif",
+    "mono": "'Inter TimeWalk', Inter, system-ui, sans-serif",
+    "labels": [
+      "Noto Sans Regular"
+    ]
+  },
+  "ui": {
+    "surface-map": "#d8c8a6",
+    "surface-base": "#f6f0e3",
+    "surface-panel": "rgba(251, 247, 238, 0.94)",
+    "surface-raised": "#fffaf0",
+    "surface-selected": "rgba(29, 60, 120, 0.10)",
+    "border-default": "#e2d6c1",
+    "border-strong": "#cdb994",
+    "text-primary": "#2a211a",
+    "text-secondary": "#6b5d50",
+    "text-muted": "#6b5d50",
+    "accent-primary": "#1d3c78",
+    "accent-graphic": "#1d3c78",
+    "accent-secondary": "#b5643c",
+    "focus": "#956700"
+  },
+  "sky": {
+    "day": {
+      "sky": "#e9dfc8",
+      "horizon": "#efe6d2",
+      "fog": "#e2d5b8"
+    },
+    "golden": {
+      "sky": "#efe6d2",
+      "horizon": "#f2d9a8",
+      "fog": "#efe6d2"
+    },
+    "night": {
+      "sky": "#2a211a",
+      "horizon": "#4a3c2e",
+      "fog": "#2a211a"
+    },
+    "atmosphere-blend": 0.6
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.18
+    },
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#d8c8a6"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#7f9fa6"
+        }
+      },
+      {
+        "match": "^waterway$",
+        "paint": {
+          "line-color": "#7f9fa6"
+        }
+      },
+      {
+        "match": "^highway_",
+        "paint": {
+          "line-color": "#f6eedc"
+        }
+      },
+      {
+        "match": "^railway",
+        "paint": {
+          "line-color": "#cdb994"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#5d5146",
+          "text-halo-color": "#f6f0e3"
+        }
+      },
+      {
+        "match": "^building",
+        "paint": {
+          "fill-opacity": 0
+        }
+      },
+      {
+        "match": "^(highway-name-path|highway-name-minor)",
+        "paint": {},
+        "layout": {
+          "visibility": "none"
+        }
+      },
+      {
+        "match": "^(highway-shield|road_shield|highway-shield-non-us|highway-shield-us-interstate)",
+        "paint": {},
+        "layout": {
+          "visibility": "none"
+        }
+      },
+      {
+        "match": "^highway-name",
+        "paint": {},
+        "layout": {
+          "text-pitch-alignment": "map",
+          "text-rotation-alignment": "map",
+          "symbol-spacing": 900,
+          "text-padding": 40
+        }
+      },
+      {
+        "match": "^(poi|airport|place_other|place_village|place_suburb|housenumber)",
+        "paint": {},
+        "layout": {
+          "visibility": "none"
+        }
+      },
+      {
+        "match": "^(landcover|landuse|park|wood|grass|green|residential|aeroway|pitch|cemetery|hospital|school|industrial|commercial)",
+        "paint": {
+          "fill-opacity": 0,
+          "line-opacity": 0
+        }
+      },
+      {
+        "match": "(landcover|landuse|park|wood|grass|residential)",
+        "paint": {
+          "fill-opacity": 0
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_path|highway_area|pedestrian|road_area)",
+        "paint": {
+          "line-opacity": 0.75,
+          "line-color": "#efe5cf",
+          "fill-color": "#efe5cf"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "street": {
+    "lanes": false,
+    "crossings": false,
+    "markingOpacity": 0
+  }
+}

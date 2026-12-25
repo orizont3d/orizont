@@ -1,0 +1,8 @@
+/* DataView's own rules (the entry stylesheet's budget): loaded with it. */
+
+/* Full-screen data view. */
+.data-view { position: absolute; inset: 0; overflow: auto; padding: var(--space-5) var(--gutter) var(--space-7); background: var(--surface-base); }
+.data-view-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-5); max-width: 1100px; }
+.data-view h2 { font-size: var(--font-xl); font-weight: 600; margin-top: var(--space-1); }
+.data-view h3 { font-size: var(--font-lg); font-weight: 600; margin: var(--space-6) 0 var(--space-1); }
+.data-module { max-width: 1100px; display: grid; gap: var(--space-2); }

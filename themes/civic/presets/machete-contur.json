@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "maquettes": { "enabled": true, "fit": true, "fitMargin": 1.06 }
+  }
+}

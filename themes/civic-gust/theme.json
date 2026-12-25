@@ -1,0 +1,196 @@
+{
+  "id": "civic-gust",
+  "extends": "civic",
+  "mode": "light",
+  "name": {
+    "ro": "Civic, hartie si condimente",
+    "en": "Civic, paper and spices"
+  },
+  "description": {
+    "ro": "Ziua 23: hartia calda a presetului civic-warm, apa si parcurile neutre, cladirile o singura culoare neutra, lumina alba joasa fara glow; accentul unic al hartii si al graficelor = clasa cea mai inchisa a rampei (app/src/core/taste-palette.ts).",
+    "en": "The warm paper of the civic-warm preset, water and parks neutral, the buildings one neutral color, a low white light with no glow; the one accent of the map and the charts = the ramp's darkest class (app/src/core/taste-palette.ts)."
+  },
+  "group": "oras",
+  "palette": {
+    "bg": "#F7F3EC",
+    "ink": "#2B3A42",
+    "accent": "#6E1E3F",
+    "ramp": [
+      "#E9C784",
+      "#D98A3D",
+      "#B4432F",
+      "#6E1E3F"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#F7F3EC"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#E2E7E8",
+          "fill-outline-color": "#A9B8BC"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#ECE9DC"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#f2ece2"
+        }
+      },
+      {
+        "match": "^building$",
+        "paint": {
+          "fill-color": "#E4DED3",
+          "fill-outline-color": "#D9CDB6"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#FBF6EA"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#FBF6EA"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#FBF6EA"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#D9CDB6"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#6B635A",
+          "text-halo-color": "#F7F3EC"
+        }
+      },
+      {
+        "match": "^place_|^label_",
+        "paint": {},
+        "layout": {
+          "text-font": [
+            "Cormorant SC SemiBold"
+          ],
+          "text-letter-spacing": 0.12
+        }
+      },
+      {
+        "match": "water.*name|waterway",
+        "paint": {
+          "text-color": "#5B7F8C"
+        },
+        "layout": {
+          "text-font": [
+            "Cormorant SemiBold Italic"
+          ]
+        }
+      },
+      {
+        "match": "^highway[-_]name",
+        "paint": {},
+        "layout": {
+          "text-font": [
+            "Inter Light"
+          ]
+        }
+      },
+      {
+        "match": "shield",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      }
+    ]
+  },
+  "sky": {
+    "day": {
+      "sky": "#F1ECE2",
+      "horizon": "#F7F3EC",
+      "fog": "#F7F3EC"
+    },
+    "golden": {
+      "sky": "#F1ECE2",
+      "horizon": "#F7F3EC",
+      "fog": "#F7F3EC"
+    }
+  },
+  "ui": {
+    "surface-map": "#F7F3EC",
+    "surface-base": "#FBF6EA",
+    "surface-panel": "rgba(251, 246, 234, 0.97)",
+    "surface-raised": "#FBF6EA",
+    "surface-selected": "rgba(110, 30, 63, 0.10)",
+    "border-default": "#D9CDB6",
+    "border-strong": "#2B3A42",
+    "text-primary": "#2B3A42",
+    "text-secondary": "#2B3A42",
+    "text-muted": "#6B635A",
+    "accent-primary": "#6E1E3F",
+    "accent-graphic": "#6E1E3F",
+    "accent-secondary": "#6E1E3F",
+    "sun": "#b7791f",
+    "system": "#6E1E3F",
+    "life": "#4e6412",
+    "sea": "#5B7F8C",
+    "positive": "#2f7545",
+    "warning": "#8b5a00",
+    "danger": "#c20026",
+    "focus": "#6E1E3F",
+    "glow-sun": "0 0 0 3px rgba(183, 121, 31, 0.18)",
+    "glow-system": "0 0 0 3px rgba(110, 30, 63, 0.18)"
+  },
+  "fx": {
+    "labels": {
+      "boxes": false,
+      "color": "#6B635A"
+    },
+    "light": {
+      "neutral": true,
+      "dayIntensity": 0.35,
+      "dayGain": 0,
+      "nightIntensity": 0.35,
+      "rakingBoost": 0,
+      "exposure": 1,
+      "minAltitude": 50
+    },
+    "extrusion": {
+      "mode": "mono",
+      "opacity": 1,
+      "verticalGradient": true,
+      "color": "#E4DED3",
+      "unknownColor": "#E4DED3"
+    }
+  },
+  "fonts": {
+    "ui": "Inter, system-ui, sans-serif",
+    "mono": "Inter, system-ui, sans-serif",
+    "labels": [
+      "Cormorant SC SemiBold"
+    ]
+  }
+}

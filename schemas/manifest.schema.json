@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orizont3d.com/schemas/v1/manifest.schema.json",
+  "title": "manifest.json of a place (written by the pipeline, read by the app)",
+  "description": "One entry per layer: where the data came from, under which license, when, how many objects, the completeness stats, the file hashes and, optionally, small real series.",
+  "type": "object",
+  "additionalProperties": {
+    "$ref": "#/$defs/layer"
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "required": [
+        "ro",
+        "en"
+      ],
+      "properties": {
+        "ro": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "required": [
+        "source",
+        "url",
+        "license",
+        "extracted",
+        "count",
+        "stats",
+        "files"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extracted": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+          "description": "When the step ran (ISO UTC); null when no extraction day is stated anywhere (pipeline/tools/manifest_backfill.py: null over wrong, never a file's modification time)"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stats": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "null",
+              "object",
+              "array"
+            ]
+          }
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$"
+          }
+        },
+        "paths": {
+          "description": "Optional, written by pipeline/publish.py in the published manifest only: plain path -> versioned path of each listed file, both relative to the place (b/<build>/<file>).",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^b/[0-9]{8}-[0-9a-f]{8}/(?!.*\\.\\.)[^/][^:]*$"
+          }
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/series"
+          }
+        }
+      }
+    },
+    "series": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "x",
+        "values"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "hours",
+            "years",
+            "categories",
+            "ordered",
+            "diverging",
+            "slope",
+            "profile",
+            "race"
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "x": {
+          "type": "array"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "note": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max": {
+          "type": "number",
+          "description": "A fixed top of the scale (100 for shares), so two places compare by eye."
+        },
+        "min": {
+          "type": "number",
+          "description": "A fixed floor of the scale (a height profile on the place's whole relief)."
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "description": "slope: the first moment's values"
+        },
+        "moments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "current": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "form": {
+          "enum": [
+            "radial",
+            "cumulative",
+            "grid",
+            "grouped",
+            "dumbbell",
+            "rose",
+            "treemap",
+            "multiples",
+            "stock",
+            "profile",
+            "census",
+            "bar100",
+            "dots",
+            "traveltime",
+            "radialTime", "traces",
+            "meteo",
+            "year"
+          ],
+          "description": "meteo and year: the weather forecast's chart and a season's year chart (pipeline/sources/weather_forecast.py; ui/ChartMore.tsx, ui/tall-chart.ts)"
+        },
+        "lit": { "type": "array", "items": { "type": ["number", "string"] }, "description": "The x values drawn in the accent" },
+        "star": { "type": "array", "items": { "type": ["number", "string"] }, "description": "The x values marked with the note's star" },
+        "mark": { "anyOf": [{ "type": ["number", "string", "null"] }, { "type": "object", "required": ["x", "label"], "properties": { "x": { "type": ["number", "string"] }, "label": { "type": "string" } } }], "description": "A subtle vertical marker at this x (the Landsat year on screen); or the marker with its own label, {x, label} (pipeline/sources/traffic_charts.py, read by ui/ChartMore.tsx)" },
+        "values2": {
+          "type": "array",
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "label2": {
+          "type": "object"
+        },
+        "units": {
+          "type": "array",
+          "description": "multiples: one small chart per unit (a neighbourhood), on the common scale of `max`",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "values"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "values": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

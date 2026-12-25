@@ -1,0 +1,235 @@
+{
+ "note": "The layer -> source bindings proposed by P1 (reports/generator/tier-map-proposed.json), applied as an overlay on schemas/sources.json for the story generator only. schemas/sources.json is not edited. Layers without a credited registry source are not here and stay excluded; withheld.json still wins. Off: story-gen/defaults.json tierMapOverlay = false.",
+ "places": {
+  "cluj-napoca": {
+   "access-osm": [
+    "osm"
+   ],
+   "activities": [
+    "osm"
+   ],
+   "budget": [
+    "transparenta"
+   ],
+   "budget_chapters": [
+    "transparenta"
+   ],
+   "budget_cities": [
+    "ancpi",
+    "transparenta"
+   ],
+   "budget_neighbors": [
+    "ancpi",
+    "transparenta"
+   ],
+   "canal": [
+    "osm"
+   ],
+   "census": [
+    "ins-rpl"
+   ],
+   "clouds": [
+    "open-meteo"
+   ],
+   "d3-areas": [
+    "ancpi"
+   ],
+   "data-check": [
+    "osm"
+   ],
+   "dish-places": [
+    "osm"
+   ],
+   "district_sources": [
+    "osm",
+    "overture",
+    "urban-atlas-bbh"
+   ],
+   "flights-low": [
+    "adsblol"
+   ],
+   "flood-scene": [
+    "anar-depth",
+    "anar-hazard",
+    "osm",
+    "terrain"
+   ],
+   "flood-walls": [
+    "anar-hazard"
+   ],
+   "fog-air": [
+    "iem",
+    "open-meteo"
+   ],
+   "green_districts": [
+    "osm"
+   ],
+   "hex-relief": [
+    "terrain"
+   ],
+   "hiking-around": [
+    "copernicus-dem",
+    "osm"
+   ],
+   "historic-austria-200k": [
+    "geo-spatial"
+   ],
+   "historic-judet-2022": [
+    "harta-2022"
+   ],
+   "isovist": [
+    "overture"
+   ],
+   "lamps-coverage": [
+    "osm"
+   ],
+   "limite-2011": [
+    "maptheclouds-map-2011"
+   ],
+   "lst-districts": [
+    "usgs-landsat"
+   ],
+   "mountains": [
+    "osm"
+   ],
+   "noise-grid": [
+    "noise-estimate",
+    "overture"
+   ],
+   "ortho-mapn": [
+    "mapn-ortho"
+   ],
+   "osm-then-now": [
+    "osm"
+   ],
+   "osm_history": [
+    "ohsome"
+   ],
+   "pavaj": [
+    "osm"
+   ],
+   "protected-areas": [
+    "eea-cdda",
+    "osm"
+   ],
+   "protected_labels": [
+    "mmap-arii"
+   ],
+   "requests": [
+    "own-requests"
+   ],
+   "ring": [
+    "ancpi",
+    "degurba-model",
+    "ghsl-pop",
+    "ins-rpl",
+    "osm",
+    "overture"
+   ],
+   "route": [
+    "ghsl-pop",
+    "osm"
+   ],
+   "section-chei-line": [
+    "laki",
+    "osm"
+   ],
+   "ski": [
+    "osm"
+   ],
+   "species": [
+    "gbif-a",
+    "gbif-b"
+   ],
+   "stereo70-convergence": [
+    "ancpi-uat",
+    "stereo70"
+   ],
+   "stereo70-precision": [
+    "stereo70"
+   ],
+   "tallest": [
+    "osm"
+   ],
+   "tour-admin": [
+    "ancpi-uat"
+   ],
+   "tour-labels": [
+    "osm"
+   ],
+   "tour-zones": [
+    "copernicus-dem",
+    "osm"
+   ],
+   "traffic-nodes": [
+    "traffic-scenario"
+   ],
+   "traffic-study": [
+    "traffic-scenario"
+   ],
+   "trail-bands": [
+    "osm"
+   ],
+   "uat_graph": [
+    "osrm-road",
+    "uat-borders"
+   ],
+   "urban-expansion": [
+    "ancpi",
+    "ghsl"
+   ],
+   "vedute": [
+    "bnf-claudiopolis"
+   ],
+   "walk-iso-areas": [
+    "osm"
+   ],
+   "water-life": [
+    "gbif-b",
+    "osm"
+   ],
+   "weather-forecast": [
+    "anm",
+    "open-meteo"
+   ],
+   "weather-grid": [
+    "anm"
+   ],
+   "wind": [
+    "open-meteo"
+   ],
+   "wind-flow-autumn": [
+    "open-meteo"
+   ],
+   "wind-flow-flowers": [
+    "open-meteo"
+   ],
+   "wind-flow-spring": [
+    "open-meteo"
+   ],
+   "wind-flow-summer": [
+    "open-meteo"
+   ],
+   "wind-flow-winter": [
+    "open-meteo"
+   ]
+  },
+  "manhattan": {
+   "building-flags": [
+    "terrain"
+   ],
+   "clouds": [
+    "open-meteo"
+   ],
+   "height-check": [
+    "osm"
+   ],
+   "noise-grid": [
+    "osm"
+   ],
+   "wind": [
+    "open-meteo"
+   ]
+  }
+ }
+}

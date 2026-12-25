@@ -1,0 +1,10 @@
+{
+  "sky": {
+    "day": { "sky": "#8fb4d6", "horizon": "#dbe6ef", "fog": "#cfdce8" },
+    "golden": { "sky": "#9fb2c8", "horizon": "#e8dccb", "fog": "#d9d3c9" }
+  },
+  "fx": {
+    "fog": { "groundBlend": 0.92, "horizonBlend": 0.98, "skyHorizonBlend": 0.9 },
+    "clouds": { "mode": "sprite", "source": "real", "shadows": 0.5, "underlit": true }
+  }
+}

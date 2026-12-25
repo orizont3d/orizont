@@ -1,0 +1,15 @@
+{
+  "basemap": {
+    "overrides": [
+      { "match": "^(background|landuse_residential|park|landuse_park|landcover_wood|landcover_grass)$", "paint": { "background-color": "#f0e030", "fill-color": "#f0e030" } }
+    ]
+  },
+  "sky": {
+    "day": { "sky": "#62e0e0", "horizon": "#d940d9", "fog": "#d940d9" },
+    "golden": { "sky": "#62e0e0", "horizon": "#d940d9", "fog": "#d940d9" },
+    "night": { "sky": "#62e0e0", "horizon": "#d940d9", "fog": "#d940d9" }
+  },
+  "fx": {
+    "gloss": { "enabled": true, "color": "#ffffff", "radius": 20, "max": 2, "pill": false }
+  }
+}

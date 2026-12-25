@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "focusRadius": { "enabled": true, "radius": 150, "feather": 80, "accent": "#e08a4f", "dim": "#8aa0ac" }
+  }
+}

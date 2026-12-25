@@ -1,0 +1,6 @@
+{
+  "note": "Technical manifest keys that are never a fact of a place (spec 3.3 item 4). `exact` matches the whole key, `prefix` its start, `suffix` its end.",
+  "exact": ["cells", "resolution", "bandwidth_m", "cell_m", "tiles", "layers", "files"],
+  "prefix": ["limit_"],
+  "suffix": ["_digest"]
+}

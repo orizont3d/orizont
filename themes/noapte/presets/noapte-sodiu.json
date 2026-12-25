@@ -1,0 +1,21 @@
+{
+  "palette": { "bg": "#0d0e10", "ink": "#dcdbd1", "accent": "#e8a040", "ramp": ["#0d0e10", "#272725", "#554e45", "#8c8279"] },
+  "ui": { "surface-map": "#0d0e10", "surface-base": "#111214", "accent-primary": "#dcdbd1", "accent-graphic": "#e8a040", "focus": "#dcdbd1", "sun": "#e8a040" },
+  "basemap": {
+    "overrides": [
+      { "match": "^background$", "paint": { "background-color": "#0d0e10" } },
+      { "match": "^water$", "paint": { "fill-color": "#121315" } },
+      { "match": "^(landuse_park|landcover_wood|park)$", "paint": { "fill-color": "#111210" } },
+      { "match": "^landuse_residential$", "paint": { "fill-color": "#0f1012" } },
+      { "match": "^place_", "paint": { "text-color": "#b8b3a3", "text-halo-color": "#0d0e10" } }
+    ]
+  },
+  "effects": ["carriageways", "street-halo", "suburb-boxes"],
+  "fx": {
+    "shopFronts": { "enabled": true, "color": "#f2c27a" },
+    "streetLamps": { "enabled": true, "scale": 1, "glow": 1 },
+    "extrusion": { "mode": "mono", "color": "#1a1a19", "unknownColor": "#151514", "opacity": 1 },
+    "glow": { "spill": 0.22, "coreWhite": 0.15 },
+    "helipads": { "enabled": true, "color": "#ffffff", "radius": 9 }
+  }
+}

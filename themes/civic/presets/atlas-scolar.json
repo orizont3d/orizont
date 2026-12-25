@@ -1,0 +1,18 @@
+{
+  "fx": {
+    "hypso": {
+      "enabled": true,
+      "ramp": "#7bb964,#d6e298,#f9f6c1,#eed4b1,#fabc95,#f28d6f",
+      "stretch": true,
+      "clip": 2,
+      "opacity": 0.8,
+      "gamma": 1,
+      "steps": 12,
+      "multidirectional": true,
+      "colouredLight": false
+    },
+    "hillshade": {
+      "exaggeration": 0.3
+    }
+  }
+}

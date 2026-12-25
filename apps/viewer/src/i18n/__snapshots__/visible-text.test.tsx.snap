@@ -1,0 +1,61 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`visible texts (en) > error notice 1`] = `"<div class="panel error-notice" role="status" aria-live="polite"><strong>Something did not load. The map still works.</strong><p class="small mono">Code: B8EJ4</p><div class="error-notice-actions"><button type="button" class="chip">Close</button></div></div>"`;
+
+exports[`visible texts (en) > map notices 1`] = `"<div class="panel null-card" role="status"><strong>No data here</strong><p>Trees: no records in Floresti. Missing is not zero: the layer exists, the data does not.</p></div>"`;
+
+exports[`visible texts (en) > map notices 2`] = `"<div class="panel map-error" role="alert"><strong>The map stopped</strong><p>The browser took the WebGL context away (video memory or too many open maps). Reload the page; the view stays in the link.</p><button type="button" class="primary-action">Reload</button></div>"`;
+
+exports[`visible texts (en) > map: viewshed note, compass, mode pill 1`] = `
+[
+  "The live view could not be computed (no terrain); the surveyed polygon stays.",
+  "Computing the view from Feleacu (eye 1.6 m)...",
+  "Live from Feleacu, eye 1.6 m: 12 km2 seen within 5 km (31% of the circle), on the map's terrain in 30 m cells, ground without buildings. Click the map to look from elsewhere. 2 terrain tiles did not load (counted as sea level).",
+  "Live from Feleacu, eye 1.6 m: 12 km2 seen within 5 km (31% of the circle), on the map's terrain in 30 m cells, ground without buildings. Click the map to look from elsewhere.",
+]
+`;
+
+exports[`visible texts (en) > map: viewshed note, compass, mode pill 2`] = `"<div class="map-compass panel" role="img" aria-label="Compass: north at 30 degrees"><svg viewBox="-20 -20 40 40" width="40" height="40" aria-hidden="true" style="transform:rotate(-30deg)"><circle r="17" fill="none" stroke="currentColor" stroke-opacity="0.35"></circle><path d="M0 -11 L4 0 L0 3 L-4 0 Z" fill="var(--accent-graphic)"></path><path d="M0 11 L4 0 L0 -3 L-4 0 Z" fill="currentColor" fill-opacity="0.45"></path><text y="-12.5" text-anchor="middle" font-size="6" fill="currentColor">N</text></svg></div>"`;
+
+exports[`visible texts (en) > map: viewshed note, compass, mode pill 3`] = `"<div class="segmented mode-pill" role="tablist" aria-label="Mode"><button type="button" role="tab" aria-selected="true" tabindex="0" class="is-active">Explore</button><button type="button" role="tab" aria-selected="false" tabindex="-1" class="">Drive</button><button type="button" role="tab" aria-selected="false" tabindex="-1" class="">Walk</button><button type="button" role="tab" aria-selected="false" tabindex="-1" class="">Story</button></div>"`;
+
+exports[`visible texts (en) > site footer 1`] = `"<nav class="site-footer small" aria-label="About and legal"><ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px"><li><a href="howto.html">How-to guides</a></li><li><a href="about.html">About</a></li><li><a href="about.html#credits">Sources and licenses</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="terms.html#provider">Legal information</a></li><li><a href="https://github.com/orizont3d/orizont">Source code</a></li><li><a href="THIRD-PARTY-LICENSES.txt">Open-source licenses</a></li><li><a href="mailto:alexa@maptheclouds.com">Contact</a></li><li><a href="mailto:alexa@maptheclouds.com?subject=Report%20a%20problem%3A%20MapTheClouds%20Map%20Stories%20%C2%B7%20OpenCity">Report a problem</a></li></ul></nav>"`;
+
+exports[`visible texts (en) > summary line 1`] = `
+[
+  "Cluj-Napoca, Night theme. 0 active layers.",
+  "Cluj-Napoca, Night theme. 1 active layer.",
+  "Cluj-Napoca, Night theme. 2 active layers.",
+  "Cluj-Napoca, Night theme. 21 active layers.",
+]
+`;
+
+exports[`visible texts (ro) > error notice 1`] = `"<div class="panel error-notice" role="status" aria-live="polite"><strong>Ceva nu s-a încărcat. Harta merge în continuare.</strong><p class="small mono">Cod: B8EJ4</p><div class="error-notice-actions"><button type="button" class="chip">Închide</button></div></div>"`;
+
+exports[`visible texts (ro) > map notices 1`] = `"<div class="panel null-card" role="status"><strong>Nu sunt date aici</strong><p>Trees: nicio înregistrare în Floresti. Lipsa nu e zero: stratul există, datele nu.</p></div>"`;
+
+exports[`visible texts (ro) > map notices 2`] = `"<div class="panel map-error" role="alert"><strong>Harta s-a oprit</strong><p>Browserul a retras contextul WebGL (memorie video sau prea multe hărți deschise). Reîncarcă pagina; vederea rămâne în link.</p><button type="button" class="primary-action">Reîncarcă</button></div>"`;
+
+exports[`visible texts (ro) > map: viewshed note, compass, mode pill 1`] = `
+[
+  "Vederea live nu s-a putut calcula (no terrain); rămâne poligonul măsurat.",
+  "Se calculează vederea din Feleacu (ochi la 1.6 m)...",
+  "Live din Feleacu, ochi la 1.6 m: 12 km2 se văd pe o rază de 5 km (31% din cerc), pe terenul hărții în celule de 30 m, fără clădiri. Dă click pe hartă ca să privești din alt loc. 2 tile-uri de teren nu s-au încărcat (numărate la nivelul mării).",
+  "Live din Feleacu, ochi la 1.6 m: 12 km2 se văd pe o rază de 5 km (31% din cerc), pe terenul hărții în celule de 30 m, fără clădiri. Dă click pe hartă ca să privești din alt loc.",
+]
+`;
+
+exports[`visible texts (ro) > map: viewshed note, compass, mode pill 2`] = `"<div class="map-compass panel" role="img" aria-label="Busola: nordul la 30 grade"><svg viewBox="-20 -20 40 40" width="40" height="40" aria-hidden="true" style="transform:rotate(-30deg)"><circle r="17" fill="none" stroke="currentColor" stroke-opacity="0.35"></circle><path d="M0 -11 L4 0 L0 3 L-4 0 Z" fill="var(--accent-graphic)"></path><path d="M0 11 L4 0 L0 -3 L-4 0 Z" fill="currentColor" fill-opacity="0.45"></path><text y="-12.5" text-anchor="middle" font-size="6" fill="currentColor">N</text></svg></div>"`;
+
+exports[`visible texts (ro) > map: viewshed note, compass, mode pill 3`] = `"<div class="segmented mode-pill" role="tablist" aria-label="Mod"><button type="button" role="tab" aria-selected="true" tabindex="0" class="is-active">Explorează</button><button type="button" role="tab" aria-selected="false" tabindex="-1" class="">Condu</button><button type="button" role="tab" aria-selected="false" tabindex="-1" class="">Pe jos</button><button type="button" role="tab" aria-selected="false" tabindex="-1" class="">Poveste</button></div>"`;
+
+exports[`visible texts (ro) > site footer 1`] = `"<nav class="site-footer small" aria-label="Despre și informații legale"><ul style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px"><li><a href="howto.html">Ghiduri de folosire (în engleză)</a></li><li><a href="about.html">Despre</a></li><li><a href="about.html#credits">Surse și licențe</a></li><li><a href="accessibility.html">Accesibilitate</a></li><li><a href="privacy.html">Confidențialitate</a></li><li><a href="terms.html">Termeni</a></li><li><a href="terms.html#furnizor">Date legale</a></li><li><a href="https://github.com/orizont3d/orizont">Cod sursă</a></li><li><a href="THIRD-PARTY-LICENSES.txt">Licențe open source</a></li><li><a href="mailto:alexa@maptheclouds.com">Contact</a></li><li><a href="mailto:alexa@maptheclouds.com?subject=Report%20a%20problem%3A%20MapTheClouds%20Map%20Stories%20%C2%B7%20OpenCity">Raportează o problemă</a></li></ul></nav>"`;
+
+exports[`visible texts (ro) > summary line 1`] = `
+[
+  "Cluj-Napoca, tema Noapte. 0 straturi active.",
+  "Cluj-Napoca, tema Noapte. 1 strat activ.",
+  "Cluj-Napoca, tema Noapte. 2 straturi active.",
+  "Cluj-Napoca, tema Noapte. 21 straturi active.",
+]
+`;

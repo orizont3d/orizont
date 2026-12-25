@@ -1,0 +1,29 @@
+{
+  "palette": {
+    "bg": "#000000",
+    "ink": "#e8f4f8",
+    "accent": "#429daf"
+  },
+  "sky": {
+    "night": {
+      "sky": "#000000",
+      "horizon": "#0b2831",
+      "fog": "#05181f"
+    }
+  },
+  "fx": {
+    "atmosphere": {
+      "rimA": "#2a616d",
+      "rimB": "#53939c",
+      "power": 3,
+      "intensity": 0.6,
+      "width": 1.08
+    },
+    "arcs": {
+      "color": "#e8f4f8",
+      "headColor": "#ffffff",
+      "width": 1,
+      "tail": 0.35
+    }
+  }
+}

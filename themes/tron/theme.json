@@ -1,0 +1,137 @@
+{
+  "id": "tron",
+  "extends": "noapte",
+  "mode": "dark",
+  "name": {
+    "ro": "Tron",
+    "en": "Tron"
+  },
+  "group": "graphic",
+  "palette": {
+    "bg": "#000000",
+    "ink": "#9ff7ff",
+    "accent": "#00e5ff",
+    "ramp": [
+      "#003a44",
+      "#00798a",
+      "#00c6e0",
+      "#9ff7ff"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#000000"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#00161a"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#001114"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#020a0c"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#00b8cc"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#00b8cc"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#00e5ff"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#0a444e"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#a5fdff",
+          "text-halo-color": "#000000"
+        }
+      }
+    ]
+  },
+  "street": {
+    "asphalt": "#000000",
+    "footway": "#000000",
+    "kerb": "#00e5ff",
+    "marking": "#00e5ff",
+    "grain": 0
+  },
+  "lights": {
+    "floor": 1
+  },
+  "fx": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.9,
+      "radius": 0.5,
+      "threshold": 0.3
+    },
+    "edges": {
+      "color": "#00e5ff",
+      "opacity": 1
+    },
+    "extrusion": {
+      "opacity": 1,
+      "verticalGradient": false,
+      "mode": "mono",
+      "color": "#050a0c",
+      "unknownColor": "#03070a"
+    }
+  },
+  "effects": [
+    "carriageways",
+    "street-halo",
+    "suburb-boxes",
+    "windows",
+    "traffic",
+    "lamps"
+  ],
+  "sky": {
+    "night": {
+      "sky": "#02040a",
+      "horizon": "#07101a",
+      "fog": "#03060c"
+    },
+    "golden": {
+      "sky": "#02040a",
+      "horizon": "#0a1420",
+      "fog": "#03060c"
+    },
+    "day": {
+      "sky": "#03070e",
+      "horizon": "#0c1824",
+      "fog": "#050a12"
+    },
+    "atmosphere-blend": 0.9
+  }
+}

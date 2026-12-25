@@ -1,0 +1,28 @@
+{
+  "palette": {
+    "bg": "#040404",
+    "ink": "#cac592",
+    "accent": "#d28b51"
+  },
+  "sky": {
+    "night": {
+      "sky": "#040404",
+      "horizon": "#0d0d10",
+      "fog": "#121316"
+    }
+  },
+  "fx": {
+    "spikes": {
+      "ramp": "#866946,#be6f47,#d28b51,#ffd040",
+      "log": true,
+      "tipFade": true,
+      "scale": 1
+    },
+    "atmosphere": {
+      "rimA": "#272522",
+      "rimB": "#121316",
+      "power": 4,
+      "intensity": 0.25
+    }
+  }
+}

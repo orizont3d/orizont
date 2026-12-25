@@ -1,0 +1,49 @@
+{
+  "id": "realism-detail-noapte",
+  "extends": "realism-today-noapte",
+  "mode": "dark",
+  "name": {
+    "ro": "Realism, detaliu, noaptea",
+    "en": "Realism, detail, at night"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#0b1118",
+    "ink": "#e9e4d8",
+    "accent": "#e0b25a",
+    "ramp": [
+      "#2a2f36",
+      "#3d4048",
+      "#55545a",
+      "#e0b25a"
+    ]
+  },
+  "fx": {
+    "buildingDetail": {
+      "enabled": true,
+      "parapet": "flat",
+      "parapetHeight": 0.9,
+      "parapetWidth": 0.3,
+      "cornice": 0.25,
+      "corniceHeight": 0.35,
+      "palette": "decorative",
+      "clutter": 0.5,
+      "near": 1500,
+      "minZoom": 15.5
+    },
+    "roofs": {
+      "enabled": true,
+      "parts": true,
+      "tagColours": true,
+      "color": "#4a3328",
+      "textures": true,
+      "textureScale": 2,
+      "textureStrength": 0.8
+    },
+    "realFacade": {
+      "recess": 0.26,
+      "contact": 0.3,
+      "cornice": 0.6
+    }
+  }
+}

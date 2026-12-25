@@ -1,0 +1,35 @@
+{
+  "fx": {
+    "water": {
+      "ramp": "#99d5ba,#43e0e6,#2fd7dd,#26bde3,#44abdb"
+    }
+  },
+  "basemap": {
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#ccd5ac"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#2fd7dd"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#8bb276"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#b1bf98"
+        }
+      }
+    ]
+  }
+}

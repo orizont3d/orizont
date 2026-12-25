@@ -1,0 +1,63 @@
+{
+  "name": "@orizont3d/data",
+  "version": "0.1.0",
+  "description": "The data of a place: the manifest and its numbers in texts, the data paths, the integrity (digest) check of the files, the retry of a failed load. Imports @orizont3d/core, nothing from the viewer.",
+  "license": "Apache-2.0",
+  "author": "Alexa Cristina (MapTheClouds)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orizont3d/orizont.git",
+    "directory": "packages/data"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./data": {
+      "types": "./dist/data.d.ts",
+      "default": "./dist/data.js"
+    },
+    "./flagged-modules": {
+      "types": "./dist/flagged-modules.d.ts",
+      "default": "./dist/flagged-modules.js"
+    },
+    "./get-data": {
+      "types": "./dist/get-data.d.ts",
+      "default": "./dist/get-data.js"
+    },
+    "./load-retry": {
+      "types": "./dist/load-retry.d.ts",
+      "default": "./dist/load-retry.js"
+    },
+    "./manifest": {
+      "types": "./dist/manifest.d.ts",
+      "default": "./dist/manifest.js"
+    },
+    "./text-marks": {
+      "types": "./dist/text-marks.d.ts",
+      "default": "./dist/text-marks.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "node ../build-dist.mjs",
+    "prepack": "node ../build-dist.mjs"
+  },
+  "dependencies": {
+    "@orizont3d/core": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "vite": "^8.3.0",
+    "vitest": "^3.2.7"
+  }
+}

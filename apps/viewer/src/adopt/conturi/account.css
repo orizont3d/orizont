@@ -1,0 +1,80 @@
+/* The account forms: the sign-in dialog, the "My projects" side panel, "Projects in this browser" and the banner
+ * that offers to move them. Only the app's tokens (index.css :root, filled by the theme in dark and light): text on
+ * the base surface is the pair every theme keeps at 4.5:1 or more (presets-contrast.test.ts), so the primary button
+ * inverts that pair and error text stays in the text color with a danger bar (danger is a 3:1 graphic token).
+ * Fields are 16 px (no zoom on focus in iOS Safari), every target is 44 px, focus is a 3 px ring in the focus
+ * token, nothing moves (no transitions to switch off for reduced motion), phones get a full screen. */
+
+.od-acc { --acc-ink: var(--text-primary, #14171a); --acc-ink-2: var(--text-secondary, #3d4650); --acc-bg: var(--surface-base, #ffffff);
+  --acc-raised: var(--surface-raised, #f3f5f8); --acc-line: var(--text-secondary, #5f6670); --acc-danger: var(--danger, #b3261e);
+  --acc-focus: var(--focus, #ff952f);
+  color: var(--acc-ink); background: var(--acc-bg); font: 16px/1.5 var(--font-ui, system-ui, sans-serif); box-sizing: border-box; }
+.od-acc *, .od-acc *::before, .od-acc *::after { box-sizing: border-box; }
+
+/* ---- the sign-in dialog: centered on a desktop, the whole screen on a phone ---- */
+.od-acc-dialog { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; margin: auto; padding: 20px 24px 24px;
+  border: 2px solid var(--acc-line); border-radius: var(--radius-md, 6px); }
+.od-acc-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+@media (--compact) {
+  .od-acc-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0;
+    padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  .od-acc-dialog form .od-acc-primary { position: sticky; bottom: 0; } /* stays above the keyboard while the form scrolls */
+}
+
+.od-acc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.od-acc-head h2 { font-size: 20px; line-height: 1.3; margin: 0; }
+.od-acc-head h2:focus { outline: none; }
+.od-acc-head h2:focus-visible { outline: 3px solid var(--acc-focus); outline-offset: 2px; }
+.od-acc p { margin: 0 0 12px; }
+.od-acc-sub { color: var(--acc-ink-2); }
+.od-acc-fine { font-size: 14px; color: var(--acc-ink-2); margin-top: 16px !important; }
+
+.od-acc label { display: block; font-weight: 600; margin: 0 0 4px; }
+.od-acc input[type='email'], .od-acc input[type='text'], .od-acc input[type='password'] { display: block; width: 100%; min-height: 44px; padding: 8px 10px; font: inherit; font-size: 16px;
+  color: var(--acc-ink); background: var(--acc-raised); border: 2px solid var(--acc-line); border-radius: var(--radius-md, 6px); }
+.od-acc .od-acc-code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 20px; letter-spacing: 0.3em; max-width: 14ch; }
+.od-acc input[aria-invalid='true'] { border-color: var(--acc-danger); border-width: 3px; }
+.od-acc-check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0 0 12px; }
+.od-acc-check input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--acc-ink); }
+.od-acc-check label { margin: 0; }
+
+/* error text: the text color (4.5:1 in every theme) after a danger bar, never color alone */
+.od-acc-error { font-weight: 600; color: var(--acc-ink); border-left: 4px solid var(--acc-danger); padding: 2px 0 2px 10px; margin: 4px 0 8px !important; }
+
+.od-acc-btn, .od-acc-primary, .od-acc-link, .od-acc-x { min-height: 44px; min-width: 44px; font: inherit; cursor: pointer; border-radius: var(--radius-md, 6px); }
+.od-acc-btn { padding: 0 14px; color: var(--acc-ink); background: var(--acc-bg); border: 2px solid var(--acc-line); }
+.od-acc-primary { display: block; width: 100%; padding: 0 16px; margin: 16px 0 0; font-weight: 600; color: var(--acc-bg); background: var(--acc-ink); border: 2px solid var(--acc-ink); }
+.od-acc-primary:disabled, .od-acc-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+.od-acc-x { padding: 0; font-size: 22px; line-height: 1; color: var(--acc-ink); background: transparent; border: 2px solid transparent; }
+.od-acc-link { display: inline-flex; align-items: center; padding: 0; color: var(--acc-ink); background: transparent; border: 0; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.od-acc a { color: var(--acc-ink); text-underline-offset: 3px; }
+.od-acc-links { display: grid; justify-items: start; gap: 0; margin: 12px 0 0; }
+.od-acc-wait { min-height: 44px; display: flex; align-items: center; color: var(--acc-ink-2); margin: 0 !important; }
+.od-acc :focus-visible { outline: 3px solid var(--acc-focus); outline-offset: 2px; }
+
+.od-acc-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- the side panels (My projects, Projects in this browser): not modal on a desktop, the whole screen on a phone ---- */
+.od-acc-panel { position: absolute; top: 12px; right: 12px; z-index: 5; width: min(420px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto;
+  padding: 12px 14px; border: 2px solid var(--acc-line); border-radius: 8px; font-size: 15px; }
+.od-acc-panel.is-yielding { transform: translateX(calc(100% - 52px)); } /* WCAG 2.4.11: steps aside while focus is under it */
+@media (--compact) {
+  .od-acc-panel { position: fixed; inset: 0; width: 100vw; max-height: none; height: 100dvh; border: 0; border-radius: 0; z-index: 1001;
+    padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); }
+  .od-acc-panel.is-yielding { transform: none; }
+}
+.od-acc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.od-acc-card { border: 1px solid var(--acc-line); border-radius: var(--radius-md, 6px); padding: 8px 10px; }
+.od-acc-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+
+/* ---- the banner after sign-in: it offers, it never blocks ---- */
+.od-acc-banner { border: 2px solid var(--acc-line); border-left-width: 6px; border-radius: var(--radius-md, 6px); padding: 10px 12px; margin: 8px 0; background: var(--acc-raised); }
+.od-acc-banner p { margin: 0 0 4px; }
+.od-acc-banner-dock { position: absolute; top: 12px; right: 12px; width: min(420px, calc(100% - 24px)); }
+
+/* "or" between the form and "Sign in with Google"; the Google button keeps Google's colours (GoogleButton.tsx) and
+ * takes the app's focus ring */
+.od-acc-or { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px !important; color: var(--acc-ink-2); font-size: 14px; }
+.od-acc-or::before, .od-acc-or::after { content: ''; flex: 1; border-top: 1px solid var(--acc-line); }
+.od-acc .od-acc-google:focus-visible { outline: 3px solid var(--acc-focus); outline-offset: 2px; }
+.od-acc .od-acc-google:disabled { cursor: not-allowed; opacity: 0.6; }

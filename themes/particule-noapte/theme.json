@@ -1,0 +1,62 @@
+{
+  "id": "particule-noapte",
+  "extends": "noapte",
+  "mode": "dark",
+  "name": {
+    "ro": "Particule (noapte)",
+    "en": "Particles (night)"
+  },
+  "group": "propuse",
+  "about": "the minimal dark base for a point cloud made of the orthophoto's pixels. A new day starts from a minimal theme, every effect off, opt-in with a reason. From noapte only the dark ground and the faint water and roads stay (the context outside the cloud); every inherited effect is off (effects: [], no street halo, traffic, lamps or windows); all labels and the 2D buildings are hidden (the points ARE the city: nothing drawn over them); no relief (the cloud carries its own GLO-30 heights; MapLibre's terrain under it would lift the sheet twice). The one effect on is fx.pixelCloud, set by the story's steps (reason: the day's subject).",
+  "palette": {
+    "bg": "#05080b",
+    "ink": "#e6eef2",
+    "accent": "#f0e442",
+    "ramp": [
+      "#6b6f76",
+      "#56b4e9",
+      "#009e73",
+      "#f0e442"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#05080b"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#0a1820"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landuse_residential)$",
+        "paint": {
+          "fill-color": "#070c10"
+        }
+      },
+      {
+        "match": "^building",
+        "layout": {
+          "visibility": "none"
+        },
+        "paint": {}
+      },
+      {
+        "match": "_label|^label_|^highway-name|^highway_name|^airport|^place_|^poi|_name|shield|^housenumber|^water_name|^aeroway|^boundary",
+        "paint": {},
+        "layout": {
+          "visibility": "none"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "fx": {}
+}

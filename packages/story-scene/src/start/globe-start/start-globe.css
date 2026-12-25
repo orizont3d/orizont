@@ -1,0 +1,82 @@
+/* The start globe: its own canvas between the map and the ring, the whole stage. */
+.start-globe { z-index: 4; touch-action: none; cursor: grab; }
+.start-globe:active { cursor: grabbing; }
+/* The cities' names: near white on a dark halo, one line; a real button. */
+.sg-city-labels { position: absolute; inset: 0; z-index: 15; pointer-events: none; overflow: hidden; }
+/* The button starts over the dot (its left padding covers it): the dot and the name are one target, one tab stop, a pointer cursor on both. */
+.sg-city-label { position: absolute; pointer-events: auto; transform: translate(-12px, -50%); white-space: nowrap; background: none; border: 0; padding: 6px 4px 6px 22px; color: #f2f6fb; font: 500 16px/1.2 var(--font-ui, sans-serif); letter-spacing: .08em; text-shadow: 0 0 3px #03060c, 0 0 6px #03060c, 0 0 2px #03060c; cursor: pointer; }
+.sg-city-label[data-facing="0"] { opacity: 0; pointer-events: none; }
+.sg-city-label:focus-visible { outline: 2px solid var(--focus-ring, #fff); outline-offset: 2px; z-index: 1; }
+/* WCAG 2.4.11: a label with the keyboard focus is never hidden: over its neighbours (z-index 1) and,
+   while a label has the focus, the labels' layer over the start card (z-index 16) */
+.sg-city-labels:has(.sg-city-label:focus-visible) { z-index: 17; }
+@media (prefers-reduced-motion: no-preference) { .sg-city-label { transition: opacity 200ms; } }
+.sg-city-label:hover { color: #fff; text-shadow: 0 0 3px #03060c, 0 0 6px #03060c, 0 0 10px rgba(255,106,0,.45); }
+/* A discreet warm halo round the city's dot (no dark ring), so it holds on the sunlit land; the dot sits 12 px into the button. */
+.sg-city-label::before { content: ""; position: absolute; left: 7px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; box-shadow: 0 0 6px rgba(255,106,0,.55); pointer-events: none; }
+.sg-city-label.is-left::before { left: auto; right: 7px; }
+/* A point shows its name; its count ("3 map stories") opens under the name on hover and on the keyboard's focus, as
+ * part of the button (the pointer can move onto it and it stays, WCAG 1.4.13); Escape hides it until the pointer or
+ * the focus leaves. A touch screen has no hover: the count stays. */
+@media (hover: hover) {
+  .sg-city-label.has-count .sg-count { position: absolute; left: 22px; top: calc(100% - 6px); font: 500 14px/1.2 var(--font-ui, sans-serif); letter-spacing: .02em; white-space: nowrap; opacity: 0; pointer-events: none; }
+  .sg-city-label.has-count.is-left .sg-count { left: auto; right: 22px; }
+  .sg-city-label.has-count:hover .sg-count, .sg-city-label.has-count:focus-visible .sg-count { opacity: 1; pointer-events: auto; }
+  .sg-city-label.has-count.is-dismissed .sg-count { opacity: 0; pointer-events: none; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .sg-city-label.has-count .sg-count { transition: opacity 150ms; } }
+@media (hover: none) {
+  .sg-city-label .sg-count { margin-left: .35em; }
+  .sg-city-label .sg-count::before { content: "\00b7\00a0" / ""; }
+}
+/* Only with ?f=glob-f2 (the class the flag adds to the layer): the place points get a hover state equal to their
+   keyboard focus: a ring round the dot (white on a dark edge, so it holds on the day and the night side) and the name
+   underlined; the target is at least 44 px; the ring moves only without reduced motion. */
+.sg-city-labels.is-f2 .sg-city-label { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.sg-city-labels.is-f2 .sg-city-label::after { content: ""; position: absolute; left: -2px; top: 50%; width: 28px; height: 28px; margin-top: -14px; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #03060c, inset 0 0 0 1px #03060c; opacity: 0; pointer-events: none; }
+.sg-city-labels.is-f2 .sg-city-label.is-left::after { left: auto; right: -2px; }
+.sg-city-labels.is-f2 .sg-city-label:hover, .sg-city-labels.is-f2 .sg-city-label:focus-visible { z-index: 1; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.sg-city-labels.is-f2 .sg-city-label:hover::after, .sg-city-labels.is-f2 .sg-city-label:focus-visible::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { .sg-city-labels.is-f2 .sg-city-label::after { transform: scale(.7); transition: opacity 150ms, transform 150ms; } }
+@media (prefers-reduced-motion: no-preference) { .sg-city-labels.is-f2 .sg-city-label:hover::after, .sg-city-labels.is-f2 .sg-city-label:focus-visible::after { transform: scale(1); } }
+@media (forced-colors: active) { .sg-city-labels.is-f2 .sg-city-label::after { border-color: Highlight; box-shadow: none; } }
+/* The start's corner credit: what the start globe scene shows; the hidden map's own attribution is off here. */
+.app-shell.is-home .maplibregl-ctrl-attrib { display: none; }
+.sg-credit { position: absolute; right: var(--gutter, 16px); bottom: var(--gutter, 16px); z-index: 15; max-width: min(120ch, 72vw); margin: 0; padding: 3px 8px; border-radius: 4px; background: rgba(8,14,26,.72); color: #e6edf5; font: 500 max(11px, var(--text-floor, 0px))/1.35 var(--font-ui, sans-serif); }
+/* The city chosen for the flight: the interface's warm accent (a state, not data). */
+.sg-city-label.is-chosen { color: var(--accent-warm, #ff6a00); }
+/* The signature in the start's bottom left corner (the "Map only" button moves above it, start-ring.css). */
+.sg-signature { position: absolute; left: var(--gutter, 16px); bottom: var(--gutter, 16px); z-index: 15; display: block; line-height: 0; opacity: .9; }
+.sg-signature:hover, .sg-signature:focus-visible { opacity: 1; }
+.sg-signature:focus-visible { outline: 2px solid var(--focus-ring, #fff); outline-offset: 3px; }
+.sg-signature img { height: 34px; width: auto; }
+@media (--compact) {
+  .sg-signature img { height: 28px; }
+  /* The credit, 72vw wide, ran under the signature; it stands above it here */
+  .sg-credit { left: var(--gutter, 16px); bottom: calc(var(--gutter, 16px) + 28px + 8px); max-width: none; }
+}
+/* On a phone the start card stands above the credit and the signature (their measured height,
+   ui/chrome-insets.ts), so neither is hidden under it */
+@media (--below-large) { .app-shell.is-home.is-narrow .panel.home { bottom: max(var(--space-3, 12px), calc(var(--od-start-foot-h, 0px) + 8px)); } }
+/* The weather card over the start's credit: raised clear of it. */
+.sg-city-label.is-left { transform: translate(calc(-100% + 12px), -50%); padding: 6px 22px 6px 4px; }
+/* The start's bottom right, from the bottom: the credit, the days-as-list chip, the weather. */
+.app-shell.is-home .start-ring .start-ring-list { bottom: calc(var(--gutter, 16px) + 68px); }
+.app-shell.is-home .weather-card { bottom: calc(var(--gutter, 16px) + 120px) !important; }
+/* The poster over the globe's canvas until its first frame (poster.tsx); it never takes a click. */
+/* (its layout is inline, poster.tsx: it also shows before this stylesheet loads) */
+.sg-poster.is-leaving { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .sg-poster { transition: opacity 600ms ease-out; } }
+/* Until the first frame the city names have no place yet (they stacked in the top left corner): the panel lists them. */
+.start-globe[data-ready="0"] ~ .sg-city-labels { visibility: hidden; }
+/* A click on the Earth away from a place: a small note by the click, not modal, with the places that have map
+ * stories as buttons (globe-start/globe-click.ts). */
+.sg-globe-note.panel { position: absolute; z-index: 5; display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: start; width: max-content; max-width: min(340px, calc(100% - 16px)); padding: 10px 6px 10px 12px; border-color: var(--border-strong, var(--border-default)); cursor: default; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+.sg-globe-note p { grid-column: 1; margin: 0; font-size: 14px; line-height: 1.4; }
+.sg-globe-note-places { grid-column: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+.sg-globe-note-place { min-height: 44px; padding: 0 14px; border: 1px solid var(--border-control, var(--border-default)); border-radius: 22px; background: transparent; color: var(--text-primary); font: 500 14px var(--font-ui, sans-serif); cursor: pointer; }
+.sg-globe-note-place:hover { background: var(--surface-selected, rgba(127, 127, 127, .14)); }
+.sg-globe-note-close { grid-column: 2; grid-row: 1; min-width: 44px; min-height: 44px; margin: -8px 0 0; border: 0; background: transparent; color: var(--text-secondary); font: 400 22px/1 var(--font-ui, sans-serif); cursor: pointer; }
+.sg-globe-note-close:hover { color: var(--text-primary); }
+@media (prefers-reduced-motion: no-preference) { .sg-globe-note { animation: sg-note-in .14s ease-out; } }
+@keyframes sg-note-in { from { opacity: 0; } to { opacity: 1; } }

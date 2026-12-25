@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "module": "nodenext",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Workspace packages, the same aliases as tsconfig.app.json; with "nodenext" a path must name the file, so ".ts" is added here */
+    "paths": {
+      "@orizont3d/core/*": ["../../packages/core/src/*.ts"],
+      "@orizont3d/data/*": ["../../packages/data/src/*.ts"],
+      "@opencity/viewer/*": ["./src/*.ts", "./src/*.tsx", "./src/*"],
+      "@opencity/modules/*": ["../../modules/*.ts", "../../modules/*"],
+      "@opencity/themes/*": ["../../themes/*"],
+      "@opencity/schemas/*": ["../../schemas/*"],
+      "react": ["./node_modules/@types/react/index.d.ts"]
+    },
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["vite.config.ts", "vitest.config.ts", "scripts/*.ts"],
+  "exclude": ["scripts/export-castel-glb.ts", "scripts/public-content.test.ts", "scripts/check-data.test.ts", "scripts/check-data-absent.test.ts"]
+}

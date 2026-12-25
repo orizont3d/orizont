@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Accessibility | MapTheClouds Map Stories · OpenCity</title>
+  <meta name="description" content="Accessibility statement for the MapTheClouds Map Stories app: WCAG 2.2 AA target, how it was checked, what works, known limits, how to report a barrier." />
+  <style>
+    :root { --bg:#ffffff; --ink:#1d2329; --muted:#4a5560; --accent:#0b5f75; --edge:#c9d1d8; --mark-bg:#fff4d6; --mark-ink:#4d3a00; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0c1220; --ink:#e8eef5; --muted:#b4c0cc; --accent:#8fd8ff; --edge:#33414f; --mark-bg:#3a2f08; --mark-ink:#ffe9a8; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 Inter, system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 16px 16px 64px; }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .skip { position:absolute; left:-9999px; top:8px; background:var(--ink); color:var(--bg); padding:8px 12px; }
+    .skip:focus { left: 8px; }
+    nav.top { display:flex; gap:16px; flex-wrap:wrap; padding:16px; max-width:760px; margin:0 auto; }
+    nav.top a { min-height: 24px; display:inline-block; }
+    h1 { font-size: 2rem; line-height:1.15; margin: .4em 0; } h2 { font-size: 1.3rem; margin: 1.6em 0 .4em; }
+    section[lang] { border-top: 1px solid var(--edge); margin-top: 32px; }
+    section[lang]:first-child { border-top: 0; margin-top: 0; }
+    li { margin: .3em 0; }
+    code { font-size: .92em; overflow-wrap: anywhere; }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--edge); padding: 6px 8px; }
+    .confirm { background: var(--mark-bg); color: var(--mark-ink); padding: 0 4px; border-radius: 4px; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the content / Salt la conținut</a>
+  <nav class="top" aria-label="Site">
+    <a href="./">MapTheClouds Map Stories · OpenCity</a><a href="about.html">How it is made</a><a href="accessibility.html">Accessibility</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    <a href="#en" hreflang="en">English</a><a href="#ro" hreflang="ro">Română</a>
+  </nav>
+  <main id="content">
+    <section id="en" lang="en" aria-labelledby="h-en">
+      <h1 id="h-en">Accessibility statement</h1>
+      <p class="muted">Last reviewed: 16 December 2026</p>
+      <p class="muted">Last automated check (axe-core at WCAG 2.2 AA, the public flows): 4 December 2026, with no serious or critical finding.</p>
+      <p>This statement covers the MapTheClouds Map Stories web app (the map, the stories, the data table and the static pages). We want everyone to be able to use it, and we aim for WCAG 2.2 level AA.</p>
+      <h2>Where we stand</h2>
+      <p><strong>Status: partially conforms</strong> with WCAG 2.2 level AA. This is a self-assessment, not an external audit. The checks so far are an automated sweep with axe-core on the main views (start screen, a story in explore mode, the data table, scroll mode, a phone viewport and the public flows: welcome card, share panel, embed), run in tests and in a browser, and a manual keyboard pass. A screen reader test (NVDA or Orca, following our written tour) has <strong>not been done yet</strong>. We have not asked for an external accessibility audit.</p>
+      <h2>What works</h2>
+      <ul>
+        <li>Every control can be reached and used with the keyboard; dialogs keep the focus inside and close with Escape. A "skip to content" link comes first.</li>
+        <li>The map is never the only way to read the data: a list and table view lists what the map draws, every chart has its table, and every story step has its text. A missing value is read as "no data", never as zero.</li>
+        <li>Animations can be stopped with a switch, and they stay still when your system asks for reduced motion.</li>
+        <li>The interface is in Romanian and English, and the page language follows your choice.</li>
+        <li>The map's attribution and the source of each layer stay visible, also inside an embedded map.</li>
+        <li>Text and the focus mark are designed for contrast; text contrast is part of the axe checks on the main views.</li>
+      </ul>
+      <h2>Known limits</h2>
+      <ul>
+        <li><strong>The map is a drawing (a canvas).</strong> A screen reader cannot read the shapes on it. Use the list and table view and the story text for the same information.</li>
+        <li><strong>Control borders were too faint (fixed on 9 December 2026).</strong> The outline of controls that have no fill (for example the filter chips) now has a contrast of 3.16:1 or more in every theme, above the 3:1 that WCAG 1.4.11 asks for.</li>
+        <li><strong>Some targets are smaller than we intend.</strong> Most controls are 44 px; some small controls in dense panels are about 28 px, which is above the 24 px that WCAG 2.5.8 asks for. We are checking each one.</li>
+        <li><strong>Reflow at 320 px (400 % zoom) is not fully verified.</strong> The panels scroll inside the window and the layout switches to a sheet on phones, but we have not tested every panel at 320 px. If a panel is cut off, use the list and table view.</li>
+        <li>Some layers are dense: a map with thousands of buildings or points has no spoken form for each one; the table lists them in groups.</li>
+        <li>The voice-over order of the 3D globe and the camera path editor has not been tested with a screen reader.</li>
+      </ul>
+      <h2>Tell us about a barrier</h2>
+      <p>If something does not work for you, write to <a href="mailto:alexa@maptheclouds.com">alexa@maptheclouds.com</a> and say what you tried, with which browser and which assistive technology. I answer within 10 working days and give you the information another way if I cannot fix it at once.</p>
+      <h2>Complaints</h2>
+      <p>This statement is voluntary. No public enforcement body covers this service; if our answer does not solve the problem, write again and we will review it.</p>
+    </section>
+    <section id="ro" lang="ro" aria-labelledby="h-ro">
+      <h1 id="h-ro">Declarație de accesibilitate</h1>
+      <p class="muted">Ultima revizuire: 16 decembrie 2026</p>
+      <p class="muted">Ultima verificare automată (axe-core la WCAG 2.2 AA, fluxurile publice): 4 decembrie 2026, fără nicio problemă gravă sau critică.</p>
+      <p>Această declarație acoperă aplicația web MapTheClouds Map Stories (harta, poveștile, tabelul de date și paginile statice). Vrem ca oricine s-o poată folosi și ne propunem nivelul AA din WCAG 2.2.</p>
+      <h2>Unde suntem</h2>
+      <p><strong>Stare: conformă parțial</strong> cu WCAG 2.2 nivel AA. Este o autoevaluare, nu un audit extern. Verificările de până acum sunt o trecere automată cu axe-core pe vederile principale (ecranul de start, o poveste în modul explorare, tabelul de date, modul cu derulare, o fereastră de telefon și fluxurile publice: cardul de bun venit, panoul de distribuire, încorporarea), în teste și în browser, și o trecere manuală cu tastatura. Un test cu cititor de ecran (NVDA sau Orca, după turul nostru scris) <strong>nu a fost făcut încă</strong>. Nu am cerut un audit extern de accesibilitate.</p>
+      <h2>Ce funcționează</h2>
+      <ul>
+        <li>Fiecare control poate fi atins și folosit de la tastatură; ferestrele țin focusul în ele și se închid cu Escape. Prima legătură e "sari la conținut".</li>
+        <li>Harta nu e niciodată singura cale de a citi datele: o vedere listă și tabel arată ce desenează harta, fiecare grafic are tabelul lui, iar fiecare pas de poveste are textul lui. O valoare lipsă se citește "fără date", niciodată zero.</li>
+        <li>Animațiile pot fi oprite cu un comutator și rămân nemișcate când sistemul tău cere mișcare redusă.</li>
+        <li>Interfața e în română și engleză, iar limba paginii urmează alegerea ta.</li>
+        <li>Atribuirea hărții și sursa fiecărui strat rămân vizibile, și în harta încorporată.</li>
+        <li>Textul și semnul de focus sunt gândite pentru contrast; contrastul textului face parte din verificările axe pe vederile principale.</li>
+      </ul>
+      <h2>Limite cunoscute</h2>
+      <ul>
+        <li><strong>Harta este un desen (un canvas).</strong> Un cititor de ecran nu poate citi formele de pe ea. Folosește vederea listă și tabel și textul poveștii pentru aceeași informație.</li>
+        <li><strong>Bordurile controalelor erau prea șterse (corectat pe 9 decembrie 2026).</strong> Conturul controalelor fără fundal (de exemplu chip-urile de filtrare) are acum un contrast de cel puțin 3,16:1 în toate temele, peste 3:1 cât cere WCAG 1.4.11.</li>
+        <li><strong>Unele ținte sunt mai mici decât ne dorim.</strong> Cele mai multe controale au 44 px; unele controale mici din panourile dense au circa 28 px, peste cei 24 px cerut de WCAG 2.5.8. Le verificăm pe fiecare.</li>
+        <li><strong>Reflow la 320 px (zoom 400 %) nu e verificat complet.</strong> Panourile derulează în fereastră și aranjarea trece pe foaie pe telefon, dar nu am testat fiecare panou la 320 px. Dacă un panou e tăiat, folosește vederea listă și tabel.</li>
+        <li>Unele straturi sunt dense: o hartă cu mii de clădiri sau puncte nu are o formă vorbită pentru fiecare; tabelul le listează în grupuri.</li>
+        <li>Ordinea de citire a globului 3D și a editorului de traseu de cameră nu a fost testată cu un cititor de ecran.</li>
+      </ul>
+      <h2>Spune-ne despre o barieră</h2>
+      <p>Dacă ceva nu merge pentru tine, scrie la <a href="mailto:alexa@maptheclouds.com">alexa@maptheclouds.com</a> și spune ce ai încercat, în ce browser și cu ce tehnologie de asistare. Răspund în cel mult 10 zile lucrătoare și îți dau informația în alt fel dacă nu pot repara pe loc.</p>
+      <h2>Reclamații</h2>
+      <p>Această declarație este voluntară. Niciun organism public de control nu are în grijă acest serviciu; dacă răspunsul nostru nu rezolvă problema, scrie-ne din nou și îl vom reanaliza.</p>
+    </section>
+  </main>
+</body>
+</html>

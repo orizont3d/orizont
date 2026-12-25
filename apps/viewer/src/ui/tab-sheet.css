@@ -1,0 +1,24 @@
+/* One sheet (index.css.sheet: the three heights), its handle, its tabs inside, its panel under them
+ * (ui/TabSheet.tsx). */
+.tab-sheet.sheet { z-index: 19; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tab-sheet-handle { display: grid; place-items: center; width: 100%; min-height: 24px; padding: 10px 0 6px; border: 0; background: transparent; color: var(--text-secondary); cursor: grab; touch-action: none; }
+.tab-sheet-handle span { display: block; width: 40px; height: 4px; border-radius: 2px; background: currentColor; opacity: .8; }
+.tab-sheet-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 var(--space-3, 12px) 8px; }
+.tab-sheet-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 8px; border: 1px solid var(--border-default); border-radius: 22px; background: transparent; color: var(--text-secondary); font: 600 14px var(--font-ui, sans-serif); cursor: pointer; }
+.tab-sheet-tab:hover { color: var(--text-primary); }
+.tab-sheet:not(.is-peek) .tab-sheet-tab[aria-selected="true"] { color: var(--text-primary); border-color: var(--accent-graphic, var(--accent-primary)); background: var(--surface-selected, rgba(127, 127, 127, .16)); }
+.tab-sheet.is-peek .tab-sheet-tab[aria-selected="true"] { color: var(--text-primary); }
+.tab-sheet-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; border-top: 1px solid var(--border-default); }
+.tab-sheet-body[hidden] { display: none; }
+/* the map's controls, the attribution and the tech line stand above the sheet's lowest height; an open sheet hides
+ * the controls, as the bottom bar's sheets do. The attribution starts 8 px above the sheet, so the scale and the
+ * tech line start 4 px above its measured height */
+.app-shell.is-narrow:has(.tab-sheet) .map-stage .maplibregl-ctrl-bottom-right { bottom: calc(var(--sheet-peek, 92px) + 8px); }
+.app-shell.is-narrow:not(.is-photo):has(.tab-sheet) .map-stage .maplibregl-ctrl-bottom-left { bottom: calc(var(--sheet-peek, 92px) + 8px + var(--od-attrib-h, 22px) + 4px); }
+.app-shell.is-narrow:not(.is-photo):has(.tab-sheet) .tech-badge { bottom: calc(var(--sheet-peek, 92px) + 8px + var(--od-attrib-h, 22px) + 5px); }
+.app-shell.is-narrow:has(.tab-sheet) .od-start { bottom: calc(var(--sheet-peek, 92px) + 36px + var(--od-attrib-h, 22px)); }
+/* a phone held sideways (844 x 390): the column (locate over + / - / compass, 192 px over the credits) would reach the
+   two-row top bar; there locate stands beside the zoom group instead of over it */
+@media (max-height: 500px) {
+  .app-shell.is-narrow:has(.tab-sheet) .map-stage .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group { clear: none; margin-left: 8px; }
+}

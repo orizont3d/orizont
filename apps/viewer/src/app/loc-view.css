@@ -1,0 +1,50 @@
+/* M4 "click anywhere" (flag `loc`, lazy with app/loc-view.tsx). Colours only from the theme's variables. Controls 44 px,
+   text 16 px on a phone; the crosshair white over a dark edge (3:1 on any map). */
+.loc-panel { display: grid; gap: var(--space-2, 8px); padding: var(--space-3, 12px) 0; }
+/* The card in the Stories panel's frame (index.css `.panel` + `.stories`: the left rail); it scrolls inside the frame
+ * as the story list does, its rows from the top. In a bottom sheet (`.sheet .panel`) the sheet scrolls. */
+.loc-frame .loc-panel { flex: 1; min-height: 0; overflow: hidden auto; align-content: start; padding: var(--space-4, 16px); scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: var(--text-muted) transparent; }
+.sheet .loc-frame .loc-panel { overflow: visible; padding: 0 var(--space-3, 12px) var(--space-3, 12px); }
+.loc-panel h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
+.loc-panel h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.loc-panel p { margin: 0; }
+.loc-kicker { text-transform: uppercase; letter-spacing: .04em; }
+.loc-sub { margin: var(--space-2, 8px) 0 0; font-size: .95rem; }
+.loc-tour { display: grid; gap: 4px; margin: var(--space-2, 8px) 0; }
+.loc-first-tour, .loc-another-story { min-height: 44px; padding: 8px 16px; font-weight: 600; justify-self: start; }
+.loc-pick { display: grid; gap: 4px; margin-top: var(--space-2, 8px); }
+.loc-pick-h { margin: 0; font-size: .95rem; }
+.loc-pick-row { display: flex; gap: var(--space-2, 8px); }
+.loc-pick input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 8px 10px; font: inherit; color: var(--text-primary); background: var(--surface-base); border: 1px solid var(--border-control); border-radius: var(--radius-sm); }
+.loc-pick input[aria-invalid='true'] { border-color: var(--danger); }
+.loc-pick input:focus-visible, .loc-pick button:focus-visible, .loc-first-tour:focus-visible, .loc-another-story:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.loc-pick button { min-height: 44px; min-width: 44px; padding: 8px 14px; }
+.loc-pick-bad { color: var(--text-primary); border-left: 3px solid var(--danger); padding-left: 8px; }
+.home-start .loc-pick { margin-top: var(--space-3, 12px); }
+.loc-crosshair { position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; pointer-events: none; display: none; z-index: 5;
+  border: 2px solid #fff; box-shadow: 0 0 0 2px rgba(0, 0, 0, .75), inset 0 0 0 2px rgba(0, 0, 0, .75);
+  background: linear-gradient(#fff, #fff) center / 2px 12px no-repeat, linear-gradient(#fff, #fff) center / 12px 2px no-repeat; }
+.maplibregl-map:has(.maplibregl-canvas:focus-visible) .loc-crosshair { display: block; }
+@media (--compact) {
+  .loc-panel, .loc-pick input, .loc-pick button, .loc-first-tour, .loc-another-story { font-size: 16px; }
+  .loc-first-tour, .loc-another-story { justify-self: stretch; }
+}
+
+/* the H3 figures (ui/H3Figures.tsx): text tables, no animation, colours from the theme's variables */
+.h3-figures { display: grid; gap: var(--space-2, 8px); }
+.h3-figures p { margin: 0; }
+.h3-section { display: grid; gap: 4px; margin-top: var(--space-2, 8px); }
+.h3-h { margin: 0; font-size: .9rem; }
+.h3-scroll { overflow-x: auto; max-width: 100%; }
+.h3-scroll:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.h3-table { width: 100%; border-collapse: collapse; font-size: .85rem; color: var(--text-primary); }
+.h3-table caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+.h3-table th, .h3-table td { text-align: left; vertical-align: top; padding: 4px 6px; border-bottom: 1px solid var(--border-control); }
+.h3-table tbody th { font-weight: 600; }
+/* "ESA WorldCover, 2021 (CC BY 4.0)" on four lines; the source column holds two at most */
+.h3-table:not(.h3-neighbours) td:nth-child(3) { min-width: 16ch; }
+.h3-table tr[data-known='no'] td:nth-child(2) { font-style: italic; }
+.h3-table tr[data-centre='yes'] th, .h3-table tr[data-centre='yes'] td { font-weight: 700; }
+.h3-note { display: block; }
+.h3-credits a { color: inherit; text-decoration: underline; }
+.h3-credits a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }

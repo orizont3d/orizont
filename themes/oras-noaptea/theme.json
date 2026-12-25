@@ -1,0 +1,134 @@
+{
+  "id": "oras-noaptea",
+  "extends": "noapte",
+  "mode": "dark",
+  "name": {
+    "ro": "Orasul noaptea",
+    "en": "City at night"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#040e14",
+    "ink": "#d2ffff",
+    "accent": "#00f6ff",
+    "ramp": [
+      "#0c2a3a",
+      "#1f6f86",
+      "#39a9ff",
+      "#ffd166"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "hillshade": null,
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#040e14"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#0a2430"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#0b1a16"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#07141b"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#1d3b45"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#1d3b45"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#2d5a66"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#040e14"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#a9d9dc",
+          "text-halo-color": "#040e14"
+        }
+      }
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#02070c",
+      "horizon": "#0f2a3a",
+      "fog": "#040e14"
+    },
+    "golden": {
+      "sky": "#1a3550",
+      "horizon": "#ffd166",
+      "fog": "#3a3a3a"
+    },
+    "day": {
+      "sky": "#2f5b7d",
+      "horizon": "#8ec5d6",
+      "fog": "#4e6f86"
+    },
+    "atmosphere-blend": 0.9
+  },
+  "lights": {
+    "floor": 1
+  },
+  "fx": {
+    "bloom": {
+      "enabled": true,
+      "strength": 0.7,
+      "radius": 0.5,
+      "threshold": 0.25
+    },
+    "windows": {
+      "glow": 0.55,
+      "coolShare": 0.18
+    },
+    "lamps": {
+      "poolOpacity": 0.22,
+      "head": 1.0
+    },
+    "edges": {
+      "color": "#4fa3b4",
+      "opacity": 0.55
+    },
+    "lightMap": {
+      "color": "#ffd9a0"
+    }
+  },
+  "effects": [
+    "carriageways",
+    "street-halo",
+    "suburb-boxes",
+    "windows",
+    "traffic",
+    "lamps"
+  ]
+}

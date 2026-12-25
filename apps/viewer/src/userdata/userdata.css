@@ -1,0 +1,36 @@
+/* "Your data": tokens of the app where they exist, plain fallbacks where they do not (the lab page).
+   --ud-control: the border that alone shows where a text field, a select or a quiet button is (WCAG 1.4.11, 3:1 against
+   the panel). It follows the secondary text color, which every theme already keeps at 4.5:1 or more on its surface, so it
+   holds in each theme; --ud-line (often under 3:1) stays for decorative frames only (the drop zone, a layer's card). */
+.ud { --ud-ink: var(--text-primary, #1b1f24); --ud-muted: var(--text-secondary, #4d5560); --ud-bg: var(--surface-base, #ffffff); --ud-raised: var(--surface-raised, #f3f5f8); --ud-line: var(--border-default, #c4cad3); --ud-accent: var(--accent, #0b5cab); --ud-bad: #a4171a; --ud-control: var(--ud-muted); color: var(--ud-ink); background: var(--ud-bg); font: 14px/1.45 system-ui, sans-serif; padding: 12px 16px; display: grid; gap: 10px; max-width: 420px; }
+@media (prefers-color-scheme: dark) { .ud { --ud-ink: var(--text-primary, #eef1f7); --ud-muted: var(--text-secondary, #b6bdcc); --ud-bg: var(--surface-base, #12161d); --ud-raised: var(--surface-raised, #1b212b); --ud-line: var(--border-default, #4a5361); --ud-accent: var(--accent, #8fd8ff); --ud-bad: #ff9a9c; } }
+.ud h2 { font-size: 16px; margin: 0; } .ud h3 { font-size: 14px; margin: 6px 0 0; } .ud h4 { font-size: 14px; margin: 0; }
+.ud p { margin: 0; } .ud-lead, .ud-hint { color: var(--ud-muted); font-size: 13px; }
+.ud-drop { border: 2px dashed var(--ud-line); border-radius: 8px; padding: 14px; text-align: center; }
+.ud-drop.is-over { border-color: var(--ud-accent); background: var(--ud-raised); }
+.ud-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ud-btn { min-height: 44px; min-width: 44px; padding: 6px 14px; border: 1px solid var(--ud-accent); background: var(--ud-accent); color: var(--ud-bg); border-radius: 6px; font: inherit; cursor: pointer; }
+.ud-btn.ud-quiet { background: transparent; color: var(--ud-ink); border-color: var(--ud-control); }
+.ud-btn:disabled { opacity: 0.55; cursor: default; }
+.ud :focus-visible { outline: 2px solid var(--ud-accent); outline-offset: 2px; }
+.ud-row { display: grid; gap: 4px; } .ud-inline { display: flex; gap: 6px; } .ud-inline input { flex: 1; min-width: 0; }
+.ud select, .ud input[type="url"] { min-height: 44px; font: inherit; color: var(--ud-ink); background: var(--ud-bg); border: 1px solid var(--ud-control); border-radius: 6px; padding: 2px 8px; }
+.ud-check { display: flex; gap: 8px; align-items: center; min-height: 44px; } .ud-check input { width: 24px; height: 24px; }
+.ud-confirm { border: 1px solid var(--ud-accent); border-radius: 8px; padding: 10px; background: var(--ud-raised); display: grid; gap: 8px; }
+.ud-error { border: 1px solid var(--ud-bad); color: var(--ud-bad); border-radius: 8px; padding: 8px 10px; display: grid; gap: 4px; }
+.ud-status { min-height: 1.4em; } .ud-notes { margin: 0; padding-left: 18px; color: var(--ud-muted); font-size: 13px; }
+.ud-layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ud-layer { border: 1px solid var(--ud-line); border-radius: 8px; padding: 10px; display: grid; gap: 8px; }
+.ud-tag { font-size: 12px; font-weight: 600; color: var(--ud-muted); }
+.ud-layer dl { margin: 0; display: grid; gap: 2px; font-size: 13px; } .ud-layer dl div { display: flex; gap: 8px; } .ud-layer dt { color: var(--ud-muted); min-width: 9em; } .ud-layer dd { margin: 0; overflow-wrap: anywhere; }
+.ud-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.ud-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 13px; } .ud-legend li { display: flex; gap: 8px; align-items: center; }
+.ud-sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--ud-line); flex: none; } .ud-count { margin-left: auto; color: var(--ud-muted); }
+.ud-table summary, .ud-opts summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .ud * { transition: none !important; animation: none !important; } }
+
+.ud-dialog { position: fixed; inset: 0; z-index: 70; background: rgba(2, 5, 11, 0.72); overflow: auto; display: grid; place-items: start center; padding: 16px; }
+.ud-dialog-card { position: relative; width: min(460px, 100%); background: var(--surface-base, #ffffff); border-radius: 10px; }
+.ud-dialog-card .ud { padding-top: 56px; max-width: none; }
+.ud-x { position: absolute; top: 6px; right: 6px; display: inline-flex; align-items: center; justify-content: center; }
+@media (prefers-color-scheme: dark) { .ud-dialog-card { background: var(--surface-base, #12161d); } }

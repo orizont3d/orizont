@@ -1,0 +1,17 @@
+{
+  "fx": {
+    "water": {
+      "ramp": "#8e9785,#6a9e9a,#367d89,#23697a,#146584"
+    }
+  },
+  "basemap": {
+    "overrides": [
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#367d89"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+import { n, c, b, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'realFacade', label: 'Realistic facade on the volumes (needs fx.extrusion.shader)', params: [
+    b('fx.realFacade.enabled', 'on'), n('fx.realFacade.strength', 'strength', 0, 1, 0.05), n('fx.realFacade.bounce', 'canyon bounce', 0, 1, 0.05), n('fx.realFacade.ao', 'canyon occlusion at the foot', 0, 1, 0.05), n('fx.realFacade.aoHeight', 'occlusion gone by (m)', 5, 120, 1),
+    n('fx.realFacade.recess', 'window recess m', 0, 0.6, 0.01), n('fx.realFacade.materialMix', 'material colour over the theme\'s', 0, 1, 0.05), n('fx.realFacade.roofTone', 'flat roofs towards membrane grey', 0, 1, 0.05), b('fx.realFacade.dayWindows', 'openings by day'), n('fx.realFacade.nightFloor', 'city glow at night', 0, 2, 0.05), n('fx.realFacade.contact', 'contact shadow at the foot', 0, 1, 0.05),
+    n('fx.realFacade.glassFromH', 'glass towers from height m (0 = extrusion.glass)', 0, 120, 1), n('fx.realFacade.glassNight', 'night reflections in the glass', 0, 1, 0.05), c('fx.realFacade.neonA', 'night glow A'), c('fx.realFacade.neonB', 'night glow B'),
+    b('fx.realFacade.unknownFull', 'openings and plants up the drawn prism of unknown heights (day)'),
+    b('fx.facadePlants.enabled', 'plants on the storeys'), n('fx.facadePlants.share', 'share of windows with a planter', 0, 1, 0.05), n('fx.facadePlants.trail', 'foliage size m', 0, 3, 0.1), n('fx.facadePlants.density', 'foliage density', 0, 1, 0.05), b('fx.facadePlants.real3d', 'real 3D plants close up'),
+    b('fx.roofGarden.enabled', 'roof gardens (the green_roof_ha roofs)'), n('fx.roofGarden.cover', 'lawn cover', 0, 1, 0.05), n('fx.roofGarden.trees', 'small trees on the green (density)', 0, 1, 0.05), n('fx.roofGarden.treesFromZoom', 'small trees from zoom', 13, 20, 0.5),
+    b('fx.roofSolar.enabled', 'rooftop solar (same roofs, split with the garden)'), n('fx.roofSolar.share', 'share of the roof under panels', 0, 1, 0.05), n('fx.roofSolar.pitch', 'row pitch m', 1.8, 4, 0.1),
+    n('fx.realFacade.groundFloor', 'ground floor height m (0 = grid)', 0, 7, 0.1), n('fx.realFacade.plinth', 'plinth', 0, 1, 0.05), n('fx.realFacade.plinthHeight', 'plinth height m', 0.3, 2, 0.1), c('fx.realFacade.plinthColor', 'plinth colour'), n('fx.realFacade.cornice', 'cornices', 0, 1, 0.05)] };

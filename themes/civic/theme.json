@@ -1,0 +1,122 @@
+{
+  "id": "civic",
+  "extends": null,
+  "mode": "light",
+  "name": {
+    "ro": "Civic",
+    "en": "Civic"
+  },
+  "group": "oras",
+  "palette": {
+    "bg": "#f3f6f7",
+    "ink": "#06141b",
+    "accent": "#0b6f86",
+    "ramp": [
+      "#e3eef2",
+      "#8ec5d6",
+      "#1f6fb3",
+      "#0c2a3a"
+    ]
+  },
+  "fonts": {
+    "ui": "Inter, system-ui, sans-serif",
+    "mono": "'IBM Plex Mono', ui-monospace, monospace",
+    "labels": [
+      "Noto Sans Regular"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.22
+    },
+    "overrides": [
+      {
+        "match": "^(landcover_wood|landcover_grass|park|landuse_park)$",
+        "paint": {
+          "fill-color": "#dde6d3"
+        }
+      },
+      {
+        "match": "^(waterway_line_label|highway-name-path)$",
+        "paint": {
+          "text-color": "#6b6b6b"
+        }
+      },
+      {
+        "match": "^(waterway_line_label|water_name_point_label|water_name_line_label)$",
+        "paint": {
+          "text-halo-color": "rgba(255,255,255,0.8)"
+        }
+      }
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#12222c",
+      "horizon": "#2b4a5a",
+      "fog": "#223440"
+    },
+    "golden": {
+      "sky": "#7fa3b8",
+      "horizon": "#f0c070",
+      "fog": "#cfc4b3"
+    },
+    "day": {
+      "sky": "#dbe9f0",
+      "horizon": "#f6f8f9",
+      "fog": "#e4eaec"
+    },
+    "atmosphere-blend": 0.6
+  },
+  "street": {
+    "asphalt": "#7a7d80",
+    "footway": "#d3cfc5",
+    "kerb": "#e9e5da",
+    "marking": "#f6f4ec",
+    "markingOpacity": 0.85,
+    "grain": 0.35,
+    "lanes": true,
+    "crossings": true
+  },
+  "lights": {
+    "floor": 0
+  },
+  "layers": {},
+  "effects": [
+    "carriageways",
+    "traffic",
+    "suburb-boxes"
+  ],
+  "a11y": {
+    "minContrast": 4.5,
+    "reducedMotion": {
+      "disable": []
+    }
+  },
+  "ui": {
+    "surface-map": "#e6edf0",
+    "surface-base": "#f3f6f7",
+    "surface-panel": "rgba(247, 250, 251, 0.97)",
+    "surface-raised": "#ffffff",
+    "surface-selected": "rgba(10, 138, 168, 0.10)",
+    "border-default": "#cfdce1",
+    "border-strong": "#8fa6ae",
+    "text-primary": "#06141b",
+    "text-secondary": "#3f5661",
+    "text-muted": "#55707b",
+    "accent-primary": "#0b6f86",
+    "accent-graphic": "#0a8aa8",
+    "accent-secondary": "#1f6fb3",
+    "sun": "#b7791f",
+    "system": "#1f6fb3",
+    "life": "#4e6412",
+    "sea": "#1f6f82",
+    "positive": "#2f7545",
+    "warning": "#8b5a00",
+    "danger": "#c20026",
+    "focus": "#0a8aa8",
+    "glow-sun": "0 0 0 3px rgba(183, 121, 31, 0.18)",
+    "glow-system": "0 0 0 3px rgba(10, 138, 168, 0.18)"
+  }
+}

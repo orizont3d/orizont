@@ -1,0 +1,19 @@
+{
+  "name": "orizont-example-module-on-a-map",
+  "private": true,
+  "version": "0.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "One Orizont module (relief) on a plain MapLibre GL JS map, with the place and the theme of this repository.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.13.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.4"
+  }
+}

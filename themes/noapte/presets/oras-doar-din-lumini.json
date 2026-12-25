@@ -1,0 +1,97 @@
+{
+  "palette": {
+    "bg": "#010203",
+    "ink": "#ffe9c4",
+    "accent": "#ffb454"
+  },
+  "ui": {
+    "surface-map": "#010203",
+    "surface-base": "#05080b",
+    "accent-primary": "#ffb454",
+    "accent-graphic": "#ffb454",
+    "focus": "#ffb454"
+  },
+  "basemap": {
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#010203"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#010203"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#010203"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#010203"
+        }
+      },
+      {
+        "match": "^(highway_path|highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#1b1812"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#3a2f1c"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#010203"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#ffe9c4",
+          "text-halo-color": "#010203"
+        }
+      }
+    ]
+  },
+  "fx": {
+    "extrusion": {
+      "mode": "mono",
+      "color": "#030507",
+      "unknownColor": "#030507",
+      "verticalGradient": false,
+      "opacity": 1,
+      "contactShadow": 0
+    },
+    "edges": {
+      "enabled": false
+    },
+    "windowLights": "on",
+    "streetLamps": {
+      "enabled": true,
+      "scale": 1,
+      "glow": 1.4
+    },
+    "shopFronts": {
+      "enabled": true,
+      "color": "#f2c27a"
+    },
+    "bloom": {
+      "enabled": true,
+      "strength": 0.9,
+      "radius": 0.5,
+      "threshold": 0.2,
+      "resolution": 0.5
+    }
+  }
+}

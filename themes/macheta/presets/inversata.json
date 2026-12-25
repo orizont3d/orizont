@@ -1,0 +1,21 @@
+{
+  "palette": {
+    "bg": "#eeece8",
+    "ink": "#1d2329",
+    "accent": "#a84030"
+  },
+  "fx": {
+    "extrusion": {
+      "mode": "mono",
+      "color": "#2b3036",
+      "unknownColor": "#3a4047",
+      "verticalGradient": true,
+      "opacity": 1,
+      "contactShadow": 0.3
+    },
+    "edges": {
+      "color": "#8a9096",
+      "opacity": 0.5
+    }
+  }
+}

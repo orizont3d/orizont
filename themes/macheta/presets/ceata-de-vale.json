@@ -1,0 +1,6 @@
+{
+  "fx": {
+    "fogHeight": { "enabled": true, "whenReal": true, "base": -1, "thickness": 160, "density": 0.012, "falloff": 3, "color": "#d9dee2" },
+    "terrain": { "exaggeration": 1.3 }
+  }
+}

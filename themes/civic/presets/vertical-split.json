@@ -1,0 +1,9 @@
+{
+  "fx": {
+    "cards": {
+      "stack": {
+        "enabled": true
+      }
+    }
+  }
+}

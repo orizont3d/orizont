@@ -1,0 +1,161 @@
+{
+  "id": "ilustrata",
+  "extends": "civic",
+  "mode": "light",
+  "name": {
+    "ro": "Harta ilustrata",
+    "en": "Illustrated map"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#f8fbc0",
+    "ink": "#3a4350",
+    "accent": "#9d1a59",
+    "ramp": [
+      "#f8fbc0",
+      "#a6cf7e",
+      "#59c49b",
+      "#9d1a59"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0
+    },
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#fafcc6"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#53be95"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#8bc569"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#f7f4c7"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "#fcfdfa",
+          "line-width": 2
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#fcfdfa"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#fcfdfa"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#becab8"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#5d737d",
+          "text-halo-color": "#fafcc6",
+          "text-halo-width": 2
+        }
+      }
+    ]
+  },
+  "ui": {
+    "surface-map": "#f8fbc0",
+    "surface-base": "#fcfdfa",
+    "surface-panel": "rgba(252, 253, 250, 0.96)",
+    "surface-raised": "#ffffff",
+    "surface-selected": "rgba(157, 26, 89, 0.12)",
+    "border-default": "#becab8",
+    "border-strong": "#708b96",
+    "text-primary": "#3a4350",
+    "text-secondary": "#607881",
+    "text-muted": "#69757c",
+    "accent-primary": "#9d1a59",
+    "accent-graphic": "#9d1a59",
+    "accent-secondary": "#1f8fa0",
+    "sun": "#b7791f",
+    "system": "#1f8fa0",
+    "life": "#3f7a2a",
+    "sea": "#1f8fa0",
+    "positive": "#2f7545",
+    "warning": "#8b5a00",
+    "danger": "#9d1a59",
+    "focus": "#1f8fa0",
+    "glow-sun": "0 0 0 3px rgba(183, 121, 31, 0.18)",
+    "glow-system": "0 0 0 3px rgba(31, 143, 160, 0.18)"
+  },
+  "sky": {
+    "night": {
+      "sky": "#2a3440",
+      "horizon": "#56606c",
+      "fog": "#3a4450"
+    },
+    "golden": {
+      "sky": "#dbe9f2",
+      "horizon": "#f8f0d0",
+      "fog": "#f8fbc0"
+    },
+    "day": {
+      "sky": "#dbe9f2",
+      "horizon": "#fcfdfa",
+      "fog": "#f8fbc0"
+    },
+    "atmosphere-blend": 0.15
+  },
+  "street": {
+    "asphalt": "#fcfdfa",
+    "footway": "#f7f4c7",
+    "kerb": "#becab8",
+    "marking": "#e4e7de",
+    "grain": 0
+  },
+  "fx": {
+    "light": {
+      "dayIntensity": 0.2,
+      "dayGain": 0.2
+    },
+    "edges": {
+      "color": "#becab8",
+      "opacity": 0.9
+    },
+    "fog": {
+      "groundBlend": 0,
+      "horizonBlend": 0.5,
+      "skyHorizonBlend": 0.2
+    },
+    "hillshade": {
+      "exaggeration": 0
+    },
+    "extrusion": {
+      "opacity": 1,
+      "verticalGradient": false,
+      "mode": "mono",
+      "color": "#fcfdfa",
+      "unknownColor": "#e4e7de"
+    }
+  }
+}

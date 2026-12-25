@@ -1,0 +1,91 @@
+{
+  "id": "realism-future",
+  "extends": "realism-today",
+  "mode": "light",
+  "name": {
+    "ro": "Realism, viitorul",
+    "en": "Realism, the future"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#e8e2d4",
+    "ink": "#1d2329",
+    "accent": "#3f6a2a",
+    "ramp": [
+      "#e6dfd0",
+      "#cdb892",
+      "#9a8a66",
+      "#6e5a3e"
+    ]
+  },
+  "ui": {
+    "surface-map": "#e3ddd0",
+    "surface-base": "#f1ece2",
+    "surface-panel": "rgba(246, 242, 234, 0.96)",
+    "surface-raised": "#ffffff",
+    "surface-selected": "rgba(63, 106, 42, 0.10)",
+    "border-default": "#d3cbbb",
+    "border-strong": "#8f8778",
+    "text-primary": "#1d2329",
+    "text-secondary": "#4a4f55",
+    "text-muted": "#5e6268",
+    "accent-primary": "#3f6a2a",
+    "accent-graphic": "#3f6a2a",
+    "accent-secondary": "#2f5f8a",
+    "sun": "#9a6a12",
+    "system": "#2f5f8a",
+    "life": "#3f5a1c",
+    "sea": "#2f6f82",
+    "positive": "#2f7545",
+    "warning": "#8b5a00",
+    "danger": "#b51a2b",
+    "focus": "#3f6a2a",
+    "glow-sun": "0 0 0 3px rgba(154, 106, 18, 0.18)",
+    "glow-system": "0 0 0 3px rgba(63, 106, 42, 0.18)"
+  },
+  "fx": {
+    "facadePlants": {
+      "enabled": true,
+      "real3d": true,
+      "share": 0.8,
+      "density": 1.0,
+      "trail": 1.6
+    },
+    "roofGarden": {
+      "enabled": true,
+      "cover": 0.95,
+      "trees": 1.4
+    },
+    "roofSolar": {
+      "enabled": true
+    },
+    "clouds": {
+      "mode": "sprite",
+      "style": "puffs",
+      "source": "auto",
+      "sky": "fair",
+      "altitude": 1800,
+      "size": 1800,
+      "opacity": 0.7,
+      "rim": 1.3,
+      "shadows": 0.35,
+      "color": "#fff6ea"
+    },
+    "grade": {
+      "tone": "agx",
+      "toneExposure": 1.3,
+      "toneMix": 0.7,
+      "suppressGreen": 0.1,
+      "lut": "day-photo",
+      "live": true,
+      "vignette": 0.1
+    },
+    "fogHeight": {
+      "density": 0.0012,
+      "sunGlow": 0.6
+    },
+    "light": {
+      "hemiIntensity": 0.45
+    }
+  }
+}

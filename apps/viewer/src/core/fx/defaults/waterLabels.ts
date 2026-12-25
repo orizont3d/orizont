@@ -1,0 +1,1 @@
+export const waterLabels = () => ({ enabled: true, font: 'EB Garamond Italic', size: 11.5, letterSpacing: 0.2, spacing: 450, color: '', opacity: 0.9, caps: true, capsFont: 'EB Garamond Medium', capsSpacing: 0.32, lightColor: '#084e81' });

@@ -1,0 +1,442 @@
+{
+  "about": "The licences and credits of the global data package (planet rasters, H3 aggregates, the Overture divisions mirror). Every attribution below is copied from the provider page named in `read`; long dashes of the originals are written as a hyphen, nothing else is changed. `sets` = what ships next to each file on the data host (`ship`: target name -> file in this folder) and the PMTiles metadata `attribution` string; `onScreen` = the short credit the app shows, with a link to the full file. Read by pipeline/global_licences.py; held by pipeline/tests/test_global_licences.py. `columns` = which file each H3 column goes in and from which source; the new columns (OSM trees, transit stops and lines, places, road metres) are ODbL or permissive and all go in h3-odbl-v1.",
+  "read": "2026-12-10",
+  "licensor": "Alexa Cristina (MapTheClouds)",
+  "licences": {
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legalcode": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+      "file": "LICENSE-CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "legalcode": "https://opendatacommons.org/licenses/odbl/odbl-10.txt",
+      "file": "LICENSE-ODbL-1.0.txt",
+      "sha256": "607680718977f6f6c9607972afd98f208573f19251315ed1362a8589b51beaf5"
+    },
+    "Apache-2.0": {
+      "name": "Apache License, Version 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "legalcode": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "file": "LICENSE-Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "CDLA-Permissive-2.0": {
+      "name": "Community Data License Agreement - Permissive, Version 2.0",
+      "url": "https://cdla.dev/permissive-2-0/",
+      "legalcode": "https://cdla.dev/permissive-2-0/",
+      "file": null,
+      "sha256": null,
+      "note": "3.1: 'This agreement does not impose any restriction or obligations with respect to the use, modification, or sharing of Results.' A count per cell is a Result (5.4), so no text has to ship; the link is in ATTRIBUTION-ODbL.md."
+    },
+    "CC0-1.0": {
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "legalcode": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+      "file": null,
+      "sha256": null
+    }
+  },
+  "sources": {
+    "esa-worldcover": {
+      "registry": "esa-worldcover",
+      "name": "ESA WorldCover 10 m 2021",
+      "release": "v200 (2021)",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "licence": "CC-BY-4.0",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "cite": "Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.E., Xu, P., Ramoino, F., Arino, O., 2022. ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221",
+      "read": "https://esa-worldcover.org/en/data-access"
+    },
+    "ghs-pop": {
+      "registry": "ghsl-pop",
+      "name": "GHS-POP R2023A, epoch 2025, 100 m",
+      "release": "GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0",
+      "url": "https://human-settlement.emergency.copernicus.eu/download.php?ds=pop",
+      "licence": "CC-BY-4.0",
+      "attribution": "© European Union, 1995-2025. GHSL, European Commission, Joint Research Centre (JRC)",
+      "cite": "Schiavina M., Freire S., Carioli A., MacManus K. (2023): GHS-POP R2023A - GHS population grid multitemporal (1975-2030). European Commission, Joint Research Centre (JRC) PID: http://data.europa.eu/89h/2ff68a52-5b5b-4a22-8f40-c41da8332cfe, doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE",
+      "read": "https://human-settlement.emergency.copernicus.eu/datasets.php"
+    },
+    "ghs-built-s": {
+      "registry": "ghsl",
+      "name": "GHS-BUILT-S R2023A, epoch 2020, 100 m",
+      "release": "GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0",
+      "url": "https://human-settlement.emergency.copernicus.eu/download.php?ds=bu",
+      "licence": "CC-BY-4.0",
+      "attribution": "© European Union, 1995-2025. GHSL, European Commission, Joint Research Centre (JRC)",
+      "cite": "Pesaresi M., Politis P. (2023): GHS-BUILT-S R2023A - GHS built-up surface grid, derived from Sentinel2 composite and Landsat, multitemporal (1975-2030). European Commission, Joint Research Centre (JRC) PID: http://data.europa.eu/89h/9f06f36f-4b11-47ec-abb0-4f8b7b1d72ea, doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA",
+      "read": "https://human-settlement.emergency.copernicus.eu/datasets.php"
+    },
+    "ghs-built-h": {
+      "registry": "ghsl-built-h",
+      "name": "GHS-BUILT-H R2023A, average net building height (ANBH), epoch 2018, 100 m",
+      "release": "GHS_BUILT_H_ANBH_E2018_GLOBE_R2023A_54009_100_V1_0",
+      "url": "https://human-settlement.emergency.copernicus.eu/download.php?ds=builtH",
+      "licence": "CC-BY-4.0",
+      "attribution": "© European Union, 1995-2025. GHSL, European Commission, Joint Research Centre (JRC)",
+      "cite": "Pesaresi, M.; Politis, P. (2023): GHS-BUILT-H R2023A - GHS building height, derived from AW3D30, SRTM30, and Sentinel2 composite (2018). European Commission, Joint Research Centre (JRC) PID: http://data.europa.eu/89h/85005901-3a49-48dd-9d19-6261354f56fe, doi:10.2905/85005901-3A49-48DD-9D19-6261354F56FE",
+      "read": "https://human-settlement.emergency.copernicus.eu/datasets.php"
+    },
+    "ghs-age": {
+      "registry": "ghsl",
+      "name": "GHS-AGE R2025A, dominant age of the built stock, 100 m",
+      "release": "GHS_AGE_1975052020_GLOBE_R2025A_54009_100_V1_0",
+      "url": "https://human-settlement.emergency.copernicus.eu/download.php?ds=age",
+      "licence": "CC-BY-4.0",
+      "attribution": "© European Union, 1995-2025. GHSL, European Commission, Joint Research Centre (JRC)",
+      "cite": "Uhl, J. H.; Politis, P.; Pesaresi, M. (2026): GHS-AGE R2025A - Global gridded estimates of the dominant age of the built stock (1975-2020). European Commission, Joint Research Centre (JRC) PID: http://data.europa.eu/89h/d503bb56-9884-4e4d-bb8f-d86711d9f749, doi:10.2905/JRC.YCNTMNG. Concept and methodology: Uhl, J.H., Politis, P. and Pesaresi, M. (2025), GHS-AGE: Global gridded estimates of the dominant age of the built stock (1975-2020), Publications Office of the European Union, Luxembourg, 2025, doi:10.2760/6443992",
+      "read": "https://human-settlement.emergency.copernicus.eu/datasets.php"
+    },
+    "ghsl-reference": {
+      "registry": "ghsl",
+      "name": "GHSL reference publication (required with every GHSL product)",
+      "release": "-",
+      "url": "https://human-settlement.emergency.copernicus.eu/GHSLhowToCite.php",
+      "licence": "CC-BY-4.0",
+      "attribution": "© European Union, 1995-2025. Reuse of this data is authorised with proper acknowledgment of the source.",
+      "cite": "Pesaresi, M., Schiavina, M., Politis, P., Freire, S., Krasnodębska, K., Uhl, J. H., Carioli, A., Corbane, C., Dijkstra, L., Florio, P., Friedrich, H. K., Gao, J., Leyk, S., Lu, L., Maffenini, L., Mari-Rivero, I., Melchiorri, M., Syrris, V., Van Den Hoek, J., Kemper, T. (2024). Advances on the Global Human Settlement Layer by joint assessment of Earth Observation and population survey data. International Journal of Digital Earth, 17(1). doi:10.1080/17538947.2024.2390454",
+      "read": "https://human-settlement.emergency.copernicus.eu/GHSLhowToCite.php"
+    },
+    "meta-wri-canopy": {
+      "registry": "meta-wri-canopy",
+      "name": "Meta / WRI High Resolution Canopy Height Maps 1 m (only the cut places)",
+      "release": "forests/v1 alsgedi_global_v6_float (2024)",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forests/",
+      "licence": "CC-BY-4.0",
+      "attribution": "Meta and World Resources Institute (WRI) - 2024. High Resolution Canopy Height Maps (CHM). Source imagery for CHM © 2016 Maxar. Accessed {accessed} from https://registry.opendata.aws/dataforgood-fb-forests/",
+      "cite": "High Resolution Canopy Height Maps by WRI and Meta was accessed on {accessed} from https://registry.opendata.aws/dataforgood-fb-forests.",
+      "read": "https://registry.opendata.aws/dataforgood-fb-forests/"
+    },
+    "osm": {
+      "registry": "osm",
+      "name": "OpenStreetMap",
+      "release": "as carried in Overture buildings 2026-11-18.0 (sources.dataset = OpenStreetMap)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "licence": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors. Available under the Open Database License.",
+      "cite": "Data © OpenStreetMap contributors, available under the Open Database License (ODbL), https://www.openstreetmap.org/copyright",
+      "read": "https://docs.overturemaps.org/attribution/"
+    },
+    "overture-buildings": {
+      "registry": "overture",
+      "name": "Overture Maps buildings",
+      "release": "2026-11-18.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "licence": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "cite": "Overture Maps Foundation, overturemaps.org. Accessed 2026-12-10.",
+      "read": "https://docs.overturemaps.org/attribution/",
+      "perSource": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "Esri Community Maps contributors. Available under CC BY 4.0.",
+        "Global ML Building Footprints. Licensed by Microsoft under the Open Database License.",
+        "Google Open Buildings. Available under CC BY 4.0.",
+        "USGS 3D Elevation Program Digital Elevation Program.",
+        "Qian Shi, et al. A First High-quality Vector Data of Buildings in East Asian Countries Based on a Comprehensive Large-scale Mapping Framework. Zenodo, 22 July 2023, doi:10.5281/zenodo.8174931. Available under CC BY 4.0.",
+        "Work derived from BTN 2024 ign.es. Available under CC BY 4.0",
+        "Contains information licensed under the Open Government Licence - Vancouver from the City of Vancouver, BC, Canada."
+      ]
+    },
+    "overture-divisions": {
+      "registry": "overture",
+      "name": "Overture Maps divisions",
+      "release": "2026-11-18.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "licence": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "cite": "Overture Maps Foundation, overturemaps.org. Accessed 2026-12-10.",
+      "read": "https://docs.overturemaps.org/attribution/",
+      "perSource": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "geoBoundaries. Available under CC BY 4.0.",
+        "Esri Community Maps contributors. Available under CC BY 4.0.",
+        "Land Information New Zealand (LINZ). Available under CC BY 4.0."
+      ]
+    },
+    "overture-base": {
+      "registry": "overture",
+      "name": "Overture Maps base theme (land: OpenStreetMap trees; infrastructure: OpenStreetMap transit stops)",
+      "release": "2026-11-18.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "licence": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "cite": "Overture Maps Foundation, overturemaps.org. Accessed 2026-12-10.",
+      "read": "https://docs.overturemaps.org/attribution/ and https://docs.overturemaps.org/guides/base/",
+      "perSource": [
+        "© OpenStreetMap contributors. Available under the Open Database License."
+      ],
+      "sampled": "sources[].license of 3 of 16 infrastructure files and 3 of 64 land files, 10 Dec 2026: only OpenStreetMap ODbL-1.0"
+    },
+    "overture-transportation": {
+      "registry": "overture",
+      "name": "Overture Maps transportation segments",
+      "release": "2026-11-18.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "licence": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "cite": "Overture Maps Foundation, overturemaps.org. Accessed 2026-12-10.",
+      "read": "https://docs.overturemaps.org/attribution/ and https://docs.overturemaps.org/guides/transportation/",
+      "perSource": [
+        "© OpenStreetMap contributors. Available under the Open Database License.",
+        "Data from TomTom."
+      ],
+      "sampled": "sources[].license of 3 of 128 segment files, 10 Dec 2026: OpenStreetMap ODbL-1.0 (9 647 018), TomTom ODbL-1.0 (110 755)"
+    },
+    "overture-places": {
+      "registry": "overture",
+      "name": "Overture Maps places",
+      "release": "2026-11-18.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "licence": "CDLA-Permissive-2.0",
+      "attribution": "Overture Maps Foundation, overturemaps.org; places from Meta, Microsoft, Foursquare, AllThePlaces and others (CDLA Permissive 2.0, Apache 2.0, CC0 1.0)",
+      "cite": "Overture Maps Foundation, overturemaps.org. Accessed 2026-12-10.",
+      "read": "https://docs.overturemaps.org/attribution/ and https://docs.overturemaps.org/guides/places/",
+      "licences": [
+        "CDLA-Permissive-2.0",
+        "Apache-2.0",
+        "CC0-1.0"
+      ],
+      "perSource": [
+        "Data from Meta. Available under CDLA Permissive 2.0.",
+        "Data from Microsoft. Available under CDLA Permissive 2.0.",
+        "Data from PinMeTo. Available under CDLA Permissive 2.0.",
+        "Data from Krick. Available under CDLA Permissive 2.0.",
+        "Data from RenderSEO. Available under CDLA Permissive 2.0.",
+        "Data from DAC. Available under CDLA Permissive 2.0.",
+        "Data from BrightQuery. Available under CDLA Permissive 2.0.",
+        "Data from Birdeye. Available under CDLA Permissive 2.0.",
+        "Data from Uberall. Available under CDLA Permissive 2.0.",
+        "Data from OpenTravel Alliance. Available under CDLA Permissive 2.0.",
+        "Data from Foursquare. Copyright 2024 Foursquare Labs, Inc. All rights reserved. Available under Apache 2.0. Foursquare data was transformed to the Overture schema. Changed: 2026-03-18. NOTICE.txt.",
+        "Data from AllThePlaces. Available under CC0 1.0."
+      ],
+      "sampled": "sources[].license of 3 of 16 place files, 10 Dec 2026: CDLA-Permissive-2.0 (Overture, meta, BrightQuery, Overture-signals, Microsoft, Uberall, PinMeTo, DAC, OpenTravel, Birdeye, RenderSEO), CC0-1.0 (AllThePlaces), Apache-2.0 (Foursquare); no OpenStreetMap"
+    }
+  },
+  "sets": {
+    "h3-ccby-v1": {
+      "path": "_global/h3-ccby-v1/planet.pmtiles",
+      "licence": "CC-BY-4.0",
+      "sources": [
+        "esa-worldcover",
+        "ghs-pop",
+        "ghs-built-s",
+        "ghs-built-h",
+        "ghs-age",
+        "ghsl-reference",
+        "meta-wri-canopy"
+      ],
+      "ship": {
+        "LICENSE": "LICENSE-CC-BY-4.0.txt",
+        "ATTRIBUTION.md": "ATTRIBUTION-CC-BY.md"
+      },
+      "metadataAttribution": "H3 aggregates by Alexa Cristina (MapTheClouds), CC BY 4.0, modified from: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium; GHSL GHS-POP, GHS-BUILT-S, GHS-BUILT-H R2023A and GHS-AGE R2025A, © European Union, 1995-2025 (JRC); Meta and World Resources Institute (WRI) - 2024, High Resolution Canopy Height Maps, source imagery © 2016 Maxar (cut places only). Full credits: ATTRIBUTION.md next to this file.",
+      "modified": "Modified: the source grids were aggregated by Alexa Cristina (MapTheClouds) to H3 cells of resolutions 6 to 9 (shares, sums, area-weighted means and medians per cell); no value was added that is not in the sources; 'no data' is kept as no data, never as 0."
+    },
+    "h3-odbl-v1": {
+      "path": "_global/h3-odbl-v1/planet.pmtiles",
+      "licence": "ODbL-1.0",
+      "sources": [
+        "osm",
+        "overture-buildings",
+        "overture-base",
+        "overture-transportation",
+        "overture-places"
+      ],
+      "ship": {
+        "LICENSE-ODbL": "LICENSE-ODbL-1.0.txt",
+        "ATTRIBUTION.md": "ATTRIBUTION-ODbL.md",
+        "LICENSE-Apache-2.0": "LICENSE-Apache-2.0.txt",
+        "NOTICE-Foursquare.txt": "NOTICE-Foursquare.txt"
+      },
+      "metadataAttribution": "Counts per H3 cell, a derivative database of Overture Maps 2026-11-18.0 (buildings, base, transportation) made available under the Open Database License (ODbL) 1.0: © OpenStreetMap contributors, Overture Maps Foundation; TomTom (roads); Global ML Building Footprints (Microsoft, ODbL); Esri Community Maps contributors, Google Open Buildings, Qian Shi et al., IGN BTN 2024 (CC BY 4.0); City of Vancouver (OGL - Vancouver); USGS 3DEP. Place counts from Overture Maps places (Meta, Microsoft, BrightQuery, AllThePlaces and others under CDLA Permissive 2.0 or CC0 1.0; Foursquare OS Places under Apache 2.0, see NOTICE-Foursquare.txt and LICENSE-Apache-2.0). Full credits: ATTRIBUTION.md next to this file.",
+      "modified": "Modified: buildings, OpenStreetMap trees, transit stops and places were counted per H3 cell of resolutions 6 to 9 by the cell that holds each feature's point or centre; road and transit line lengths were cut at the cell edges and summed in metres; no geometry, name or attribute is kept."
+    },
+    "esa-worldcover": {
+      "path": "_global/esa-worldcover/planet.pmtiles",
+      "licence": "CC-BY-4.0",
+      "sources": [
+        "esa-worldcover"
+      ],
+      "ship": {
+        "LICENSE": "LICENSE-CC-BY-4.0.txt",
+        "ATTRIBUTION.md": "ATTRIBUTION-CC-BY.md"
+      },
+      "metadataAttribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Modified: resampled and tiled by Alexa Cristina (MapTheClouds), CC BY 4.0. Full credits: ATTRIBUTION.md next to this file.",
+      "modified": "Modified: resampled to the web tile grid (zoom 0 to 10) and recoloured; classes unchanged."
+    },
+    "ghsl-age": {
+      "path": "_global/ghsl-age/planet.pmtiles",
+      "licence": "CC-BY-4.0",
+      "sources": [
+        "ghs-age",
+        "ghsl-reference"
+      ],
+      "ship": {
+        "LICENSE": "LICENSE-CC-BY-4.0.txt",
+        "ATTRIBUTION.md": "ATTRIBUTION-CC-BY.md"
+      },
+      "metadataAttribution": "GHS-AGE R2025A, © European Union, 1995-2025 (JRC, Global Human Settlement Layer). Modified: resampled and tiled by Alexa Cristina (MapTheClouds), CC BY 4.0. Full credits: ATTRIBUTION.md next to this file.",
+      "modified": "Modified: reprojected from Mollweide to the web tile grid (zoom 0 to 10) and recoloured; epochs unchanged."
+    },
+    "overture-divisions-v1": {
+      "path": "_global/overture-divisions-v1/planet.pmtiles",
+      "licence": "ODbL-1.0",
+      "sources": [
+        "overture-divisions"
+      ],
+      "ship": {
+        "LICENSE-ODbL": "LICENSE-ODbL-1.0.txt",
+        "ATTRIBUTION.md": "ATTRIBUTION-ODbL.md"
+      },
+      "metadataAttribution": null,
+      "metadataNote": "an unmodified copy of https://tiles.overturemaps.org/2026-11-18.0/divisions.pmtiles: its own metadata is kept as is; the licence and the full credits ship next to it (ODbL 4.2 d)."
+    }
+  },
+  "onScreen": {
+    "h3-ccby-v1": {
+      "text": "ESA WorldCover 2021; GHSL (c) European Union, 1995-2025; aggregated to H3, CC BY 4.0",
+      "url": "ATTRIBUTION.md"
+    },
+    "h3-odbl-v1": {
+      "text": "(c) OpenStreetMap contributors, Overture Maps Foundation, TomTom; places: Meta, Microsoft, Foursquare and others; counted per H3 cell, ODbL",
+      "url": "ATTRIBUTION.md"
+    },
+    "overture-divisions-v1": {
+      "text": "(c) OpenStreetMap contributors, Overture Maps Foundation; geoBoundaries, Esri Community Maps contributors, LINZ (CC BY 4.0)",
+      "url": "https://docs.overturemaps.org/attribution/"
+    }
+  },
+  "excluded": {
+    "3d-globfp": "OFF: the figshare files carry no licence (A?, treated as B) until the authors confirm in writing; not in ov_bld_h.",
+    "worldpop": "OFF in v1: GHS-POP is used.",
+    "urban-atlas-bbh": "not in v1: ov_bld_h counts only the heights carried by Overture (height, num_floors), as pipeline/h3_aggregates.py builds it; if Urban Atlas heights are added, add its CLMS credit to the ODbL set.",
+    "road_m-in-ccby": "road_m, osm_tree, pt_stop, pt_line_m and poi never go in h3-ccby-v1: the ODbL ones would make it a derivative database; poi is kept with them so the CC BY file stays single-licence."
+  },
+  "columns": {
+    "tree": {
+      "set": "h3-ccby-v1",
+      "source": "esa-worldcover",
+      "unit": "%",
+      "note": ""
+    },
+    "green": {
+      "set": "h3-ccby-v1",
+      "source": "esa-worldcover",
+      "unit": "%",
+      "note": ""
+    },
+    "crop": {
+      "set": "h3-ccby-v1",
+      "source": "esa-worldcover",
+      "unit": "%",
+      "note": ""
+    },
+    "built": {
+      "set": "h3-ccby-v1",
+      "source": "esa-worldcover",
+      "unit": "%",
+      "note": ""
+    },
+    "bare": {
+      "set": "h3-ccby-v1",
+      "source": "esa-worldcover",
+      "unit": "%",
+      "note": ""
+    },
+    "water": {
+      "set": "h3-ccby-v1",
+      "source": "esa-worldcover",
+      "unit": "%",
+      "note": ""
+    },
+    "canopy": {
+      "set": "h3-ccby-v1",
+      "source": "meta-wri-canopy",
+      "unit": "%",
+      "note": "only the cut places"
+    },
+    "bs_pct": {
+      "set": "h3-ccby-v1",
+      "source": "ghs-built-s",
+      "unit": "%",
+      "note": ""
+    },
+    "bh_dm": {
+      "set": "h3-ccby-v1",
+      "source": "ghs-built-h",
+      "unit": "dm",
+      "note": "model"
+    },
+    "age_med": {
+      "set": "h3-ccby-v1",
+      "source": "ghs-age",
+      "unit": "epoch",
+      "note": ""
+    },
+    "pop": {
+      "set": "h3-ccby-v1",
+      "source": "ghs-pop",
+      "unit": "people",
+      "note": "model"
+    },
+    "osm_bld": {
+      "set": "h3-odbl-v1",
+      "source": "overture-buildings",
+      "unit": "buildings",
+      "note": "Overture buildings with an OpenStreetMap source"
+    },
+    "osm_bld_h": {
+      "set": "h3-odbl-v1",
+      "source": "overture-buildings",
+      "unit": "buildings",
+      "note": ""
+    },
+    "ov_bld": {
+      "set": "h3-odbl-v1",
+      "source": "overture-buildings",
+      "unit": "buildings",
+      "note": ""
+    },
+    "ov_bld_h": {
+      "set": "h3-odbl-v1",
+      "source": "overture-buildings",
+      "unit": "buildings",
+      "note": "Overture height or num_floors only"
+    },
+    "osm_tree": {
+      "set": "h3-odbl-v1",
+      "source": "overture-base",
+      "unit": "trees",
+      "note": "base/land, the OpenStreetMap tree points (natural=tree)"
+    },
+    "pt_stop": {
+      "set": "h3-odbl-v1",
+      "source": "overture-base",
+      "unit": "stops",
+      "note": "base/infrastructure, subtype transit (OpenStreetMap)"
+    },
+    "pt_line_m": {
+      "set": "h3-odbl-v1",
+      "source": "overture-transportation",
+      "unit": "metres",
+      "note": "if built: rail / transit segment lengths, cut at the cell edges"
+    },
+    "poi": {
+      "set": "h3-odbl-v1",
+      "source": "overture-places",
+      "unit": "places",
+      "note": "places theme (no OpenStreetMap data); a count is a CDLA Result"
+    },
+    "road_m": {
+      "set": "h3-odbl-v1",
+      "source": "overture-transportation",
+      "unit": "metres",
+      "note": "segments of subtype road, cut at the cell edges"
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "id": "teren-turistic",
+  "extends": "teren-trasee",
+  "mode": "light",
+  "name": {
+    "ro": "Hartă turistică",
+    "en": "Tourist map"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#f4efe4",
+    "ink": "#4a3f35",
+    "accent": "#8a5a3c",
+    "ramp": [
+      "#f4efe4",
+      "#e9e2d2",
+      "#dfe6d2",
+      "#8a5a3c"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.08
+    },
+    "overrides": [
+      {
+        "match": "_label|^label_|^place_|^poi|_name|^highway|^road_shield|^airport|^water_name|^waterway",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^highway-shield|^road_shield|^highway-name",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^label_other$|^water_name|^waterway_line_label|^poi|^highway-name|^highway-shield|^road_shield|^airport$|^label_state$|^label_country",
+        "paint": {
+          "text-opacity": 0,
+          "icon-opacity": 0
+        }
+      },
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#f4efe4"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#cfdde6",
+          "fill-outline-color": "#9fb6c4"
+        }
+      },
+      {
+        "match": "^waterway",
+        "paint": {
+          "line-color": "#a9c3d2"
+        }
+      },
+      {
+        "match": "^(landcover_wood)$",
+        "paint": {
+          "fill-color": "#dfe6d2",
+          "fill-opacity": 0.85
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#ece9da"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#ebe4d5"
+        }
+      },
+      {
+        "match": "^building",
+        "paint": {
+          "fill-color": "#e2d8c6"
+        }
+      },
+      {
+        "match": "^(highway|tunnel|bridge).*_casing$",
+        "paint": {
+          "line-color": "#d6c9b3"
+        }
+      },
+      {
+        "match": "^(highway|tunnel|bridge).*_(inner|subtle)$",
+        "paint": {
+          "line-color": "#fbf7ee"
+        }
+      },
+      {
+        "match": "^highway_(minor|path)$",
+        "paint": {
+          "line-color": "#e3d9c6"
+        }
+      },
+      {
+        "match": "^boundary",
+        "paint": {
+          "line-color": "#b8a68f"
+        }
+      },
+      {
+        "match": "_label|^label_|^place_|_name",
+        "paint": {
+          "text-color": "#6b6258",
+          "text-halo-color": "#f4efe4",
+          "text-halo-width": 1.4
+        }
+      },
+      {
+        "match": "^(highway_motorway_casing|highway_major_casing|tunnel_motorway_casing|highway_motorway_bridge_casing|highway_path|road_pier)$",
+        "paint": {
+          "line-opacity": 0
+        }
+      },
+      {
+        "match": "^(highway_motorway_inner|highway_motorway_subtle|tunnel_motorway_inner|highway_motorway_bridge_inner)$",
+        "paint": {
+          "line-color": "#8a8178",
+          "line-opacity": 0.6,
+          "line-width": 1.2
+        }
+      },
+      {
+        "match": "^(highway_major_inner|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#8a8178",
+          "line-opacity": 0.6,
+          "line-width": 1.0
+        }
+      },
+      {
+        "match": "^highway_minor$",
+        "paint": {
+          "line-color": "#8a8178",
+          "line-opacity": 0.45,
+          "line-width": 0.8
+        }
+      },
+      {
+        "match": "^railway",
+        "paint": {
+          "line-opacity": 0
+        }
+      }
+    ]
+  },
+  "fx": {
+    "labels": {
+      "boxes": false,
+      "names": false,
+      "color": "#6b6258"
+    },
+    "contourLines": {
+      "enabled": true,
+      "labels": false,
+      "opacity": 0.3,
+      "color": "#c9a98a"
+    },
+    "hillshade": {
+      "shadow": "#d9d0c2",
+      "highlight": "#fffdf8",
+      "accent": "#e6dccb",
+      "exaggeration": 0.06,
+      "module": 0.06
+    },
+    "reliefLight": {
+      "texture": 0.35,
+      "sky": 0.25,
+      "hillshade": 0.1,
+      "shadow": 0.35,
+      "light": 0.15
+    },
+    "fieldMosaic": {
+      "enabled": false
+    },
+    "cones": {
+      "enabled": false
+    },
+    "clouds": {
+      "mode": "off"
+    },
+    "fog": {
+      "groundBlend": 1,
+      "horizonBlend": 0.35,
+      "skyHorizonBlend": 0.6
+    }
+  }
+}

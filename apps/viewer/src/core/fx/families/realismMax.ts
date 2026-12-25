@@ -1,0 +1,5 @@
+import { n, b, sel, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'realismMax', label: 'Closest level of detail (fx.detail max): relief, plaster grain, weathering, sealed cracks, oil, gum, wet ground (illustrative)', params: [
+    b('fx.realismMax.enabled', 'on'), n('fx.realismMax.relief', 'walls: relief (needs fx.realFacade)', 0, 2, 0.05), n('fx.realismMax.plaster', 'walls: plaster grain', 0, 1, 0.05), n('fx.realismMax.splash', 'walls: splash-back at the foot', 0, 1, 0.05), n('fx.realismMax.streaks', 'walls: rain streaks', 0, 1, 0.05),
+    n('fx.realismMax.wetness', 'ground: wetness (0 dry, 1 after a downpour; needs fx.streetSurface)', 0, 1, 0.02), sel('fx.realismMax.wetSource', 'ground: wet by this setting / only after the hour\'s real rain', ['manual', 'real']), n('fx.realismMax.tar', 'asphalt: sealed cracks', 0, 1, 0.05), n('fx.realismMax.oil', 'asphalt: oil drips', 0, 1, 0.05), n('fx.realismMax.gum', 'footway: gum (share of the source\'s density)', 0, 1, 0.05)] };

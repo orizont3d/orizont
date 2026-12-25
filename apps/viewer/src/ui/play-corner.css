@@ -1,0 +1,15 @@
+/* The open story's corner (ui/PlayCorner.tsx): top left, over the map in Story and over the clip in Video (above the
+   clip's own layers, 60 and 61). Dark plate, light text: 14:1 and more over any map; 44 px targets; a focus ring
+   seen on a light map and on a dark one. */
+.play-corner { position: fixed; left: var(--gutter, 16px); z-index: 62; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: calc(100vw - 2 * var(--gutter, 16px)); pointer-events: none; }
+.play-corner > * { pointer-events: auto; }
+.play-corner button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(4, 14, 20, 0.9); color: #f2f6fa; font: 600 15px/1 var(--font-ui, Inter, system-ui, sans-serif); cursor: pointer; }
+.play-corner button:hover { border-color: #43d9cd; }
+.play-corner button:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 5px #04121a; }
+.play-corner-modes { display: inline-flex; padding: 3px; gap: 3px; border-radius: 10px; background: rgba(4, 14, 20, 0.9); border: 1px solid rgba(255, 255, 255, 0.28); }
+.play-corner-modes button { border: 0; background: transparent; padding: 0 12px; font-weight: 500; }
+.play-corner-modes button[aria-pressed='true'] { background: #43d9cd; color: #04121a; font-weight: 700; }
+/* Story: the page's panel starts under the corner (a wide window; on a phone the panel is a sheet at the foot). */
+:root[data-play-corner] .play-story:not(.is-sheet) { top: calc(var(--gutter) + 56px); }
+@media (prefers-reduced-motion: no-preference) { .play-corner button { transition: border-color 120ms, background-color 120ms; } }
+@media (forced-colors: active) { .play-corner button { border: 1px solid ButtonText; } .play-corner-modes button[aria-pressed='true'] { outline: 2px solid Highlight; } }

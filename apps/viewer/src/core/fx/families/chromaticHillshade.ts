@@ -1,0 +1,3 @@
+import { n, b, sel, txt, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'chromaticHillshade', label: 'Chromatic hillshade: three lights, three colors', params: [b('fx.chromaticHillshade.enabled', 'on'), n('fx.chromaticHillshade.azimuth', 'middle light azimuth (-1 = the Sun)', -1, 359, 1), n('fx.chromaticHillshade.spread', 'degrees between the lights', 5, 180, 5), n('fx.chromaticHillshade.altitude', 'light altitude (deg)', 5, 85, 1), txt('fx.chromaticHillshade.colors', 'three colors (comma hex)'), txt('fx.chromaticHillshade.base', 'shadow (screen) / highlight (multiply), empty = black / white'), sel('fx.chromaticHillshade.blend', 'blend', ['screen', 'multiply']), n('fx.chromaticHillshade.strength', 'strength', 0, 1, 0.05)] };

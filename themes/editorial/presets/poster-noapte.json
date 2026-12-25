@@ -1,0 +1,96 @@
+{
+  "mode": "dark",
+  "palette": {
+    "bg": "#101a26",
+    "ink": "#f3ece2",
+    "accent": "#e8743b"
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/dark",
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#101a26"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#0a1320"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#142130"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#131f2d"
+        }
+      },
+      {
+        "match": "^highway_path$",
+        "paint": {
+          "line-color": "rgba(240, 160, 64, 0.25)"
+        }
+      },
+      {
+        "match": "^(highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "rgba(240, 160, 64, 0.45)"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#f0a040"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "rgba(240, 160, 64, 0.35)"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^highway_name_|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#e9dfd2",
+          "text-halo-color": "#101a26"
+        }
+      }
+    ]
+  },
+  "ui": {
+    "surface-map": "#101a26",
+    "surface-base": "#101a26",
+    "surface-panel": "rgba(16, 26, 38, 0.92)",
+    "surface-raised": "#182536",
+    "surface-selected": "rgba(232, 116, 59, 0.14)",
+    "border-default": "#26364a",
+    "border-strong": "#4a6078",
+    "text-primary": "#f3ece2",
+    "text-secondary": "#c9bfb2",
+    "text-muted": "#9a9186",
+    "accent-primary": "#f08a52",
+    "accent-graphic": "#e8743b",
+    "accent-secondary": "#f0a040",
+    "sun": "#ffc06a",
+    "focus": "#ffc06a",
+    "glow-sun": "0 0 15px rgba(255, 192, 106, 0.35)",
+    "glow-system": "0 0 15px rgba(240, 160, 64, 0.35)",
+    "warning": "#8d5d05",
+    "danger": "#c81a3c"
+  },
+  "fonts": {
+    "display": "Fraunces, Georgia, 'Times New Roman', serif"
+  },
+  "panel": {
+    "radius": 10,
+    "shadow": "0 18px 60px rgba(0, 0, 0, .28)"
+  }
+}

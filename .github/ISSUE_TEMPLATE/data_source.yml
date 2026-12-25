@@ -1,0 +1,44 @@
+name: Propose a data source
+description: A dataset that could become a layer. Only open data with a license that allows redistribution.
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A layer needs a source whose license allows it to be shown and shared, with a credit the app can keep on screen.
+        Data with no license, or "free to view" only, cannot be used.
+  - type: input
+    id: name
+    attributes:
+      label: Dataset and publisher
+      placeholder: "Street trees, City of Example open data portal"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Where it is published
+      description: The dataset's own page (not a mirror).
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: The license as the publisher states it, and the link to that statement.
+      placeholder: "CC BY 4.0, https://..."
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: The credit the publisher asks for
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: The question the layer would answer
+      description: One sentence a visitor could ask of the map, and the place it is about.
+    validations:
+      required: true

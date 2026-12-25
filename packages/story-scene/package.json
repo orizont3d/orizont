@@ -1,0 +1,10 @@
+{
+  "name": "@od/story-scene",
+  "private": true,
+  "version": "0.1.0",
+  "description": "What a map story draws besides the map's layers, shared by the app's Story and the Map Stories examples: the step's chart in its card (grown with the step's effect), the step's effects run on the reading's clock (the scroll), the video's own charts copied into the card. Read by the app from its sources; the scene engine build reads it from here.",
+  "license": "Apache-2.0",
+  "author": "Alexa Cristina (MapTheClouds)",
+  "type": "module",
+  "sideEffects": false
+}

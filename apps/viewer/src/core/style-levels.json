@@ -1,0 +1,120 @@
+{
+ "levels": [
+  {
+   "id": "simple",
+   "on": true,
+   "name": {
+    "en": "Simple",
+    "ro": "Simplu"
+   },
+   "hint": {
+    "en": "A flat map",
+    "ro": "Hartă plană"
+   },
+   "variants": [
+    {
+     "id": "day",
+     "name": {
+      "en": "Day",
+      "ro": "Zi"
+     },
+     "theme": "civic"
+    },
+    {
+     "id": "night",
+     "name": {
+      "en": "Night",
+      "ro": "Noapte"
+     },
+     "theme": "noapte"
+    },
+    {
+     "id": "paper",
+     "name": {
+      "en": "Paper",
+      "ro": "Hârtie"
+     },
+     "theme": "pen-paper"
+    }
+   ]
+  },
+  {
+   "id": "medium",
+   "on": true,
+   "name": {
+    "en": "Medium",
+    "ro": "Mediu"
+   },
+   "hint": {
+    "en": "A 3D city, drawn",
+    "ro": "Oraș 3D, desenat"
+   },
+   "variants": [
+    {
+     "id": "day",
+     "name": {
+      "en": "Day",
+      "ro": "Zi"
+     },
+     "theme": "macheta"
+    },
+    {
+     "id": "night",
+     "name": {
+      "en": "Night",
+      "ro": "Noapte"
+     },
+     "theme": "gotham"
+    },
+    {
+     "id": "lowpoly",
+     "name": {
+      "en": "Low poly",
+      "ro": "Low poly"
+     },
+     "theme": "lowpoly"
+    }
+   ]
+  },
+  {
+   "id": "realistic",
+   "on": true,
+   "heavy": true,
+   "name": {
+    "en": "Realistic",
+    "ro": "Realist"
+   },
+   "hint": {
+    "en": "Facades, water, light and shadows",
+    "ro": "Fațade, apă, lumină și umbre"
+   },
+   "variants": [
+    {
+     "id": "day",
+     "name": {
+      "en": "Day",
+      "ro": "Zi"
+     },
+     "theme": "realism-max"
+    },
+    {
+     "id": "night",
+     "name": {
+      "en": "Night",
+      "ro": "Noapte"
+     },
+     "theme": "realism-max-noapte"
+    },
+    {
+     "id": "light",
+     "name": {
+      "en": "Light",
+      "ro": "Ușor"
+     },
+     "theme": "realism-simplified",
+     "light": true
+    }
+   ]
+  }
+ ]
+}

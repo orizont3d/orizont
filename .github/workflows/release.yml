@@ -1,0 +1,37 @@
+# On a version tag (v*): a CycloneDX SBOM of the dependencies the build ships (no development dependencies), attached to
+# the GitHub Release of that tag as sbom.cdx.json. The release is created if the tag has none yet. Nothing is published
+# to npm. Read-only token at the top; only this job may write, and only the release. Actions pinned to a commit SHA (the
+# tag is in the comment; Dependabot proposes updates).
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions: read-all
+jobs:
+  sbom:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: apps/viewer/.nvmrc
+          cache: npm
+          cache-dependency-path: apps/viewer/package-lock.json
+      - run: npm ci
+        working-directory: apps/viewer
+      # The generator at a fixed version, so a release never runs a version nobody checked.
+      - run: npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --omit dev --output-format JSON --output-file ../../sbom.cdx.json
+        working-directory: apps/viewer
+      - name: Attach the SBOM to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --verify-tag --title "$TAG" --notes "See CHANGELOG.md."
+          gh release upload "$TAG" sbom.cdx.json --clobber

@@ -1,0 +1,36 @@
+{
+  // The package by itself: only its own sources, so a file that reaches into the viewer does not compile here.
+  // The package has no node_modules of its own yet: the npm packages its files import are read from the viewer's.
+  // Run from apps/viewer:  npx tsc -p ../../packages/core/tsconfig.json --noEmit
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "typeRoots": ["../../apps/viewer/node_modules/@types"],
+    "types": ["node"],
+    "skipLibCheck": true,
+    "paths": {
+      // The package's own files import each other by name too (`@orizont3d/core/project/model`): read from src/ here, since
+      // the package's `exports` name the built dist/ files.
+      "@orizont3d/core/*": ["./src/*"],
+      "geojson": ["../../apps/viewer/node_modules/@types/geojson/index.d.ts"],
+      "vitest": ["../../apps/viewer/node_modules/vitest/dist/index.d.ts"],
+      "ajv/dist/2020": ["../../apps/viewer/node_modules/ajv/dist/2020.d.ts"],
+      "ajv-formats": ["../../apps/viewer/node_modules/ajv-formats/dist/index.d.ts"]
+    },
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}

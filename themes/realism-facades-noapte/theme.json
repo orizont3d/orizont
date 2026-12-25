@@ -1,0 +1,76 @@
+{
+  "id": "realism-facades-noapte",
+  "extends": "realism-detail-noapte",
+  "mode": "dark",
+  "name": {
+    "ro": "Realism, fațade New York, noaptea",
+    "en": "Realism, New York facades, at night"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#0b1118",
+    "ink": "#e9e4d8",
+    "accent": "#d9d4c7",
+    "ramp": [
+      "#2a2f36",
+      "#3d4048",
+      "#55545a",
+      "#e0b25a"
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#060c1a",
+      "horizon": "#182640",
+      "fog": "#0c1424"
+    }
+  },
+  "fx": {
+    "facadeShader": {
+      "enabled": true,
+      "colour": 1,
+      "brick": 1,
+      "soot": 1,
+      "beltEvery": 6,
+      "sash": 1,
+      "ac": 0.12,
+      "grime": 1,
+      "party": 1,
+      "roof": 1,
+      "mechEvery": 16,
+      "towers": 0
+    },
+    "windows": {
+      "spacing": 2.6,
+      "storey": 3.7,
+      "width": 1.3,
+      "height": 2.146,
+      "sill": 0.777
+    },
+    "realFacade": {
+      "groundFloor": 0,
+      "plinth": 0,
+      "cornice": 0,
+      "ao": 0.56,
+      "aoHeight": 68,
+      "contact": 0.22
+    },
+    "buildingDetail": {
+      "parapet": "tagged",
+      "cornice": 0.25,
+      "corniceHeight": 0.55,
+      "palette": "real",
+      "clutter": 0.35
+    },
+    "light": {
+      "hemiSky": "#263a62",
+      "hemiGround": "#382e36"
+    },
+    "grade": {
+      "lut": "film-night",
+      "exposure": 1.04,
+      "warmth": -0.19,
+      "vignette": 0.12
+    }
+  }
+}

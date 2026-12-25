@@ -1,0 +1,7 @@
+import { n, b, c, sel, txt, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'petals', label: 'Spring petals', params: [b('fx.petals.enabled', 'on (with the smell module, from zoom 15)'), n('fx.petals.perTree', 'petals per tree', 1, 20, 1), n('fx.petals.max', 'at most', 200, 8000, 100), n('fx.petals.size', 'size', 0.3, 2, 0.1),
+    sel('fx.petals.mode', 'mode (fall = true to size; drift = symbols for a light map, carried by the wind)', ['fall', 'drift']), c('fx.petals.color', 'drift: color (empty = the flowers\' data color)'), txt('fx.petals.outline', 'drift: edge color (empty = ink when the fill is faint on the paper; none = never)'), n('fx.petals.minPx', 'drift: least size (px)', 0, 16, 0.5),
+    txt('fx.petals.source', 'drift: the place\'s source with the observed flowering trees'), txt('fx.petals.windWindow', 'drift: the wind\'s window when the hour has none (data/<place>/wind-flow-<window>.json)'),
+    n('fx.petals.height', 'drift: leaves the crown at (m)', 1, 40, 0.5), n('fx.petals.life', 'drift: falls for (s)', 0.5, 12, 0.1), n('fx.petals.rest', 'drift: lies for (s)', 0, 12, 0.1), n('fx.petals.drift', 'drift: m per s per m/s of wind (drawn)', 0, 20, 0.5), n('fx.petals.sway', 'drift: sway (m)', 0, 6, 0.1), n('fx.petals.spread', 'drift: crown radius (m)', 0, 12, 0.1),
+    n('fx.petals.after', 'drift: first petal after (s into the step)', 0, 20, 0.1), n('fx.petals.startAt', 'drift: the step starts at (s of story time)', 0, 120, 0.1)] };

@@ -1,0 +1,5 @@
+Natural Earth
+
+The files marked with this identifier are made from Natural Earth data (https://www.naturalearthdata.com/), which is in
+the public domain: no permission is needed to use it, and credit is appreciated, so this project writes "Made with
+Natural Earth". Terms of use: https://www.naturalearthdata.com/about/terms-of-use/

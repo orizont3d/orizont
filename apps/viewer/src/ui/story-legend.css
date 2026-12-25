@@ -1,0 +1,60 @@
+/* The story's "Layers and legend" box (ui/build-legend.ts, mounted by ui/StoryLegend.tsx), placed as the Map Stories
+   examples place theirs (css/examples.css .ex-legend): at the top right of the map, under the top bar, with its own
+   scroll, never down to the map's buttons at the bottom right (five 44 px buttons and the credits: 300 px kept free).
+   Its host sits in the story's page (after the page's head, before its cards, for the keyboard), out of the page's flow;
+   the box is placed on the window. Text on the step cards' colours (--card-*, ui/clip-theme.ts), the contrast the cards
+   already pass; nothing under 12 px; 44 px targets; nothing moves. Class names `od-lg*` only (the app's and the
+   library's `.play-*` and the examples' `.lg-*` stay apart). */
+.play-story > .od-legend-host { position: absolute; top: 0; left: 0; width: 0; height: 0; }
+.od-legend {
+  position: fixed; z-index: 1;
+  top: calc(var(--od-hud-h, var(--hud-height, 64px)) + var(--gutter, 16px));
+  right: var(--gutter, 16px);
+  width: 300px;
+  max-height: calc(100dvh - var(--od-hud-h, var(--hud-height, 64px)) - var(--gutter, 16px) - var(--od-attrib-h, 22px) - 300px);
+  overflow: auto; box-sizing: border-box;
+  padding: 0 14px 10px; border-radius: 10px;
+  border: 1px solid rgba(67, 217, 205, 0.32);
+  background: var(--card-bg, var(--surface-panel)); color: var(--card-text, var(--text-primary));
+  font: 400 14px/1.4 var(--font-ui, system-ui, sans-serif);
+}
+.od-legend:not([open]) { padding-bottom: 0; }
+.od-legend summary { display: flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.od-legend summary:focus-visible { outline: 3px solid var(--focus, var(--accent-primary)); outline-offset: -3px; border-radius: 6px; }
+.od-lg-holds { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.od-lg-layers { display: grid; margin: 0 0 6px; padding: 2px 10px 4px; border: 1px solid var(--border-default, rgba(127, 127, 127, .4)); border-radius: 6px; }
+.od-lg-layers[hidden] { display: none; }
+.od-lg-layers legend { padding: 0 4px; font-size: 13px; color: var(--card-muted, var(--text-secondary)); }
+.od-lg-switch { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.od-lg-switch input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent-primary); }
+.od-lg-switch input:focus-visible { outline: 3px solid var(--focus, var(--accent-primary)); outline-offset: 2px; }
+.od-lg-mod + .od-lg-mod { margin-top: 8px; }
+.od-lg-head { margin: 6px 0 4px; font-size: 13px; font-weight: 600; }
+.od-lg-list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.od-lg-list li { display: flex; align-items: center; gap: 8px; }
+.od-lg-sw { flex: none; width: 14px; height: 14px; box-sizing: border-box; border-radius: 2px; border: 1px solid rgba(127, 127, 127, .5); }
+.od-lg-sw.od-lg-ln { height: 0; border-width: 0; border-radius: 0; background: none; width: 18px; }
+/* the point marks drawn as the map draws them: a dot with its halo, a soft dot; an area drawn with faint dots an area's mark */
+.od-lg-sw.od-lg-pt { position: relative; border: 0; background: none; }
+.od-lg-pt-halo::after, .od-lg-pt-soft::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--c); }
+.od-lg-pt-halo::after { background: var(--core, var(--c)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 45%, transparent), 0 0 6px 2px color-mix(in srgb, var(--c) 55%, transparent); }
+.od-lg-pt-soft::after { opacity: .85; box-shadow: 0 0 3px 1px color-mix(in srgb, var(--c) 60%, transparent); }
+.od-lg-sw.od-lg-pt.od-lg-pt-field { background: color-mix(in srgb, var(--c) 55%, transparent); border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); }
+.od-lg-note { margin: 4px 0 0; font-size: 12px; color: var(--card-muted, var(--text-secondary)); }
+.od-lg-ramp { display: grid; gap: 2px; margin: 4px 0; }
+.od-lg-ramp-bar { display: block; height: 8px; border-radius: 2px; }
+.od-lg-ramp-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--card-muted, var(--text-secondary)); }
+/* a right panel open (Layers, Data, Analyses: ui/SimplePanels.tsx marks the shell): the box stands on its left */
+.app-shell.has-right-panel .od-legend { right: calc(var(--inspector-width, 360px) + var(--gutter, 16px) + var(--space-3, 12px)); }
+@media (--xlarge) { .od-legend { width: 330px; } }
+/* a phone or a small tablet (under 840 px, the story's page a sheet at the foot: ui/PlayStory.tsx): the box under the
+   story's corner (Map, Story, Video), at the right edge, above the sheet; the sheet pulled up goes over it (its head and
+   cards above the box) */
+@media (--below-expanded) {
+  .od-legend {
+    top: calc(var(--od-hud-h, 64px) + var(--gutter, 16px) + 56px); right: 8px; width: min(300px, calc(100vw - 16px));
+    max-height: calc(100dvh - var(--od-hud-h, 64px) - var(--gutter, 16px) - 56px - 35dvh - 16px);
+  }
+  .play-story.is-sheet > .play-head, .play-story.is-sheet > .play-list { z-index: 2; }
+}
+@media (forced-colors: active) { .od-legend { border: 1px solid CanvasText; } .od-lg-sw { forced-color-adjust: none; } }

@@ -1,0 +1,5 @@
+{
+  "fx": {
+    "bridges": { "enabled": true, "color": "", "pierSpacing": 30, "levelHeight": 6 }
+  }
+}

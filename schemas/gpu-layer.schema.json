@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gpu-layer.schema.json",
+  "title": "Orizont C1 GPU layer (3D Tiles or Gaussian splat)",
+  "description": "A layer drawn on the GPU overlay (apps/viewer/src/three/gpu/layer-spec.ts). Without provenance and a license tier it is not drawn. Tier D only as a link preview.",
+  "type": "object",
+  "required": ["id", "kind", "url", "provenance", "license"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "kind": { "enum": ["3dtiles", "splat"] },
+    "url": {
+      "type": "string",
+      "pattern": "^(https://|/(?!/)|http://(localhost|127\\.0\\.0\\.1)[:/])",
+      "not": { "pattern": "[?&]([Kk][Ee][Yy]|api_key|apikey|token|access_token|sig|signature)=" }
+    },
+    "anchor": {
+      "type": "object",
+      "required": ["lon", "lat"],
+      "additionalProperties": false,
+      "properties": {
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "height": { "type": "number" }
+      }
+    },
+    "pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "up": { "enum": ["z", "y", "-y"] },
+        "heading": { "type": "number" },
+        "scale": { "type": "number", "exclusiveMinimum": 0 },
+        "offset": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "link": { "type": "string" },
+        "captured": { "type": "string" },
+        "retrieved": { "type": "string" }
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": ["name", "tier"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "pattern": "\\S" },
+        "tier": { "enum": ["A", "B", "C", "D"] },
+        "attribution": { "type": "string" }
+      }
+    },
+    "preview": { "type": "boolean" }
+  },
+  "allOf": [
+    { "if": { "properties": { "kind": { "const": "splat" } } }, "then": { "required": ["anchor"], "properties": { "url": { "type": "string", "pattern": "\\.(spz|splat|ply|ksplat)([?#].*)?$" } } } },
+    { "if": { "properties": { "kind": { "const": "3dtiles" } } }, "then": { "properties": { "url": { "type": "string", "pattern": "\\.json([?#].*)?$" } } } },
+    { "if": { "properties": { "license": { "type": "object", "properties": { "tier": { "const": "D" } } } } }, "then": { "required": ["preview"], "properties": { "preview": { "const": true } } } }
+  ]
+}

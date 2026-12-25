@@ -1,0 +1,193 @@
+{
+  "id": "teren-cald-vedere-posted",
+  "extends": null,
+  "mode": "light",
+  "name": {
+    "ro": "Teren cald, vederea (original)",
+    "en": "Warm terrain, sight (original)"
+  },
+  "group": "propuse",
+  "palette": {
+    "bg": "#f3ead6",
+    "ink": "#2f2a22",
+    "accent": "#24699a",
+    "ramp": [
+      "#efe3c8",
+      "#dcc48a",
+      "#b9a46a",
+      "#24699a"
+    ]
+  },
+  "fonts": {
+    "ui": "Inter, system-ui, sans-serif",
+    "mono": "'IBM Plex Mono', ui-monospace, monospace",
+    "labels": [
+      "Noto Sans Regular"
+    ]
+  },
+  "basemap": {
+    "style": "https://tiles.openfreemap.org/styles/positron",
+    "hillshade": {
+      "opacity": 0.18
+    },
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#efe3c8"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#c9d3d8"
+        }
+      },
+      {
+        "match": "^(landcover_wood)$",
+        "paint": {
+          "fill-color": "#c5d3a8"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#d5e2c0"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#eadcbf"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#4a4438",
+          "text-halo-color": "#f3eee6"
+        }
+      }
+    ]
+  },
+  "sky": {
+    "night": {
+      "sky": "#2a3440",
+      "horizon": "#56606c",
+      "fog": "#3a4450"
+    },
+    "golden": {
+      "sky": "#cfd6dc",
+      "horizon": "#f6e2c4",
+      "fog": "#efe6da"
+    },
+    "day": {
+      "sky": "#eef2f4",
+      "horizon": "#ffffff",
+      "fog": "#f6f6f4"
+    },
+    "atmosphere-blend": 0.3
+  },
+  "street": {
+    "asphalt": "#ffffff",
+    "footway": "#eeece8",
+    "kerb": "#d4c5b0",
+    "marking": "#d4c5b0",
+    "markingOpacity": 0.85,
+    "grain": 0,
+    "lanes": true,
+    "crossings": true
+  },
+  "lights": {
+    "floor": 0
+  },
+  "layers": {},
+  "effects": [
+    "carriageways",
+    "suburb-boxes"
+  ],
+  "a11y": {
+    "minContrast": 4.5,
+    "reducedMotion": {
+      "disable": []
+    }
+  },
+  "ui": {
+    "surface-map": "#e6edf0",
+    "surface-base": "#f3f6f7",
+    "surface-panel": "rgba(250, 250, 248, 0.96)",
+    "surface-raised": "#ffffff",
+    "surface-selected": "rgba(36, 105, 154, 0.10)",
+    "border-default": "#dcdad5",
+    "border-strong": "#b4ab97",
+    "text-primary": "#1d2329",
+    "text-secondary": "#4a525b",
+    "text-muted": "#5a6068",
+    "accent-primary": "#24699a",
+    "accent-graphic": "#24699a",
+    "accent-secondary": "#1f6fb3",
+    "sun": "#b7791f",
+    "system": "#1f6fb3",
+    "life": "#2e4000",
+    "sea": "#1f6f82",
+    "positive": "#2f7545",
+    "warning": "#8b5a00",
+    "danger": "#c20026",
+    "focus": "#0a8aa8",
+    "glow-sun": "0 0 0 3px rgba(183, 121, 31, 0.18)",
+    "glow-system": "0 0 0 3px rgba(10, 138, 168, 0.18)"
+  },
+  "fx": {
+    "light": {
+      "dayIntensity": 0.15,
+      "dayGain": 0.1,
+      "minAltitude": 45,
+      "neutral": true
+    },
+    "edges": {
+      "opacity": 0.55,
+      "color": "#b4ab97"
+    },
+    "fog": {
+      "groundBlend": 0.2,
+      "horizonBlend": 0.9,
+      "skyHorizonBlend": 0.4
+    },
+    "hillshade": {
+      "exaggeration": 0.25
+    },
+    "extrusion": {
+      "opacity": 0.85,
+      "verticalGradient": true,
+      "mode": "mono",
+      "color": "#fcfcfc",
+      "unknownColor": "#f7f3ec",
+      "contactShadow": 0.18,
+      "contactWidth": 7
+    },
+    "clouds": {
+      "style": "slabs"
+    },
+    "fieldMosaic": {
+      "enabled": true
+    },
+    "cones": {
+      "enabled": false,
+      "color": "#6f7d3e"
+    },
+    "roofs": {
+      "enabled": true
+    },
+    "seen": {
+      "glass": true
+    },
+    "nightVeil": {
+      "enabled": true
+    },
+    "hud": {
+      "miniGlobeSource": "map",
+      "miniGlobePosition": "top-left"
+    }
+  },
+  "hidden": true
+}

@@ -1,0 +1,2 @@
+export const contourLines = () => ({ enabled: false, labels: true, opacity: 0.55, color: '', interval: 0, rise: 0, from: 0, to: 0, radial: 0, centre: [] as number[], delay: 0, solo: 0, grow: 0, after: 0, lead: 0, outAt: 0, growFrom: 0, back: 0, hold: 0, appear: false, /** [from, to] zoom, the lines fade in (0 below from); none = as before */ fadeIn: [] as number[],
+  indexOnlyBelow: 0, labelsFrom: 0, labelColor: '', steps: [] as number[][] });

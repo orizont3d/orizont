@@ -1,0 +1,10 @@
+{
+  "palette": { "accent": "#3d7bc4" },
+  "sky": {
+    "day": { "sky": "#3d7bc4", "horizon": "#a9c6e4", "fog": "#c6d6e3" }
+  },
+  "fx": {
+    "extrusion": { "mode": "mono", "color": "#d7b98a", "unknownColor": "#cbb491", "opacity": 1, "verticalGradient": true },
+    "light": { "hemiSky": "#8a9fb4", "hemiGround": "#8a8d86", "hemiIntensity": 0.35, "exposure": 1 }
+  }
+}

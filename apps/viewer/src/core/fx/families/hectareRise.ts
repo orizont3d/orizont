@@ -1,0 +1,3 @@
+import { n, b, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'hectareRise', label: 'The hectares rising epoch by epoch (fx-hectare-ridicate)', params: [b('fx.hectareRise.enabled', 'on'), n('fx.hectareRise.seconds', 'run over (s; 0 = standing)', 0, 30, 0.5), n('fx.hectareRise.rise', 'a cell rises over (s)', 0, 2, 0.05), n('fx.hectareRise.jitter', 'a cell waits at most (s)', 0, 0.5, 0.01), n('fx.hectareRise.pace', 'pace: 0 even, 1 by hectares', 0, 1, 0.05), n('fx.hectareRise.height', 'height (m)', 20, 600, 10), n('fx.hectareRise.byAge', 'older taller (0 = all the same)', 0, 0.9, 0.05), n('fx.hectareRise.opacity', 'opacity', 0.2, 1, 0.05), n('fx.hectareRise.glow', 'glow while rising', 0, 1, 0.05)] };

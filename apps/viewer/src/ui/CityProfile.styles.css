@@ -1,0 +1,66 @@
+/* The city profile page (CityProfile.tsx). Colors only from the theme tokens (text-primary / text-secondary are AA on
+   surface-base by the theme test); no animation at all, so nothing moves with or without prefers-reduced-motion. */
+.city-profile { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; color: var(--text-primary); background: var(--surface-base, transparent); line-height: 1.5; }
+.city-profile h1 { font-size: 1.75rem; margin: 0 0 4px; }
+.city-profile h2 { font-size: 1.25rem; margin: 0 0 4px; }
+.cp-sub, .cp-q, .cp-small, .cp-note, .cp-est { color: var(--text-secondary); }
+.cp-small, .cp-note { font-size: 0.875rem; }
+.cp-note { display: block; font-weight: 400; }
+.cp-draft { border-left: 4px solid var(--border-strong); padding: 4px 12px; margin: 12px 0; }
+.cp-skip { position: absolute; left: -9999px; top: 8px; padding: 8px 12px; background: var(--surface-raised, var(--surface-base)); color: var(--text-primary); z-index: 10; }
+.cp-skip:focus { left: 16px; }
+.cp-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.cp-toc { margin: 24px 0; }
+.cp-toc-title { font-size: 1rem; }
+.cp-kicker { margin: 0; color: var(--text-secondary); font-size: 0.95rem; }
+.cp-regional { margin: 16px 0; }
+.cp-regional-title { font-size: 1rem; }
+.cp-regional ul { margin: 0; padding-left: 1.5em; }
+.cp-regional a { display: inline-block; min-height: 24px; padding: 2px 0; }
+.cp-toc ol { columns: 2 260px; margin: 0; padding-left: 1.5em; }
+.cp-toc li { break-inside: avoid; margin: 2px 0; }
+.cp-chapter { margin: 40px 0; scroll-margin-top: 16px; }
+.cp-scroll { overflow-x: auto; }
+.city-profile table { border-collapse: collapse; width: 100%; min-width: 640px; }
+.city-profile th, .city-profile td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--border-default); }
+.city-profile thead th { font-size: 0.875rem; color: var(--text-secondary); border-bottom: 2px solid var(--border-strong); }
+.city-profile tbody th { font-weight: 600; width: 34%; }
+.cp-num { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cp-gap strong { font-weight: 600; }
+.cp-map { display: inline-block; margin-top: 4px; font-weight: 400; font-size: 0.875rem; color: var(--text-primary); text-decoration: underline; }
+.city-profile a:focus-visible, .city-profile button:focus-visible, #cp-main:focus-visible { outline: 3px solid var(--focus, var(--accent-primary)); outline-offset: 2px; }
+.cp-print { margin-top: 8px; }
+@media print {
+  .cp-toc, .cp-regional, .cp-print, .cp-skip, .cp-map { display: none; }
+  .city-profile { max-width: none; padding: 0; color: #000; background: #fff; }
+  .cp-scroll { overflow: visible; }
+  .city-profile table { min-width: 0; }
+  .cp-chapter { break-inside: auto; }
+}
+/* The summary, the map / list switch and panel, the comparison strip. */
+.cp-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.cp-mode { display: inline-flex; gap: 4px; }
+.cp-mode [aria-pressed="true"] { font-weight: 700; border-color: var(--border-strong); }
+.cp-summary p { max-width: 70ch; font-size: 1.0625rem; }
+.cp-link { background: none; border: 0; padding: 0; font: inherit; font-size: 0.875rem; color: var(--text-primary); text-decoration: underline; cursor: pointer; }
+.cp-map.cp-link { display: block; margin-top: 4px; font-weight: 400; }
+.cp-panel { margin: 12px 0; border: 1px solid var(--border-strong); padding: 8px; }
+.cp-frame { display: block; width: 100%; height: min(60vh, 480px); border: 0; }
+.cp-panel-tools { display: flex; gap: 12px; align-items: center; margin: 8px 0 0; }
+.cp-panel-tools a { color: var(--text-primary); }
+.cp-cmp { margin: 12px 0; }
+.cp-strip-svg { display: block; width: 100%; max-width: 640px; height: auto; color: var(--text-secondary); }
+.cp-strip-axis { stroke: var(--border-default); stroke-width: 1; }
+.cp-strip-median { stroke: var(--text-primary); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.cp-strip-dot { fill: currentColor; opacity: 0.7; }
+.cp-strip-chosen { fill: none; stroke: var(--text-primary); stroke-width: 2.5; }
+.cp-strip-text { fill: var(--text-secondary); font-size: 12px; }
+.cp-strip-strong { fill: var(--text-primary); font-weight: 700; }
+.city-profile button.cp-link:focus-visible, .cp-panel a:focus-visible, .cp-scroll:focus-visible { outline: 3px solid var(--focus, var(--accent-primary)); outline-offset: 2px; }
+@media print { .cp-mode, .cp-link, .cp-panel { display: none; } }
+/* M6: "only here" on a local (scope C) indicator, and the chapter's other bound modules under its table */
+.cp-only { font-size: 0.875rem; font-weight: 400; color: var(--text-secondary); }
+.cp-mods { margin-top: 0.5rem; }
+.cp-mods h3 { margin: 0 0 0.25rem; font-weight: 600; }
+.cp-mods ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
+.cp-mods .cp-link { min-height: 44px; }

@@ -1,0 +1,4 @@
+/* StatsCapsule's own rules (the entry stylesheet's budget): loaded with it. */
+
+/* N3: the renderer capsule, bottom left above the tech badge. */
+.stats-capsule { position: fixed; left: 12px; bottom: 34px; z-index: 20; display: flex; gap: 10px; margin: 0; padding: 4px 10px; border-radius: 999px; background: rgba(20, 30, 45, 0.85); color: #d2ffff; font-size: max(11px, var(--text-floor, 0px)); text-transform: uppercase; letter-spacing: .06em; }

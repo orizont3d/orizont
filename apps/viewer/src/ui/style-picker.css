@@ -1,0 +1,39 @@
+/* The Style picker (ui/StylePicker.tsx): the top bar's button and its panel; a bottom sheet up to 840 px.
+ * Text at least 12 px, every target at least 44 px, no motion. */
+.od-style { position: relative; display: inline-flex; }
+.od-style-btn { min-width: 44px; min-height: 44px; justify-content: center; gap: 6px; font-size: 13px; }
+.od-style-pop { position: absolute; z-index: 46; top: calc(100% + 4px); right: 0; width: 340px; max-width: calc(100vw - 24px); max-height: calc(100vh - 120px); overflow-y: auto; padding: var(--space-3, 12px); }
+.od-style-pop.panel { background: var(--surface-base, var(--surface-panel)); }
+.od-style-pop[hidden] { display: none; }
+.od-style-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
+.od-style-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.od-style-close { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; border-radius: var(--radius-sm); }
+.od-style-close:hover { color: var(--text-primary); }
+.od-style-label { margin: 10px 0 6px; font: 600 12px var(--font-ui); letter-spacing: .04em; text-transform: uppercase; color: var(--text-secondary); }
+.od-style-levels { display: grid; gap: 6px; }
+.od-style-level { display: grid; gap: 2px; width: 100%; min-height: 44px; padding: 8px 12px; text-align: left; border: 1px solid var(--border-control, var(--border-default)); border-radius: var(--radius-sm); background: transparent; color: var(--text-primary); font: inherit; cursor: pointer; }
+.od-style-level-name { font: 600 14px var(--font-ui); }
+.od-style-level-hint { font: 400 12px var(--font-ui); color: var(--text-secondary); }
+.od-style-why { font: 500 12px var(--font-ui); color: var(--text-primary); }
+.od-style-level[aria-checked="true"], .od-style-variant[aria-checked="true"] { border-color: var(--accent-primary); border-width: 2px; background: var(--surface-selected, rgba(127, 127, 127, .12)); }
+.od-style-level[aria-checked="true"] .od-style-level-name::after { content: " \2713"; }
+.od-style-level[aria-disabled="true"], .od-style-variant[aria-disabled="true"] { cursor: not-allowed; border-style: dashed; }
+.od-style-level[aria-disabled="true"] .od-style-level-name, .od-style-variant[aria-disabled="true"] > span:last-child { text-decoration: line-through; }
+.od-style-variants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.od-style-variant { display: grid; justify-items: center; gap: 6px; min-height: 44px; padding: 8px 4px; border: 1px solid var(--border-control, var(--border-default)); border-radius: var(--radius-sm); background: transparent; color: var(--text-primary); font: 500 13px var(--font-ui); cursor: pointer; }
+.od-style-level:hover:not([aria-disabled="true"]), .od-style-variant:hover:not([aria-disabled="true"]) { border-color: var(--border-strong, var(--accent-primary)); }
+.od-style-level:focus-visible, .od-style-variant:focus-visible, .od-style-close:focus-visible, .od-style-btn:focus-visible { outline: 3px solid var(--focus, var(--accent-primary)); outline-offset: 2px; }
+/* the specimen: the theme's ground, its ramp, a line of its ink and a dot of its accent (no picture) */
+.od-style-swatch { position: relative; display: block; width: 56px; height: 36px; border: 1px solid var(--border-default); border-radius: 6px; overflow: hidden; background: var(--surface-raised); }
+.od-style-swatch-ramp { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; display: flex; }
+.od-style-swatch-ramp > span { flex: 1; }
+.od-style-swatch-ink { position: absolute; left: 7px; right: 16px; top: 12px; height: 2px; }
+.od-style-swatch-dot { position: absolute; right: 7px; top: 9px; width: 7px; height: 7px; border-radius: 50%; }
+/* a phone and a narrow tablet: a sheet at the bottom of the screen, full width */
+@media (--below-expanded) {
+  .od-style-pop.is-sheet, .od-style-pop { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; max-width: none; max-height: 75vh; z-index: 60; border-radius: 12px 12px 0 0; padding-bottom: calc(var(--space-3, 12px) + env(safe-area-inset-bottom, 0px)); }
+}
+/* a phone: the button keeps its icon and its name for a screen reader only */
+@media (--compact) {
+  .od-style-btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

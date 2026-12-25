@@ -1,0 +1,3 @@
+import { n, b, type FxFamily } from '../params';
+
+export const family: FxFamily = { id: 'cars', label: 'Cars as objects', params: [b('fx.cars.enabled', 'on (from zoom 16)'), b('fx.cars.withScenario', 'beside the SUMO vehicles (illustrative)'), b('fx.cars.lights', 'head and tail lamps'), n('fx.cars.speed', 'free-flow speed m/s', 3, 20, 0.5), n('fx.cars.max', 'at most', 200, 6000, 100), b('fx.cars.engine', 'following engine (gaps, braking)'), b('fx.cars.exhaust', 'exhaust puffs (one draw)'), n('fx.cars.taxiShare', 'share drawn as yellow taxis (decorative)', 0, 1, 0.05), b('fx.cars.uTurn', 'turn back at a dead end (off: drive to the end and leave)')] };

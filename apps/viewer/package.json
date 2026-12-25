@@ -1,0 +1,68 @@
+{
+  "name": "orizont",
+  "private": true,
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node --max-old-space-size=8192 ./node_modules/typescript/lib/tsc.js -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "licenses": "node scripts/check-licenses.mjs",
+    "e2e": "playwright test -c e2e/playwright.config.mjs",
+    "lighthouse": "npx --yes @lhci/cli@0.15.1 autorun",
+    "lighthouse:mobile": "npx --yes @lhci/cli@0.15.1 autorun --config=./lighthouserc.mobile.json",
+    "scan-keys": "vite-node scripts/scan-keys.mts",
+    "build:public": "VITE_PUBLIC=1 vite build --outDir dist-public",
+    "check:public": "node scripts/check-public-pass.mjs clear && node scripts/bundle-public.mjs dist-public && node scripts/check-no-studio.mjs dist-public && node scripts/check-public-dist.mjs dist-public && node scripts/check-public-decisions.mjs dist-public && node scripts/check-public-assets.mjs dist-public && node scripts/check-public-og.mjs dist-public && node scripts/check-public-modules.mjs dist-public && vite-node scripts/check-public-position.mts dist-public && vite-node scripts/check-public-steps.mts dist-public && vite-node scripts/check-public-tokens.mts && node scripts/check-public-console.mjs dist-public && node scripts/check-public-heights.mjs && node scripts/check-public-dates.mjs --strict && node scripts/check-public-pass.mjs write dist-public"
+  },
+  "dependencies": {
+    "@mapbox/vector-tile": "3.0.0",
+    "@maplibre/maplibre-gl-style-spec": "26.4.4",
+    "@pmndrs/vanilla": "1.25.0",
+    "3d-tiles-renderer": "0.5.4",
+    "fflate": "0.8.3",
+    "h3-js": "4.1.0",
+    "lucide-react": "1.55.0",
+    "maplibre-contour": "0.1.1",
+    "maplibre-gl": "6.13.0",
+    "mediabunny": "1.61.0",
+    "pbf": "5.1.2",
+    "pmtiles": "4.5.0",
+    "postprocessing": "6.39.5",
+    "qrcode-generator": "2.0.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "satellite.js": "6.0.2",
+    "suncalc": "2.1.1",
+    "three": "0.186.1",
+    "three-stdlib": "2.36.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@types/three": "0.186.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "axe-core": "^4.14.0",
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4",
+    "oxlint": "^1.81.0",
+    "playwright": "1.61.0",
+    "typescript": "~6.0.2",
+    "vite": "8.3.4",
+    "vite-node": "3.2.4",
+    "vitest": "^3.2.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orizont3d/orizont.git"
+  }
+}

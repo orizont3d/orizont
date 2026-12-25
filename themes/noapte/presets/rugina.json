@@ -1,0 +1,77 @@
+{
+  "palette": {
+    "bg": "#170d08",
+    "ink": "#f0d3bf",
+    "accent": "#d2682a"
+  },
+  "ui": {
+    "surface-map": "#170d08",
+    "surface-base": "#1c110b",
+    "accent-primary": "#e0824a",
+    "accent-graphic": "#e0824a",
+    "focus": "#e0824a"
+  },
+  "basemap": {
+    "overrides": [
+      {
+        "match": "^background$",
+        "paint": {
+          "background-color": "#170d08"
+        }
+      },
+      {
+        "match": "^water$",
+        "paint": {
+          "fill-color": "#1a1210"
+        }
+      },
+      {
+        "match": "^(landuse_park|landcover_wood|landcover_grass|park)$",
+        "paint": {
+          "fill-color": "#241710"
+        }
+      },
+      {
+        "match": "^landuse_residential$",
+        "paint": {
+          "fill-color": "#1f130d"
+        }
+      },
+      {
+        "match": "^(highway_path|highway_minor|highway_motorway_subtle|highway_major_subtle)$",
+        "paint": {
+          "line-color": "#4a2c1c"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_inner$",
+        "paint": {
+          "line-color": "#a4562a"
+        }
+      },
+      {
+        "match": "^highway_(major|motorway|motorway_bridge)_casing$",
+        "paint": {
+          "line-color": "#2e1a10"
+        }
+      },
+      {
+        "match": "_label|^label_|^highway-name|^airport$|^place_|^poi|_name",
+        "paint": {
+          "text-color": "#e8c9b3",
+          "text-halo-color": "#170d08"
+        }
+      }
+    ]
+  },
+  "fx": {
+    "extrusion": {
+      "mode": "mono",
+      "color": "#7a3b1e",
+      "unknownColor": "#5e2d17",
+      "verticalGradient": true,
+      "opacity": 1,
+      "contactShadow": 0.4
+    }
+  }
+}

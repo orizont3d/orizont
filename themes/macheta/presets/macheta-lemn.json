@@ -1,0 +1,15 @@
+{
+  "fx": {
+    "diorama": {
+      "blockColor": "#a48d64",
+      "blockUnknown": "#8f7658",
+      "clay": "#e6dbc4",
+      "plinth": true,
+      "plinthColor": "#6e5a3e",
+      "studio": true,
+      "studioColor": "#efe6d2",
+      "reflect": 0.08,
+      "figures": true
+    }
+  }
+}
