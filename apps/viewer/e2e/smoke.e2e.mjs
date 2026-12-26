@@ -12,6 +12,10 @@ const readme = readFileSync(new URL('README.md', root), 'utf8');
 const story = JSON.parse(/```json\n([\s\S]*?)\n```/.exec(readme)[1]);
 const n = story.steps.length;
 const pad = (i) => String(i).padStart(2, '0');
+// A step's button in the steps list is named "<i> of <n>: <name>": the step's title, else the story's title. That is
+// the story page's rule (packages/story-scene/src/format.ts, the same as the Map Stories examples' build), so a step
+// with no title of its own, as the README's, carries the story's title after its number.
+const dotName = (i) => `${i} of ${n}: ${(story.steps[i - 1].title ?? story.title).en}`;
 
 test('the README example story plays step by step, with no console error and no serious accessibility violation', async ({ context }) => {
   expect(existsSync(new URL(`stories/${story.id}.json`, root)), `save the README example as stories/${story.id}.json, then build`).toBe(true);
@@ -33,7 +37,8 @@ test('the README example story plays step by step, with no console error and no 
   const violations = [];
   for (let i = 1; i <= n; i++) {
     await expect(counter).toHaveText(`${pad(i)} / ${pad(n)}`);
-    await expect(page.locator(`button[aria-label=${JSON.stringify(`${i} of ${n}: ${story.steps[i - 1].text.en}`)}]`)).toBeAttached();
+    // the step's own button, found by its accessible name, is the current one
+    await expect(page.getByRole('button', { name: dotName(i), exact: true })).toHaveAttribute('aria-current', 'step');
     const vs = await axe(page);
     console.log(say(`step ${i} of ${n}`, vs));
     violations.push(...blocking(vs).map((v) => `step ${i}: ${v.id} ${v.targets.join(' | ')}`));
