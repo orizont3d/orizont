@@ -22,6 +22,16 @@ describe('plain text', () => {
     expect(cleanText('3 < 5 and 7 > 2', 80)).toBe('3 < 5 and 7 > 2');
     expect(cleanText(42, 80)).toBe('');
   });
+  it('leaves no tag behind when tags are nested in each other', () => {
+    expect(cleanText('<<script>script>alert(1)<</script>/script>Hi', 80)).toBe('script>alert(1)/script>Hi');
+    expect(cleanText('3 < 5 <<b>b>', 80)).toBe('3  5 b>');
+    expect(cleanText('<scr<b>ipt>x', 80)).toBe('ipt>x');
+  });
+  it('stays fast on deeply nested tags', () => {
+    const t0 = performance.now();
+    expect(cleanText('<'.repeat(50_000) + 'b>'.repeat(50_000), 80)).toBe('b>'.repeat(40));
+    expect(performance.now() - t0).toBeLessThan(500);
+  });
   it('cuts to the limit by characters', () => { expect(cleanText('x'.repeat(200), 80)).toHaveLength(80); });
   it('escapes for any HTML sink', () => {
     expect(escapeHtml(`<a href="x" onclick='y'>&`)).toBe('&lt;a href=&quot;x&quot; onclick=&#39;y&#39;&gt;&amp;');

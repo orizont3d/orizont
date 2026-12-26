@@ -11,6 +11,12 @@ All notable changes to this project are listed here. The format follows
 - With the 3D map on, the ground stands at its real heights wherever the place has elevation tiles, picked points
   included; the Terrain layer's row says so while the layer is off.
 
+### Security
+
+- Hardened the handling of untrusted text: the `?off=` address parameter can no longer write into shared object
+  prototypes, story stat keys, text marks and coordinate system names are read in linear time on any input, nested tags
+  are fully removed from annotation text, and Markdown source sheets escape backslashes.
+
 ## [0.1.0] - 2026-12-25
 
 First public release.
@@ -37,4 +43,5 @@ First public release.
 - Documentation: quick start, adding a city, adding a module, writing a story, data sources and attribution, security
   policy, contributing guide.
 
+[Unreleased]: https://github.com/orizont3d/orizont/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/orizont3d/orizont/releases/tag/v0.1.0

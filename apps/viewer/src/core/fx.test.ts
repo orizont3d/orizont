@@ -1,5 +1,5 @@
 // The tuning layer: deep merge, paths, the diff that "Copy JSON" gives back, and the families' paths.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { changed, deepMerge, fxDefaults, fxOf, getPath, setPath, windowRect } from './fx';
 import { FX_FAMILIES } from './fx-families';
 
@@ -62,5 +62,24 @@ describe('fx defaults', () => {
     const b = { fx: { glow: { opacity: 0.2 } } };
     expect(fxOf(b).glow.opacity).toBe(0.2);
     expect(fxOf(a).glow.opacity).toBe(0.5);
+  });
+});
+
+describe('?off= in the address', () => {
+  it('switches the named effects off and never writes into Object.prototype', async () => {
+    vi.stubGlobal('location', { search: '?off=__proto__.polluted,constructor.prototype.x,prototype,toString.x,windParticles,glow.opacity,windowLights' });
+    vi.resetModules();
+    try {
+      const fx = await import('./fx');
+      const v = fx.fxOf({ fx: { windParticles: { enabled: true }, glow: { opacity: 0.4 } } } as Parameters<typeof fx.fxOf>[0]);
+      expect(Object.prototype).not.toHaveProperty('polluted');
+      expect(Object.prototype).not.toHaveProperty('x');
+      expect(v.windParticles.enabled).toBe(false);
+      expect(v.glow.opacity).toBe(0);
+      expect(v.windowLights).toBe('off');
+    } finally {
+      vi.unstubAllGlobals();
+      vi.resetModules();
+    }
   });
 });

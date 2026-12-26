@@ -136,6 +136,16 @@ export function fractionOf(pct: number, lang: Lang): string {
   return best[lang];
 }
 
+/** `key` cut at the last `sep` that leaves text on both sides, as `/^(.+)<sep>(.+)$/` would, in linear time (a key
+ *  comes from a story's text). The match array shape: [key, before, after]; null when there is no such cut. */
+function splitAround(key: string, sep: string): [string, string, string] | null {
+  if (/[\n\r\u2028\u2029]/.test(key)) return null;
+  for (let i = key.lastIndexOf(sep); i > 0; i = key.lastIndexOf(sep, i - 1)) {
+    if (i + sep.length < key.length) return [key, key.slice(0, i), key.slice(i + sep.length)];
+  }
+  return null;
+}
+
 /** `{layer.<stat>-r<N>}` is the stat rounded to the
  *  nearest N (`{viewshed.cetatuia_city_km2-r5}`: 35.4 -> 35), `{layer.<stat>-d<N>}` to N decimals, unless the manifest has
  *  a stat of that very name. */
@@ -144,11 +154,11 @@ export function statOf(stats: Record<string, unknown> | undefined, key: string):
   if (key in stats) return stats[key];
   // `{layer.<a>-over-<b>}` = how much larger stat a is than stat b, in per cent ((a / b - 1) x 100, to
   // one decimal), so a caption's "a third more" follows the two means (`{fog-air.pm25_fog-over-pm25_clear-frac}`).
-  const o = /^(.+)-over-(.+)$/.exec(key);
+  const o = splitAround(key, '-over-');
   if (o && typeof stats[o[1]] === 'number' && typeof stats[o[2]] === 'number' && (stats[o[2]] as number) > 0) return Number((((stats[o[1]] as number) / (stats[o[2]] as number) - 1) * 100).toFixed(1));
   // `{layer.<a>-minus-<b>}` = stat a less stat b, both numbers of the manifest (`{dish-places.places-minus-on_plate}`:
   // the places beyond the plate), never typed.
-  const mi = /^(.+)-minus-(.+)$/.exec(key);
+  const mi = splitAround(key, '-minus-');
   if (mi && typeof stats[mi[1]] === 'number' && typeof stats[mi[2]] === 'number') return (stats[mi[1]] as number) - (stats[mi[2]] as number);
   const r = /^(.+)-([rd])(\d+)$/.exec(key);
   const v = r ? (r[1] in stats ? stats[r[1]] : statOf(stats, r[1])) : undefined;

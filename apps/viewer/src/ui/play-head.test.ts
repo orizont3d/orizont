@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { cardLook, worstContrast, parseColor } from './clip-theme';
 
 const css = readFileSync('src/index.css', 'utf8');
-const rule = (sel: string) => css.match(new RegExp(`^${sel.replace(/[.]/g, '\\.')} \\{([^}]*)\\}`, 'm'))?.[1] ?? '';
+const rule = (sel: string) => css.match(new RegExp(`^${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`, 'm'))?.[1] ?? '';
 
 describe('the tour\'s head card', () => {
   it('takes the cards\' glass and words, with no blur of the map behind it', () => {

@@ -4,9 +4,10 @@
 /** `kind`: '' the kit's green stress, '!' the warm accent for the one figure of the frame (`[[!19]]`), '=' the warm tint behind a word (`[[=Cluj-Napoca]]`, the text keeps its own ink). */
 export type MarkKind = '' | '!' | '=';
 export interface Seg { t: string; mark: boolean; kind?: MarkKind }
-const MARK = /\[\[([^\]]+?)\]\]/g;
+// The inside of a mark holds no bracket: a run of `[` is never rescanned, so a long or broken text stays linear.
+const MARK = /\[\[([^[\]]+)\]\]/g;
 
-export const hasMarks = (s: string) => /\[\[[^\]]+?\]\]/.test(s);
+export const hasMarks = (s: string) => /\[\[[^[\]]+\]\]/.test(s);
 export const stripMarks = (s: string) => s.replace(MARK, (_m, t: string) => t.replace(/^[!=]/, ''));
 export const kindOf = (inner: string): MarkKind => (inner[0] === '!' || inner[0] === '=' ? inner[0] : '');
 /** The text cut into plain and marked runs, in order (the brackets gone). */

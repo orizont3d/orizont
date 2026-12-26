@@ -84,10 +84,7 @@ export function publicAllow(root: string): Plugin {
         const known = readdirSync(join(root, 'modules')).filter((d) => existsSync(join(root, 'modules', d, 'index.ts')));
         const off = known.filter((m) => !requiredModules.includes(m) && m !== '_shared');
         const themesOff = readdirSync(join(root, 'themes')).filter((d) => existsSync(join(root, 'themes', d, 'theme.json')) && !requiredThemes.includes(d));
-        const neg = (p: string, ids: string[]) => JSON.stringify([p, ...ids.map((m) => `!${p.replace('*', m)}`)]);
-        const out = code
-          .replace(/import\.meta\.glob(<[^>(]*(?:<[^>]*>[^>(]*)*>)?\('(\.\.\/\.\.\/\.\.\/\.\.\/modules\/\*\/(?:index|checks)\.ts)'/g, (_w, g: string | undefined, p: string) => `import.meta.glob${g ?? ''}(${neg(p, off)}`)
-          .replace(/import\.meta\.glob(<[^>(]*(?:<[^>]*>[^>(]*)*>)?\('(\.\.\/\.\.\/\.\.\/\.\.\/themes\/\*\/(?:theme\.json|presets\/\*\.json))'/g, (_w, g: string | undefined, p: string) => `import.meta.glob${g ?? ''}(${neg(p, themesOff)}`);
+        const out = withoutContent(code, off, themesOff);
         return out === code ? null : { code: out, map: null };
       }
       // the about page shows how many modules there are: the same number, without loading them all
@@ -115,6 +112,17 @@ export function publicAllow(root: string): Plugin {
       writeFileSync(listFileOf(outDir), `${JSON.stringify({ builtAt: new Date().toISOString(), env: { VITE_ACCOUNTS_URL: !!process.env.VITE_ACCOUNTS_URL }, html: html.sort(), stripped: Object.fromEntries(strip), modules }, null, 1)}\n`);
     },
   };
+}
+
+/** content.ts with its module and theme globs extended by the negative patterns of the left-out folders. Pure (for the
+ *  test). A glob's type argument nests one level at most (`<Partial<Theme> & { id: string }>`) and holds no `<` of its
+ *  own outside a nested pair, which keeps the match linear on any text. */
+export function withoutContent(code: string, modulesOff: string[], themesOff: string[]): string {
+  // Only the folder wildcard (the first `*`) takes a name: `themes/*/presets/*.json` -> `!themes/<id>/presets/*.json`.
+  const neg = (p: string, ids: string[]) => { const at = p.indexOf('*'); return JSON.stringify([p, ...ids.map((m) => `!${p.slice(0, at)}${m}${p.slice(at + 1)}`)]); };
+  return code
+    .replace(/import\.meta\.glob(<[^<>(]*(?:<[^<>]*>[^<>(]*)*>)?\('(\.\.\/\.\.\/\.\.\/\.\.\/modules\/\*\/(?:index|checks)\.ts)'/g, (_w, g: string | undefined, p: string) => `import.meta.glob${g ?? ''}(${neg(p, modulesOff)}`)
+    .replace(/import\.meta\.glob(<[^<>(]*(?:<[^<>]*>[^<>(]*)*>)?\('(\.\.\/\.\.\/\.\.\/\.\.\/themes\/\*\/(?:theme\.json|presets\/\*\.json))'/g, (_w, g: string | undefined, p: string) => `import.meta.glob${g ?? ''}(${neg(p, themesOff)}`);
 }
 
 const readSafe = (p: string) => { try { return readFileSync(p, 'utf8'); } catch { return ''; } };

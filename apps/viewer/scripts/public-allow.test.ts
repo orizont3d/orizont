@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fxImports, gateProblems, loadAllow, LOC_MODULES, moduleRequires, requiredContent } from './public-allow.mjs';
-import { exportNames, staticImport, stubCode } from './public-allow-plugin.ts';
+import { exportNames, staticImport, stubCode, withoutContent } from './public-allow-plugin.ts';
 
 const allow = loadAllow();
 const MUST: string[] = (allow.decided.rows as { mustShip?: string[] }[]).flatMap((r) => r.mustShip ?? []);
@@ -115,6 +115,16 @@ describe('the allow-list generated from the published stories', () => {
 });
 
 describe('the build side', () => {
+  it('takes the left-out modules and themes out of the content globs, the folder wildcard only', () => {
+    const code = "import.meta.glob<OdModule>('../../../../modules/*/index.ts', { eager: true }); import.meta.glob<Partial<Theme>>('../../../../themes/*/presets/*.json')";
+    expect(withoutContent(code, ['m1'], ['t1'])).toBe(`import.meta.glob<OdModule>(${JSON.stringify(['../../../../modules/*/index.ts', '!../../../../modules/m1/index.ts'])}, { eager: true }); import.meta.glob<Partial<Theme>>(${JSON.stringify(['../../../../themes/*/presets/*.json', '!../../../../themes/t1/presets/*.json'])})`);
+  });
+  it('stays fast on a long broken type argument', () => {
+    const code = `import.meta.glob<<>${'<<>'.repeat(30)}`;
+    const t0 = performance.now();
+    expect(withoutContent(code, ['m1'], ['t1'])).toBe(code);
+    expect(performance.now() - t0).toBeLessThan(500);
+  });
   it('reads the effect modules wire-later.ts loads behind an fx key', () => {
     const src = ".then(() => (fxOf(theme).unire.enabled || m.getLayer('fx:unire-fill') ? import('../unire').then((x) => x.setUnire(m)) : undefined)).then(() => import('../pitches').then((x) => x.setPitches(m, theme)))";
     expect(fxImports(src, 'apps/viewer/src/map/three-layers/wire-later.ts')).toEqual([{ keys: ['unire'], spec: '../unire', file: 'apps/viewer/src/map/unire' }]);

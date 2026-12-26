@@ -64,8 +64,11 @@ export function contrast(a: string, b: string): number {
 /** Plain text only: tag-like sequences and control / invisible characters are removed, the rest kept as typed. */
 export function cleanText(s: unknown, max: number): string {
   if (typeof s !== 'string') return '';
-  const t = s
-    .replace(/<\/?[a-zA-Z!?][^>]*>?/g, '')
+  let u = s.replace(/<\/?[a-zA-Z!?][^>]*>?/g, '');
+  // Tags nested in each other (`<<b>b>`) leave a tag after one pass: then no `<` is kept at all (linear, unlike passes
+  // repeated until nothing changes).
+  if (/<\/?[a-zA-Z!?]/.test(u)) u = u.replace(/</g, '');
+  const t = u
     // eslint-disable-next-line no-control-regex
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F​-‏‪-‮⁦-⁩﻿]/g, '')
     .trim();

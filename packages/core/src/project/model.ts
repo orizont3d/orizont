@@ -124,7 +124,7 @@ export interface OdProject {
 }
 
 export const defaultPage = (title = ''): ProjectPage => ({ title, subtitle: '', size: 'A4', orientation: 'landscape', legend: true, scale: true, north: true, sources: true });
-export const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64) || 'map';
+export const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64) || 'map';
 /** A page folder name: the one given when it is one, else made from it, else from the title (never empty). */
 export const publishId = (id: unknown, title = ''): string => (typeof id === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(id) ? id : typeof id === 'string' && /[a-z0-9]/i.test(id) ? slug(id) : slug(title));
 export const defaultPublish = (title = ''): ProjectPublish => ({ id: slug(title), template: 'map-panel-fullbleed', languages: ['en'], use: 'noncommercial', description: '' });
