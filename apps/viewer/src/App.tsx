@@ -106,6 +106,7 @@ import { LOC_FLAG } from './core/loc-flag';
 import { heldLoc, locVersion, subscribeLoc } from './core/loc-store';
 import { LocPanel, LocWatch, loadLocView } from './app/lazy-views';
 import { exposeStepState } from './app/step-probe';
+import { DEFAULT_TERRAIN_EXAGGERATION, hasElevation, reliefByDefaultOn } from './core/default-relief';
 
 
 
@@ -333,8 +334,12 @@ export default function App() {
   const { walkKeysOn, answeredAt, storyStep } = useStoryStepOnMap({ story, play, stepIndex, clipView, driving, exportOpen, mapInst, lang, manifest, reducedMotion, moveTo });
   // The story-step probe of the automatic test (app/step-probe.ts): only in the test build (OD_STEP_STATE=1), dropped from every other build.
   if (__OD_STEP_STATE__) exposeStepState({ state, story, play, stepIndex, stepLook, shownPreset, theme, looks: looks as unknown as Record<string, unknown>, active, mapOpacity, mapInst, lite, lost, stories, moveTo, tools, onStory });
-  // F5: the effective exaggeration is the terrain module's times the tune's; the controls speak the effective one.
-  const terrainBase = place.sources.terrain ? state.modules.map((id) => allModules[id]?.terrain).find((x): x is number => !!x) : undefined;
+  // The relief in 3D wherever the place has elevation tiles, on the explored map (core/default-relief.ts).
+  const relief = reliefByDefaultOn({ lite, home: !!state.home, story: !!story, exporting: exportOpen });
+  // F5: the effective exaggeration is the terrain module's (else the default relief's) times the tune's; the controls
+  // speak the effective one.
+  const terrainBase = (place.sources.terrain ? state.modules.map((id) => allModules[id]?.terrain).find((x): x is number => !!x) : undefined)
+    ?? (relief && hasElevation(place) ? DEFAULT_TERRAIN_EXAGGERATION : undefined);
   const timeControl = <TimeBar state={state} update={update} goTo={goTo} place={place} lang={lang} looks={looks} playing={!!play} clock={clock} epochs={epochs} inspected={inspected} yearDecades={yearDecades} widgets={widgets} terrainBase={terrainBase} setTune={setTune} storyEvents={TOOLS_ON ? story?.timelineEvents : undefined} />;
   const toolProps = buildToolProps({ state, update, goTo, place, lang, looks, lite, story, tools, travel, layersOpen, setLayersOpen, fullscreen, toggleFullscreen, setHelpOpen, openSky, dioramaSource, setDiorama, buildingsKey, setChosen, chooseFrom, openReport, tuneOn, setTuneOn, setPlay, setExportOpen });
   // M4 (flag `loc`): a point's place shows its card where the story cards are, until its First tour opens.
@@ -418,6 +423,7 @@ export default function App() {
           variant={state.variant}
           epoch={state.epoch}
           scene={state.scene}
+          relief={relief}
           storyFx={fx}
           landmarks={landmarks}
           declutter={!!story && (clipView || exportOpen || storyStep !== null) && !clipShows(story).landmarks}

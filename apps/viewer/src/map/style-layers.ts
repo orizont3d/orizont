@@ -4,7 +4,8 @@ import { deferSky } from './fly-out-look';
 import { liftWindows } from './lift-windows';
 import { applyValley, reapplyValley, valleyNow } from './valley';
 import { fxOff, terrainFlatProbe, terrainZOverride } from './fx-off';
-import { setFullTerrain } from '../core/terrain-scale';
+import { reliefByDefault, setFullTerrain } from '../core/terrain-scale';
+import { terrainBase } from '../core/default-relief';
 import { ensureTerrain } from './ensure-terrain';
 import { openOpacity, openSlot } from '../core/opening';
 import type { FeatureCollection } from 'geojson';
@@ -90,6 +91,21 @@ export function terrainSourceOf(m: MLMap, place: Place, maxzoom: number): string
   if (key === `${own}-3d` && !m.getSource(key)) { m.addSource(key, { type: 'raster-dem', tiles: [src.url], encoding: 'terrarium', tileSize: src.tileSize ?? 256, maxzoom: src.maxzoom ?? 15, attribution: attributionOf(place, 'terrain') }); return key; }
   if (!m.getSource(key)) m.addSource(key, { type: 'raster-dem', tiles: [src.url], encoding: 'terrarium', tileSize: src.tileSize ?? 256, maxzoom, attribution: attributionOf(place, 'terrain') });
   return key;
+}
+
+/** The terrain's base exaggeration on this map (core/default-relief.ts terrainBase): the first active module's own when
+ *  the place's terrain source is on the map, else the default relief where the place has elevation tiles and the map
+ *  takes it (core/terrain-scale.ts reliefByDefault), else null (flat). */
+export function terrainBaseOf(m: MLMap, place: Place, modules: readonly OdModule[]): number | null {
+  return terrainBase(place, modules, { moduleSource: !!m.getSource(`${place.id}/terrain`), byDefault: reliefByDefault(m) });
+}
+
+/** The 3D terrain the map asks for, before a valley's rise scales it: the base exaggeration times the theme's
+ *  fx.terrain.exaggeration, on the terrain's own source (terrainSourceOf, added with its credit for the footer); null =
+ *  flat. The light 2D mode takes it away and gives it back with the 3D (map/lite-map.ts). */
+export function terrainWanted(m: MLMap, place: Place, theme: Theme, modules: readonly OdModule[]): { source: string; exaggeration: number } | null {
+  const base = terrainBaseOf(m, place, modules);
+  return base ? { source: terrainSourceOf(m, place, terrainZOverride() || fxOf(theme).terrain.maxzoom), exaggeration: base * fxOf(theme).terrain.exaggeration } : null;
 }
 
 export function addSource(m: MLMap, place: Place, id: string) {
@@ -336,9 +352,8 @@ export function moduleExtras(m: MLMap, place: Place, theme: Theme, modules: OdMo
   if (m.getLayer('od:ortofoto') || m.getLayer('fx:pressed-dark')) void import('./pressed-streets').then((x) => x.setPressedStreets(m, before));
   setSubunitLabels(m, place, theme, labels);
   setStoryFx(m, place, theme, storyFx);
-  // 3D terrain: on when a module asks for it and the place has a terrain source.
-  const exaggeration = modules.find((mod) => mod.terrain && m.getSource(`${place.id}/terrain`))?.terrain;
-  const full = exaggeration ? { source: terrainSourceOf(m, place, terrainZOverride() || fxOf(theme).terrain.maxzoom), exaggeration: exaggeration * fxOf(theme).terrain.exaggeration } : null;
+  // 3D terrain: a module's own, else the default relief (terrainWanted).
+  const full = terrainWanted(m, place, theme, modules);
   setFullTerrain(m, full);
   const v = valleyNow(fxOf(theme).contourLines);
   const k = full && v ? v.terrain : 1;

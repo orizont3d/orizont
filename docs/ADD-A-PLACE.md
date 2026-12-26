@@ -46,8 +46,9 @@ Save this as `places/cluj-napoca/place.json`:
 ```
 
 From `apps/viewer/`, run `npm run dev` and open http://localhost:5173/?place=cluj-napoca. The map opens on the place,
-with the camera of the file. The place offers one layer: the terrain (module `relief`). Add `&m=relief` to the address
-to open with it on.
+with the camera of the file. In 3D the map stands on the place's terrain at its true heights, with any layer or none;
+the 2D map stays flat. The place offers one layer: the terrain (module `relief`), which adds the shaded relief and
+lifts the heights 1.3 times. Add `&m=relief` to the address to open with it on.
 
 ### The fields
 
