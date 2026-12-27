@@ -520,6 +520,7 @@ export const en = {
     allOff: 'All off',
     screen: 'Screen',
     clean: 'Clean screen',
+    defaultRelief: 'In 3D the map always stands on its true heights; this layer lifts and shades the relief.',
     townsNote: 'Their direction and distance, at the edge of the map, when the whole city is in view. Source: OpenStreetMap.',
     townsNone: 'Not available for this place yet.',
     cascade: 'Not from this place\'s files',

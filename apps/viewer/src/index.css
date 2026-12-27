@@ -230,6 +230,7 @@ html.film-ask .hud-search .place-search, html.film-ask .hud-search .search-field
 .layer-group { border: 0; border-top: 1px solid var(--border-default); margin: 0; padding: var(--space-2) var(--space-3) var(--space-2); }
 .group-label { padding: 0 var(--space-1); font: 600 max(11px, var(--text-floor, 0px)) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); }
 .layer-row { display: grid; grid-template-columns: 18px 1fr auto auto; gap: var(--space-2); align-items: center; padding: 6px var(--space-1); border-radius: var(--radius-xs); font-size: 13px; }
+.layer-row .relief-note { grid-column: 2 / -1; font-size: 12px; color: var(--text-secondary); }
 .layer-row.is-on label { color: var(--text-primary); }
 .layer-row label { color: var(--text-secondary); cursor: pointer; }
 .layer-row.selected { background: var(--surface-selected); }

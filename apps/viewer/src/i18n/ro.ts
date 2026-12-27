@@ -520,6 +520,7 @@ export const ro: Catalog = {
     allOff: 'Stinge tot',
     screen: 'Ecran',
     clean: 'Ecran curat',
+    defaultRelief: 'În 3D harta stă mereu pe înălțimile reale; stratul acesta ridică și umbrește relieful.',
     townsNote: 'Direcția și distanța, la marginea hărții, când vezi tot orașul. Sursa: OpenStreetMap.',
     townsNone: 'Nu există încă pentru acest loc.',
     cascade: 'Nu din fișierele locului',

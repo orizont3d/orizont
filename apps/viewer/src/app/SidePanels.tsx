@@ -91,13 +91,15 @@ interface LayerStackProps {
   opacity: Record<string, number>;
   setOpacity: Dispatch<SetStateAction<Record<string, number>>>;
   widgets: ReturnType<typeof shownWidgets>;
+  /** The default relief is what the 3D map stands on (no active layer brings its own). */
+  defaultRelief?: boolean;
   onToggle: (mod: OdModule, on: boolean) => void;
   setInspectId: (id: string | undefined) => void;
 }
 
 /** The layer stack: the layers on and off, their opacity, and the screen's instruments. */
-export function LayerStack({ state, update, lang, place, theme, moduleOrder, available, cascade, inspected, rows, opacity, setOpacity, widgets, onToggle, setInspectId }: LayerStackProps) {
-  return <LayerPanel order={moduleOrder} available={available} cascade={cascade} activeIds={state.modules} inspectId={inspected?.id} place={place} theme={theme} lang={lang} counts={Object.fromEntries(Object.entries(rows).map(([id, r]) => [id, r.length]))} opacity={opacity} onToggle={onToggle} onInspect={setInspectId} onOpacity={(id, v) => setOpacity((o) => ({ ...o, [id]: v }))} widgets={{ shown: widgets, onSet: (ui) => update({ ui }), towns: SIMPLE ? { available: !!place.sources.neighbours } : undefined }} onAll={(on) => update({ modules: on ? available.filter((m) => !m.group || available.find((o) => o.group === m.group) === m).map((m) => m.id) : [] })} />;
+export function LayerStack({ state, update, lang, place, theme, moduleOrder, available, cascade, inspected, rows, opacity, setOpacity, widgets, defaultRelief, onToggle, setInspectId }: LayerStackProps) {
+  return <LayerPanel defaultRelief={defaultRelief} order={moduleOrder} available={available} cascade={cascade} activeIds={state.modules} inspectId={inspected?.id} place={place} theme={theme} lang={lang} counts={Object.fromEntries(Object.entries(rows).map(([id, r]) => [id, r.length]))} opacity={opacity} onToggle={onToggle} onInspect={setInspectId} onOpacity={(id, v) => setOpacity((o) => ({ ...o, [id]: v }))} widgets={{ shown: widgets, onSet: (ui) => update({ ui }), towns: SIMPLE ? { available: !!place.sources.neighbours } : undefined }} onAll={(on) => update({ modules: on ? available.filter((m) => !m.group || available.find((o) => o.group === m.group) === m).map((m) => m.id) : [] })} />;
 }
 
 interface LayerInspectorProps {

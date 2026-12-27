@@ -36,6 +36,9 @@ interface Props {
   widgets?: { shown: Widget[]; onSet: (shown: Widget[]) => void; /** The simple interface lists "Nearby towns" (the
    *  old layout does not): `available` says whether this place has the data (its `neighbours` source); without it the
    *  row is there but off and disabled, with the reason (null over wrong). */ towns?: { available: boolean } };
+  /** The 3D map stands on the default relief (core/default-relief.ts): the terrain layer's row, unticked, says why the
+   *  ground is raised without it. */
+  defaultRelief?: boolean;
   /** The drawing order of the active modules, top first, with up / down buttons and dragging. */
   order?: ModuleOrder | null;
   /** The offered layers this place has no own data for, each with its cascade answer (a global copy drawn by the
@@ -67,7 +70,7 @@ function sourceTag(mod: OdModule, place: Place): { tag: string; local: boolean }
   return { tag: [...new Set(tags)].join(' / '), local: tags.includes('LOCAL') };
 }
 
-export function LayerPanel({ available, activeIds, inspectId, place, theme, lang, counts = {}, opacity = {}, onToggle, onInspect, onOpacity, onAll, widgets, order, cascade = [] }: Props) {
+export function LayerPanel({ available, activeIds, inspectId, place, theme, lang, counts = {}, opacity = {}, onToggle, onInspect, onOpacity, onAll, widgets, order, cascade = [], defaultRelief = false }: Props) {
   const t = T[lang];
   const withStatus = statusShown();
   const [said, setSaid] = useState('');
@@ -119,13 +122,15 @@ export function LayerPanel({ available, activeIds, inspectId, place, theme, lang
               const raster = on && onOpacity && mod.layers(theme).some((l) => l.type === 'raster');
               const n = on && mod.counted !== false ? counts[mod.id] : undefined;
               const st = withStatus ? layerStatus(mod) : null;
+              const note = defaultRelief && !on && mod.id === 'relief' ? `n-${mod.id}` : undefined;
               return (
                 <div key={mod.id} className={`layer-row ${on ? 'is-on' : ''} ${mod.id === inspectId ? 'selected' : ''}`}>
-                  <input id={`l-${mod.id}`} type="checkbox" checked={on} onChange={(e) => onToggle(mod, e.target.checked)} />
+                  <input id={`l-${mod.id}`} type="checkbox" checked={on} aria-describedby={note} onChange={(e) => onToggle(mod, e.target.checked)} />
                   <label htmlFor={`l-${mod.id}`}>{mod.title[lang]}{st && <small className="mono layer-status"><span className="visually-hidden">, </span>{STATUS_LABEL[lang][st]}</small>}{typeof n === 'number' && n > 0 && <small className="mono count" title={t.inView}> {n.toLocaleString(lang)}</small>}</label>
                   {on && <button type="button" className="inspect-button" aria-label={`${t.inspect}: ${mod.title[lang]}`} onClick={() => onInspect(mod.id)}>▸</button>}
                   <small className="mono source-tag" title={src.local ? t.local : undefined}>{src.tag}</small>
                   {raster && <input type="range" className="opacity" min={0.1} max={1} step={0.05} value={opacity[mod.id] ?? 1} aria-label={`${t.opacity}: ${mod.title[lang]}`} onChange={(e) => onOpacity(mod.id, Number(e.target.value))} />}
+                  {note && <small id={note} className="layer-note relief-note">{t.defaultRelief}</small>}
                 </div>
               );
             })}
