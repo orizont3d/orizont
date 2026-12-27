@@ -115,3 +115,12 @@ describe('layers read on one scale', () => {
     expect([...box.querySelectorAll('.lg-mod')].map((m) => [...m.querySelectorAll('.lg-head, li')].map((x) => x.textContent))).toEqual([['Street noise', 'Sea of sound', 'under 50 dB', '75 dB or more'], ['Parks', 'Park']]);
   });
 });
+
+describe('buildings not colored by height', () => {
+  it('are not in the legend, neither their classes nor a note on how they are drawn', () => {
+    const p = { layers: {}, legends: { 'cladiri-3d': [{ label: { en: 'over 40 m' }, color: '#fff' }], streets: [{ label: { en: 'Street' }, color: '#123456' }] }, titles: { 'cladiri-3d': { en: 'Buildings in 3D' }, streets: { en: 'Streets' } } };
+    const box = (mode: string) => buildLegend(document.createElement('div'), null as never, { index: 0, on: () => {} } as never, { steps: [{ 'x-modules': ['cladiri-3d', 'streets'], 'x-effects': { extrusion: { mode } } }] } as never, p, 'en').textContent;
+    expect(box('mono')).toContain('Street'); expect(box('mono')).not.toMatch(/Buildings|height|40 m/);
+    expect(box('ramp')).toContain('over 40 m');
+  });
+});

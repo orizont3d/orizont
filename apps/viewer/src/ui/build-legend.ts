@@ -10,7 +10,7 @@ export type SwatchKind = 'line' | 'dashed' | 'dotted' | 'point' | 'fill' | 'case
 export type PointLook = 'halo' | 'field' | 'soft';
 export interface LegendRow { label: string; color: string; kind?: SwatchKind; /** a point drawn as the map draws it */ look?: PointLook; core?: string; /** shaded relief: from its light to its shadow */ shade?: { light: string; dark: string } }
 export interface LegendRamp { colors: string[]; low?: string; high?: string }
-export interface LegendText { box: string; layers: string; mark: string; sheet: string; drawsOwn: string; baseOnly: string; facades: string; byUse: string; mono: string }
+export interface LegendText { box: string; layers: string; mark: string; sheet: string; drawsOwn: string; baseOnly: string }
 export interface SoundData { text: Record<string, string>; bands: [number, string][]; ramp: [number, string][] }
 export interface StepLike { fx?: Record<string, unknown>; key?: { colors?: string[] } }
 
@@ -130,12 +130,12 @@ export function legendSections(src: LegendSource, now: LegendNow): { title: stri
   const titlesOnly = fx.legendNone === true || !!key?.items.length || !!snd;
   const bl = now.buildings ?? { mode: 'ramp', facades: false, ink: false };
   const mono = !bl.facades && (bl.ink || bl.mode !== 'ramp');
-  const ownLook = bl.facades ? t.facades : bl.mode === 'use' ? t.byUse : t.mono;
   for (const m of now.modules.filter((id) => !shownBy.has(id))) {
     const notByHeight = m === 'cladiri-3d' && (mono || bl.facades);
     const body: Node[] = [];
-    if (!titlesOnly && notByHeight) body.push(h('p', { class: 'od-lg-note' }, ownLook));
-    else if (!titlesOnly) {
+    // buildings not colored by height have nothing to explain: no classes, no title over an empty place
+    if (notByHeight && !titlesOnly) continue;
+    if (!titlesOnly) {
       const rows = src.rows(m), ramp = src.ramp?.(m);
       if (rows.length) body.push(h('ul', { class: 'od-lg-list' }, ...rows.map((it) => h('li', {}, swatch(it), it.label))));
       if (ramp) body.push(rampEl(ramp));

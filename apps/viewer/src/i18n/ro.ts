@@ -849,9 +849,6 @@ export const ro: Catalog = {
     sheet: 'La acest pas, o foaie desenată acoperă harta: straturile de sub ea nu se văd.',
     drawsOwn: 'Semnele de pe hartă la acest pas sunt desenate de povestea însăși; textul pasului le explică.',
     baseOnly: 'Doar harta de bază la acest pas.',
-    facades: 'La acest pas clădirile sunt desenate cu fațadele lor, nu colorate după înălțime.',
-    byUse: 'La acest pas clădirile sunt colorate după folosință, nu după înălțime.',
-    mono: 'La acest pas clădirile au o singură culoare, nu sunt colorate după înălțime.',
   },
   playCorner: {
     map: 'Harta',

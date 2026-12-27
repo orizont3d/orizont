@@ -849,9 +849,6 @@ export const en = {
     sheet: 'On this step a drawn sheet covers the map: the layers under it are not seen.',
     drawsOwn: 'The marks on the map at this step are drawn by the story itself; the step\'s text explains them.',
     baseOnly: 'Only the base map on this step.',
-    facades: 'On this step the buildings are drawn with their facades, not colored by height.',
-    byUse: 'On this step the buildings are colored by use, not by height.',
-    mono: 'On this step the buildings are drawn in one color, not colored by height.',
   },
   playCorner: {
     map: 'Map',

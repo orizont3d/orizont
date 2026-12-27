@@ -81,7 +81,7 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
     const op = story.steps[i]["x-opacity"] ?? {};
     const mods = (story.steps[i]["x-modules"] ?? []).filter((m) => op[m] !== 0);
     // a step that draws the buildings in one color or with their facades does not color them by height: the height
-    // classes are not listed, the note says how they are drawn
+    // classes are not listed
     const fx = story.steps[i]["x-effects"] ?? {};
     // a step without modules may still draw on the map through its effects
     const drawsOwn = Object.entries(fx).some(([k, v]) => !/^(clipMap|timecode|chartBox|frameNote|legendNone|legend|stepLegend|stepLegendAfter|soundLegend|scaleBar|lensFlare|grade|light|sky|fog|camera)$/.test(k) && v && (typeof v !== "object" || v.enabled !== false));
@@ -90,10 +90,6 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
     const bl = scene?.buildings?.(i) ?? { mode: fx.extrusion?.mode ?? "ramp", facades: !!fx.realFacade?.enabled, ink: false };
     const facades = bl.facades, mono = !facades && (bl.ink || bl.mode !== "ramp");
     const notByHeight = (m) => m === "cladiri-3d" && (mono || facades);
-    const ownLook = facades
-      ? (lang === "ro" ? "La acest pas clădirile sunt desenate cu fațadele lor, nu colorate după înălțime." : "On this step the buildings are drawn with their facades, not colored by height.")
-      : bl.mode === "use" ? (lang === "ro" ? "La acest pas clădirile sunt colorate după folosință, nu după înălțime." : "On this step the buildings are colored by use, not by height.")
-      : (lang === "ro" ? "La acest pas clădirile au o singură culoare, nu sunt colorate după înălțime." : "On this step the buildings are drawn in one color, not colored by height.");
     // the step's own key from the video (x-key: its title, its colors, its note) and its legend (fx.stepLegend), first:
     // the video named the step's colors there, the module's classes alone did not match the map
     const key = story.steps[i]["x-key"], sl = fx.stepLegend;
@@ -147,7 +143,8 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
       if (explained) return null;
       const same = sameScale(m);
       if (same[0] !== m) return null;
-      if (notByHeight(m)) return h("section", { class: "lg-mod" }, head(m), h("p", { class: "lg-note" }, ownLook));
+      // buildings not colored by height have nothing to explain here
+      if (notByHeight(m)) return null;
       const items = itemsOf(m);
       return items.length ? h("section", { class: "lg-mod" }, ...same.map(head), h("ul", { class: "lg-list" }, ...items.map(([it, l]) => h("li", {}, shade(m, it) ?? swatch(it), l)))) : null;
     };
