@@ -11,7 +11,7 @@ import { fmt, inkFor, roundRect, safeArea, stat, textPx, type Ctx, type L10n, ty
 const T = {
   label: { en: 'Ask the map', ro: 'Întreabă harta' },
   circle: { en: 'schools in the {m} m circle', ro: 'școli în cercul de {m} m' },
-  walk: { en: 'schools in the {min}-minute walking isochrone', ro: 'școli în izocrona pe jos de {min} min' },
+  walk: { en: 'schools in the {min}-minute walking isochrone', ro: 'școli în izocronă pe jos de {min} min' },
   walkSub: { en: '{n} in a straight line · on the street network, {v} km/h, estimated', ro: '{n} în linie dreaptă · pe rețeaua de străzi, {v} km/h, estimată' },
   barsTitle: { en: 'The same question, two rules', ro: 'Aceeași întrebare, două reguli' },
   barCircle: { en: 'straight line, {m} m', ro: 'linie dreaptă, {m} m' },

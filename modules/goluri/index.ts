@@ -19,7 +19,7 @@ const goluri: OdModule = {
   credits: () => ['osm', 'ghsl-pop'],
   certainty: 'likely',
   simulation: {
-    ro: ['Nu include pantele, programul de funcționare și trecerile reale de pietoni.', 'Serviciile sunt locurile cartate în OpenStreetMap (mai complet în centru decât la periferie), locuitorii sunt estimați pe celule de 100 m (GHSL 2025), mersul la 4,5 km/h pe rețeaua OSM.', 'O estimare, nu o harta oficiala de accesibilitate.'],
+    ro: ['Nu include pantele, programul de funcționare și trecerile reale de pietoni.', 'Serviciile sunt locurile cartate în OpenStreetMap (mai complet în centru decât la periferie), locuitorii sunt estimați pe celule de 100 m (GHSL 2025), mersul la 4,5 km/h pe rețeaua OSM.', 'O estimare, nu o hartă oficială de accesibilitate.'],
     en: ['It leaves out slopes, opening hours and the real crossings.', 'The services are the places mapped in OpenStreetMap (more complete in the center than at the edges), the residents are estimated on 100 m cells (GHSL 2025), walking at 4.5 km/h on the OSM network.', 'An estimate, not an official accessibility map.'],
   },
   limits: {
@@ -37,7 +37,7 @@ const goluri: OdModule = {
   legend: (t) => [
     { label: { ro: '0 tipuri la 10 minute (un gol)', en: '0 kinds within 10 minutes (a gap)' }, color: RAMP[t.mode][0], kind: 'fill' },
     { label: { ro: 'toate cele 8 tipuri la 10 minute', en: 'all 8 kinds within 10 minutes' }, color: RAMP[t.mode][1], kind: 'fill' },
-    { label: { ro: 'mai transparent = mai putini locuitori (estimat)', en: 'more transparent = fewer residents (estimated)' }, color: RAMP[t.mode][1], kind: 'fill' },
+    { label: { ro: 'mai transparent = mai puțini locuitori (estimat)', en: 'more transparent = fewer residents (estimated)' }, color: RAMP[t.mode][1], kind: 'fill' },
   ],
   gradient: (t) => ({ colors: RAMP[t.mode], ticks: ['0', '4', '8 / 8'] }),
   rows: (features) => {
@@ -63,13 +63,13 @@ const goluri: OdModule = {
     const mean = pop ? Math.round((rows.reduce((a, r) => a + Number(r.pop || 0) * Number(r.k ?? 0), 0) / pop) * 10) / 10 : null;
     const low = rows.filter((r) => Number(r.k ?? 0) <= 2).reduce((a, r) => a + Number(r.pop || 0), 0);
     return [
-      { label: { ro: 'Locuitori in zona vizibila (estimat)', en: 'Residents in view (estimated)' }, value: Math.round(pop) },
-      { label: { ro: 'Tipuri la 10 minute, in medie', en: 'Kinds within 10 minutes, on average' }, value: mean },
+      { label: { ro: 'Locuitori în zona vizibilă (estimat)', en: 'Residents in view (estimated)' }, value: Math.round(pop) },
+      { label: { ro: 'Tipuri la 10 minute, în medie', en: 'Kinds within 10 minutes, on average' }, value: mean },
       { label: { ro: 'Locuitori cu cel mult 2 tipuri', en: 'Residents with 2 kinds at most' }, value: Math.round(low) },
     ];
   },
   story: (s, p, lang) => lang === 'ro'
-    ? `${p.name.ro}: in zona vizibila, ${s[0].value} de locuitori (estimat) au in medie ${s[1].value} din 8 tipuri de servicii la 10 minute pe jos.`
+    ? `${p.name.ro}: în zona vizibilă, ${s[0].value} de locuitori (estimat) au în medie ${s[1].value} din 8 tipuri de servicii la 10 minute pe jos.`
     : `${p.name.en}: in view, ${s[0].value} residents (estimated) have on average ${s[1].value} of 8 kinds of service within a 10-minute walk.`,
 };
 

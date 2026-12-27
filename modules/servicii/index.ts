@@ -5,13 +5,13 @@ import { heatColor, scaleCurve } from '../../apps/viewer/src/core/heat.ts';
 import { donutImageExpr } from '../../apps/viewer/src/core/donut.ts';
 
 const GROUPS: Record<string, { ro: string; en: string; color: string }> = {
-  food: { ro: 'Mancare si bautura', en: 'Food and drink', color: '#f2994a' },
-  market: { ro: 'Piete', en: 'Markets', color: '#e8c547' },
+  food: { ro: 'Mâncare și băutură', en: 'Food and drink', color: '#f2994a' },
+  market: { ro: 'Piețe', en: 'Markets', color: '#e8c547' },
   shop: { ro: 'Magazine', en: 'Shops', color: '#4a90d9' },
-  health: { ro: 'Sanatate', en: 'Health', color: '#e5484d' },
-  education: { ro: 'Educatie', en: 'Education', color: '#9860f0' },
-  culture: { ro: 'Cultura si cult', en: 'Culture and worship', color: '#c2477a' },
-  sport: { ro: 'Sport si recreere', en: 'Sport and leisure', color: '#38c078' },
+  health: { ro: 'Sănătate', en: 'Health', color: '#e5484d' },
+  education: { ro: 'Educație', en: 'Education', color: '#9860f0' },
+  culture: { ro: 'Cultură și cult', en: 'Culture and worship', color: '#c2477a' },
+  sport: { ro: 'Sport și recreere', en: 'Sport and leisure', color: '#38c078' },
   public: { ro: 'Servicii publice', en: 'Public services', color: '#8a8f98' },
 };
 const KEYS = Object.keys(GROUPS);
@@ -127,11 +127,11 @@ const ringLayers = (t: Theme): ReturnType<OdModule['layers']> => [
 const servicii: OdModule = {
   id: 'servicii',
   engine: 'g5-people',
-  title: { ro: 'Serviciile orasului', en: 'City services' },
-  question: { ro: 'Unde se aduna serviciile?', en: 'Where do the services gather?' },
+  title: { ro: 'Serviciile orașului', en: 'City services' },
+  question: { ro: 'Unde se adună serviciile?', en: 'Where do the services gather?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['pois'],
-  subunit: { metric: 'pois', label: { ro: 'servicii pe km² (numarul)', en: 'services per km² (the count)' }, perKm2: true, noun: { ro: 'servicii', en: 'services' } },
+  subunit: { metric: 'pois', label: { ro: 'servicii pe km² (numărul)', en: 'services per km² (the count)' }, perKm2: true, noun: { ro: 'servicii', en: 'services' } },
   credits: (place) => [place.sources.pois?.credit ?? 'osm'],
   optional: ['knots'],
   limits: {
@@ -142,8 +142,8 @@ const servicii: OdModule = {
   layers: (t) => [...knotLayers(), ...(fxOf(t).heat.services === 'glow' ? glowLayers(t) : ringLayers(t)), ...knotLabels(t)],
   legend: (t): LegendItem[] => [
     ...KEYS.map((k) => ({ label: { ro: GROUPS[k].ro, en: GROUPS[k].en }, color: GROUPS[k].color, kind: 'point' as const })),
-    { label: { ro: 'nod de servicii, numarat pe teren (punctat: nestabil)', en: 'service knot, counted on the ground (dashed: not stable)' }, color: t.ui?.['text-primary'] ?? t.palette.ink, kind: 'line' as const },
-    ...(fxOf(t).heat.services === 'glow' ? [] : [{ label: { ro: 'inel: grupare de afisare, se schimba cu zoomul', en: 'ring: a display grouping, it changes with the zoom' }, color: t.ui?.['text-secondary'] ?? t.palette.ink, kind: 'point' as const }]),
+    { label: { ro: 'nod de servicii, numărat pe teren (punctat: nestabil)', en: 'service knot, counted on the ground (dashed: not stable)' }, color: t.ui?.['text-primary'] ?? t.palette.ink, kind: 'line' as const },
+    ...(fxOf(t).heat.services === 'glow' ? [] : [{ label: { ro: 'inel: grupare de afișare, se schimbă cu zoomul', en: 'ring: a display grouping, it changes with the zoom' }, color: t.ui?.['text-secondary'] ?? t.palette.ink, kind: 'point' as const }]),
   ],
   rows: (features) => {
     const byId = new Map<string, Row>();
@@ -163,7 +163,7 @@ const servicii: OdModule = {
   listView: (rows, lang) => {
     const total = rows.reduce((a, r) => a + Number(r.n), 0) || 1;
     return {
-      caption: { ro: 'Serviciile din zona vizibila, pe categorii', en: 'Services in view, by kind' },
+      caption: { ro: 'Serviciile din zona vizibilă, pe categorii', en: 'Services in view, by kind' },
       columns: [
         { key: 'label', label: { ro: 'Categorie', en: 'Kind' } },
         { key: 'n', label: { ro: 'Locuri', en: 'Places' }, format: 'number' },
@@ -178,7 +178,7 @@ const servicii: OdModule = {
     const total = rows.reduce((a, r) => a + Number(r.n), 0);
     const top = KEYS.map((k) => [k, rows.reduce((a, r) => a + Number(r[k]), 0)] as const).sort((a, b) => b[1] - a[1])[0];
     return [
-      { label: { ro: 'Servicii in zona vizibila', en: 'Services in view' }, value: total },
+      { label: { ro: 'Servicii în zona vizibilă', en: 'Services in view' }, value: total },
       { label: { ro: 'Cele mai multe', en: 'Most common' }, value: top && top[1] ? GROUPS[top[0]].en : null },
       { label: { ro: 'Grupuri (clustere)', en: 'Groups (clusters)' }, value: rows.filter((r) => Number(r.n) > 1).length },
     ];
@@ -187,7 +187,7 @@ const servicii: OdModule = {
   distribution: (rows, _t, lang) => KEYS.map((k) => ({ k, v: rows.reduce((a, r) => a + Number(r[k] ?? 0), 0) }))
     .filter((g) => g.v > 0).map((g) => ({ label: GROUPS[g.k][lang], value: g.v, color: GROUPS[g.k].color })),
   story: (s, p, lang) => lang === 'ro'
-    ? `${p.name.ro}: ${s[0].value} servicii in zona vizibila, in ${s[2].value} grupuri.`
+    ? `${p.name.ro}: ${s[0].value} servicii în zona vizibilă, în ${s[2].value} grupuri.`
     : `${p.name.en}: ${s[0].value} services in view, in ${s[2].value} groups.`,
 };
 

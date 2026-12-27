@@ -19,8 +19,8 @@ const satelit: OdModule = {
   ],
   legend: () => [{ label: { ro: 'Sentinel-2 culori reale (Copernicus, vara 2025, 20 m) drapat pe relief, fără exagerare', en: 'Sentinel-2 true color (Copernicus, summer 2025, 20 m) draped on the relief, no exaggeration' }, color: '#5a7a4a', kind: 'fill' }],
   rows: () => [],
-  listView: () => ({ caption: { ro: 'Imaginea nu are obiecte de listat; sursa si datele scenelor sunt in credite', en: 'The image has no objects to list; the source and the scene dates are in the credits' }, columns: [], rows: [] }),
-  stats: (): Stat[] => [{ label: { ro: 'Rezolutia la sol', en: 'Ground resolution' }, value: 20, unit: 'm' }],
+  listView: () => ({ caption: { ro: 'Imaginea nu are obiecte de listat; sursa și datele scenelor sunt în credite', en: 'The image has no objects to list; the source and the scene dates are in the credits' }, columns: [], rows: [] }),
+  stats: (): Stat[] => [{ label: { ro: 'Rezoluția la sol', en: 'Ground resolution' }, value: 20, unit: 'm' }],
   story: (_s, p, lang) => (lang === 'ro' ? `Regiunea din jurul ${p.name.ro} din satelit, pe relieful real.` : `The region round ${p.name.en} from a satellite, on the real relief.`),
 };
 

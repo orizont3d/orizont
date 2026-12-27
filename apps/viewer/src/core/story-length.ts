@@ -16,7 +16,7 @@ export function spokenLength(seconds: number, lang: Lang): string {
   const s = Math.max(0, Math.round(seconds)), m = Math.floor(s / 60), r = s % 60;
   const de = (n: number) => (n % 100 >= 20 || (n % 100 === 0 && n > 0) ? 'de ' : '');
   const parts = lang === 'ro'
-    ? [m ? `${m} ${de(m)}${m === 1 ? 'minut' : 'minute'}` : '', r || !m ? `${r} ${de(r)}${r === 1 ? 'secunda' : 'secunde'}` : '']
+    ? [m ? `${m} ${de(m)}${m === 1 ? 'minut' : 'minute'}` : '', r || !m ? `${r} ${de(r)}${r === 1 ? 'secundă' : 'secunde'}` : '']
     : [m ? `${m} ${m === 1 ? 'minute' : 'minutes'}` : '', r || !m ? `${r} ${r === 1 ? 'second' : 'seconds'}` : ''];
   return parts.filter(Boolean).join(' ');
 }

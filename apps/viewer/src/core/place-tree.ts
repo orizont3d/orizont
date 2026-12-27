@@ -13,7 +13,7 @@ export const PUBLIC_PLACES_IN_LIST: readonly string[] = ['manhattan'];
 /** Country names (ISO 3166-1 alpha-2), for the countries the places use. */
 const COUNTRIES: Record<string, Record<Lang, string>> = {
   US: { en: 'United States', ro: 'Statele Unite' },
-  RO: { en: 'Romania', ro: 'România' },
+  RO: { en: 'România', ro: 'România' },
   GB: { en: 'United Kingdom', ro: 'Regatul Unit' },
 };
 const REGION_NAMES = REGIONS as Record<string, { name: string }>;

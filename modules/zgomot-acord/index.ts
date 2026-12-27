@@ -54,7 +54,7 @@ const zgomotAcord: OdModule = {
   },
   listView: (rows, lang) => ({
     caption: { ro: 'Străzile din vedere, pe categorii (ambele hărți)', en: 'The streets in view, by category (both maps)' },
-    columns: [{ key: 'name', label: { ro: 'Strada', en: 'Street' } }, { key: 'catLabel', label: { ro: 'Categoria', en: 'Category' } }],
+    columns: [{ key: 'name', label: { ro: 'Stradă', en: 'Street' } }, { key: 'catLabel', label: { ro: 'Categoria', en: 'Category' } }],
     rows: rows.map((r) => ({ ...r, catLabel: AGREE.find((a) => a.id === r.cat)?.label[lang] ?? r.cat })),
   }),
   stats: (rows): Stat[] => AGREE.map((a) => ({ label: { en: `${a.label.en}: street runs in view`, ro: `${a.label.ro}: tronsoane în vedere` }, value: rows.filter((r) => r.cat === a.id).length, unit: '' })),

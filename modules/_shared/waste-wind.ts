@@ -26,18 +26,18 @@ export function wasteWind(season: WasteSeason | null, best: WasteSeason = 'winte
   return {
   id,
   engine: 'g4-environment',
-  title: season ? { ro: `Depozitul de deșeuri și vântul, ${SEASONS[season].ro}`, en: `The waste deposit and the wind, in ${SEASONS[season].en}` } : { ro: 'Depozitul de deseuri si vantul, ca ipoteza', en: 'The waste deposit and the wind, as a hypothesis' },
-  question: { ro: 'Vantul e masurat, mirosul e presupus: cat din timp bate vantul dinspre depozit spre fiecare cartier?', en: 'The wind is measured, the smell is assumed: how often does the wind blow from the deposit towards each neighborhood?' },
+  title: season ? { ro: `Depozitul de deșeuri și vântul, ${SEASONS[season].ro}`, en: `The waste deposit and the wind, in ${SEASONS[season].en}` } : { ro: 'Depozitul de deșeuri și vântul, ca ipoteză', en: 'The waste deposit and the wind, as a hypothesis' },
+  question: { ro: 'Vântul e măsurat, mirosul e presupus: cât din timp bate vântul dinspre depozit spre fiecare cartier?', en: 'The wind is measured, the smell is assumed: how often does the wind blow from the deposit towards each neighborhood?' },
   appliesTo: ['oras'],
   requires: ['smell-green'],
   credits: () => ['osm', 'open-meteo'],
   certainty: 'hypothetical',
   simulation: {
-    ro: ['Nu exista masuratori de miros: nimic de aici nu e o concentratie, o intensitate sau o distanta la care ajunge un miros.', 'Sursa e depozitul de deseuri cartat in OpenStreetMap (cel inchis si cel temporar); statutul lor e cel din numele din OSM, de verificat. Centrul de management integrat e cartat, dar fara pana: nimic nu spune ca e o sursa.', 'Cercul unui cartier arata cat din orele de zi ale sezonului vantul real bate dinspre cel mai apropiat depozit (la cel mult 6 km), in +-22,5 grade; la vant uniform ar fi 12,5 %.'],
+    ro: ['Nu există măsurători de miros: nimic de aici nu e o concentrație, o intensitate sau o distanță la care ajunge un miros.', 'Sursa e depozitul de deșeuri cartat în OpenStreetMap (cel închis și cel temporar); statutul lor e cel din numele din OSM, de verificat. Centrul de management integrat e cartat, dar fără pană: nimic nu spune că e o sursă.', 'Cercul unui cartier arată cât din orele de zi ale sezonului vântul real bate dinspre cel mai apropiat depozit (la cel mult 6 km), în +-22,5 grade; la vânt uniform ar fi 12,5 %.'],
     en: ['There are no smell measurements: nothing here is a concentration, an intensity or a distance a smell travels.', 'The source is the waste deposit mapped in OpenStreetMap (the closed one and the temporary one); their status is what the OSM names say, still to be checked. The integrated waste center is mapped but has no plume: nothing says it is a source.', 'A neighborhood\'s circle shows how much of the season\'s daytime hours the real wind blows from its nearest deposit (within 6 km), within +-22.5 degrees; with an even wind it would be 12.5%.'],
   },
   limits: {
-    ro: 'Vantul e reanaliza ERA5 (Open-Meteo, ~30 km) intr-un singur punct, aprilie-iunie 2025, orele 8-20; relieful canalizeaza altfel vantul. Plangerile locuitorilor sunt un semn, nu o validare; Garda de Mediu a dat si alta explicatie. Pe profilul public vantul poarta eticheta "necomercial" (Open-Meteo, nivel B). Harta vorbeste despre depozit; locuitorii apar doar ca cei mai expusi, estimati (GHS-POP).',
+    ro: 'Vântul e reanaliză ERA5 (Open-Meteo, ~30 km) într-un singur punct, aprilie-iunie 2025, orele 8-20; relieful canalizează altfel vântul. Plângerile locuitorilor sunt un semn, nu o validare; Garda de Mediu a dat și altă explicație. Pe profilul public vântul poartă eticheta "necomercial" (Open-Meteo, nivel B). Harta vorbește despre depozit; locuitorii apar doar ca cei mai expuși, estimați (GHS-POP).',
     en: 'The wind is the ERA5 reanalysis (Open-Meteo, ~30 km) at one point, April to June 2025, hours 8 to 20; the relief channels the wind differently. Residents\' complaints are a sign, not a validation; the Environmental Guard gave another explanation too. On the public profile the wind carries the label "non-commercial" (Open-Meteo, level B). The map speaks of the deposit; residents appear only as the most exposed, estimated (GHS-POP).',
   },
   layers: (t) => {
@@ -81,7 +81,7 @@ export function wasteWind(season: WasteSeason | null, best: WasteSeason = 'winte
   legend: (): LegendItem[] => [
     { label: { ro: 'linii de contur în jurul depozitului, întinse de vânt (schiță: forma urmează direcțiile vântului măsurat, mărimea e schematică, nu o distanță la care ajunge un miros)', en: 'contour lines around the deposit, stretched by the wind (a sketch: the shape follows the measured wind\'s directions, the size is schematic, not a distance a smell travels)' }, color: DEPOSIT, kind: 'line' },
     { label: { ro: 'cerc = cât din orele de zi bate vântul dinspre depozit spre cartier (aria după procent); numele și procentul la cartierele cu cel puțin o treime peste un vânt uniform', en: 'circle = how much of the daytime the wind blows from the deposit towards the neighborhood (area follows the share); the name and the share on the neighborhoods at least a third above an even wind' }, color: SHARE, kind: 'point' },
-    { label: { ro: `depozit de deseuri cartat in OSM (contur ${DEPOSIT}; ${HOW_LABEL.hypothesis.ro})`, en: `waste deposit mapped in OSM (outline; ${HOW_LABEL.hypothesis.en})` }, color: DEPOSIT, kind: 'point' },
+    { label: { ro: `depozit de deșeuri cartat în OSM (contur ${DEPOSIT}; ${HOW_LABEL.hypothesis.ro})`, en: `waste deposit mapped in OSM (outline; ${HOW_LABEL.hypothesis.en})` }, color: DEPOSIT, kind: 'point' },
   ],
   rows: (features) => {
     const byId = new Map<string, Row>();
@@ -93,22 +93,22 @@ export function wasteWind(season: WasteSeason | null, best: WasteSeason = 'winte
     return [...byId.values()];
   },
   listView: (rows) => ({
-    caption: { ro: 'Cartierele din zona vizibila: cat din orele de zi bate vantul dinspre depozit (ipoteza, nu masuratoare); locuitorii sunt estimati', en: 'Neighborhoods in view: how much of the daytime the wind blows from the deposit (a hypothesis, not a measurement); residents are estimated' },
+    caption: { ro: 'Cartierele din zona vizibilă: cât din orele de zi bate vântul dinspre depozit (ipoteză, nu măsurătoare); locuitorii sunt estimați', en: 'Neighborhoods in view: how much of the daytime the wind blows from the deposit (a hypothesis, not a measurement); residents are estimated' },
     columns: [
       { key: 'name', label: { ro: 'Cartier', en: 'Neighborhood' } },
-      { key: 'dist_m', label: { ro: 'Distanta pana la depozit (m)', en: 'Distance to the deposit (m)' }, format: 'number' },
-      { key: 'from_to', label: { ro: 'Directia depozitului', en: 'Direction of the deposit' } },
-      { key: 'share', label: { ro: '% din orele de zi, vant dinspre depozit', en: '% of daytime hours, wind from the deposit' }, format: 'number' },
+      { key: 'dist_m', label: { ro: 'Distanță până la depozit (m)', en: 'Distance to the deposit (m)' }, format: 'number' },
+      { key: 'from_to', label: { ro: 'Direcția depozitului', en: 'Direction of the deposit' } },
+      { key: 'share', label: { ro: '% din orele de zi, vânt dinspre depozit', en: '% of daytime hours, wind from the deposit' }, format: 'number' },
       { key: 'residents', label: { ro: 'Locuitori (estimat)', en: 'Residents (estimated)' }, format: 'number' },
     ],
     rows: [...rows].sort((a, b) => Number(b.share ?? -1) - Number(a.share ?? -1)),
   }),
   stats: (rows): Stat[] => [
     { label: { ro: 'Cartiere cu un depozit pe 6 km', en: 'Neighborhoods with a deposit within 6 km' }, value: rows.filter((r) => r.share != null).length },
-    { label: { ro: 'Cartiere fara depozit pe 6 km (nimic spus)', en: 'Neighborhoods with no deposit within 6 km (nothing said)' }, value: rows.filter((r) => r.share == null).length },
+    { label: { ro: 'Cartiere fără depozit pe 6 km (nimic spus)', en: 'Neighborhoods with no deposit within 6 km (nothing said)' }, value: rows.filter((r) => r.share == null).length },
   ],
   story: (s, p, lang) => lang === 'ro'
-    ? `${p.name.ro}: ${s[0].value} cartiere cu un depozit pe 6 km, ipoteza dupa vantul real; ${s[1].value} fara depozit in raza, despre care harta nu spune nimic.`
+    ? `${p.name.ro}: ${s[0].value} cartiere cu un depozit pe 6 km, ipoteză după vântul real; ${s[1].value} fără depozit în rază, despre care harta nu spune nimic.`
     : `${p.name.en}: ${s[0].value} neighborhoods have a deposit within 6 km, a hypothesis after the real wind; ${s[1].value} have none in range, and the map says nothing about them.`,
   };
 }

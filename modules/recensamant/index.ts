@@ -11,8 +11,8 @@ export { NONE, OVER, UNDER };
 const recensamant: OdModule = {
   id: 'recensamant',
   engine: 'g1-data',
-  title: { ro: 'Recensamant fata de model', en: 'Census against the model' },
-  question: { ro: 'Unde gresesc hartile globale de populatie?', en: 'Where do the global population maps go wrong?' },
+  title: { ro: 'Recensământ față de model', en: 'Census against the model' },
+  question: { ro: 'Unde greșesc hărțile globale de populație?', en: 'Where do the global population maps go wrong?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['census-grid'],
   credits: () => ['eurostat-census', 'ghsl-pop'],
@@ -26,8 +26,8 @@ const recensamant: OdModule = {
     { id: 'recensamant-contur', type: 'line', source: 'census-grid', paint: { 'line-color': t.ui?.['border-strong'] ?? t.palette.ink, 'line-width': 0.6, 'line-opacity': 0.6 } },
   ],
   legend: (): LegendItem[] => [
-    { label: { ro: 'modelul pune prea putini oameni', en: 'the model puts too few people' }, color: UNDER, kind: 'fill' },
-    { label: { ro: 'modelul pune prea multi oameni', en: 'the model puts too many people' }, color: OVER, kind: 'fill' },
+    { label: { ro: 'modelul pune prea puțini oameni', en: 'the model puts too few people' }, color: UNDER, kind: 'fill' },
+    { label: { ro: 'modelul pune prea mulți oameni', en: 'the model puts too many people' }, color: OVER, kind: 'fill' },
     { label: { ro: 'sub 100 de locuitori la recensământ', en: 'under 100 people at the census' }, color: NONE, kind: 'fill' },
   ],
   rows: (features) => {
@@ -40,23 +40,23 @@ const recensamant: OdModule = {
     return [...by.values()];
   },
   listView: (rows) => ({
-    caption: { ro: 'Celulele de 1 km din zona vizibila', en: 'The 1 km cells in view' },
+    caption: { ro: 'Celulele de 1 km din zona vizibilă', en: 'The 1 km cells in view' },
     columns: [
-      { key: 'census', label: { ro: 'Recensamant 2021', en: 'Census 2021' }, format: 'number' },
+      { key: 'census', label: { ro: 'Recensământ 2021', en: 'Census 2021' }, format: 'number' },
       { key: 'model', label: { ro: 'Model GHS-POP', en: 'GHS-POP model' }, format: 'number' },
-      { key: 'gap_pct', label: { ro: 'Diferenta (%)', en: 'Gap (%)' }, format: 'number' },
+      { key: 'gap_pct', label: { ro: 'Diferență (%)', en: 'Gap (%)' }, format: 'number' },
     ],
     rows: [...rows].sort((a, b) => Number(b.census ?? 0) - Number(a.census ?? 0)),
   }),
   stats: (rows): Stat[] => {
     const census = rows.reduce((s, r) => s + Number(r.census ?? 0), 0), model = rows.reduce((s, r) => s + Number(r.model ?? 0), 0);
     return [
-      { label: { ro: 'Oameni la recensamant, in zona vizibila', en: 'People at the census, in view' }, value: census },
+      { label: { ro: 'Oameni la recensământ, în zona vizibilă', en: 'People at the census, in view' }, value: census },
       { label: { ro: 'Oameni după model, pe aceleași celule', en: 'People by the model, on the same cells' }, value: Math.round(model) },
     ];
   },
   story: (s, p, lang) => lang === 'ro'
-    ? `${p.name.ro}, in zona vizibila: recensamantul numara ${Number(s[0].value).toLocaleString('ro-RO')} de oameni, modelul ${Number(s[1].value).toLocaleString('ro-RO')}.`
+    ? `${p.name.ro}, în zona vizibilă: recensământul numără ${Number(s[0].value).toLocaleString('ro-RO')} de oameni, modelul ${Number(s[1].value).toLocaleString('ro-RO')}.`
     : `${p.name.en}, in view: the census counts ${Number(s[0].value).toLocaleString('en-US')} people, the model ${Number(s[1].value).toLocaleString('en-US')}.`,
 };
 

@@ -31,7 +31,7 @@ interface Props {
 }
 
 const T = {
-  ro: { useMe: 'Folosește locația mea', meWhy: 'Locația rămâne în pagină și pleacă doar cu această întrebare.', meDenied: 'Locația nu e disponibilă (permisiunea a fost refuzată sau lipsește). Numește un loc.', method: 'Metodă', panel: 'Răspuns', place: 'Loc', what: 'Ce număr', how: 'Cât de departe', walk: 'Izocrona pe jos', circle: 'Linie dreaptă', minutes: 'minute', metres: 'm', hide: 'Restrânge', show: 'Arată răspunsul', clear: 'Șterge răspunsul de pe hartă', mean: 'Te referi la', place404: (h: string) => `"${h}" nu e în gazetteer.` },
+  ro: { useMe: 'Folosește locația mea', meWhy: 'Locația rămâne în pagină și pleacă doar cu această întrebare.', meDenied: 'Locația nu e disponibilă (permisiunea a fost refuzată sau lipsește). Numește un loc.', method: 'Metodă', panel: 'Răspuns', place: 'Loc', what: 'Ce număr', how: 'Cât de departe', walk: 'Izocronă pe jos', circle: 'Linie dreaptă', minutes: 'minute', metres: 'm', hide: 'Restrânge', show: 'Arată răspunsul', clear: 'Șterge răspunsul de pe hartă', mean: 'Te referi la', place404: (h: string) => `"${h}" nu e în gazetteer.` },
   en: { useMe: 'Use my location', meWhy: 'Your location stays in the page and goes only with this question.', meDenied: 'Your location is not available (permission denied or missing). Name a place instead.', method: 'Method', panel: 'The answer', place: 'Place', what: 'What to count', how: 'How far', walk: 'Walking isochrone', circle: 'Straight line', minutes: 'minutes', metres: 'm', hide: 'Collapse', show: 'Show the answer', clear: 'Clear the answer from the map', mean: 'Did you mean', place404: (h: string) => `"${h}" is not in the gazetteer.` },
 };
 

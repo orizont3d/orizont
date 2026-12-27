@@ -69,7 +69,7 @@ export function weatherLines(card: WeatherCard, lang: Lang, extractedLocal?: str
   const wind = card.wind ? `${ro ? 'vânt' : 'wind'} ${Math.round(card.wind.kmh)} km/h ${ro ? 'din' : 'from'} ${compassPoint(card.wind.from, lang)}` : `${ro ? 'vânt' : 'wind'} -`;
   const at = `${card.hour.slice(11, 16)}, ${dayMonth(card.hour, lang)}`;
   const when = card.forecast && extractedLocal
-    ? (ro ? `${at} · prognoza din ${dayMonth(extractedLocal, lang)}` : `${at} · forecast of ${dayMonth(extractedLocal, lang)}`)
+    ? (ro ? `${at} · prognoză din ${dayMonth(extractedLocal, lang)}` : `${at} · forecast of ${dayMonth(extractedLocal, lang)}`)
     : at;
   return { main: `${temp} · ${wind}`, sky: card.sky ? SKY[lang][card.sky] : (ro ? 'Cer: -' : 'Sky: -'), when, source: 'Open-Meteo' };
 }

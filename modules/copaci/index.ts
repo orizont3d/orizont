@@ -33,10 +33,10 @@ const copaci: OdModule = {
   id: 'copaci',
   engine: 'g3-terrain',
   title: { ro: 'Copacii', en: 'Trees' },
-  question: { ro: 'Cati copaci are orasul si ce specii?', en: 'How many trees does the city have, and which kinds?' },
+  question: { ro: 'Câți copaci are orașul și ce specii?', en: 'How many trees does the city have, and which kinds?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['trees'],
-  subunit: { metric: 'trees', label: { ro: 'copaci pe km² (numarul)', en: 'trees per km² (the count)' }, perKm2: true, noun: { ro: 'copaci', en: 'trees' } },
+  subunit: { metric: 'trees', label: { ro: 'copaci pe km² (numărul)', en: 'trees per km² (the count)' }, perKm2: true, noun: { ro: 'copaci', en: 'trees' } },
   // The same trees grouped below full zoom by the pipeline: the count bubbles ("6.2K") that dissolve into points.
   // The trees the maps do not have: treetops found in the 1 m canopy height map (a model, drawn fainter, under the
   // mapped trees).
@@ -89,12 +89,12 @@ const copaci: OdModule = {
     return [
       // A tree reads as its halo on the map, its tiny core lost in it; the clip's legend draws the glow, the halo and
       // the core from the map's live paint.
-      { label: { ro: 'un copac cartografiat (marimea = grosimea trunchiului)', en: 'a mapped tree (size = trunk diameter)' }, color: GLOW[t.mode].halo, kind: 'point' as const, layers: ['copaci-glow', 'copaci-halo', 'copaci'] },
+      { label: { ro: 'un copac cartografiat (mărimea = grosimea trunchiului)', en: 'a mapped tree (size = trunk diameter)' }, color: GLOW[t.mode].halo, kind: 'point' as const, layers: ['copaci-glow', 'copaci-halo', 'copaci'] },
       ...(canopy ? [
         { label: { ro: 'o coroană văzută din satelit, model (mărimea = înălțimea)', en: 'a crown seen from space, a model (size = height)' }, color: GLOW[t.mode].canopy, kind: 'point' as const, layers: ['copaci-coroane-glow', 'copaci-coroane'] },
         { label: named
-          ? { ro: `padurile din jur (${named.ro}), doar desenate, nenumarate`, en: `the forests around (${named.en}), drawn, not counted` }
-          : { ro: 'padurile din jur, doar desenate, nenumarate', en: 'the forests around, drawn, not counted' }, color: GLOW[t.mode].canopy, kind: 'point' as const, layers: ['copaci-padure'] },
+          ? { ro: `pădurile din jur (${named.ro}), doar desenate, nenumărate`, en: `the forests around (${named.en}), drawn, not counted` }
+          : { ro: 'pădurile din jur, doar desenate, nenumărate', en: 'the forests around, drawn, not counted' }, color: GLOW[t.mode].canopy, kind: 'point' as const, layers: ['copaci-padure'] },
       ] : []),
     ];
   },
@@ -116,9 +116,9 @@ const copaci: OdModule = {
       if (typeof r.dbh === 'number') g.dbh.push(r.dbh);
       groups.set(key, g);
     }
-    const unknown = lang === 'ro' ? 'specie necunoscuta' : 'unknown species';
+    const unknown = lang === 'ro' ? 'specie necunoscută' : 'unknown species';
     return {
-      caption: { ro: 'Speciile din zona vizibila', en: 'Species in view' },
+      caption: { ro: 'Speciile din zona vizibilă', en: 'Species in view' },
       columns: [
         { key: 'label', label: { ro: 'Specie', en: 'Species' } },
         { key: 'n', label: { ro: 'Copaci', en: 'Trees' }, format: 'number' },
@@ -140,9 +140,9 @@ const copaci: OdModule = {
     const known = rows.filter((r) => r.species).length;
     const dbh = median(rows.map((r) => r.dbh).filter((d): d is number => typeof d === 'number'));
     return [
-      { label: { ro: 'Copaci in zona vizibila', en: 'Trees in view' }, value: rows.length },
+      { label: { ro: 'Copaci în zona vizibilă', en: 'Trees in view' }, value: rows.length },
       { label: { ro: 'Specii', en: 'Species' }, value: species.size },
-      { label: { ro: 'Cu specia cunoscuta', en: 'With a known species' }, value: rows.length ? Math.round((100 * known) / rows.length) : 0, unit: '%' },
+      { label: { ro: 'Cu specia cunoscută', en: 'With a known species' }, value: rows.length ? Math.round((100 * known) / rows.length) : 0, unit: '%' },
       { label: { ro: 'Trunchi median', en: 'Median trunk' }, value: dbh, unit: 'cm' },
     ];
   },
@@ -152,12 +152,12 @@ const copaci: OdModule = {
     const top = [...n.entries()].filter(([k]) => k).sort((a, b) => b[1] - a[1]).slice(0, 5);
     const rest = rows.length - top.reduce((a, [, v]) => a + v, 0) - (n.get('') ?? 0);
     const shades = [GLOW[t.mode].core, GLOW[t.mode].halo, '#7ccf9a', '#5aa37a', '#3f7d5c'];
-    return [...top.map(([k, v], i) => ({ label: k, value: v, color: shades[i] })), ...(rest > 0 ? [{ label: lang === 'ro' ? 'alte specii' : 'other species', value: rest, color: '#2f5a44' }] : []), ...((n.get('') ?? 0) > 0 ? [{ label: lang === 'ro' ? 'specie necunoscuta' : 'unknown species', value: n.get('') ?? 0, color: t.mode === 'dark' ? '#4a5162' : '#c9ccd1' }] : [])];
+    return [...top.map(([k, v], i) => ({ label: k, value: v, color: shades[i] })), ...(rest > 0 ? [{ label: lang === 'ro' ? 'alte specii' : 'other species', value: rest, color: '#2f5a44' }] : []), ...((n.get('') ?? 0) > 0 ? [{ label: lang === 'ro' ? 'specie necunoscută' : 'unknown species', value: n.get('') ?? 0, color: t.mode === 'dark' ? '#4a5162' : '#c9ccd1' }] : [])];
   },
   story: (s, p, lang) => {
     const [n, sp, known] = s.map((x) => x.value);
     return lang === 'ro'
-      ? `${p.name.ro}: ${n} copaci in zona vizibila, ${sp} specii; ${known}% au specia cunoscuta.`
+      ? `${p.name.ro}: ${n} copaci în zona vizibilă, ${sp} specii; ${known}% au specia cunoscută.`
       : `${p.name.en}: ${n} trees in view, ${sp} species; ${known}% have a known species.`;
   },
 };

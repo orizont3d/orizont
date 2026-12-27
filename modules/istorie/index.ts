@@ -17,7 +17,7 @@ export function historicModule(id: string, source: string, title: { ro: string; 
     legend: () => [{ label: { ro: 'harta veche, pe relieful de azi', en: 'the old map, on today\'s terrain' }, color: '#d9c9a3' }],
     rows: () => [],
     listView: () => ({
-      caption: { ro: 'O harta scanata nu are tabel; sursa si anul sunt in credite si in poveste.', en: 'A scanned map has no table; the source and year are in the credits and the story.' },
+      caption: { ro: 'O hartă scanată nu are tabel; sursa și anul sunt în credite și în poveste.', en: 'A scanned map has no table; the source and year are in the credits and the story.' },
       columns: [{ key: 'label', label: { ro: '-', en: '-' } }],
       rows: [],
     }),
@@ -25,7 +25,7 @@ export function historicModule(id: string, source: string, title: { ro: string; 
     story: (_s, p, lang) => {
       const src = p.sources[source];
       const t = src?.title?.[lang] ?? (lang === 'ro' ? 'harta veche' : 'old map');
-      return lang === 'ro' ? `${p.name.ro}: ${t}, ${src?.year ?? ''}, asezata pe relieful de azi.` : `${p.name.en}: ${t}, ${src?.year ?? ''}, laid over today's terrain.`;
+      return lang === 'ro' ? `${p.name.ro}: ${t}, ${src?.year ?? ''}, așezată pe relieful de azi.` : `${p.name.en}: ${t}, ${src?.year ?? ''}, laid over today's terrain.`;
     },
   };
 }

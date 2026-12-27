@@ -23,11 +23,11 @@ import { licenseGate, outputProfileOf } from '@orizont3d/core/licence/output-gat
 const T = {
   ro: {
     pageName: DECISIONS.name.ro, regional: 'În analizele regionale', amongCounty: (c: string) => `${c} printre UAT-urile județului`, countyAmong: 'Județul printre județe',
-    skip: 'Sari la conținut', toc: 'Cuprins', table: 'tabel', sum: 'Pe scurt', viewAs: 'Arată stratul ca', mapMode: 'Hartă', listMode: 'Listă', close: 'Închide', openApp: 'Deschide în aplicație', compare: 'Compară', hideCompare: 'Ascunde comparația', layer: 'Strat', draft: 'Schiță: lista de indicatori și regulile de comparație așteaptă deciziile ei (provizoriu).',
+    skip: 'Sări la conținut', toc: 'Cuprins', table: 'tabel', sum: 'Pe scurt', viewAs: 'Arată stratul ca', mapMode: 'Hartă', listMode: 'Listă', close: 'Închide', openApp: 'Deschide în aplicație', compare: 'Compară', hideCompare: 'Ascunde comparația', layer: 'Strat', draft: 'Schiță: lista de indicatori și regulile de comparație așteaptă deciziile ei (provizoriu).',
     print: 'Tipărește / PDF', loading: 'Se încarcă profilul…', failed: 'Profilul acestui oraș nu s-a putut citi.',
     indicator: 'Indicator', value: 'Valoare', year: 'An', source: 'Sursă', others: 'Celelalte orașe', map: 'Vezi pe hartă',
     unknown: 'Nu știm', read: 'citit în', marked: 'valoare marcată în TEMPO', tier: 'nivel', onlyHere: 'doar aici', chapterMaps: 'Pe hartă, în acest capitol',
-    of: (n: number, of: number) => `${n} din ${of} orașe au date`, median: 'mediana', noCompare: 'nu se compară',
+    of: (n: number, of: number) => `${n} din ${of} orașe au date`, median: 'mediană', noCompare: 'nu se compară',
     gaps: 'Ce nu știm', gapsQ: 'Toate golurile profilului, cu motivul.', why: 'De ce lipsește', note: 'Notă',
     counts: (v: number, g: number) => `${v} cifre, ${g} goluri`, county: 'județul', siruta: 'SIRUTA', generated: 'Generat',
     certainty: { near: '', likely: 'estimat (model)', foreseeable: 'estimare pe ipoteze', hypothetical: 'ilustrativ' } as Record<Certainty, string>,

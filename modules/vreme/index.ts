@@ -15,7 +15,7 @@ const str = (v: unknown): string | null => (typeof v === 'string' ? v : null);
 const vreme: OdModule = {
   id: 'vreme',
   engine: 'g4-environment',
-  title: { ro: 'Vremea fata de normala', en: 'The weather against its normal' },
+  title: { ro: 'Vremea față de normală', en: 'The weather against its normal' },
   question: { ro: 'Cât de neobișnuită e vremea de acum, și cât de sigur putem spune asta?', en: 'How unusual is the weather right now, and how sure can we be?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['weather'],
@@ -35,11 +35,11 @@ const vreme: OdModule = {
   ],
   legend: () => [
     { label: { ro: 'stație ANM: mai rece decât normala 1991-2020', en: 'ANM station: colder than the 1991-2020 normal' }, color: ANOMALY_RAMP.stops[1].color, kind: 'point' },
-    { label: { ro: 'statie ANM: ca normala (in jur de 0)', en: 'ANM station: about the normal (near 0)' }, color: ANOMALY_RAMP.stops[3].color, kind: 'point' },
+    { label: { ro: 'stație ANM: ca normala (în jur de 0)', en: 'ANM station: about the normal (near 0)' }, color: ANOMALY_RAMP.stops[3].color, kind: 'point' },
     { label: { ro: 'stație ANM: mai caldă decât normala', en: 'ANM station: warmer than the normal' }, color: ANOMALY_RAMP.stops[5].color, kind: 'point' },
-    { label: { ro: 'avertizare galbena (linie plina)', en: 'yellow warning (solid line)' }, color: LEVELS[1].color, kind: 'line' },
-    { label: { ro: 'avertizare portocalie (linie intrerupta)', en: 'orange warning (dashed line)' }, color: LEVELS[2].color, kind: 'dashed' },
-    { label: { ro: 'avertizare rosie (linie punctata)', en: 'red warning (dotted line)' }, color: LEVELS[3].color, kind: 'dotted' },
+    { label: { ro: 'avertizare galbenă (linie plină)', en: 'yellow warning (solid line)' }, color: LEVELS[1].color, kind: 'line' },
+    { label: { ro: 'avertizare portocalie (linie întreruptă)', en: 'orange warning (dashed line)' }, color: LEVELS[2].color, kind: 'dashed' },
+    { label: { ro: 'avertizare roșie (linie punctată)', en: 'red warning (dotted line)' }, color: LEVELS[3].color, kind: 'dotted' },
   ],
   rows: (features) => {
     const byId = new Map<string, Row>();
@@ -57,7 +57,7 @@ const vreme: OdModule = {
   listView: (rows, lang) => ({
     caption: { ro: 'Stațiile ANM și avertizările din zona vizibilă: ultimele 30 de zile față de normala 1991-2020', en: 'ANM stations and warnings in view: the last 30 days against the 1991-2020 normal' },
     columns: [
-      { key: 'name', label: { ro: 'Statie / zona', en: 'Station / area' } },
+      { key: 'name', label: { ro: 'Stație / zona', en: 'Station / area' } },
       { key: 'kindText', label: { ro: 'Ce este', en: 'What it is' } },
       { key: 'tmean_c', label: { ro: 'Medie 30 zile (C)', en: '30-day mean (C)' }, format: 'number' },
       { key: 'normal_tmean_c', label: { ro: 'Normala 1991-2020 (C)', en: '1991-2020 normal (C)' }, format: 'number' },
@@ -66,7 +66,7 @@ const vreme: OdModule = {
       { key: 'tn_last_c', label: { ro: 'Min ultima zi (C)', en: 'Last day min (C)' }, format: 'number' },
       { key: 'date', label: { ro: 'Ultima zi', en: 'Last day' } },
       { key: 'levelText', label: { ro: 'Nivel avertizare', en: 'Warning level' } },
-      { key: 'expires', label: { ro: 'Expira', en: 'Expires' } },
+      { key: 'expires', label: { ro: 'Expiră', en: 'Expires' } },
     ],
     rows: rows.map((r): Row => ({ ...r, kindText: kindLabel(r.kind, lang), levelText: r.level === null ? null : levelWord(num(r.level), lang) }))
       .sort((a, b) => Number(b.anomaly_c ?? -99) - Number(a.anomaly_c ?? -99)),
@@ -75,15 +75,15 @@ const vreme: OdModule = {
     const st = rows.filter((r) => r.kind === 'observation');
     const an = st.map((r) => num(r.anomaly_c)).filter((v): v is number => v !== null);
     return [
-      { label: { ro: 'Statii ANM in zona', en: 'ANM stations in view' }, value: st.length },
+      { label: { ro: 'Stații ANM în zonă', en: 'ANM stations in view' }, value: st.length },
       { label: { ro: 'Anomalie medie, ultimele 30 de zile', en: 'Mean anomaly, last 30 days' }, value: an.length ? Math.round((an.reduce((a, b) => a + b, 0) / an.length) * 10) / 10 : null, unit: 'C' },
-      { label: { ro: 'Avertizari in zona', en: 'Warnings in view' }, value: rows.filter((r) => r.kind === 'official warning').length },
+      { label: { ro: 'Avertizări în zonă', en: 'Warnings in view' }, value: rows.filter((r) => r.kind === 'official warning').length },
     ];
   },
   story: (s, p, lang) => {
     const a = typeof s[1].value === 'number' ? s[1].value : null;
     return lang === 'ro'
-      ? `${p.name.ro}: ${s[0].value} statii ANM (observatii) in zona vizibila, anomalie medie ${formatDelta(a, 'ro')} fata de normala 1991-2020 in ultimele 30 de zile; ${s[2].value} avertizari oficiale. ${provenance('observation', 'ro')}.`
+      ? `${p.name.ro}: ${s[0].value} stații ANM (observații) în zona vizibilă, anomalie medie ${formatDelta(a, 'ro')} față de normala 1991-2020 în ultimele 30 de zile; ${s[2].value} avertizări oficiale. ${provenance('observation', 'ro')}.`
       : `${p.name.en}: ${s[0].value} ANM stations (observations) in view, mean anomaly ${formatDelta(a, 'en')} against the 1991-2020 normal over the last 30 days; ${s[2].value} official warnings. ${provenance('observation', 'en')}.`;
   },
 };

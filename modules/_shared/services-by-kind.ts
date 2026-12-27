@@ -21,7 +21,7 @@ export interface ServiceCategory {
 }
 
 const estimate = {
-  ro: ['Nu include pantele, programul si capacitatea (o scoala mare si un cabinet mic conteaza la fel).', 'Locurile sunt cele cartate in OpenStreetMap; locuitorii pe cartier sunt estimati din celulele de 100 m GHSL 2025, nu din recensamant (in Cluj estimarea iese peste recensamantul din 2021), iar cartierele sunt aproximative.', 'Mersul pana la cel mai apropiat e mediana pe locuitori, la 4,5 km/h pe reteaua OSM: o estimare, nu o harta oficiala.'],
+  ro: ['Nu include pantele, programul și capacitatea (o școală mare și un cabinet mic contează la fel).', 'Locurile sunt cele cartate în OpenStreetMap; locuitorii pe cartier sunt estimați din celulele de 100 m GHSL 2025, nu din recensământ (în Cluj estimarea iese peste recensământul din 2021), iar cartierele sunt aproximative.', 'Mersul până la cel mai apropiat e mediana pe locuitori, la 4,5 km/h pe rețeaua OSM: o estimare, nu o hartă oficială.'],
   en: ['It leaves out slopes, opening hours and capacity (a big school and a small practice count the same).', 'The places are those mapped in OpenStreetMap; the residents per neighborhood are estimated from GHSL 2025 100 m cells, not from a census (in Cluj the estimate is above the 2021 census), and the neighborhoods are approximate.', 'The walk to the nearest one is the median over the residents, at 4.5 km/h on the OSM network: an estimate, not an official map.'],
 } as Record<Lang, [string, string, string]>;
 
@@ -40,14 +40,14 @@ export function serviceModule(c: ServiceCategory): OdModule {
     certainty: 'likely',
     simulation: estimate,
     limits: c.limits,
-    subunit: { metric: `${c.cat}_walk_min`, label: { ro: `minute pe jos pana la cel mai apropiat (cele mai departe intai)`, en: 'minutes on foot to the nearest one (the farthest first)' }, unit: 'min' },
+    subunit: { metric: `${c.cat}_walk_min`, label: { ro: `minute pe jos până la cel mai apropiat (cele mai departe întâi)`, en: 'minutes on foot to the nearest one (the farthest first)' }, unit: 'min' },
     unitTable: {
       caption: { ro: `${c.noun.ro} pe cartiere`, en: `${c.noun.en} by neighborhood` },
       columns: [
-        { metric: `${c.cat}_n`, label: { ro: 'Cate sunt', en: 'How many' } },
+        { metric: `${c.cat}_n`, label: { ro: 'Câte sunt', en: 'How many' } },
         { metric: 'residents_est', label: { ro: 'Locuitori (estimat)', en: 'Residents (estimated)' } },
         { metric: `${c.cat}_per`, label: { ro: 'Locuitori la una', en: 'Residents per one' } },
-        { metric: `${c.cat}_walk_min`, label: { ro: 'Minute pe jos (mediana)', en: 'Minutes on foot (median)' } },
+        { metric: `${c.cat}_walk_min`, label: { ro: 'Minute pe jos (mediană)', en: 'Minutes on foot (median)' } },
       ],
     },
     layers: (t) => [
@@ -63,7 +63,7 @@ export function serviceModule(c: ServiceCategory): OdModule {
     ],
     legend: (t): LegendItem[] => [
       ...c.kinds.map((k) => ({ label: k.label, color: k.color, kind: 'point' as const })),
-      ...(fxOf(t).serviceZones.enabled ? [{ label: { ro: 'zona cea mai apropiata de fiecare (in linie dreapta)', en: 'the zone nearest each one (straight line)' }, color: t.ui?.['text-primary'] ?? t.palette.ink, kind: 'line' as const }] : []),
+      ...(fxOf(t).serviceZones.enabled ? [{ label: { ro: 'zona cea mai apropiată de fiecare (în linie dreaptă)', en: 'the zone nearest each one (straight line)' }, color: t.ui?.['text-primary'] ?? t.palette.ink, kind: 'line' as const }] : []),
     ],
     rows: (features) => {
       const byId = new Map<string, Row>();
@@ -75,20 +75,20 @@ export function serviceModule(c: ServiceCategory): OdModule {
       return [...byId.values()];
     },
     listView: (rows, lang) => ({
-      caption: { ro: `${c.noun.ro} din zona vizibila`, en: `${c.noun.en} in view` },
+      caption: { ro: `${c.noun.ro} din zona vizibilă`, en: `${c.noun.en} in view` },
       columns: [{ key: 'name', label: { ro: 'Nume', en: 'Name' } }, { key: 'kindLabel', label: { ro: 'Tip', en: 'Kind' } }],
-      rows: rows.map((r) => ({ ...r, name: r.name ?? (lang === 'ro' ? '(fara nume in OSM)' : '(no name in OSM)'), kindLabel: kindLabel(r.kind, lang) }))
+      rows: rows.map((r) => ({ ...r, name: r.name ?? (lang === 'ro' ? '(fără nume în OSM)' : '(no name in OSM)'), kindLabel: kindLabel(r.kind, lang) }))
         .sort((a, b) => String(a.kindLabel).localeCompare(String(b.kindLabel)) || String(a.name).localeCompare(String(b.name))),
     }),
     stats: (rows): Stat[] => [
-      { label: { ro: `${c.noun.ro} in zona vizibila`, en: `${c.noun.en} in view` }, value: rows.length },
+      { label: { ro: `${c.noun.ro} în zona vizibilă`, en: `${c.noun.en} in view` }, value: rows.length },
       ...c.kinds.map((k) => ({ label: k.label, value: rows.filter((r) => r.kind === k.key).length })),
     ],
     distribution: (rows, _t, lang) => c.kinds.map((k) => ({ label: k.label[lang], value: rows.filter((r) => r.kind === k.key).length, color: k.color })).filter((d) => d.value > 0),
     story: (s, p, lang) => {
       const parts = s.slice(1).filter((x) => Number(x.value) > 0).map((x) => `${x.value} ${x.label[lang].toLowerCase()}`).join(', ');
       return lang === 'ro'
-        ? `${p.name.ro}: ${s[0].value} ${c.noun.ro.toLowerCase()} in zona vizibila${parts ? ` (${parts})` : ''}. Pe cartiere: cate sunt, locuitori la una si minutele pe jos pana la cel mai apropiat.`
+        ? `${p.name.ro}: ${s[0].value} ${c.noun.ro.toLowerCase()} în zona vizibilă${parts ? ` (${parts})` : ''}. Pe cartiere: câte sunt, locuitori la una și minutele pe jos până la cel mai apropiat.`
         : `${p.name.en}: ${s[0].value} ${c.noun.en.toLowerCase()} in view${parts ? ` (${parts})` : ''}. By neighbourhood: how many, residents per one and the minutes on foot to the nearest one.`;
     },
   };

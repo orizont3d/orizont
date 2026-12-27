@@ -49,7 +49,7 @@ const cladiri3d: OdModule = {
   id: 'cladiri-3d',
   engine: 'p1-fabric',
   group: 'cladiri',
-  title: { ro: 'Cladirile in 3D', en: 'Buildings in 3D' },
+  title: { ro: 'Clădirile în 3D', en: 'Buildings in 3D' },
   question: { ro: 'Cât de înalt e orașul și unde?', en: 'How tall is the city, and where?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   limits: {
@@ -58,7 +58,7 @@ const cladiri3d: OdModule = {
   },
   requires: ['buildings'],
   optional: ['building-parts'],
-  subunit: { metric: 'h_median', label: { ro: 'inaltimea mediana', en: 'median height' }, unit: 'm' },
+  subunit: { metric: 'h_median', label: { ro: 'înălțimea mediană', en: 'median height' }, unit: 'm' },
   credits: buildingsCredit,
   layers: (t) => {
     const ghost = fxOf(t).ghost;
@@ -133,16 +133,16 @@ const cladiri3d: OdModule = {
       : STOPS.map((s, i) => ({ label: { ro: `${s}+ m`, en: `${s}+ m` }, color: t.palette.ramp[i], kind: 'fill' as const }))),
     fxOf(t).ghost.enabled
       ? { label: { ro: 'înălțime necunoscută: fantomă de înălțime nominală, contur punctat', en: 'unknown height: a ghost of nominal height, dashed footprint' }, color: fxOf(t).ghost.color || unknownColor(t), kind: 'dashed' as const }
-      : { label: { ro: 'inaltime necunoscuta', en: 'unknown height' }, color: unknownColor(t), kind: 'fill' as const },
+      : { label: { ro: 'înălțime necunoscută', en: 'unknown height' }, color: unknownColor(t), kind: 'fill' as const },
     // The landmarks' maquettes say they are maquettes, with estimated proportions.
-    ...(fxOf(t).maquettes.enabled ? [{ label: { ro: 'reper ca macheta simplificata (proportii estimate, surse in date)', en: 'landmark as a simplified maquette (estimated proportions, sources in the data)' }, color: monoColor(t), kind: 'fill' as const }] : []),
+    ...(fxOf(t).maquettes.enabled ? [{ label: { ro: 'reper ca machetă simplificată (proporții estimate, surse în date)', en: 'landmark as a simplified maquette (estimated proportions, sources in the data)' }, color: monoColor(t), kind: 'fill' as const }] : []),
   ],
   rows: buildingRows,
   listView: (rows, lang) => ({
     caption: { ro: 'Cele mai înalte 50 de clădiri din zona vizibilă', en: 'The 50 tallest buildings in view' },
     columns: [
-      { key: 'label', label: { ro: 'Cladire', en: 'Building' } },
-      { key: 'h', label: { ro: 'Inaltime', en: 'Height' }, format: 'm' },
+      { key: 'label', label: { ro: 'Clădire', en: 'Building' } },
+      { key: 'h', label: { ro: 'Înălțime', en: 'Height' }, format: 'm' },
       { key: 'year', label: { ro: 'An', en: 'Year' }, format: 'year' },
     ],
     rows: withLabels(rows.filter((r) => r.h !== null).sort((a, b) => Number(b.h) - Number(a.h)).slice(0, 50), lang),

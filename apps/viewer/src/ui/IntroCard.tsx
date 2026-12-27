@@ -11,7 +11,7 @@ import { useDialog } from './use-dialog';
 import { AUDIENCES, INTRO_KEY as KEY, introSteps, readAudience, saveAudience, type Audience } from '../core/intro';
 
 const T = {
-  ro: { name: productName('ro'), means: DEMO ? 'Instanța de demonstrație, nepublică.' : 'Un oraș pe care îl poți citi, în povești pe hartă, cu datele la vedere și codul deschis.', how: 'Cum e făcut', next: 'Următorul', start: 'Începe să explorezi', skip: 'Sari peste', step: (i: number) => `Pasul ${i} din 3`, who: 'Cine ești?', residents: 'Locuitor', staff: 'Lucrez pentru un oraș', back: 'Înapoi' },
+  ro: { name: productName('ro'), means: DEMO ? 'Instanța de demonstrație, nepublică.' : 'Un oraș pe care îl poți citi, în povești pe hartă, cu datele la vedere și codul deschis.', how: 'Cum e făcut', next: 'Următorul', start: 'Începe să explorezi', skip: 'Sări peste', step: (i: number) => `Pasul ${i} din 3`, who: 'Cine ești?', residents: 'Locuitor', staff: 'Lucrez pentru un oraș', back: 'Înapoi' },
   en: { name: productName('en'), means: DEMO ? 'A private demonstration instance, not public.' : 'A city you can read, in map stories, its data in plain view and its code open.', how: 'How it is made', next: 'Next', start: 'Start exploring', skip: 'Skip', step: (i: number) => `Step ${i} of 3`, who: 'Who are you?', residents: 'A resident', staff: 'I work for a city', back: 'Back' },
 };
 

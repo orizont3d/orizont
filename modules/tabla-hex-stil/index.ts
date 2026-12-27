@@ -13,7 +13,7 @@ const tablaHexStil: OdModule = {
   id: 'tabla-hex-stil',
   engine: 'g5-people',
   group: 'acces-parc',
-  title: { ro: 'Tabla de hexagoane: terenul și oamenii', en: 'The hex board: ground and people' },
+  title: { ro: 'Tablă de hexagoane: terenul și oamenii', en: 'The hex board: ground and people' },
   question: { ro: 'Ce se schimbă când aceleași hexagoane nu mai eșantionează terenul și încep să numere oameni?', en: 'What changes when the same hexagons stop sampling the ground and start counting people?' },
   appliesTo: ['oras'],
   requires: ['play'],

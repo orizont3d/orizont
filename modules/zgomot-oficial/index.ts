@@ -22,7 +22,7 @@ const zgomotOficial: OdModule = {
     { id: 'noapte', label: { ro: 'Noaptea (Ln)', en: 'Night (Lnight)' } },
   ],
   limits: {
-    ro: 'Scenariul planului de actiune 2026 DUPA masuri, calculat de VIBROCOMP din modelul de transport PMUD; nu sunt masuratori si nu e situatia din 2021. Doar traficul rutier urban (fara DN / DJ, tramvai, industrie). Refolosit în baza Legii 179/2022 după cererea scrisă 871215/2026, fără răspuns; retras dacă Primăria cere.',
+    ro: 'Scenariul planului de acțiune 2026 DUPĂ măsuri, calculat de VIBROCOMP din modelul de transport PMUD; nu sunt măsurători și nu e situația din 2021. Doar traficul rutier urban (fără DN / DJ, tramvai, industrie). Refolosit în baza Legii 179/2022 după cererea scrisă 871215/2026, fără răspuns; retras dacă Primăria cere.',
     en: 'The 2026 action plan\'s scenario AFTER its measures, computed by VIBROCOMP from the PMUD transport model; not measurements and not the 2021 situation. Urban road traffic only (no national / county roads, tram, industry). Reused under Law 179/2022 after a written request (871215/2026), unanswered; removed if the city asks.',
   },
   layers: (_t, variant) => [
@@ -47,15 +47,15 @@ const zgomotOficial: OdModule = {
     return [...by.values()].sort((a, b) => Number(b.db) - Number(a.db));
   },
   listView: (rows) => ({
-    caption: { ro: 'Benzile de zgomot in zona vizibila (scenariul planului)', en: 'The noise bands in view (the plan\'s scenario)' },
-    columns: [{ key: 'db', label: { ro: 'Banda (dB)', en: 'Band (dB)' }, format: 'number' }, { key: 'polygons', label: { ro: 'Poligoane in vedere', en: 'Polygons in view' }, format: 'number' }],
+    caption: { ro: 'Benzile de zgomot în zona vizibilă (scenariul planului)', en: 'The noise bands in view (the plan\'s scenario)' },
+    columns: [{ key: 'db', label: { ro: 'Banda (dB)', en: 'Band (dB)' }, format: 'number' }, { key: 'polygons', label: { ro: 'Poligoane în vedere', en: 'Polygons in view' }, format: 'number' }],
     rows,
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Banda cea mai zgomotoasa in vedere', en: 'The loudest band in view' }, value: rows.length ? Number(rows[0].db) : null, unit: 'dB' },
+    { label: { ro: 'Banda cea mai zgomotoasă în vedere', en: 'The loudest band in view' }, value: rows.length ? Number(rows[0].db) : null, unit: 'dB' },
   ],
   story: (s, p, lang) => (s[0].value === null ? '' : lang === 'ro'
-    ? `${p.name.ro}, scenariul planului de actiune 2026: in vedere, cea mai zgomotoasa banda e ${s[0].value} dB. Nu sunt masuratori.`
+    ? `${p.name.ro}, scenariul planului de acțiune 2026: în vedere, cea mai zgomotoasă bandă e ${s[0].value} dB. Nu sunt măsurători.`
     : `${p.name.en}, the 2026 action plan's scenario: in view, the loudest band is ${s[0].value} dB. Not measurements.`),
 };
 

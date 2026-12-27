@@ -2,21 +2,21 @@ import type { OdModule } from '../../apps/viewer/src/core/module.ts';
 import { NO_DATA, buildingRows, buildingStats, buildingsCredit, withLabels } from '../_shared/buildings.ts';
 
 const ERAS = [
-  { from: 0, ro: 'inainte de 1900', en: 'before 1900' },
+  { from: 0, ro: 'înainte de 1900', en: 'before 1900' },
   { from: 1900, ro: '1900-1944', en: '1900-1944' },
   { from: 1945, ro: '1945-1989', en: '1945-1989' },
-  { from: 1990, ro: 'dupa 1990', en: 'after 1990' },
+  { from: 1990, ro: 'după 1990', en: 'after 1990' },
 ];
 
 const cladiriAn: OdModule = {
   id: 'cladiri-an',
   engine: 'g5-people',
   group: 'cladiri',
-  title: { ro: 'Cladirile dupa an', en: 'Buildings by year' },
+  title: { ro: 'Clădirile după an', en: 'Buildings by year' },
   question: { ro: 'Când a fost construit orașul?', en: 'When was the city built?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['buildings'],
-  epochs: { field: 'year', values: [1850, 1900, 1930, 1950, 1970, 1990, 2010, 2026], label: { ro: 'Construite pana in', en: 'Built by' }, eras: ERAS.map((e) => e.from) },
+  epochs: { field: 'year', values: [1850, 1900, 1930, 1950, 1970, 1990, 2010, 2026], label: { ro: 'Construite până în', en: 'Built by' }, eras: ERAS.map((e) => e.from) },
   subunit: { metric: 'year_median', label: { ro: 'anul median', en: 'median year' } },
   credits: buildingsCredit,
   layers: (t) => [{
@@ -42,9 +42,9 @@ const cladiriAn: OdModule = {
   listView: (rows, lang) => ({
     caption: { ro: 'Cele mai vechi 50 de clădiri din zona vizibilă', en: 'The 50 oldest buildings in view' },
     columns: [
-      { key: 'label', label: { ro: 'Cladire', en: 'Building' } },
+      { key: 'label', label: { ro: 'Clădire', en: 'Building' } },
       { key: 'year', label: { ro: 'An', en: 'Year' }, format: 'year' },
-      { key: 'h', label: { ro: 'Inaltime', en: 'Height' }, format: 'm' },
+      { key: 'h', label: { ro: 'Înălțime', en: 'Height' }, format: 'm' },
     ],
     rows: withLabels(rows.filter((r) => r.year !== null).sort((a, b) => Number(a.year) - Number(b.year)).slice(0, 50), lang),
   }),

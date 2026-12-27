@@ -21,7 +21,7 @@ const a: OdModule & { uats: string[] } = {
   credits: () => ['osm'],
   certainty: 'likely',
   limits: {
-    ro: 'Ce e cartat in OpenStreetMap (parcuri, gradini publice, terenuri de sport si de agrement), nu unde s-au cheltuit banii: o linie bugetara nu are loc, iar OSM nu e complet.',
+    ro: 'Ce e cartat în OpenStreetMap (parcuri, grădini publice, terenuri de sport și de agrement), nu unde s-au cheltuit banii: o linie bugetară nu are loc, iar OSM nu e complet.',
     en: 'What is mapped in OpenStreetMap (parks, public gardens, sports and leisure grounds), not where the money was spent: a budget line has no place, and OSM is not complete.',
   },
   layers: () => [
@@ -39,7 +39,7 @@ const a: OdModule & { uats: string[] } = {
     { label: { ro: 'Limita Florești', en: 'Florești boundary' }, color: KIT_GREEN_LIGHT, kind: 'cased', edge: KIT_GREEN_LIGHT_DARK },
   ],
   rows: () => [],
-  listView: () => ({ caption: { ro: 'Spatii verzi cartate', en: 'Mapped green areas' }, columns: [], rows: [] }),
+  listView: () => ({ caption: { ro: 'Spații verzi cartate', en: 'Mapped green areas' }, columns: [], rows: [] }),
   stats: () => [],
   story: (_s, p, lang) => (lang === 'ro' ? `${p.name.ro}: spațiile verzi și sportive cartate în OpenStreetMap, pe UAT.` : `${p.name.en}: the green and sports areas mapped in OpenStreetMap, by UAT.`),
 };

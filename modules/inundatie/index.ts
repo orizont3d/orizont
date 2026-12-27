@@ -7,7 +7,7 @@ const inundatie: OdModule = {
   id: 'inundatie',
   engine: 'p3-scenario',
   certainty: 'hypothetical',
-  title: { ro: 'Daca apa ar urca', en: 'If the water rose' },
+  title: { ro: 'Dacă apa ar urca', en: 'If the water rose' },
   question: { ro: 'Până unde ar ajunge râul dacă ar crește cu câțiva metri, și câte clădiri ar atinge?', en: 'How far would the river reach if it rose a few meters, and how many buildings would it touch?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['flood'],
@@ -36,16 +36,16 @@ const inundatie: OdModule = {
     return [...byLevel.values()];
   },
   listView: (rows) => ({
-    caption: { ro: 'Apa la nivelul ales, in tot locul (ilustrativ)', en: 'The water at the chosen level, over the whole place (illustrative)' },
-    columns: [{ key: 'rise', label: { ro: 'Cresterea', en: 'Rise' } }, { key: 'km2', label: { ro: 'Suprafata acoperita (km2)', en: 'Area covered (km2)' } }, { key: 'buildings', label: { ro: 'Cladiri atinse', en: 'Buildings reached' }, format: 'number' }],
+    caption: { ro: 'Apa la nivelul ales, în tot locul (ilustrativ)', en: 'The water at the chosen level, over the whole place (illustrative)' },
+    columns: [{ key: 'rise', label: { ro: 'Creșterea', en: 'Rise' } }, { key: 'km2', label: { ro: 'Suprafața acoperită (km2)', en: 'Area covered (km2)' } }, { key: 'buildings', label: { ro: 'Clădiri atinse', en: 'Buildings reached' }, format: 'number' }],
     rows: rows.map((r) => ({ id: r.id, rise: `+${r.level} m`, km2: r.km2, buildings: r.buildings })),
   }),
   stats: (rows, variant): Stat[] => {
     const r = rows.find((x) => Number(x.level) === level(variant)) ?? rows[0];
     return [
-      { label: { ro: 'Cresterea apei', en: 'Water rise' }, value: level(variant), unit: 'm' },
-      { label: { ro: 'Cladiri atinse (tot locul)', en: 'Buildings reached (whole place)' }, value: r ? Number(r.buildings) : null },
-      { label: { ro: 'Suprafata acoperita (tot locul)', en: 'Area covered (whole place)' }, value: r ? Number(r.km2) : null, unit: 'km2' },
+      { label: { ro: 'Creșterea apei', en: 'Water rise' }, value: level(variant), unit: 'm' },
+      { label: { ro: 'Clădiri atinse (tot locul)', en: 'Buildings reached (whole place)' }, value: r ? Number(r.buildings) : null },
+      { label: { ro: 'Suprafața acoperită (tot locul)', en: 'Area covered (whole place)' }, value: r ? Number(r.km2) : null, unit: 'km2' },
     ];
   },
   story: (s, p, lang) => (s[1].value === null ? '' : lang === 'ro'

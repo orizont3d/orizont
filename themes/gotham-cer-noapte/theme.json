@@ -3,7 +3,7 @@
   "extends": "oras-noaptea",
   "mode": "dark",
   "name": {
-    "ro": "Noaptea zilei 25: marea vizibila",
+    "ro": "Noaptea zilei 25: marea vizibilă",
     "en": "The sea visible"
   },
   "group": "graphic",

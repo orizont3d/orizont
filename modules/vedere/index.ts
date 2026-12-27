@@ -33,7 +33,7 @@ const vedere: OdModule = {
     },
   ],
   legend: (t) => [
-    { label: { ro: 'se vede de aici (live, pe relieful hartii)', en: 'seen from here (live, on the map\'s terrain)' }, color: seenColor(t), kind: 'fill' },
+    { label: { ro: 'se vede de aici (live, pe relieful hărții)', en: 'seen from here (live, on the map\'s terrain)' }, color: seenColor(t), kind: 'fill' },
     { label: { ro: 'ascuns de relief', en: 'hidden by the relief' }, color: t.mode === 'dark' ? '#0b0e18' : '#2a3140', kind: 'fill' },
     { label: { ro: 'zona vizibilă calculată (pământ gol, ochiul la 2 m, în oraș)', en: 'computed visible area (bare ground, eye at 2 m, inside the city)' }, color: seenColor(t), kind: 'dashed' },
   ],
@@ -51,7 +51,7 @@ const vedere: OdModule = {
     columns: [
       { key: 'label', label: { ro: 'De pe', en: 'From' } },
       { key: 'km2', label: { ro: 'Vizibil (km2)', en: 'Visible (km2)' }, format: 'number' },
-      { key: 'height', label: { ro: 'Inaltimea ochiului (m)', en: 'Eye height (m)' }, format: 'number' },
+      { key: 'height', label: { ro: 'Înălțimea ochiului (m)', en: 'Eye height (m)' }, format: 'number' },
     ],
     rows: rows.map((r) => ({ ...r, label: (lang === 'ro' ? r.name_ro : r.name) ?? r.id })),
   }),
@@ -59,15 +59,15 @@ const vedere: OdModule = {
   counted: false,
   headline: (total) => {
     const km2 = Object.entries(total.stats).filter(([k, v]) => k.endsWith('_km2') && typeof v === 'number').reduce((a, [, v]) => a + (v as number), 0);
-    return km2 > 0 ? { label: { ro: 'vazut din punctele de vedere', en: 'seen from the viewpoints' }, value: km2, unit: 'km2' } : null;
+    return km2 > 0 ? { label: { ro: 'văzut din punctele de vedere', en: 'seen from the viewpoints' }, value: km2, unit: 'km2' } : null;
   },
   stats: (rows): Stat[] => [
-    { label: { ro: 'Puncte de vedere in zona', en: 'Viewpoints in view' }, value: rows.length },
-    { label: { ro: 'Suprafata vizibila (total)', en: 'Visible area (total)' }, value: rows.reduce((a, r) => a + Number(r.km2 ?? 0), 0), unit: 'km2' },
+    { label: { ro: 'Puncte de vedere în zonă', en: 'Viewpoints in view' }, value: rows.length },
+    { label: { ro: 'Suprafața vizibilă (total)', en: 'Visible area (total)' }, value: rows.reduce((a, r) => a + Number(r.km2 ?? 0), 0), unit: 'km2' },
   ],
   story: (s, p, lang, variant) => {
     const base = lang === 'ro'
-      ? `${p.name.ro}: ${s[1].value} km2 se vad din ${s[0].value} ${Number(s[0].value) === 1 ? 'punct de vedere' : 'puncte de vedere'}.`
+      ? `${p.name.ro}: ${s[1].value} km2 se văd din ${s[0].value} ${Number(s[0].value) === 1 ? 'punct de vedere' : 'puncte de vedere'}.`
       : `${p.name.en}: ${s[1].value} km2 can be seen from ${s[0].value} ${Number(s[0].value) === 1 ? 'viewpoint' : 'viewpoints'}.`;
     if (!variant) return base;
     return lang === 'ro' ? `${base} Relieful arată ce se vede din punctul ales (${variant.replace('_', ', ')}).` : `${base} The relief shows what is seen from the chosen point (${variant.replace('_', ', ')}).`;

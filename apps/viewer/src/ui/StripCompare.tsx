@@ -11,7 +11,7 @@ import type { Lang } from '../core/types';
 import { text as i18nText } from '../i18n';
 const W = 640, H = 76, PAD = 24, AXIS = 44;
 const T = {
-  ro: { title: 'Celelalte orașe', median: 'mediana', city: 'Oraș', value: 'Valoare', year: 'An', of: (n: number, of: number) => `${n} din ${of} orașe au date`, desc: (n: number, of: number, c: string, v: string, m: string) => `Un punct pentru fiecare dintre cele ${n} orașe cu date (din ${of}). ${c}: ${v}. Mediana: ${m}.` },
+  ro: { title: 'Celelalte orașe', median: 'mediană', city: 'Oraș', value: 'Valoare', year: 'An', of: (n: number, of: number) => `${n} din ${of} orașe au date`, desc: (n: number, of: number, c: string, v: string, m: string) => `Un punct pentru fiecare dintre cele ${n} orașe cu date (din ${of}). ${c}: ${v}. Mediană: ${m}.` },
   en: { title: 'The other cities', median: 'median', city: 'City', value: 'Value', year: 'Year', of: (n: number, of: number) => `${n} of ${of} cities have data`, desc: (n: number, of: number, c: string, v: string, m: string) => `One dot for each of the ${n} cities with data (of ${of}). ${c}: ${v}. Median: ${m}.` },
 };
 

@@ -3,7 +3,7 @@
   "extends": "civic",
   "mode": "light",
   "name": {
-    "ro": "Harta ilustrata",
+    "ro": "Hartă ilustrată",
     "en": "Illustrated map"
   },
   "group": "propuse",

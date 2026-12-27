@@ -6,7 +6,7 @@ import type { OdModule, Row, Stat } from '@opencity/viewer/core/module.ts';
 const catarare: OdModule = {
   id: 'catarare',
   engine: 'g5-people',
-  title: { ro: 'Catarare: zone si trasee', en: 'Climbing: zones and routes' },
+  title: { ro: 'Cățărare: zone și trasee', en: 'Climbing: zones and routes' },
   question: { ro: 'Unde se cațără aici și ce trasee sunt?', en: 'Where do people climb here, and which routes?' },
   appliesTo: ['zona'],
   requires: ['climbing'],
@@ -28,7 +28,7 @@ const catarare: OdModule = {
     ];
   },
   legend: (t) => [
-    { label: { ro: 'zona de catarare (marimea = numarul de trasee); pozitie aproximativa', en: 'climbing zone (size = number of routes); approximate position' }, color: t.mode === 'dark' ? '#ff8a3d' : '#c2410c', kind: 'point' },
+    { label: { ro: 'zona de cățărare (mărimea = numărul de trasee); poziție aproximativă', en: 'climbing zone (size = number of routes); approximate position' }, color: t.mode === 'dark' ? '#ff8a3d' : '#c2410c', kind: 'point' },
   ],
   rows: (features) => {
     const out = new Map<string, Row>();
@@ -40,12 +40,12 @@ const catarare: OdModule = {
     return [...out.values()];
   },
   listView: (rows) => ({
-    caption: { ro: 'Traseele din zona vizibila (lista cheileaiudului.ro, 2012)', en: 'Routes in view (the cheileaiudului.ro list, 2012)' },
+    caption: { ro: 'Traseele din zona vizibilă (lista cheileaiudului.ro, 2012)', en: 'Routes in view (the cheileaiudului.ro list, 2012)' },
     columns: [
       { key: 'zone', label: { ro: 'Zona', en: 'Zone' } },
       { key: 'name', label: { ro: 'Traseu', en: 'Route' } },
       { key: 'grade', label: { ro: 'Grad', en: 'Grade' } },
-      { key: 'pitches', label: { ro: 'Lungimi de coarda / m', en: 'Pitches / m' } },
+      { key: 'pitches', label: { ro: 'Lungimi de coardă / m', en: 'Pitches / m' } },
       { key: 'year', label: { ro: 'Anul', en: 'Year' } },
       { key: 'authors', label: { ro: 'Autori', en: 'First ascent' } },
       { key: 'state', label: { ro: 'Stare (2012)', en: 'State (2012)' } },
@@ -55,14 +55,14 @@ const catarare: OdModule = {
   stats: (rows): Stat[] => {
     const ranks = rows.map((r) => r.rank).filter((v): v is number => typeof v === 'number');
     return [
-      { label: { ro: 'Trasee in zona vizibila', en: 'Routes in view' }, value: rows.length },
+      { label: { ro: 'Trasee în zona vizibilă', en: 'Routes in view' }, value: rows.length },
       { label: { ro: 'Zone', en: 'Zones' }, value: new Set(rows.map((r) => r.zone)).size },
       { label: { ro: 'Cel mai greu (UIAA)', en: 'Hardest (UIAA)' }, value: ranks.length ? Math.max(...ranks) : null },
     ];
   },
   story: (s, p, lang) => {
     const [n, z] = s.map((x) => x.value);
-    return lang === 'ro' ? `${p.name.ro}: ${n} trasee de catarare in ${z} zone in zona vizibila.` : `${p.name.en}: ${n} climbing routes in ${z} zones in view.`;
+    return lang === 'ro' ? `${p.name.ro}: ${n} trasee de cățărare în ${z} zone în zona vizibilă.` : `${p.name.en}: ${n} climbing routes in ${z} zones in view.`;
   },
 };
 

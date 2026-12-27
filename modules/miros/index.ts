@@ -3,8 +3,8 @@ import type { Lang } from '../../apps/viewer/src/core/types.ts';
 import { PROFILE } from '../../apps/viewer/src/core/profile.ts';
 
 const FAMILIES: Record<string, { ro: string; en: string; color: string }> = {
-  flowers: { ro: 'flori (primavara, inceput de vara)', en: 'flowers (spring, early summer)', color: '#CC79A7' },
-  bread: { ro: 'paine, cuptoare', en: 'bread, ovens', color: '#E69F00' },
+  flowers: { ro: 'flori (primăvara, început de vară)', en: 'flowers (spring, early summer)', color: '#CC79A7' },
+  bread: { ro: 'pâine, cuptoare', en: 'bread, ovens', color: '#E69F00' },
   malt: { ro: 'malț (fabrica de bere, până în 2010)', en: 'malt (the brewery, until 2010)', color: '#0072B2' },
   waste: { ro: 'gunoi (scenariu)', en: 'waste (scenario)', color: '#D55E00' },
 };
@@ -16,7 +16,7 @@ const profileFilter = PROFILE === 'commercial' ? ['all', ['!=', ['get', 'tier'],
 const miros: OdModule = {
   id: 'miros',
   engine: 'g4-environment',
-  title: { ro: 'Mirosurile orasului', en: 'The smells of the city' },
+  title: { ro: 'Mirosurile orașului', en: 'The smells of the city' },
   question: { ro: 'Unde miroase orașul și până unde îl duce vântul?', en: 'Where does the city smell, and how far does the wind carry it?' },
   appliesTo: ['oras'],
   requires: ['smells'],
@@ -61,17 +61,17 @@ const miros: OdModule = {
     return [...byId.values()];
   },
   listView: (rows, lang: Lang) => ({
-    caption: { ro: 'Sursele de miros din zona vizibila', en: 'Sources of smell in view' },
-    columns: [{ key: 'label', label: { ro: 'Sursa', en: 'Source' } }, { key: 'familyLabel', label: { ro: 'Familia', en: 'Family' } }, { key: 'intensity', label: { ro: 'Intensitate (1-5)', en: 'Intensity (1-5)' } }, { key: 'how', label: { ro: 'Cum stim', en: 'How we know' } }],
+    caption: { ro: 'Sursele de miros din zona vizibilă', en: 'Sources of smell in view' },
+    columns: [{ key: 'label', label: { ro: 'Sursa', en: 'Source' } }, { key: 'familyLabel', label: { ro: 'Familia', en: 'Family' } }, { key: 'intensity', label: { ro: 'Intensitate (1-5)', en: 'Intensity (1-5)' } }, { key: 'how', label: { ro: 'Cum știm', en: 'How we know' } }],
     rows: rows.map((r) => ({ ...r, label: lang === 'ro' ? r.name : r.name_en, familyLabel: FAMILIES[String(r.family)]?.[lang] ?? String(r.family ?? '') }))
       .sort((a, b) => Number((b as Row).intensity) - Number((a as Row).intensity)),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Surse in zona vizibila', en: 'Sources in view' }, value: rows.length },
+    { label: { ro: 'Surse în zona vizibilă', en: 'Sources in view' }, value: rows.length },
     ...Object.entries(FAMILIES).map(([k, f]) => ({ label: { ro: f.ro, en: f.en }, value: rows.filter((r) => r.family === k).length })),
   ],
   distribution: (rows, _t, lang) => Object.entries(FAMILIES).map(([k, f]) => ({ label: f[lang], value: rows.filter((r) => r.family === k).length, color: f.color })).filter((d) => d.value > 0),
-  story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} surse de miros in zona vizibila.` : `${p.name.en}: ${s[0].value} sources of smell in view.`),
+  story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} surse de miros în zona vizibilă.` : `${p.name.en}: ${s[0].value} sources of smell in view.`),
 };
 
 export default miros;

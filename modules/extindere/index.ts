@@ -13,14 +13,14 @@ const ramp = (c: string[]) => [c[0], c[1], c[1], c[1], c[1], c[1], c[2], c[2], c
 const extindere: OdModule = {
   id: 'extindere',
   engine: 'g5-people',
-  title: { ro: 'Extinderea Clujului, Floreștiului, Baciului si Apahidei', en: 'The growth of Cluj-Napoca, Florești, Baciu and Apahida' },
-  question: { ro: 'Cand s-a construit fiecare bucata, masurat in hectare reale?', en: 'When was each patch built, measured in true hectares?' },
+  title: { ro: 'Extinderea Clujului, Floreștiului, Baciului și Apahidei', en: 'The growth of Cluj-Napoca, Florești, Baciu and Apahida' },
+  question: { ro: 'Când s-a construit fiecare bucată, măsurat în hectare reale?', en: 'When was each patch built, measured in true hectares?' },
   appliesTo: ['oras'],
   requires: ['expansion'],
   credits: () => ['ghsl', 'ancpi'],
-  epochs: { field: 'epoch', values: EPOCHS, label: { ro: 'Construit pana in', en: 'Built by' }, note: { ro: 'epoca primei constructii, celula de 1 ha, nu anul cladirii', en: "epoch of first construction, 1 ha cell, not the building's year" } },
+  epochs: { field: 'epoch', values: EPOCHS, label: { ro: 'Construit până în', en: 'Built by' }, note: { ro: 'epoca primei construcții, celula de 1 ha, nu anul clădirii', en: "epoch of first construction, 1 ha cell, not the building's year" } },
   limits: {
-    ro: 'Satelit (GHSL GHS-AGE), celule de 100 m: o celula e "construita" daca are cladiri, oricat de putine. Epoca e cea a primei constructii: umplerea unui oras vechi (curti, parcele goale) nu apare ca extindere. Limitele comunelor sunt cele ANCPI; o celula apartine comunei care ii contine centrul.',
+    ro: 'Satelit (GHSL GHS-AGE), celule de 100 m: o celulă e "construită" dacă are clădiri, oricât de puține. Epoca e cea a primei construcții: umplerea unui oraș vechi (curți, parcele goale) nu apare ca extindere. Limitele comunelor sunt cele ANCPI; o celulă aparține comunei care îi conține centrul.',
     en: 'Satellite (GHSL GHS-AGE), 100 m cells: a cell is "built" if it holds any buildings, however few. The epoch is that of first construction: infill in an old town (yards, empty plots) does not show as expansion. The commune outlines are ANCPI\'s; a cell belongs to the commune that holds its center.',
   },
   layers: (t) => [{
@@ -33,10 +33,10 @@ const extindere: OdModule = {
     },
   }],
   legend: (t) => [
-    { label: { ro: 'construit pana in 1975', en: 'built by 1975' }, color: CLASS[t.mode][0], kind: 'fill' },
+    { label: { ro: 'construit până în 1975', en: 'built by 1975' }, color: CLASS[t.mode][0], kind: 'fill' },
     { label: { ro: 'construit 1975-2000', en: 'built 1975-2000' }, color: CLASS[t.mode][1], kind: 'fill' },
-    { label: { ro: 'construit dupa 2000', en: 'built after 2000' }, color: CLASS[t.mode][2], kind: 'fill' },
-    { label: { ro: 'o celula = 1 ha, proiectie echivalenta', en: 'one cell = 1 ha, an equal-area grid' }, color: t.palette.ink, kind: 'fill' },
+    { label: { ro: 'construit după 2000', en: 'built after 2000' }, color: CLASS[t.mode][2], kind: 'fill' },
+    { label: { ro: 'o celulă = 1 ha, proiecție echivalentă', en: 'one cell = 1 ha, an equal-area grid' }, color: t.palette.ink, kind: 'fill' },
   ],
   rows: (features) => {
     const out = new Map<string, Row>();
@@ -55,11 +55,11 @@ const extindere: OdModule = {
       by.set(String(r.uat), b);
     }
     return {
-      caption: { ro: 'Suprafata construita din zona vizibila, pe comune', en: 'Built-up area in view, by commune' },
+      caption: { ro: 'Suprafața construită din zona vizibilă, pe comune', en: 'Built-up area in view, by commune' },
       columns: [
         { key: 'name', label: { ro: 'Comuna', en: 'Commune' } },
         { key: 'ha', label: { ro: 'Hectare construite', en: 'Built-up hectares' }, format: 'number' },
-        { key: 'after', label: { ro: 'Din care dupa 2000 (%)', en: 'Of which after 2000 (%)' }, format: 'number' },
+        { key: 'after', label: { ro: 'Din care după 2000 (%)', en: 'Of which after 2000 (%)' }, format: 'number' },
       ],
       rows: [...by.entries()].sort((a, b) => b[1].all - a[1].all).map(([k, v]): Row => ({ id: k, name: NAMES[k] ?? k, ha: Math.round(v.all), after: v.all ? Math.round((100 * v.after) / v.all) : null })),
     };
@@ -68,17 +68,17 @@ const extindere: OdModule = {
     const all = rows.reduce((a, r) => a + Number(r.ha), 0);
     const after = rows.filter((r) => Number(r.epoch) > 2000).reduce((a, r) => a + Number(r.ha), 0);
     return [
-      { label: { ro: 'Suprafata construita in zona vizibila', en: 'Built-up area in view' }, value: Math.round(all), unit: 'ha' },
-      { label: { ro: 'Construit dupa 2000', en: 'Built after 2000' }, value: all ? Math.round((100 * after) / all) : null, unit: '%' },
+      { label: { ro: 'Suprafața construită în zona vizibilă', en: 'Built-up area in view' }, value: Math.round(all), unit: 'ha' },
+      { label: { ro: 'Construit după 2000', en: 'Built after 2000' }, value: all ? Math.round((100 * after) / all) : null, unit: '%' },
     ];
   },
   distribution: (rows, t, lang) => {
     const c = CLASS[t.mode];
     const sum = (f: (e: number) => boolean) => rows.filter((r) => f(Number(r.epoch))).reduce((a, r) => a + Number(r.ha), 0);
     return [
-      { label: lang === 'ro' ? 'pana in 1975' : 'by 1975', value: sum((e) => e <= 1975), color: c[0] },
+      { label: lang === 'ro' ? 'până în 1975' : 'by 1975', value: sum((e) => e <= 1975), color: c[0] },
       { label: '1975-2000', value: sum((e) => e > 1975 && e <= 2000), color: c[1] },
-      { label: lang === 'ro' ? 'dupa 2000' : 'after 2000', value: sum((e) => e > 2000), color: c[2] },
+      { label: lang === 'ro' ? 'după 2000' : 'after 2000', value: sum((e) => e > 2000), color: c[2] },
     ].filter((d) => d.value > 0);
   },
   story: (s, p, lang) => lang === 'ro'

@@ -19,7 +19,7 @@ void STOPS; void RAMP;
 const zgomot: OdModule = {
   id: 'zgomot',
   engine: 'g4-environment',
-  title: { ro: 'Zgomotul strazilor (estimat)', en: 'Street noise (estimated)' },
+  title: { ro: 'Zgomotul străzilor (estimat)', en: 'Street noise (estimated)' },
   question: { ro: 'Unde e orașul cel mai zgomotos, și unde e liniște?', en: 'Where is the city loudest, and where is it quiet?' },
   // An estimate resting on assumed figures, not a model on measured data.
   certainty: 'foreseeable',
@@ -29,7 +29,7 @@ const zgomot: OdModule = {
   credits: (place) => [place.sources.noise?.credit ?? 'osm'],
   // What the model leaves out, what it starts from, how far it is from a measurement.
   simulation: {
-    ro: ['Nu include traficul real, viteza, ecranarea de către clădiri și relieful.', 'Porneste de la niveluri presupuse de noi pentru fiecare clasa de drum din OpenStreetMap (de la 45 dB pe o strada pietonala la 80 dB pe autostrada), nu luate dintr-o masuratoare.', 'Nu e comparată cu măsurători: harta oficială a orașului (HCL 680/2025) nu e date deschise, deci abaterea nu o știm.'],
+    ro: ['Nu include traficul real, viteza, ecranarea de către clădiri și relieful.', 'Pornește de la niveluri presupuse de noi pentru fiecare clasă de drum din OpenStreetMap (de la 45 dB pe o stradă pietonală la 80 dB pe autostradă), nu luate dintr-o măsurătoare.', 'Nu e comparată cu măsurători: harta oficială a orașului (HCL 680/2025) nu e date deschise, deci abaterea nu o știm.'],
     en: ['It leaves out the real traffic, speed, the screening by buildings and the terrain.', 'It starts from levels assumed by us for each OpenStreetMap road class (from 45 dB on a pedestrian street to 80 dB on a motorway), not taken from a measurement.', 'It is not checked against measurements: the city\'s official map (HCL 680/2025) is not open data, so the deviation is unknown.'],
   },
   layers: (t) => [
@@ -66,7 +66,7 @@ const zgomot: OdModule = {
   listView: (rows, lang) => {
     const byName = new Map<string, { db: number; km: number; cls: string }>();
     for (const r of rows) {
-      const key = r.name ? String(r.name) : (lang === 'ro' ? 'strazi fara nume' : 'unnamed streets');
+      const key = r.name ? String(r.name) : (lang === 'ro' ? 'străzi fără nume' : 'unnamed streets');
       const g = byName.get(key) ?? { db: 0, km: 0, cls: '' };
       const louder = Number(r.db) > g.db;
       byName.set(key, { db: Math.max(g.db, Number(r.db)), km: g.km + Number(r.km), cls: louder ? String(r.cls ?? '') : g.cls });
@@ -74,7 +74,7 @@ const zgomot: OdModule = {
     return {
       caption: { ro: 'Cele mai zgomotoase străzi din zona vizibilă (estimat)', en: 'The loudest streets in view (estimated)' },
       columns: [
-        { key: 'label', label: { ro: 'Strada', en: 'Street' } },
+        { key: 'label', label: { ro: 'Stradă', en: 'Street' } },
         { key: 'db', label: { ro: '~dB', en: '~dB' }, format: 'number' },
         { key: 'km', label: { ro: 'km', en: 'km' }, format: 'number' },
         ...KEY_HOURS.map((h) => ({ key: `h${h}`, label: { ro: `~dB la ${h}:00 (estimat)`, en: `~dB at ${h}:00 (estimated)` }, format: 'number' as const })),
@@ -93,8 +93,8 @@ const zgomot: OdModule = {
     return [
       { label: { ro: 'Drumuri și cale ferată în zona vizibilă', en: 'Roads and rail in view' }, value: Math.round(km(() => true)), unit: 'km' },
       { label: { ro: 'Drumuri zgomotoase (~70 dB sau mai mult)', en: 'Loud roads (~70 dB or more)' }, value: Math.round((100 * km((r) => !apart(r) && Number(r.db) >= 70)) / roads), unit: '%' },
-      { label: { ro: 'Drumuri mai linistite (sub 53 dB)', en: 'Quieter roads (under 53 dB)' }, value: Math.round((100 * km((r) => !apart(r) && Number(r.db) < 53)) / roads), unit: '%' },
-      { label: { ro: 'Calea ferata (separat)', en: 'Railway (apart)' }, value: Math.round(km((r) => String(r.cls) === 'rail')), unit: 'km' },
+      { label: { ro: 'Drumuri mai liniștite (sub 53 dB)', en: 'Quieter roads (under 53 dB)' }, value: Math.round((100 * km((r) => !apart(r) && Number(r.db) < 53)) / roads), unit: '%' },
+      { label: { ro: 'Calea ferată (separat)', en: 'Railway (apart)' }, value: Math.round(km((r) => String(r.cls) === 'rail')), unit: 'km' },
     ];
   },
   distribution: (rows) => STOPS.map((s, i) => ({

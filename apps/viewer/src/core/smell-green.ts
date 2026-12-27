@@ -71,7 +71,7 @@ export function windLine(stats: Record<string, unknown> | null | undefined, lang
   const word = WORDS[dom]?.[lang] ?? dom;
   const per = typeof period === 'string' ? period.replace(' to ', lang === 'ro' ? ' - ' : ' to ') : '';
   return lang === 'ro'
-    ? `Vântul real (reanaliza ERA5, ${per}): dinspre ${word} ${pct} % din ${hours} de ore de zi cu vânt.`
+    ? `Vântul real (reanaliză ERA5, ${per}): dinspre ${word} ${pct} % din ${hours} de ore de zi cu vânt.`
     : `The real wind (ERA5 reanalysis, ${per}): from the ${word} ${pct}% of ${hours} windy daytime hours.`;
 }
 

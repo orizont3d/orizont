@@ -3,12 +3,12 @@
 // kind 'gate') and never drawn beside the walls.
 import type { OdModule, Row, Stat } from '../../apps/viewer/src/core/module.ts';
 
-const KIND = { wall: { ro: 'zid', en: 'wall' }, tower: { ro: 'turn sau bastion', en: 'tower or bastion' }, gate: { ro: 'poarta', en: 'gate' } } as const;
+const KIND = { wall: { ro: 'zid', en: 'wall' }, tower: { ro: 'turn sau bastion', en: 'tower or bastion' }, gate: { ro: 'poartă', en: 'gate' } } as const;
 
 const ziduri: OdModule = {
   id: 'ziduri',
   engine: 'g3-terrain',
-  title: { ro: 'Zidurile cetatii', en: 'The city walls' },
+  title: { ro: 'Zidurile cetății', en: 'The city walls' },
   question: { ro: 'Ce a rămas din zidurile orașului?', en: 'What is left of the city walls?' },
   appliesTo: ['oras'],
   requires: ['citywalls'],
@@ -43,7 +43,7 @@ const ziduri: OdModule = {
     return [...out.values()];
   },
   listView: (rows, lang) => ({
-    caption: { ro: 'Bucatile zidurilor din zona vizibila', en: 'Pieces of the walls in view' },
+    caption: { ro: 'Bucățile zidurilor din zona vizibilă', en: 'Pieces of the walls in view' },
     columns: [
       { key: 'name', label: { ro: 'Nume', en: 'Name' } },
       { key: 'kindName', label: { ro: 'Ce e', en: 'What' } },
@@ -52,12 +52,12 @@ const ziduri: OdModule = {
     rows: rows.map((r) => ({ ...r, kindName: KIND[r.kind as keyof typeof KIND]?.[lang] ?? r.kind })),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Zid cartat in zona vizibila', en: 'Mapped wall in view' }, value: rows.reduce((a, r) => a + (typeof r.m === 'number' ? r.m : 0), 0), unit: 'm' },
-    { label: { ro: 'Turnuri si bastioane', en: 'Towers and bastions' }, value: rows.filter((r) => r.kind === 'tower').length },
+    { label: { ro: 'Zid cartat în zona vizibilă', en: 'Mapped wall in view' }, value: rows.reduce((a, r) => a + (typeof r.m === 'number' ? r.m : 0), 0), unit: 'm' },
+    { label: { ro: 'Turnuri și bastioane', en: 'Towers and bastions' }, value: rows.filter((r) => r.kind === 'tower').length },
   ],
   story: (s, p, lang) => {
     const [m, towers] = s.map((x) => x.value);
-    return lang === 'ro' ? `${p.name.ro}: ${m} m de zid cartat, ${towers} turnuri sau bastioane in zona vizibila.` : `${p.name.en}: ${m} m of mapped wall, ${towers} towers or bastions in view.`;
+    return lang === 'ro' ? `${p.name.ro}: ${m} m de zid cartat, ${towers} turnuri sau bastioane în zona vizibilă.` : `${p.name.en}: ${m} m of mapped wall, ${towers} towers or bastions in view.`;
   },
 };
 

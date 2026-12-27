@@ -22,12 +22,12 @@ const batimetrie: OdModule = {
     },
   }],
   legend: () => [
-    { label: { ro: 'platforma continentala (0-120 m)', en: 'continental shelf (0-120 m)' }, color: '#2b8ca3', kind: 'fill' },
+    { label: { ro: 'platforma continentală (0-120 m)', en: 'continental shelf (0-120 m)' }, color: '#2b8ca3', kind: 'fill' },
     { label: { ro: '2.000 m', en: '2,000 m' }, color: '#0f4a6e', kind: 'fill' },
-    { label: { ro: '6.000 m si mai adanc', en: '6,000 m and deeper' }, color: '#06203a', kind: 'fill' },
+    { label: { ro: '6.000 m și mai adânc', en: '6,000 m and deeper' }, color: '#06203a', kind: 'fill' },
   ],
   rows: () => [],
-  listView: () => ({ caption: { ro: 'Adancimile nu au obiecte de listat; sursa e in credite', en: 'The depths have no objects to list; the source is in the credits' }, columns: [], rows: [] }),
+  listView: () => ({ caption: { ro: 'Adâncimile nu au obiecte de listat; sursa e în credite', en: 'The depths have no objects to list; the source is in the credits' }, columns: [], rows: [] }),
   stats: () => [],
   story: (_s, p, lang) => (lang === 'ro' ? `${p.name.ro}: fundul oceanelor din dalele de teren deschise.` : `${p.name.en}: the ocean floor from the open terrain tiles.`),
 };

@@ -3,11 +3,11 @@
   "extends": "civic",
   "mode": "light",
   "name": {
-    "ro": "Civic, hartie si condimente",
+    "ro": "Civic, hârtie și condimente",
     "en": "Civic, paper and spices"
   },
   "description": {
-    "ro": "Ziua 23: hartia calda a presetului civic-warm, apa si parcurile neutre, cladirile o singura culoare neutra, lumina alba joasa fara glow; accentul unic al hartii si al graficelor = clasa cea mai inchisa a rampei (app/src/core/taste-palette.ts).",
+    "ro": "Ziua 23: hârtia caldă a presetului civic-warm, apa și parcurile neutre, clădirile o singură culoare neutră, lumina albă joasă fără glow; accentul unic al hărții și al graficelor = clasa cea mai închisă a rampei (app/src/core/taste-palette.ts).",
     "en": "The warm paper of the civic-warm preset, water and parks neutral, the buildings one neutral color, a low white light with no glow; the one accent of the map and the charts = the ramp's darkest class (app/src/core/taste-palette.ts)."
   },
   "group": "oras",

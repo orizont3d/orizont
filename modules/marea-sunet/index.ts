@@ -13,7 +13,7 @@ const marea: OdModule = {
   question: { ro: 'Cât de înalt e zgomotul orașului, oră cu oră?', en: 'How high does the city\'s noise rise, hour by hour?' },
   subunit: undefined,
   simulation: {
-    ro: ['Nu include ecranarea de către clădiri, relieful și vântul; străzile nu se aud dincolo de 200 m.', 'Nivelul fiecărei străzi e estimat după clasa ei (OSM) și scade cu 3 dB la dublarea distanței; drumurile scad după un profil orar ilustrativ, nu numărători de trafic.', 'O estimare, nu harta oficiala de zgomot.'],
+    ro: ['Nu include ecranarea de către clădiri, relieful și vântul; străzile nu se aud dincolo de 200 m.', 'Nivelul fiecărei străzi e estimat după clasa ei (OSM) și scade cu 3 dB la dublarea distanței; drumurile scad după un profil orar ilustrativ, nu numărători de trafic.', 'O estimare, nu harta oficială de zgomot.'],
     en: ['It leaves out the screening by buildings, the terrain and the wind; streets are not heard beyond 200 m.', 'Each street\'s level is estimated from its class (OSM) and falls by 3 dB per doubling of distance; the roads fall with an illustrative hourly profile, not traffic counts.', 'An estimate, not the official noise map.'],
   },
   certainty: 'foreseeable',

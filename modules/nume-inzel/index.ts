@@ -7,7 +7,7 @@ const IDS = ['w/541159820', 'w/541159821', 'w/541159822'];
 const inzel: OdModule = {
   id: 'nume-inzel',
   engine: 'g1-data',
-  title: { ro: 'Pârâul Inzel', en: 'The Inzel stream' },
+  title: { ro: 'Pârâul Înzel', en: 'The Inzel stream' },
   question: { ro: 'Cum se numește pârâul din chei?', en: 'What is the gorge\'s stream called?' },
   // one stream's name, no key of its own: a helper layer never takes the legend panel
   helper: true,
@@ -21,6 +21,6 @@ const inzel: OdModule = {
   rows: () => [],
   listView: () => ({ caption: { ro: 'Pârâu', en: 'Stream' }, columns: [], rows: [] }),
   stats: () => [],
-  story: (_s, _p, lang) => (lang === 'ro' ? 'Pârâul Inzel.' : 'The Inzel stream.'),
+  story: (_s, _p, lang) => (lang === 'ro' ? 'Pârâul Înzel.' : 'The Inzel stream.'),
 };
 export default inzel;
