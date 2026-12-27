@@ -1,6 +1,6 @@
 # @orizont3d/maplibre-story, vendored
 
-The story library's browser files (`*.js`), `page.css` and its story page layout (`layout/`, 0.1.0: the page, the legend
+The story library's browser files (`*.js`), `page.css` and its story page layout (`layout/`, 0.1.0 with the legend symbols by geometry: the page, the legend
 box, the shared settings, their look and types), the same bytes as the Map Stories examples' own copy
 (`maplibre-story-examples/vendor/maplibre-story/`, written there by their `tools/vendor.sh` from the library's build),
 with the library's `LICENSE` (MIT). The recording tools (`record/`) are not copied: the app does not record from the

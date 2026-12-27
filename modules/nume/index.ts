@@ -25,7 +25,7 @@ const nume: OdModule = {
       layout: { 'text-field': ['format', ['get', 'name'], {}, '\n', {}, other, { 'font-scale': 0.85 }] as never, 'text-font': ['Noto Sans Italic'], 'text-size': 12, 'text-max-width': 14, 'text-optional': true },
       paint: { 'text-color': t.ui?.['accent-secondary'] ?? t.palette.ink, 'text-halo-color': t.palette.bg, 'text-halo-width': 1.4 } },
   ],
-  legend: (t) => [{ label: { ro: 'numele de azi, sub el numele vechi sau bilingv', en: 'today\'s name, under it the old or bilingual one' }, color: t.palette.ink }],
+  legend: (t) => [{ label: { ro: 'numele de azi, sub el numele vechi sau bilingv', en: 'today\'s name, under it the old or bilingual one' }, color: t.palette.ink, kind: 'point' as const }],
   rows: (features) => {
     const by = new Map<string, Row>();
     for (const f of features) {

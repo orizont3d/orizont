@@ -42,8 +42,8 @@ const semneTur: OdModule = {
     ] as never;
   },
   legend: () => [
-    { label: { ro: 'marcajul traseului (OSM)', en: 'the trail\'s mark (OSM)' }, color: '#e5322d', kind: 'fill' as const },
-    { label: { ro: 'început de traseu', en: 'trailhead' }, color: INK, kind: 'fill' as const },
+    { label: { ro: 'marcajul traseului (OSM)', en: 'the trail\'s mark (OSM)' }, color: '#e5322d', kind: 'point' as const },
+    { label: { ro: 'început de traseu', en: 'trailhead' }, color: INK, kind: 'point' as const },
   ],
   rows: () => [],
   listView: () => ({ caption: { ro: 'Marcajele traseelor', en: 'The trail marks' }, columns: [], rows: [] }),

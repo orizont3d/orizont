@@ -563,6 +563,7 @@
         "items": [
           {
             "color": "#d9c9a8",
+            "shape": "line",
             "label": {
               "ro": "prioritate mai mică",
               "en": "lower priority"
@@ -570,6 +571,7 @@
           },
           {
             "color": "#e8743b",
+            "shape": "line",
             "label": {
               "ro": "prioritate medie",
               "en": "middle priority"
@@ -577,6 +579,7 @@
           },
           {
             "color": "#7f0000",
+            "shape": "line",
             "label": {
               "ro": "clasa de sus",
               "en": "the top class"
@@ -832,6 +835,7 @@
         "items": [
           {
             "color": "#3f7d2a",
+            "shape": "dot",
             "label": {
               "ro": "cartați de oameni (OSM)",
               "en": "mapped by people (OSM)"
@@ -839,6 +843,7 @@
           },
           {
             "color": "#9ccf5a",
+            "shape": "dot",
             "label": {
               "ro": "estimați din satelit, imagini de iarnă (model)",
               "en": "estimated from space, winter imagery (a model)"
@@ -846,6 +851,7 @@
           },
           {
             "color": "#17707c",
+            "shape": "dot",
             "label": {
               "ro": "ilustrativi, unde lipsește umbra",
               "en": "illustrative, where the shade is missing"

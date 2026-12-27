@@ -12,6 +12,7 @@ import { createRoot } from 'react-dom/client';
 import { clipScale } from '@opencity/viewer/ui/clip-overlay/hectare-run';
 import { reliefNote } from '@opencity/viewer/core/scale';
 import { sourceAt } from '@opencity/viewer/ui/clip-source';
+import { specLegendRows, type LegendSpec } from '@opencity/viewer/ui/clip-minimap';
 import { useOwnDem } from './dem';
 
 declare const __OWN_DEM__: string;
@@ -401,6 +402,8 @@ export interface Scene {
   buildings(i: number): { mode: string; facades: boolean; ink: boolean } | null;
   /** Step `i`'s football pitches as the video counts them (count, its line and what it measures); null without. */
   pitches(i: number): { count: number; head: string; sub: string } | null;
+  /** The Video's own legend rows of step i (fx.legend), with their words and symbols, for "Layers and legend". */
+  legend(i: number): ReturnType<typeof specLegendRows>;
   /** The page's play: the clip beside the panel (`left` pixels in), or stopped. */
   run(on: boolean, left?: number): void;
   /** The video: from step `from` (else the current one), or closed. */
@@ -445,6 +448,8 @@ export async function mountScene(container: HTMLElement, opts: { id?: string; st
     year: () => remote.year?.() ?? null,
     buildings: (i) => remote.buildings?.(i) ?? null,
     pitches: (i) => remote.pitches?.(i) ?? null,
+    // the Video's own legend of the step, its words and symbols, for the page's "Layers and legend"
+    legend: (i) => specLegendRows((story.steps[i]?.fx as { legend?: LegendSpec[] } | undefined)?.legend, opts.lang === 'ro' ? 'ro' : 'en'),
     video: (open, from) => remote.video?.(open, from),
     on(cb) { listeners.add(cb); return () => listeners.delete(cb); },
     destroy() { root.unmount(); listeners.clear(); },

@@ -79,7 +79,8 @@ export function useStepMapFx({ story, stepIndex, mapInst, place, lang, manifest,
   // (map/day25-static.ts), shown or hidden per step (`fx.day25`)
   useEffect(() => {
     const d = (fxStep?.fx as { day25?: Omit<Day25Look, 'labels'> & { labels?: { label: string; at: [number, number]; tl?: Record<'en' | 'ro', string> }[] } } | undefined)?.day25 ?? null;
-    if (!fxStep && story?.id === '25-cer-cultural-cluj') { const last = (story.steps.at(-1)?.fx as { day25?: Day25Look } | undefined)?.day25; setDay25Look(last ? { ...last, labels: [] } : null); if (mapInst) ensureDay25(mapInst, place.id); return; }
+    const lastLook = (story?.steps.at(-1)?.fx as { day25?: Day25Look & { holdThroughEnding?: boolean } } | undefined)?.day25;
+    if (!fxStep && lastLook?.holdThroughEnding) { const { holdThroughEnding: _hold, ...last } = lastLook; setDay25Look({ ...last, labels: [] }); if (mapInst) ensureDay25(mapInst, place.id); return; }
     setDay25Look(d ? { ...d, labels: d.labels?.map((x) => ({ label: x.tl ? x.tl[lang] : x.label, at: x.at })) } : null);
     if (mapInst && (d || mapInst.getSource('d25-world'))) ensureDay25(mapInst, place.id);
   }, [fxStep, mapInst, place.id, lang, story]);

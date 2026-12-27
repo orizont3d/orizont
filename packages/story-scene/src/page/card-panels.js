@@ -12,6 +12,8 @@ const h = (tag, attrs = {}, ...kids) => {
   return e;
 };
 const HOLE = /\{[\w.-]+\}/;
+/** A step picture that is a film. */
+const FILM = /\.(mp4|webm|mov)(\?|#|$)/i;
 
 export function cardPanels(raw, lang, scene) {
   const t = (x) => (typeof x === "string" ? x : x?.[lang] ?? x?.en ?? "");
@@ -95,7 +97,7 @@ export function cardPanels(raw, lang, scene) {
     // The step's photo and the dish's history
     async photoCard(v) {
       // the photo's own caption (places/<place>/photos-23.json, from the pipeline's list), its alt and its line under it
-      const d = v.key ? await load(`places/cluj-napoca/${v.key}.json`) : null;
+      const d = v.key && raw["x-place"] ? await load(`places/${raw["x-place"]}/${v.key}.json`) : null;
       const cap = t(d?.photos?.find((p) => p.id === v.id)?.caption);
       return box("photo", v.title ? head(t(v.title)) : null, h("img", { src: v.src, alt: cap || t(v.title), loading: "lazy", decoding: "async" }), cap ? dek(cap) : null);
     },
@@ -155,12 +157,20 @@ export function cardPanels(raw, lang, scene) {
     image(v) {
       if (!v?.src) return null;
       const alt = t(v.alt);
+      // a film: the reader plays it, muted, with the browser's own controls (the keyboard's too), never by itself;
+      // named by its description, its caption under it as in the Video
+      if (FILM.test(v.src)) {
+        const cap = t(v.caption);
+        const film = h("video", { src: v.src, muted: true, controls: true, playsinline: true, preload: "metadata", "aria-label": alt || cap || null });
+        film.muted = true;
+        return box("photo", film, cap || alt ? dek(cap || alt) : null);
+      }
       return box("photo", h("img", { src: v.src, alt, loading: "lazy", decoding: "async" }), alt ? dek(alt) : null);
     },
     // The old view of the city the step looks through (not twice: the step's picture may already be it)
     async veduta(v, i) {
       if (raw.steps[i]["x-image"]) return box("none");
-      const d = await load("places/cluj-napoca/vedute.json"); const it = d?.vedute?.find((x) => x.id === v);
+      const d = raw["x-place"] ? await load(`places/${raw["x-place"]}/vedute.json`) : null; const it = d?.vedute?.find((x) => x.id === v);
       if (!it) return null;
       const cap = `${t(it.title)}, ${it.year}`;
       return box("photo", h("img", { src: it.url, alt: cap, loading: "lazy", decoding: "async" }), dek(cap));

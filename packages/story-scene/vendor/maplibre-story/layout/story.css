@@ -91,6 +91,11 @@ html, body { margin: 0; height: 100%; background: #f3f2ef; }
 .lg-pt-halo::after { background: var(--core, var(--c)); width: 6px; height: 6px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 45%, transparent), 0 0 6px 2px color-mix(in srgb, var(--c) 55%, transparent); }
 .lg-pt-soft::after { width: 6px; height: 6px; opacity: .8; box-shadow: 0 0 3px 1px color-mix(in srgb, var(--c) 60%, transparent); }
 .lg-sw.lg-pt.lg-pt-field { background: color-mix(in srgb, var(--c) 55%, transparent); border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); border-radius: 2px; }
+/* a line's mark is a short line, as wide and dashed as the map draws it (legend.js lineSample); a ring is a circle's outline */
+.lg-sw.lg-ln { width: 18px; border: 0; border-radius: 1px; }
+.lg-sw.lg-ln-cased { box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.lg-pt-ring::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid var(--c); }
+.lg-icons { flex: none; display: inline-flex; gap: 2px; }
 .ex-ctrl-home { display: grid; place-items: center; color: #333; }
 .is-story-video .maplibregl-ctrl-bottom-right > div:has(.maplibregl-ctrl-zoom-in) { display: none; }
 
@@ -262,7 +267,8 @@ html, body { margin: 0; height: 100%; background: #f3f2ef; }
 .play-story .ex-svg-fill { fill: var(--sp-key, #5ff0d8); fill-opacity: .25; stroke: var(--sp-key, #5ff0d8); stroke-width: 1.2; }
 .play-story .ex-svg-big { fill-opacity: .12; }
 .play-story .ex-panel-pair { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; }
-.play-story .ex-panel-photo img { display: block; width: 100%; max-height: 200px; object-fit: cover; border-radius: 4px; margin-top: .3rem; }
+.play-story .ex-panel-photo img, .play-story .ex-panel-photo video { display: block; width: 100%; max-height: 200px; object-fit: cover; border-radius: 4px; margin-top: .3rem; }
+.play-story .ex-panel-photo video { max-height: 240px; object-fit: contain; background: #000; }
 .play-story .ex-panel-scale { margin: .4rem 0 0 !important; font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--sp-muted); }
 .play-story .ex-ask { font-style: italic; }
 .play-story .ex-wf { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .8rem; }

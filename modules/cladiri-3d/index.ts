@@ -124,18 +124,18 @@ const cladiri3d: OdModule = {
     ];
   },
   legend: (t) => fxOf(t).extrusion.mode === 'use' ? [
-    ...(Object.values(USE_FAMILIES)).map((f) => ({ label: f.label, color: f.color })),
-    { label: { ro: 'fără folosință înregistrată', en: 'no recorded use' }, color: NO_USE },
+    ...(Object.values(USE_FAMILIES)).map((f) => ({ label: f.label, color: f.color, kind: 'fill' as const })),
+    { label: { ro: 'fără folosință înregistrată', en: 'no recorded use' }, color: NO_USE, kind: 'fill' as const },
   ] : [
     ...(fxOf(t).ink.enabled || fxOf(t).extrusion.mode === 'mono'
-      ? [{ label: { ro: 'clădire (înălțime cunoscută)', en: 'building (known height)' }, color: monoColor(t) }]
-      : fxOf(t).extrusion.mode === 'hue' ? heightHueLegend(fxOf(t).extrusion.hue, 4).map((k) => ({ label: { ro: `${k.h} m`, en: `${k.h} m` }, color: k.color }))
-      : STOPS.map((s, i) => ({ label: { ro: `${s}+ m`, en: `${s}+ m` }, color: t.palette.ramp[i] }))),
+      ? [{ label: { ro: 'clădire (înălțime cunoscută)', en: 'building (known height)' }, color: monoColor(t), kind: 'fill' as const }]
+      : fxOf(t).extrusion.mode === 'hue' ? heightHueLegend(fxOf(t).extrusion.hue, 4).map((k) => ({ label: { ro: `${k.h} m`, en: `${k.h} m` }, color: k.color, kind: 'fill' as const }))
+      : STOPS.map((s, i) => ({ label: { ro: `${s}+ m`, en: `${s}+ m` }, color: t.palette.ramp[i], kind: 'fill' as const }))),
     fxOf(t).ghost.enabled
       ? { label: { ro: 'înălțime necunoscută: fantomă de înălțime nominală, contur punctat', en: 'unknown height: a ghost of nominal height, dashed footprint' }, color: fxOf(t).ghost.color || unknownColor(t), kind: 'dashed' as const }
-      : { label: { ro: 'inaltime necunoscuta', en: 'unknown height' }, color: unknownColor(t) },
+      : { label: { ro: 'inaltime necunoscuta', en: 'unknown height' }, color: unknownColor(t), kind: 'fill' as const },
     // The landmarks' maquettes say they are maquettes, with estimated proportions.
-    ...(fxOf(t).maquettes.enabled ? [{ label: { ro: 'reper ca macheta simplificata (proportii estimate, surse in date)', en: 'landmark as a simplified maquette (estimated proportions, sources in the data)' }, color: monoColor(t) }] : []),
+    ...(fxOf(t).maquettes.enabled ? [{ label: { ro: 'reper ca macheta simplificata (proportii estimate, surse in date)', en: 'landmark as a simplified maquette (estimated proportions, sources in the data)' }, color: monoColor(t), kind: 'fill' as const }] : []),
   ],
   rows: buildingRows,
   listView: (rows, lang) => ({

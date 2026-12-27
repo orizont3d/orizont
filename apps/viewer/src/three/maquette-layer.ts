@@ -20,16 +20,8 @@ function latestTime(m: MLMap): number | null {
   return h ? Number(h[1]) + Number(h[2]) / 60 : null;
 }
 
-const files = import.meta.glob<{ maquettes: Maquette[] }>('../../../../places/*/maquettes.json', { import: 'default' });
-const fieldFiles = import.meta.glob<{ maquettes: Maquette[] }>('../../../../places/*/field-maquettes.json', { import: 'default' });
-// The OSM objects round a square (pipeline/sources/square_objects_osm.py), opt-in too.
-const osmFiles = import.meta.glob<{ maquettes: Maquette[] }>('../../../../places/*/osm-maquettes.json', { import: 'default' });
-
-/** The maquettes of a place, or none. */
-export async function maquettesOf(place: string): Promise<Maquette[]> {
-  const load = files[`../../../../places/${place}/maquettes.json`], field = fieldFiles[`../../../../places/${place}/field-maquettes.json`], osm = osmFiles[`../../../../places/${place}/osm-maquettes.json`];
-  return [...(load ? (await load()).maquettes : []), ...(field ? (await field()).maquettes : []), ...(osm ? (await osm()).maquettes : [])];
-}
+// The place's maquette files: the build's own, or read beside the page when it carries none (three/maquette-files.ts)
+export { maquettesOf } from './maquette-files';
 
 const VERT = /* glsl */ `
 attribute vec3 aColor;

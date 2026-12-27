@@ -141,7 +141,7 @@ const servicii: OdModule = {
   knots: { source: 'knots', kinds: KEYS.map((k) => ({ key: k, label: { ro: GROUPS[k].ro, en: GROUPS[k].en }, color: GROUPS[k].color })) },
   layers: (t) => [...knotLayers(), ...(fxOf(t).heat.services === 'glow' ? glowLayers(t) : ringLayers(t)), ...knotLabels(t)],
   legend: (t): LegendItem[] => [
-    ...KEYS.map((k) => ({ label: { ro: GROUPS[k].ro, en: GROUPS[k].en }, color: GROUPS[k].color })),
+    ...KEYS.map((k) => ({ label: { ro: GROUPS[k].ro, en: GROUPS[k].en }, color: GROUPS[k].color, kind: 'point' as const })),
     { label: { ro: 'nod de servicii, numarat pe teren (punctat: nestabil)', en: 'service knot, counted on the ground (dashed: not stable)' }, color: t.ui?.['text-primary'] ?? t.palette.ink, kind: 'line' as const },
     ...(fxOf(t).heat.services === 'glow' ? [] : [{ label: { ro: 'inel: grupare de afisare, se schimba cu zoomul', en: 'ring: a display grouping, it changes with the zoom' }, color: t.ui?.['text-secondary'] ?? t.palette.ink, kind: 'point' as const }]),
   ],

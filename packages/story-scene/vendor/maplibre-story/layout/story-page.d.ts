@@ -25,6 +25,9 @@ export interface PageScene {
   year(): number | null;
   buildings(i: number): { mode: string; facades: boolean; ink: boolean } | null;
   pitches(i: number): { count: number; head: string; sub: string } | null;
+  /** The Video's own legend rows of step i (a title, then each row's words, color and symbol: `kind` "line", "dashed",
+   *  "fill", "point", "ring" or "icons", a line's `width` and `dash`), listed first in "Layers and legend"; none: []. */
+  legend?(i: number): { kind: string; label: string; color?: string; width?: number; dash?: number[]; icons?: string[] }[];
   run(on: boolean, left?: number): void;
   video(open: boolean, from?: number): void;
   on(cb: Listener): () => void;

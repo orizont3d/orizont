@@ -24,7 +24,7 @@ const locuri: OdModule = {
         paint: { 'text-color': '#13202a', 'text-halo-color': '#ffffff', 'text-halo-width': 1.8 } },
     ] as never;
   },
-  legend: () => [{ label: { ro: 'loc de vizitat (OSM)', en: 'place to visit (OSM)' }, color: '#13202a', kind: 'fill' as const }],
+  legend: () => [{ label: { ro: 'loc de vizitat (OSM)', en: 'place to visit (OSM)' }, color: '#13202a', kind: 'point' as const }],
   rows: () => [],
   listView: () => ({ caption: { ro: 'Locuri de vizitat', en: 'Places to visit' }, columns: [], rows: [] }),
   stats: () => [],

@@ -56,11 +56,11 @@ const ape: OdModule = {
   ],
   legend: (t) => [
     ...(rampAt(t, 0) ? [
-      { label: { ro: 'parau, sant', en: 'stream, ditch' }, color: rampAt(t, 0.3)! },
-      { label: { ro: 'canal', en: 'canal' }, color: rampAt(t, 0.55)! },
-      { label: { ro: 'rau', en: 'river' }, color: rampAt(t, 0.85)! },
-    ] : [{ label: { ro: 'rau, parau, canal', en: 'river, stream, canal' }, color: WATER[t.mode] }]),
-    { label: { ro: 'curge ascuns (canalizat, acoperit)', en: 'runs hidden (culverted, covered)' }, color: t.mode === 'dark' ? '#d2fa23' : '#c2185b' },
+      { label: { ro: 'parau, sant', en: 'stream, ditch' }, color: rampAt(t, 0.3)!, kind: 'line' as const },
+      { label: { ro: 'canal', en: 'canal' }, color: rampAt(t, 0.55)!, kind: 'line' as const },
+      { label: { ro: 'rau', en: 'river' }, color: rampAt(t, 0.85)!, kind: 'line' as const },
+    ] : [{ label: { ro: 'rau, parau, canal', en: 'river, stream, canal' }, color: WATER[t.mode], kind: 'line' as const }]),
+    { label: { ro: 'curge ascuns (canalizat, acoperit)', en: 'runs hidden (culverted, covered)' }, color: t.mode === 'dark' ? '#d2fa23' : '#c2185b', kind: 'dashed' as const },
     { label: { ro: 'lacuri, balti', en: 'lakes, ponds' }, color: rampAt(t, 0.7) ?? WATER[t.mode], kind: 'fill' },
   ],
   rows: (features) => {

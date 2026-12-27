@@ -25,9 +25,9 @@ const zboruri: OdModule = {
     paint: { 'line-color': ['match', ['get', 'kind'], 'airline', AIRLINE[t.mode], GA[t.mode]] as never, 'line-width': ['match', ['get', 'kind'], 'airline', 1, 0.7] as never, 'line-opacity': t.mode === 'dark' ? 0.22 : 0.3 },
   }],
   legend: (t) => [
-    { label: { ro: 'traseul unui avion de linie (ziua inregistrata)', en: 'an airliner\'s track (the recorded day)' }, color: AIRLINE[t.mode] },
-    { label: { ro: 'aviatie generala (anonim)', en: 'general aviation (anonymous)' }, color: GA[t.mode] },
-    { label: { ro: 'dara de lumina: ultimele 15 minute pe ceas, culoarea = altitudinea', en: 'light trail: the last 15 minutes on the clock, color = altitude' }, color: t.palette.ramp[2] },
+    { label: { ro: 'traseul unui avion de linie (ziua inregistrata)', en: 'an airliner\'s track (the recorded day)' }, color: AIRLINE[t.mode], kind: 'line' },
+    { label: { ro: 'aviatie generala (anonim)', en: 'general aviation (anonymous)' }, color: GA[t.mode], kind: 'line' },
+    { label: { ro: 'dara de lumina: ultimele 15 minute pe ceas, culoarea = altitudinea', en: 'light trail: the last 15 minutes on the clock, color = altitude' }, color: t.palette.ramp[2], kind: 'line' },
   ],
   gradient: (t) => ({ colors: t.palette.ramp, ticks: ['0', '3,7', '7,3', '11 km'], unit: 'altitudine' }),
   // A click on a flight opens its card (the variant carries the flight's id).
