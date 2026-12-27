@@ -68,3 +68,15 @@ registerBaseTools([{ flag: 'measure', descriptor: () => import('./tools/measure'
 The build writes the Content-Security-Policy with the origins the public app reads from. Yours come from the environment of the
 build, comma separated: `HEADERS_EXTRA_ORIGINS` (called and shown: a tile host, a data host) and `HEADERS_EXTRA_CONNECT` (only
 called: a service of yours).
+
+## Evidence of your own
+
+`schemas/sources.json` says what each data source is. What was read to check a licence, and by whom, can stay in a file of
+yours with the same ids; `readSourceRegistry({ evidence })` (`apps/viewer/src/core/licence/source-registry.ts`) lays it over the registry
+for your checks. No build reads it.
+
+```json
+{ "sources": { "copernicus-dem": { "verifiedAt": "2026-01-02", "verifiedBy": "me", "evidence": [], "licenceNote": "" } }, "added": [] }
+```
+
+It fails on an id the registry does not have, on a field that belongs to the registry and on a file that is not there.
