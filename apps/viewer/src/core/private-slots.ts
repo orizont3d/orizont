@@ -1,8 +1,7 @@
 /// <reference path="./od-private.d.ts" />
 // The one place where the public app asks for the pieces that are not public (the panels and tools behind a flag, the
 // parked tools, the map effects no published story needs, the private content). An empty slot is a panel that draws
-// nothing and a module that is null, as the stubs of the public build were (scripts/public-allow.json `strip`, kept as
-// a safety net). The props of each slot and the functions of each module are declared in the public app
+// nothing and a module that is null, as the stubs of the public build were. The props of each slot and the functions of each module are declared in the public app
 // (core/private-slot-types.ts). The dependency goes one way, private -> public, as for the routes
 // (core/private-routes.ts).
 import { createElement, type ComponentType, type FunctionComponent } from 'react';
@@ -27,6 +26,8 @@ export function registerPrivate(add: PrivateLoaders): void {
 
 /** True when the slot has a loader. */
 export const privateRegistered = (name: PrivateSlot): boolean => loaders.has(name);
+/** Whether a control that opens the slot's panel is shown: never one that would open nothing. */
+export const hasPrivate = privateRegistered;
 
 
 // The registration is loaded once: at start by the entries, which import it first and then say so (`privateReady`):

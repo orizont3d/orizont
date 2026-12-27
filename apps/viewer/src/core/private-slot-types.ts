@@ -15,6 +15,7 @@ import type { JoyLook } from './joy';
 import type { SplatEntry } from './splats';
 import type { Recording, VehicleKind } from './drive';
 import type { HeightFog } from './height-fog';
+import type { Format } from './series-cards';
 import type { Clouds } from './clouds';
 import type { DioramaLook, Footprint, VitrineLook } from './diorama-view';
 import type { IslandLook } from './island';
@@ -147,7 +148,10 @@ export interface PrivateModules {
     pulseSparks(events: GlobalQuake[], s: PulseSchedule, look: QuakePulsesLook, theme: Theme): { sparks: Spark[]; sl: SparkLook };
     clusterSparks(lng: number, lat: number, mag: number, at: number, red: [number, number, number], alpha?: number): Spark[];
   };
-  /** core/content-private.ts: the private modules, themes and story templates. */
+  /** The sheet drawn round a clip with `furniture: 'harta1918'` (ui/clip-overlay/harta1918-frame.public.ts); `f`: the
+   *  moment of the clip, as draw-clip-frame.ts gives it. */
+  sheet1918: { drawHarta1918Frame(g: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, w: number, h: number, format: Format, f: object): void };
+  /** The private modules, themes and story templates. */
   privateContent: {
     privateModuleFiles: Record<string, OdModule>;
     privateContractFiles: Record<string, ModuleContract>;

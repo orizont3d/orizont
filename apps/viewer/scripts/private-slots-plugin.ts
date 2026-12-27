@@ -1,10 +1,10 @@
-// The virtual modules of the private pieces' registration (src/core/private-slots.ts).
-// - `virtual:od-private`: everything the full app registers, imported first by its entries
-//    (src/main.tsx, src/test-setup.ts);
-//    the tools' host, the private content, the base tools), imported first by src/main-core.tsx and on demand by
-//    src/core/private-slots.ts for a page whose entry registered nothing.
-// Each one is its file when that file exists and the build is not the public one, and an empty module otherwise: the
-// public build, and the public repository, which has no such file. Nothing else changes.
+// The virtual modules of the added pieces' registration (src/core/private-slots.ts; `privateRegister` of createViewerConfig).
+// - `virtual:od-private`: everything the full app registers, imported first by its entries (src/main.tsx,
+//    src/test-setup.ts);
+// - `virtual:od-private-core`: the part a page built on Core needs (the map effects, the tools' host, the added content,
+//    the base tools), imported first by src/main-core.tsx and on demand by src/core/private-slots.ts for a page whose
+//    entry registered nothing.
+// Each one is the file it was given, and an empty module otherwise: this repository's own build, and every public one.
 // Typed loosely and importing nothing of Vite: vite.config.ts loads this file through Node before any alias exists.
 import { existsSync } from 'node:fs';
 

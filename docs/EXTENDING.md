@@ -37,3 +37,28 @@ the build (npm packages and the content folders apart). Set `envDir` in your con
 Tests: `createVitestConfig` (`apps/viewer/vitest.config.ts`) takes the same options and `extraTests`, `skipTests` and
 `ownTests: false` to run only yours. Type check: extend `apps/viewer/tsconfig.base.json`; a `paths` of your own replaces the
 table there, so repeat it and add your names.
+
+## Your pieces
+
+The registration files run before the viewer's entry and only name loaders, so each piece stays a chunk of its own, fetched
+on its first use. The slots and their types are in `apps/viewer/src/core/private-slot-types.ts`.
+
+```ts
+// my-app/src/register-core.ts
+import { registerPrivate } from '@orizont3d/viewer/core/private-slots';
+import { registerBaseTools } from '@orizont3d/viewer/adopt/registry';
+
+registerPrivate({
+  HostUi: () => import('./tools-host'),               // the host of the tools below
+  sheet1918: () => import('./sheet'),                 // the sheet round a clip with `furniture: 'harta1918'`
+  privateContent: () => import('./content'),          // more modules, themes and story templates
+});
+registerBaseTools([{ flag: 'measure', descriptor: () => import('./tools/measure') }]);
+```
+
+- `registerTools(added, aliases, order)` adds tools to the ones above; `registerPrivateRoute(name, page)`
+  (`core/private-routes.ts`) adds a page of the app, opened by `?studio=<name>`.
+- `hasPrivate(slot)` says whether a slot is filled; a button that opens an empty one is not shown.
+- `withEngineFiles` and the second argument of `ownerOf` (`core/engine.ts`) add your folders to the engine registry.
+- `requiredContent`, `publicInputs` and `fxPrivateNeeded` (`apps/viewer/scripts/public-allow.mjs`) take your content folders and
+  the slots you fill, for a gate of your own.

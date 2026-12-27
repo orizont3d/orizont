@@ -1,3 +1,4 @@
+import { loadSheet1918 } from './harta1918-frame.public';
 import { type Step } from './step-at-time';
 import { type Manifest, type Series } from '@orizont3d/data/manifest';
 import { type Story } from '../../core/stories';
@@ -41,6 +42,7 @@ export function chartText(w: number, h: number, format: Format, kitOn = false): 
 
 export async function prepareCharts(clip: Story, manifest: Manifest | null, lang: Lang, w: number, h: number, format: Format): Promise<ClipCharts | null> {
   setThousands(clip.thousands);
+  await loadSheet1918(clip);
   if (!clip.steps.some((st) => st.chart || chart2Of(st))) return null;
   const lib0 = await import('../chart-image');
   // The charts in the card's faces, embedded in each SVG (snowglobe-card.ts)

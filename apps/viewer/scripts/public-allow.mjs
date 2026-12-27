@@ -5,7 +5,7 @@
 //   - fxStrip(root, required): the effect modules wire-later.ts loads only when an fx key no story or public theme names
 //     is on: stubbed out of the public build;
 //   - gateProblems(list, ctx): the check of the build's module list (written by public-allow-plugin.ts) against
-//     public-allow.json, rules.json (tools/public-export) and the generated content. Empty = PASS.
+//     public-allow.json and the generated content. Empty = PASS.
 // Pure where it can be (the test feeds fixtures); the readers take the repository root.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, resolve, dirname } from 'node:path';
@@ -67,8 +67,7 @@ export function requiredContent(root, { published, places, mainThemes = [] }, di
     for (const k of fxKeys(place)) add(fx, k, `place ${p}`);
   }
   // The public repository holds the example's stories only; what all the published stories need (their modules,
-  // themes and effects) comes with it in scripts/public-required.json, written by the export (tools/public-export,
-  // --mode=d80) from the published stories, so its public build carries what the live public app carries
+  // themes and effects) comes with it in scripts/public-required.json, so its public build carries what the live public app carries
   const snap = readJson(join(root, 'apps/viewer/scripts/public-required.json'));
   if (snap) {
     for (const m of snap.modules ?? []) if (modulesKnown.includes(m)) add(modules, m, 'the published stories (public-required.json)');
@@ -168,17 +167,12 @@ export function fxPrivate(source) {
   return out;
 }
 
-/** The private effects a published story, a public place or a public theme turns on: they would draw nothing in the
- *  public build (the gate fails on each: make the effect public first). */
-export function fxPrivateNeeded(root, requiredFx, strip = {}) {
+/** The added effects (a slot of src/core/private-slots.ts) a published story, a public place or a public theme turns on:
+ *  they would draw nothing in the public build. `registered`: the slots an app built on the viewer fills, given by its
+ *  own gate; this repository fills none, so there is nothing to check. */
+export function fxPrivateNeeded(root, requiredFx, registered = []) {
   const wl = 'apps/viewer/src/map/three-layers/wire-later.ts';
-  // a slot whose file the allow-list strips by name (public-allow.json `strip`) was decided out of the public
-  // build the private registration is not in the public repository: there no private effect exists to check
-  const regFile = join(root, 'apps/viewer/src/private-register-map.ts');
-  if (!existsSync(regFile)) return [];
-  const reg = readFileSync(regFile, 'utf8');
-  const fileOf = (slot) => { const m = new RegExp(`\\b${slot}: \\(\\) => import\\('\\./([^']+)'\\)`).exec(reg); return m ? withExt(root, `apps/viewer/src/${m[1]}`) : null; };
-  return fxPrivate(readFileSync(join(root, wl), 'utf8')).filter((x) => x.keys.some((k) => requiredFx.has(k)) && !(fileOf(x.slot) in strip));
+  return fxPrivate(readFileSync(join(root, wl), 'utf8')).filter((x) => registered.includes(x.slot) && x.keys.some((k) => requiredFx.has(k)));
 }
 
 /** The effect modules to stub in the public build: imported only behind fx keys none of which is required. */
@@ -203,7 +197,7 @@ const readdirSafe = (p) => { try { readdirSync(p); return true; } catch { return
 
 /**
  * The gate. `list`: { modules: { [repoPath]: { chunks: string[] } }, html: string[], preload: string[] } (the build's
- * module list); ctx: { allow, classOf(path) -> 'core'|'studio'|'decide', required, published, strip: Map path -> why }.
+ * module list); ctx: { allow, classOf(path) -> 'core' or another class, required, published, strip: Map path -> why }.
  * Returns the problems, one line each; empty = PASS.
  */
 export function gateProblems(list, ctx) {
@@ -236,7 +230,7 @@ export function gateProblems(list, ctx) {
     const pl = /^places\/([^/]+)\//.exec(m);
     const generated = (s && required.stories.has(s[1])) || (md && required.modules.has(md[1])) || (th && required.themes.has(th[1])) || (pl && required.places?.has(pl[1]));
     const cls = classOf(m);
-    if (cls !== 'core' && !pending && !generated && !decidedFor(allow, m, list.env)) problems.push(`classed ${cls} by tools/public-export/rules.json, not decided for free: ${m}${where(m)}`);
+    if (cls !== 'core' && !pending && !generated && !decidedFor(allow, m, list.env)) problems.push(`classed ${cls}, not decided for free: ${m}${where(m)}`);
   }
   for (const [file, f] of Object.entries(allow.flags ?? {})) {
     if (file.startsWith('_') || f.status !== 'stripped') continue;  // pending-* rows are not forbidden
@@ -250,7 +244,7 @@ export function gateProblems(list, ctx) {
   return problems;
 }
 
-/** The decided row of a file the rules class studio / decide. */
+/** The decided row of a file of another class than core. */
 export const decidedFor = (allow, m, env = {}) => (allow.decided?.rows ?? []).find((r) => new RegExp(r.re).test(m) && (!r.when || !!env?.[r.when]));
 
 /** The published story ids and the places of the public build (scripts/public-catalog.ts), as the build reads them. */

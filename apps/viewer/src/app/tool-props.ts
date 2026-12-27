@@ -1,4 +1,5 @@
 import { PRELAUNCH_TUNE_BUTTON } from '../core/prelaunch';
+import { hasPrivate } from '../core/private-slots';
 import { type Story } from '../core/stories';
 import { liteTools } from '../core/lite-fx';
 import type { ToolProps } from '../ui/ToolColumn';
@@ -97,7 +98,7 @@ export function buildToolProps({ state, update, goTo, place, lang, looks, lite, 
     plan: !!state.plan,
     onRide: TOOLS_ON && place.sources.ride ? () => setRiding(true) : undefined,
     onReport: TOOLS_ON ? () => void openReport() : undefined,
-    onTune: PRELAUNCH_TUNE_BUTTON ? () => setTuneOn((v) => !v) : undefined,
+    onTune: PRELAUNCH_TUNE_BUTTON && hasPrivate('TunePanel') ? () => setTuneOn((v) => !v) : undefined,
     tuneOpen: tuneOn,
     onDrive: TOOLS_ON ? () => { setRiding(false); setPlay(null); setDriving((v) => !v); } : undefined,
     onSplat: TOOLS_ON ? () => setSplatOpen(true) : undefined,
