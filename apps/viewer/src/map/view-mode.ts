@@ -5,12 +5,12 @@
 import type { Map as MLMap } from 'maplibre-gl';
 import { fxOff } from './fx-off';
 import { animSeconds, exporting } from '../core/anim-clock';
-import { fxOf } from '../core/fx';
 import type { OdModule } from '../core/module';
 import { prefersReducedMotion } from '../core/motion';
 import type { Place, Theme } from '../core/types';
 import { growNow, onGrow, type Scene } from '../core/view-mode';
 import { nextFrame } from './frame-cap';
+import { terrainWanted } from './style-layers';
 
 const heights = new WeakMap<MLMap, Map<string, unknown>>();
 const runs = new WeakMap<MLMap, { stop: () => void }>();
@@ -33,8 +33,10 @@ export function applyScene(m: MLMap, scene: Scene | undefined, place: Place, the
   runs.get(m)?.stop(); runs.delete(m);
   onGrow(null);
   if (!m.getStyle()) return;
-  const base = modules.find((mod) => mod.terrain && m.getSource(`${place.id}/terrain`))?.terrain;
-  const terrain = (k: number) => m.setTerrain(base && k > 0 && !fxOff('terrain') ? { source: `${place.id}/terrain`, exaggeration: base * fxOf(theme).terrain.exaggeration * k } : null);
+  // the same terrain as the map's own (map/style-layers.ts terrainWanted: a module's, else the default relief), on the
+  // terrain's own source, apart from the hillshade's
+  const full = terrainWanted(m, place, theme, modules);
+  const terrain = (k: number) => m.setTerrain(full && k > 0 && !fxOff('terrain') ? { ...full, exaggeration: full.exaggeration * k } : null);
   const show = (k: number) => { if (!m.getStyle()) return; scale(m, k); terrain(scene?.view === '3d' ? k : 0); };
   if (!scene || (scene.view === '3d' && !scene.grow)) { scale(m, 1); terrain(1); return; }
   if (scene.view === '2d') { show(0); return; }

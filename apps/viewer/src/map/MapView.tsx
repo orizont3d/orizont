@@ -63,6 +63,7 @@ import { linkKnotHover } from './knot-hover';
 import { CameraRig } from './rig';
 import { fogFloor, latestOf, restretch, setThreeLayers, setWindows, windowsOf } from './three-layers';
 import { addEffects, addModules, applyEpoch, applyOpacity, applyTime, moduleExtras, onStyle, onStyleLoad, reconcileModules, restyleModules, styleIn } from './style-layers';
+import { setReliefByDefault } from '../core/terrain-scale';
 import { drawnKeyOf, mapKeys, odShapeOf, planStep, type MapKeys } from './step-plan';
 import { runStepPlan } from './step-run';
 import { rebuildModeOf } from './rebuild-mode';
@@ -123,6 +124,9 @@ interface Props {
   epoch?: number;
   /** The story step's view (core/view-mode.ts); undefined = plain 3D. */
   scene?: import('../core/view-mode').Scene;
+  /** The default relief: the 3D terrain where no active module asks for one and the place has elevation tiles
+   *  (core/default-relief.ts reliefByDefaultOn). Off by default. */
+  relief?: boolean;
   /** The story step's marks (focus halo, rings, callouts). */
   storyFx?: FeatureCollection;
   /** Landmarks of the place (icon + name at city zooms). */
@@ -196,7 +200,7 @@ export const EXTRUSION_RECOUNT_MS = 5000;
 // The look key's fx without the step's states (moved to map/step-plan.ts, kept here for its importers).
 export { layoutFx } from './step-plan';
 
-export function MapView({ still, place, theme, lookTheme, modules, time, projection, camera, reducedMotion, drift, follow, labels, opacity, variant, epoch, scene, storyFx, landmarks, declutter = false, home, moment, globalLayers, cities, onPickCity, onGlobePoint, onSkySpot, onCellPick, groundSky, onGroundClick, effects, outline, label, onCameraChange, onFeatures, onLoading, onContextLost, onContextRestored, snapshot, dioramaSource, splats, exporter, onPick, viewshed, onViewshed, onMap, reveal, go }: Props) {
+export function MapView({ still, place, theme, lookTheme, modules, time, projection, camera, reducedMotion, drift, follow, labels, opacity, variant, epoch, scene, relief = false, storyFx, landmarks, declutter = false, home, moment, globalLayers, cities, onPickCity, onGlobePoint, onSkySpot, onCellPick, groundSky, onGroundClick, effects, outline, label, onCameraChange, onFeatures, onLoading, onContextLost, onContextRestored, snapshot, dioramaSource, splats, exporter, onPick, viewshed, onViewshed, onMap, reveal, go }: Props) {
   // The ring reads the current place's admin sources.
   const placeNow = useRef(place); placeNow.current = place;
   const container = useRef<HTMLDivElement>(null);
@@ -207,8 +211,12 @@ export function MapView({ still, place, theme, lookTheme, modules, time, project
   const exportEpoch = useRef<number | undefined>(undefined);
   const onMapRef = useRef(onMap);
   onMapRef.current = onMap;
+  const latestRelief = useRef(relief);
+  latestRelief.current = relief;
   const latest = useRef({ onPick, place, theme, modules, time, projection, drift, labels, opacity, variant, epoch, storyFx, landmarks, declutter, effects, outline, reducedMotion, onCameraChange, onFeatures, onLoading, onContextLost, onContextRestored, groundSkyOn: !!groundSky });
   if (map.current) latestOf.set(map.current, { place, time, theme, modules, variant });
+  // the default relief, read by the terrain of every module rebuild (map/style-layers.ts terrainWanted)
+  if (map.current) setReliefByDefault(map.current, relief);
   latest.current = { onPick, place, theme, modules, time, projection, drift, labels, opacity, variant, epoch, storyFx, landmarks, declutter, effects, outline, reducedMotion, onCameraChange, onFeatures, onLoading, onContextLost, onContextRestored, groundSkyOn: !!groundSky };
 
   // While a story's camera flies the map is never idle: the count runs once a second instead of waiting for a rest that
@@ -399,6 +407,7 @@ export function MapView({ still, place, theme, lookTheme, modules, time, project
       collectLater.current = window.setTimeout(() => { collect(); fogFloor(m); restretch(m); }, 900);
     });
     map.current = m;
+    setReliefByDefault(m, latestRelief.current);
     // The map in the console as window.__odMap
     if (import.meta.env.DEV) (window as unknown as { __odMap?: unknown }).__odMap = m;
     onMapRef.current?.(m);
@@ -627,6 +636,16 @@ export function MapView({ still, place, theme, lookTheme, modules, time, project
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [keys.place, keys.modules, keys.look, keys.fx, keys.wide, keys.rows, keys.od]);
+
+  // The default relief switched (a story opened or closed, the start globe, the 2D map): the terrain set again with what
+  // goes with it, in place (moduleExtras; the terrain itself only when it changed, map/ensure-terrain.ts).
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !styleIn(m)) return;
+    const { place: p, theme: t, modules: mods, labels: lb, storyFx: sf } = latest.current;
+    moduleExtras(m, p, t, mods, lb, sf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [relief]);
 
   // The step's view (flat, tilted, 3D) after the modules are on; a story without one never loads the module.
   const sceneOn = useRef(false);
