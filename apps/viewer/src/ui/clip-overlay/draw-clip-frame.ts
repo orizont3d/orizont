@@ -1,5 +1,5 @@
 import { filmAt } from '../clip-images';
-import { zoneMapRect, drawRideLine, drawCircuitMarks, drawPointTo, drawPhotoBubbles, drawCanvasLabels, drawZoneShadow, zoneRing, drawCountryMap, drawMiniMap, drawSpecLegend, drawTourLegend, drawTrailList, drawZoneMap, type LegendSpec, type MiniMap, type TrailList, type ZoneMap } from '../clip-minimap';
+import { zoneMapRect, drawStepRide, drawCircuitMarks, drawPointTo, drawPhotoBubbles, drawCanvasLabels, drawZoneShadow, zoneRing, drawCountryMap, drawMiniMap, drawSpecLegend, drawTourLegend, drawTrailList, drawZoneMap, type LegendSpec, type MiniMap, type RideFx, type TrailList, type ZoneMap } from '../clip-minimap';
 import { CASLON, project } from './frame-geo';
 import { drawHarta1918Frame } from './harta1918-frame.public';
 import { along, legendOn, unireAt, type UnireSpec } from '../../core/unire';
@@ -288,17 +288,19 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     const um = !step.image && zmx && (format === '16x9' || stepNow === 0 || stepNow === clip.steps.length - 1) ? zoneMapRect(w, h, format, zmx, !(step.fx as { trailZone?: string } | undefined)?.trailZone && !!(zmx as { country?: string }).country) : null, uu1 = Math.min(w, h) / 1080, cr = 30 * uu1;
     // and the bottom band (the line and the sources): no map label there
     const blk = [...(um ? [{ x: w * (1 - safeInsets(format).right) - cr * 2.4, y: um.y + um.h + 6 * uu1, w: cr * 2.4, h: cr * 2.8 }, { x: um.x, y: um.y, w: um.w, h: um.h }] : []), { x: 0, y: h * (format === '16x9' ? 0.8 : 0.78), w, h: h * 0.22 }];
+    // the tall format keeps the names the clip lists for it (clip.minorLabelsTall), all of them when it lists none
     const minorAll = (step.fx as { minorLabels?: { name: string; at: [number, number]; kind: 'peak' | 'water' | 'place' }[] } | undefined)?.minorLabels ?? [];
-    const minor = format === '9x16' ? minorAll.filter((m) => ['Cheile Turenilor', 'Mărișel'].includes(m.name)) : minorAll;
+    const tallNames = (clip.clip as { minorLabelsTall?: string[] } | undefined)?.minorLabelsTall;
+    const minor = format === '9x16' && tallNames ? minorAll.filter((m) => tallNames.includes(m.name)) : minorAll;
     if (zmx?.labels) drawCanvasLabels(g0 as CanvasRenderingContext2D, w, h, zmx.labels, names, f.project as never, ex, blk, minor);
     const pids = (step.fx as { photoIds?: string[] } | undefined)?.photoIds ?? [], psrc = (zmx as { photos?: string } | undefined)?.photos;
-    const rfx = step.fx as { rideReveal?: boolean; rideLine?: [number, number][]; rideSpeed?: number } | undefined;
-    if (rfx?.rideReveal && rfx.rideLine) drawRideLine(g0 as CanvasRenderingContext2D, w, h, rfx.rideLine, Math.max(0, time - startNow) * (rfx.rideSpeed ?? 8.7), f.project as never, 1, (rfx as { rideFilm?: [number, number][] }).rideFilm);
+    // the step's ride, as much as the film has ridden (the reading draws it with the same function, story-overlay.ts)
+    drawStepRide(g0 as CanvasRenderingContext2D, w, h, step.fx as RideFx | undefined, time - startNow, f.project as never);
     const circ = (step.fx as { circuit?: { line: [number, number][]; name: string; km: number } } | undefined)?.circuit;
     if (circ) drawCircuitMarks(g0 as CanvasRenderingContext2D, w, h, circ, f.project as never, f.fade !== false ? Math.min(1, Math.max(0, (time - startNow - 0.5) / 0.4)) : 1);
     const pto = (step.fx as { pointTo?: { name: string; at: [number, number]; kind: string; km: number } } | undefined)?.pointTo;
     if (pto) drawPointTo(g0 as CanvasRenderingContext2D, w, h, pto, f.project as never, f.fade !== false ? Math.min(1, Math.max(0, (time - startNow - 0.8) / 0.4)) : 1);
-    if (psrc && pids.length) drawPhotoBubbles(g0 as CanvasRenderingContext2D, w, h, psrc, format === '16x9' ? pids : format === '9x16' ? pids.filter((x) => ['castel-2025', 'chei8-camping', 'lacerta-viridis'].includes(x)) : pids.slice(0, 4), f.project as never, (_nature, k) => { /* 17:03: all the prints at the step's end, in order */ const t0 = ((step.fx as { photosAt?: number } | undefined)?.photosAt ?? step.duration - 4) + k * 0.3; return f.fade !== false ? Math.min(1, Math.max(0, (time - startNow - t0) / 0.4)) : (time - startNow >= t0 ? 1 : 0); }, lang as 'en' | 'ro', (step.fx as { castel?: boolean } | undefined)?.castel ? [[23.58125, 46.3765]] : []);
+    if (psrc && pids.length) drawPhotoBubbles(g0 as CanvasRenderingContext2D, w, h, psrc, format === '16x9' ? pids : format === '9x16' ? pids.filter((x) => ((step.fx as { photoIdsTall?: string[] } | undefined)?.photoIdsTall ?? pids).includes(x)) : pids.slice(0, 4), f.project as never, (_nature, k) => { /* 17:03: all the prints at the step's end, in order */ const t0 = ((step.fx as { photosAt?: number } | undefined)?.photosAt ?? step.duration - 4) + k * 0.3; return f.fade !== false ? Math.min(1, Math.max(0, (time - startNow - t0) / 0.4)) : (time - startNow >= t0 ? 1 : 0); }, lang as 'en' | 'ro', (step.fx as { castel?: boolean } | undefined)?.castel ? [[23.58125, 46.3765]] : []);
   }
   // On the overview and the zone shots, only what the step shows.
   const talked = !!((step?.fx as { highlightTrails?: string[]; highlightRoad?: string } | undefined)?.highlightTrails?.length || (step?.fx as { highlightRoad?: string } | undefined)?.highlightRoad);

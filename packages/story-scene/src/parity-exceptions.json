@@ -1,0 +1,49 @@
+{
+ "about": "The reading may leave these out of the Video's elements: the sources row, the scale, the brand mark, the Video's north arrow, the legend card and the key (it repeats the legend).",
+ "exceptions": {
+  "sources": {
+   "what": "the sources row (the page's credits are in its footer)",
+   "fields": [
+    "clip.sourcesTall",
+    "clip.sourceBottom",
+    "clip.sourceLeft",
+    "clip.sourceCenter",
+    "clip.endSources",
+    "clip.endNoSources",
+    "clip.creditScale",
+    "clip.creditCompact",
+    "step.sourceShort"
+   ]
+  },
+  "scale": {
+   "what": "the scale",
+   "fields": [
+    "fx.scaleBar",
+    "clip.timeScale"
+   ]
+  },
+  "brand": {
+   "what": "the brand mark",
+   "fields": []
+  },
+  "north": {
+   "what": "the Video's north arrow (the page has MapLibre's own)",
+   "fields": [
+    "clip.north",
+    "step.compass"
+   ]
+  },
+  "legendCard": {
+   "what": "the legend card",
+   "fields": [
+    "fx.clipMap"
+   ]
+  },
+  "key": {
+   "what": "the key (it repeats the legend)",
+   "fields": [
+    "step.key"
+   ]
+  }
+ }
+}

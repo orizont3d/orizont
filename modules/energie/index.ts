@@ -14,15 +14,15 @@ const rank = (r: Row): number => { const i = ORDER.indexOf(String(r.lineKind ?? 
 export function powerLegend(t: { mode: 'light' | 'dark' }, publicData: boolean) {
   return publicData
     ? [
-      { label: { ro: 'linii electrice', en: 'power lines' }, color: GLOW[t.mode] },
-      { label: { ro: 'statii, centrale, generatoare', en: 'substations, plants, generators' }, color: GLOW[t.mode] },
-      { label: { ro: 'acoperis cu potential solar; generatoare solare', en: 'roof with solar potential; solar generators' }, color: SOLAR[t.mode] },
+      { label: { ro: 'linii electrice', en: 'power lines' }, color: GLOW[t.mode], kind: 'line' as const },
+      { label: { ro: 'statii, centrale, generatoare', en: 'substations, plants, generators' }, color: GLOW[t.mode], kind: 'point' as const },
+      { label: { ro: 'acoperis cu potential solar; generatoare solare', en: 'roof with solar potential; solar generators' }, color: SOLAR[t.mode], kind: 'fill' as const },
     ]
     : [
       // the width follows the OSM kind (line, cable, minor line); the voltage is not read, the public data does not carry it.
-      { label: { ro: 'linii electrice (grosimea = tipul: linie, cablu, linie minora)', en: 'power lines (width = kind: line, cable, minor line)' }, color: GLOW[t.mode] },
-      { label: { ro: 'statii, centrale, transformatoare', en: 'substations, plants, transformers' }, color: GLOW[t.mode] },
-      { label: { ro: 'acoperis cu potential solar; generatoare solare', en: 'roof with solar potential; solar generators' }, color: SOLAR[t.mode] },
+      { label: { ro: 'linii electrice (grosimea = tipul: linie, cablu, linie minora)', en: 'power lines (width = kind: line, cable, minor line)' }, color: GLOW[t.mode], kind: 'line' as const },
+      { label: { ro: 'statii, centrale, transformatoare', en: 'substations, plants, transformers' }, color: GLOW[t.mode], kind: 'point' as const },
+      { label: { ro: 'acoperis cu potential solar; generatoare solare', en: 'roof with solar potential; solar generators' }, color: SOLAR[t.mode], kind: 'fill' as const },
     ];
 }
 

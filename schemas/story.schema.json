@@ -5441,6 +5441,11 @@
           ],
           "description": "the tourist map's furniture on the clip (ui/clip-overlay/map-furniture.ts)"
         },
+        "minorLabelsTall": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "the map names (fx.minorLabels, by name) the 9:16 cut keeps; all of them when absent (ui/clip-overlay/draw-clip-frame.ts)"
+        },
         "zoneMap": {
           "type": "object",
           "additionalProperties": false,

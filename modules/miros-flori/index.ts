@@ -28,7 +28,7 @@ const mirosFlori: OdModule = {
   },
   legend: (): LegendItem[] => [
     { label: { ro: 'pom în floare, notat de un om (GBIF); mirosul nu e măsurat', en: 'tree in bloom, recorded by a person (GBIF); its smell is not measured' }, color: FILL, kind: 'point' },
-    { label: { ro: 'inele, desenate: până unde ar putea ajunge mirosul (un model, nu o măsurătoare)', en: 'rings, drawn: how far the smell might reach (a model, not a measurement)' }, color: FILL, kind: 'line' },
+    { label: { ro: 'inele, desenate: până unde ar putea ajunge mirosul (un model, nu o măsurătoare)', en: 'rings, drawn: how far the smell might reach (a model, not a measurement)' }, color: FILL, kind: 'line', custom: true },
   ],
   rows: (features) => miros.rows(features.filter((f) => f.layer.id === 'od:miros-flori').map((f) => ({ ...f, layer: { ...f.layer, id: 'od:miros' } }) as never)),
 };

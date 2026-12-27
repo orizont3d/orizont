@@ -18,7 +18,9 @@ export interface ListViewSpec { /** The rows carry `lng` and `lat`; the table ad
 
 export interface Stat { label: Record<Lang, string>; value: number | string | null; unit?: string }
 
-export interface LegendItem { label: Record<Lang, string>; color: string; /** How to draw the swatch; inferred from the layers when absent. */ kind?: 'line' | 'dashed' | 'dotted' | 'point' | 'fill' | 'cased'; /** The line's dark edge, the light color dashed over it (a striped line, as the hatched bars) */ edge?: string; /** The module's layers the swatch stands for, widest first (a glow, a halo, a core): the clip's legend draws it from their live paint, never a fixed colour. */ layers?: string[] }
+export interface LegendItem { label: Record<Lang, string>; color: string; /** How to draw the swatch; inferred from the layers when absent. */ kind?: 'line' | 'dashed' | 'dotted' | 'point' | 'fill' | 'cased'; /** The line's dark edge, the light color dashed over it (a striped line, as the hatched bars) */ edge?: string; /** The module's layers the swatch stands for, widest first (a glow, a halo, a core): the clip's legend draws it from their live paint, never a fixed colour. */ layers?: string[];
+  /** A mark the module draws itself (a Three or canvas layer, not one of its MapLibre layers): its `kind` is then the
+   *  entry's own, never inferred (packages/story-scene/src/legend-kinds.mjs). */ custom?: boolean }
 
 export interface OdModule {
   id: string;

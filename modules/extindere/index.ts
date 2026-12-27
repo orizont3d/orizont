@@ -36,7 +36,7 @@ const extindere: OdModule = {
     { label: { ro: 'construit pana in 1975', en: 'built by 1975' }, color: CLASS[t.mode][0], kind: 'fill' },
     { label: { ro: 'construit 1975-2000', en: 'built 1975-2000' }, color: CLASS[t.mode][1], kind: 'fill' },
     { label: { ro: 'construit dupa 2000', en: 'built after 2000' }, color: CLASS[t.mode][2], kind: 'fill' },
-    { label: { ro: 'o celula = 1 ha, proiectie echivalenta', en: 'one cell = 1 ha, an equal-area grid' }, color: t.palette.ink, kind: 'point' },
+    { label: { ro: 'o celula = 1 ha, proiectie echivalenta', en: 'one cell = 1 ha, an equal-area grid' }, color: t.palette.ink, kind: 'fill' },
   ],
   rows: (features) => {
     const out = new Map<string, Row>();

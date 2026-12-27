@@ -23,6 +23,8 @@ export interface Scene {
   year(): number | null;
   buildings(i: number): { mode: string; facades: boolean; ink: boolean } | null;
   pitches(i: number): { count: number; head: string; sub: string } | null;
+  /** The Video's own legend rows of step i (fx.legend), with their words and symbols, for "Layers and legend". */
+  legend(i: number): { kind: 'title' | 'line' | 'dashed' | 'fill' | 'icons' | 'text'; label: string; color?: string; width?: number; dash?: number[]; icons?: string[] }[];
   run(on: boolean, left?: number): void;
   video(open: boolean, from?: number): void;
   on(cb: Listener): () => void;

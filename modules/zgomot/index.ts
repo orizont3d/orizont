@@ -53,7 +53,7 @@ const zgomot: OdModule = {
       paint: { 'line-color': colour as never, 'line-width': ['interpolate', ['linear'], ['zoom'], 15, ['interpolate', ['linear'], ['get', 'db'], 45, 0.4, 55, 1.4, 65, 3, 80, 5], 20, ['interpolate', ['linear'], ['get', 'db'], 45, 1.5, 55, 3, 80, 10]] as never, 'line-opacity': ['interpolate', ['linear'], ['get', 'db'], 50, 0.6, 60, 0.9] as never },
     },
   ],
-  legend: () => ESTIMATE_BANDS.map(([d, c], i) => { const n = ESTIMATE_BANDS[i + 1]?.[0]; const l = i === 0 ? 'under 50 dB' : n ? `${d}-${n} dB` : `${d} dB or more`; const r = i === 0 ? 'sub 50 dB' : n ? `${d}-${n} dB` : `${d} dB sau mai mult`; return { label: { en: l, ro: r }, color: c }; }),
+  legend: () => ESTIMATE_BANDS.map(([d, c], i) => { const n = ESTIMATE_BANDS[i + 1]?.[0]; const l = i === 0 ? 'under 50 dB' : n ? `${d}-${n} dB` : `${d} dB or more`; const r = i === 0 ? 'sub 50 dB' : n ? `${d}-${n} dB` : `${d} dB sau mai mult`; return { label: { en: l, ro: r }, color: c, kind: 'line' as const }; }),
   rows: (features) => {
     const byId = new Map<string, Row>();
     for (const f of features) {

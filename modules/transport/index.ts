@@ -61,7 +61,7 @@ const transport: OdModule = {
     },
   ];
   },
-  legend: (): LegendItem[] => Object.values(MODES).map((m) => ({ label: { ro: m.ro, en: m.en }, color: m.color })),
+  legend: (): LegendItem[] => Object.values(MODES).map((m) => ({ label: { ro: m.ro, en: m.en }, color: m.color, kind: 'line' as const, layers: ['transport'] })),
   rows: (features) => {
     const byId = new Map<string, Row>();
     for (const f of features) {

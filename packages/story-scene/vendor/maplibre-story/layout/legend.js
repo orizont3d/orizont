@@ -5,18 +5,32 @@
 const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) e.setAttribute(k, v === true ? "" : v); e.append(...kids.filter((k) => k != null && k !== false)); return e; };
 const t = (x, lang) => (typeof x === "string" ? x : x?.[lang] ?? x?.en ?? "");
 
+// the symbol of each kind: a line sample, a dot, a square; a key's shapes as the Video draws them (its drawSwatch)
+const LINE_KINDS = new Set(["line", "dashed", "dotted", "cased"]);
+const SHAPE_KIND = { dot: "point", circle: "point", rings: "point", ring: "ring", line: "line", dashed: "dashed", square: "fill", hatch: "fill", tone: "fill" };
+const GEOMETRY = { line: "line", circle: "point", symbol: "point", fill: "fill", "fill-extrusion": "fill", heatmap: "fill" };
+// a short line as the map draws it: its color, its width (1 to 6 px) and its dash (in line widths, as MapLibre's)
+const lineSample = (c, kind, { width, dash } = {}) => {
+  const w = Math.max(1.5, Math.min(6, width ?? (kind === "cased" ? 4 : 3)));
+  const d = dash ?? (kind === "dashed" ? [2, 1.5] : kind === "dotted" ? [1, 1] : null);
+  const bg = d && d.length >= 2 ? `repeating-linear-gradient(90deg, ${c} 0 ${(d[0] * w).toFixed(1)}px, transparent ${(d[0] * w).toFixed(1)}px ${((d[0] + d[1]) * w).toFixed(1)}px)` : c;
+  return h("span", { class: `lg-sw lg-ln${kind === "cased" ? " lg-ln-cased" : ""}`, style: `height:${w}px;background:${bg}` });
+};
+
 export function buildLegend(container, map, player, story, place, lang, notes = () => [], scene = null) {
   // a text with the place's numbers in it ({flood-scene.smooth_m}); left out while a number is missing
   const filled = (x) => { if (!x || !x.includes("{")) return x; const o = scene?.fill?.(x); return o && !/\{[\w.-]+\}/.test(o) ? o : ""; };
   const body = h("div", { class: "lg-body" });
   const box = h("details", { class: "ex-legend", open: matchMedia("(min-width: 801px)").matches }, h("summary", {}, lang === "ro" ? "Straturi și legendă" : "Layers and legend"), body);
   container.append(box);
+  // the symbol follows what the map draws: a line with a line sample (its color, width and dash), a point with a dot, an
+  // area with a square. An entry says its kind (a module legend's `kind`, a step key's `shape`); else its layers'
+  // geometry decides (layers.json: the MapLibre layer's type)
   const swatch = (it) => {
-    const kind = it.kind ?? "fill", c = it.color ?? "#888";
-    const style = kind === "line" || kind === "dashed" || kind === "dotted" ? `height:0;border-top:3px ${kind === "line" ? "solid" : kind};border-color:${c};background:none`
-      : `background:${c}`;
-    if (kind === "point") return h("span", { class: `lg-sw lg-pt lg-pt-${pointLook(it)}`, style: `--c:${c};--core:${pointColor(it) ?? c}` });
-    return h("span", { class: "lg-sw", style });
+    const kind = kindOf(it), c = it.color ?? "#888";
+    if (kind === "point" || kind === "ring") return h("span", { class: `lg-sw lg-pt lg-pt-${kind === "ring" ? "ring" : pointLook(it)}`, style: `--c:${c};--core:${pointColor(it) ?? c}` });
+    if (LINE_KINDS.has(kind)) return lineSample(c, kind, lineOf(it));
+    return h("span", { class: "lg-sw", style: `background:${c}` });
   };
   // a point's look, read from its layers on the map: a halo layer = a dot with its halo; a faint blurred layer = a field
   // (an area drawn with dots): an area mark; else a soft dot
@@ -25,6 +39,20 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
   const all = Object.values(place.layers ?? {}).flatMap((v) => (Array.isArray(v) ? v : [v]));
   const lay = (id) => (id ? all.find((l) => l?.id === id || String(l?.id ?? "").endsWith(`::${id}`)) ?? null : null);
   const paint = (id, p, d) => num(lay(id)?.paint?.[p], d);
+  // the kind an entry is drawn with: its own (`kind`, or a key's `shape`), else what its named layers draw
+  const kindOf = (it) => {
+    const own = it.kind ?? (it.shape ? SHAPE_KIND[it.shape] ?? "fill" : undefined);
+    if (own) return own;
+    const geo = (it.layers ?? []).map((id) => GEOMETRY[lay(id)?.type]).find(Boolean);
+    return geo ?? "fill";
+  };
+  // a line entry's width and dash, from its line layer as the map draws it (a number only; an expression keeps the default)
+  const lineOf = (it) => {
+    const l = (it.layers ?? []).map(lay).find((x) => x?.type === "line");
+    const w = l?.paint?.["line-width"], d = l?.paint?.["line-dasharray"];
+    return { width: typeof it.width === "number" ? it.width : typeof w === "number" ? w : null,
+      dash: Array.isArray(it.dash) ? it.dash : Array.isArray(d) && d.every((x) => typeof x === "number") ? d : null };
+  };
   const pointLook = (it) => {
     const ids = it.layers ?? [], main = ids[ids.length - 1];
     if (ids.some((id) => /-halo$/.test(id))) return "halo";
@@ -69,13 +97,25 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
     // the step's own key from the video (x-key: its title, its colors, its note) and its legend (fx.stepLegend), first:
     // the video named the step's colors there, the module's classes alone did not match the map
     const key = story.steps[i]["x-key"], sl = fx.stepLegend;
+    // a key item drawn as the map draws what it names: its own `shape`, else the legend item it takes its color from
+    // (`of: "legend:<module>:<n>"`: that item's kind and layers), else a square
     const keyItem = (it) => {
+      const ref = /^legend:([\w-]+):(\d+)$/.exec(typeof it.of === "string" ? it.of : "");
+      const named = ref ? place.legends?.[ref[1]]?.[Number(ref[2])] : null;
       const pt = it.shape === "dot" || it.ring || it.ground;
-      const sw = pt ? h("span", { class: "lg-sw lg-pt lg-pt-soft", style: `--c:${it.ring ?? it.color};--core:${it.color}` }) : swatch({ color: it.color, kind: it.kind });
+      const sw = pt ? h("span", { class: "lg-sw lg-pt lg-pt-soft", style: `--c:${it.ring ?? it.color};--core:${it.color}` })
+        : swatch({ color: it.color, shape: it.shape, kind: it.shape ? undefined : named?.kind, layers: named?.layers, width: it.width, dash: it.dash });
       return h("li", {}, sw, filled(t(it.label, lang)));
     };
     const keyNote = (k) => filled(t(k.noteFor?.["16x9"] ?? k.note, lang));
     const own = [];
+    // the Video's own legend of the step, as its rows (the scene's legend(i): their words, colors and symbols,
+    // the Video's): a ride line, the roads, the marks
+    const rows = typeof scene?.legend === "function" ? scene.legend(i) ?? [] : [];
+    if (rows.length) own.push(h("section", { class: "lg-mod lg-key" },
+      ...rows.filter((r) => r.kind === "title").slice(0, 1).map((r) => h("p", { class: "lg-head" }, r.label)),
+      h("ul", { class: "lg-list" }, ...rows.filter((r) => r.kind !== "title" && r.label).map((r) => h("li", {},
+        r.kind === "icons" ? h("span", { class: "lg-icons" }, ...(r.icons ?? []).slice(0, 3).map((src) => h("img", { src, alt: "", width: 14, height: 14 }))) : r.color ? swatch(r) : null, r.label)))));
     if (key && (key.items?.length || key.colors?.length)) own.push(h("section", { class: "lg-mod lg-key" },
       key.title ? h("p", { class: "lg-head" }, filled(t(key.title, lang))) : null,
       key.items?.length ? h("ul", { class: "lg-list" }, ...key.items.filter((it) => it.color && filled(t(it.label, lang))).map(keyItem)) : null,
@@ -93,7 +133,7 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
     const shownBy = new Set(sl?.modules ?? []);
     // the video showed no module legend on this step (fx.legendNone), or the step's key already names the
     // colors: the module legends are left out, their titles kept
-    const titlesOnly = fx.legendNone === true || !!(key && key.items?.length) || !!snd;
+    const titlesOnly = fx.legendNone === true || !!(key && key.items?.length) || !!snd || rows.length > 0;
     body.replaceChildren(...own, ...(mods.length ? mods.filter((m) => !shownBy.has(m)).map((m) => h("section", { class: "lg-mod" },
       h("p", { class: "lg-head" }, filled(t(place.titles?.[m], lang)) || m),
       titlesOnly ? null : notByHeight(m) ? h("p", { class: "lg-note" }, ownLook)

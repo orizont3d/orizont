@@ -37,7 +37,7 @@ const goluri: OdModule = {
   legend: (t) => [
     { label: { ro: '0 tipuri la 10 minute (un gol)', en: '0 kinds within 10 minutes (a gap)' }, color: RAMP[t.mode][0], kind: 'fill' },
     { label: { ro: 'toate cele 8 tipuri la 10 minute', en: 'all 8 kinds within 10 minutes' }, color: RAMP[t.mode][1], kind: 'fill' },
-    { label: { ro: 'mai transparent = mai putini locuitori (estimat)', en: 'more transparent = fewer residents (estimated)' }, color: RAMP[t.mode][1], kind: 'point' },
+    { label: { ro: 'mai transparent = mai putini locuitori (estimat)', en: 'more transparent = fewer residents (estimated)' }, color: RAMP[t.mode][1], kind: 'fill' },
   ],
   gradient: (t) => ({ colors: RAMP[t.mode], ticks: ['0', '4', '8 / 8'] }),
   rows: (features) => {

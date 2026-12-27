@@ -313,6 +313,31 @@ const NAMES: Record<string, { en: string; ro: string }> = {
   hut: { en: 'Hut', ro: 'Cabană' }, paraglide: { en: 'Paragliding', ro: 'Parapantă' }, reserve: { en: 'Reserve', ro: 'Rezervație' }, peak: { en: 'Peak', ro: 'Vârf' }, spring: { en: 'Spring', ro: 'Izvor' }, museum: { en: 'Museum', ro: 'Muzeu' },
 };
 
+/** The spec legend's lines (color, width and dash in px at 1080, the dash in px too), read by drawSpecLegend and by
+ *  specLegendRows: the Video's look and the page's legend the same. */
+export const SPEC_LINES: Record<string, { color: string; width: number; dash?: number[] }> = {
+  ride: { color: '#00b8d9', width: 3.5 }, talked: { color: '#00b8d9', width: 3.5 },
+  paved: { color: '#4a3f35', width: 2.2 }, unpaved: { color: '#4a3f35', width: 1.8, dash: [5.4, 2.7] },
+  curvy: { color: '#4a3f35', width: 2.2 }, protected: { color: '#3f7d3a', width: 2 },
+  county: { color: '#8a8178', width: 1.2, dash: [6, 2, 1, 2] }, limits2011: { color: '#3f7d3a', width: 2 },
+};
+const MARK_WIDTH: Record<string, number> = { band: 2.6, cross: 2.2 };
+/** A row of the step's legend as words and a symbol, for a legend drawn beside the map (the story page's "Layers and
+ *  legend"): the same words, colors, widths and dashes as drawSpecLegend draws in the Video. `dash` in line widths. */
+export interface SpecLegendRow { kind: 'title' | 'line' | 'dashed' | 'fill' | 'icons' | 'text'; label: string; color?: string; width?: number; dash?: number[]; icons?: string[] }
+export function specLegendRows(specs: LegendSpec[] | undefined, lang: 'en' | 'ro'): SpecLegendRow[] {
+  const base = `${import.meta.env?.BASE_URL ?? '/'}icons/turistic/`;
+  return (specs ?? []).map((r): SpecLegendRow | null => {
+    if (r.t === 'title') return { kind: 'title', label: r.label[lang] };
+    if (r.t === 'swatch') return { kind: 'fill', label: r.label[lang], color: r.color };
+    if (r.t === 'mark') { const sh = r.shapes[0] ?? 'band', w = MARK_WIDTH[sh] ?? 2, dashed = sh === 'triangle' || sh === 'dot'; return { kind: dashed ? 'dashed' : 'line', label: NAMES[r.color][lang], color: MCOL[r.color], width: w, ...(dashed ? { dash: [8 / w, 4 / w] } : {}) }; }
+    if (r.t === 'icons') return { kind: 'icons', label: r.kinds.map((k) => NAMES[k]?.[lang] ?? k).join(' · '), icons: r.kinds.slice(0, 3).map((k) => `${base}${k}.svg`) };
+    if (r.t === 'shapes') return { kind: 'text', label: NAMES.shapes[lang] };
+    const l = SPEC_LINES[r.t];
+    return l ? { kind: l.dash ? 'dashed' : 'line', label: NAMES[r.t][lang], color: l.color, width: l.width, ...(l.dash ? { dash: l.dash.map((d) => d / l.width) } : {}) } : null;
+  }).filter((x): x is SpecLegendRow => !!x);
+}
+
 export function drawSpecLegend(g: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, w: number, h: number, format: Format, specs: LegendSpec[], top: number, lang: 'en' | 'ro', alpha = 1, width?: number, left?: number, bottom?: number): { x: number; y: number; w: number; h: number } | null {
   const rows = specs.slice(0, format === '9x16' ? 5 : 8);
   if (!rows.length || alpha <= 0.002) return null;
@@ -350,13 +375,10 @@ export function drawSpecLegend(g: CanvasRenderingContext2D | OffscreenCanvasRend
       else { g.beginPath(); g.arc(sx + q / 2, cy, q * 0.3, 0, Math.PI * 2); g.fill(); }
       if (r.color === 'yellow') line(sx + q + 4 * u, cy, '#4a3f35', (sh === 'band' ? 2.6 : sh === 'cross' ? 2.2 : 2) * u + 1.2 * u, sh === 'triangle' || sh === 'dot' ? [8 * u, 4 * u] : [], true, sw - q - 4 * u);
       line(sx + q + 4 * u, cy, c, (sh === 'band' ? 2.6 : sh === 'cross' ? 2.2 : 2) * u, sh === 'triangle' || sh === 'dot' ? [8 * u, 4 * u] : [], true, sw - q - 4 * u);
-    } else if (r.t === 'ride' || r.t === 'talked') line(sx, cy, '#00b8d9', 3.5 * u);
-    else if (r.t === 'paved') line(sx, cy, '#4a3f35', 2.2 * u);
-    else if (r.t === 'unpaved') line(sx, cy, '#4a3f35', 1.8 * u, [5.4 * u, 2.7 * u]);
-    else if (r.t === 'curvy') { line(sx, cy, 'rgba(192,138,62,0.22)', 6 * u, [], false); line(sx, cy, '#4a3f35', 2.2 * u, [], false); }
-    else if (r.t === 'protected') line(sx, cy, '#3f7d3a', 2 * u, [], false); // 19:11: a line, as on the map
-    else if (r.t === 'county') line(sx, cy, '#8a8178', 1.2 * u, [6 * u, 2 * u, 1 * u, 2 * u], false);
-    else if (r.t === 'limits2011') line(sx, cy, '#3f7d3a', 2 * u, [], false);
+    } else if (r.t === 'ride' || r.t === 'talked' || r.t === 'paved' || r.t === 'unpaved') { const l = SPEC_LINES[r.t]; line(sx, cy, l.color, l.width * u, (l.dash ?? []).map((d) => d * u)); }
+    else if (r.t === 'curvy') { line(sx, cy, 'rgba(192,138,62,0.22)', 6 * u, [], false); line(sx, cy, SPEC_LINES.curvy.color, SPEC_LINES.curvy.width * u, [], false); }
+    // 19:11: a line, as on the map
+    else if (r.t === 'protected' || r.t === 'county' || r.t === 'limits2011') { const l = SPEC_LINES[r.t]; line(sx, cy, l.color, l.width * u, (l.dash ?? []).map((d) => d * u), false); }
     else if (r.t === 'icons') { r.kinds.slice(0, 3).forEach((k, i) => { const im = legendIcon(k); if (im) g.drawImage(im, sx + i * 12 * u, cy - 9 * u, 18 * u, 18 * u); }); }
     else if (r.t === 'shapes') { const q = 10 * u; (['band', 'cross', 'triangle'] as const).forEach((sh, i) => { const x0 = sx + i * (q + 2 * u); g.fillStyle = '#ffffff'; g.strokeStyle = '#4a3f35'; g.lineWidth = 0.7 * u; g.fillRect(x0, cy - q / 2, q, q); g.strokeRect(x0, cy - q / 2, q, q); g.fillStyle = '#4a3f35'; if (sh === 'band') g.fillRect(x0, cy - q * 0.15, q, q * 0.3); else if (sh === 'cross') { g.fillRect(x0 + q * 0.42, cy - q * 0.38, q * 0.16, q * 0.76); g.fillRect(x0 + q * 0.12, cy - q * 0.08, q * 0.76, q * 0.16); } else { g.beginPath(); g.moveTo(x0 + q / 2, cy - q * 0.3); g.lineTo(x0 + q * 0.82, cy + q * 0.28); g.lineTo(x0 + q * 0.18, cy + q * 0.28); g.closePath(); g.fill(); } }); }
     g.fillStyle = '#4a3f35'; g.font = `400 ${fs}px Inter, "Noto Sans", sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle';
@@ -709,6 +731,17 @@ export function drawRideLine(g: CanvasRenderingContext2D | OffscreenCanvasRender
     g.beginPath(); g.arc(cx, cy, 4.2 * u, 0, Math.PI * 2); g.stroke(); g.fillStyle = '#2b2420'; g.fillRect(cx + bw / 2 - 6 * u, cy - bh / 2 - 3 * u, 4 * u, 3 * u);
   }
   g.restore();
+}
+
+/** A step's ride (fx.rideReveal, fx.rideLine, fx.rideSpeed m/s, fx.rideFilm), drawn `u` seconds into the step: as much
+ *  of the GPS line as the film has ridden by then; the whole line when `whole` (reduced motion in the reading). The same
+ *  drawing in the Video (draw-clip-frame.ts) and in the reading (packages/story-scene story-overlay.ts). */
+export type RideFx = { rideReveal?: boolean; rideLine?: LL[]; rideSpeed?: number; rideFilm?: LL[] };
+export const rideMetres = (fx: RideFx | undefined, u: number, whole = false): number => (whole ? Infinity : Math.max(0, u) * (fx?.rideSpeed ?? 8.7));
+export function drawStepRide(g: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, w: number, h: number, fx: RideFx | undefined, u: number, project: Proj, whole = false): boolean {
+  if (!fx?.rideReveal || !fx.rideLine || fx.rideLine.length < 2) return false;
+  drawRideLine(g, w, h, fx.rideLine, rideMetres(fx, u, whole), project, 1, fx.rideFilm);
+  return true;
 }
 
 // The legend on one centered row (two at most) under the zone's name: each element a small sample and its word,

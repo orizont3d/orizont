@@ -18,7 +18,7 @@ const sesizari: OdModule = {
       'circle-opacity': 0.45, 'circle-blur': 0.6,
     },
   }],
-  legend: (t) => [{ label: { ro: 'sesizari pe 100 m (marimea = numarul)', en: 'complaints per 100 m (size = count)' }, color: t.mode === 'dark' ? '#ff6b9d' : '#c2185b' }],
+  legend: (t) => [{ label: { ro: 'sesizari pe 100 m (marimea = numarul)', en: 'complaints per 100 m (size = count)' }, color: t.mode === 'dark' ? '#ff6b9d' : '#c2185b', kind: 'point' as const }],
   rows: (features) => {
     const byId = new Map<string, Row>();
     for (const f of features) {

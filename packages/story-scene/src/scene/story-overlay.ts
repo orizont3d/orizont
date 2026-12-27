@@ -18,6 +18,7 @@ import { readCardColors, type CardColors } from '@opencity/viewer/ui/draw-cards'
 import { compassBox, sourceRow } from '@opencity/viewer/ui/clip-layout';
 import { clipCards, drawClipFrame, loadBrand, prepareCharts, type ClipCharts } from '@opencity/viewer/ui/clip-overlay';
 import { ensureGlobeFonts } from '@opencity/viewer/ui/clip-overlay/snowglobe-card';
+import { drawStepRide, type RideFx } from '@opencity/viewer/ui/clip-minimap';
 
 /** The step's texts, which the panel carries: emptied, not removed (the drawing reads them). The scale bar, the
  *  sources row and the mark are the page's own (its scale and its credits at the foot, the same on every map). */
@@ -181,6 +182,15 @@ export async function createStoryOverlay(o: { map: MLMap; story: Story; manifest
     for (const rows of [1, 2, 3]) {
       try { const { r, cx, cy } = compassBox(w, h, format, sourceRow(w, h, format, false, rows).above); const p = Math.ceil(r * 1.4); g.clearRect(Math.floor(cx - p), Math.floor(cy - p), 2 * p, 2 * p); } catch { /* no slot on this format */ }
     }
+    // the step's ride, the Video's own drawing at the scroll's moment, over the map the reader sees (its own camera,
+    // the canvas beside the panel); whole at once under reduced motion. Drawn last, so no cleared corner cuts it.
+    drawStepRide(g, w, h, st.fx as RideFx | undefined, time - starts[i], onCanvas(r, mb), o.reduced);
+  };
+  /** Where a place falls on the overlay canvas, as shares of its width and height (the map's own projection). */
+  const onCanvas = (r: DOMRect, mb: DOMRect) => (p: [number, number]): [number, number] | null => {
+    const q = map.project(p);
+    if (!Number.isFinite(q.x) || !Number.isFinite(q.y) || r.width < 1 || r.height < 1) return null;
+    return [(q.x + mb.left - r.left) / r.width, (q.y + mb.top - r.top) / r.height];
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
   map.on('render', ask);
@@ -197,9 +207,9 @@ export async function createStoryOverlay(o: { map: MLMap; story: Story; manifest
 /** The video's panels, by their field in a clip's step, its effects and the clip itself: left out of the frame drawn on
  *  the reading's map, where the page shows its own step card, legend and chart. The step's texts (`overlay`) and figure
  *  are in the page's card. A field a clip does not have is no matter. */
-const STEP_PANELS = ['overlay', 'people', 'figure', 'featureCard', 'heartCard', 'photoCard', 'districtPack', 'walkClock', 'unitDots', 'kitCard', 'elevation', 'key', 'epochBar', 'chapter', 'chapterTitle', 'info', 'register', 'label', 'quiz', 'petitionPack', 'historyCard', 'follow', 'profile', 'ask', 'subtitle', 'heroFigure'] as const;
-const FX_PANELS = ['pitches', 'greenWaterfall', 'scaleBar', 'stepLegend', 'stepLegendAfter', 'soundLegend', 'miniGlobe', 'trailList', 'scaleCounter', 'chartBox', 'chart2', 'infoAfter', 'frameNote', 'timecode', 'clujSlide', 'projectionExplorer', 'northDiagram', 'areaSquares', 'quizMap', 'askMap', 'clipMap', 'weatherDance'] as const;
-const CLIP_PANELS = ['weather', 'timecode', 'yearCounter', 'chapterLabel', 'chapterOnFirst', 'furniture', 'ringThumbs', 'north', 'intro', 'opening', 'ending', 'endTitles', 'everyStep', 'zoneMap'] as const;
+export const STEP_PANELS = ['overlay', 'people', 'figure', 'featureCard', 'heartCard', 'photoCard', 'districtPack', 'walkClock', 'unitDots', 'kitCard', 'elevation', 'key', 'epochBar', 'chapter', 'chapterTitle', 'info', 'register', 'label', 'quiz', 'petitionPack', 'historyCard', 'follow', 'profile', 'ask', 'subtitle', 'heroFigure'] as const;
+export const FX_PANELS = ['pitches', 'greenWaterfall', 'scaleBar', 'stepLegend', 'stepLegendAfter', 'soundLegend', 'miniGlobe', 'trailList', 'scaleCounter', 'chartBox', 'chart2', 'infoAfter', 'frameNote', 'timecode', 'clujSlide', 'projectionExplorer', 'northDiagram', 'areaSquares', 'quizMap', 'askMap', 'clipMap', 'weatherDance'] as const;
+export const CLIP_PANELS = ['weather', 'timecode', 'yearCounter', 'chapterLabel', 'chapterOnFirst', 'furniture', 'ringThumbs', 'north', 'intro', 'opening', 'ending', 'endTitles', 'everyStep', 'zoneMap'] as const;
 export function mapClipOf(clip: Story): Story {
   const steps = clip.steps.map((st) => {
     const s = { ...(st as unknown as Record<string, unknown>) };
