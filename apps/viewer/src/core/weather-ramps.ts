@@ -5,8 +5,8 @@
 //  - TEMPERATURE (absolute): sequential, one lightness direction, cold to hot.
 //  - RAIN: sequential blues, the light end is "little".
 // Stops are interpolated in OKLab so equal steps look equal. The colours are a code, so the legend repeats them.
-import { oklab, parseHex } from '@opencity/viewer/core/color';
-import { fromOklab } from '@opencity/viewer/core/ok-ramp';
+import { oklab, parseHex } from '@orizont3d/viewer/core/color';
+import { fromOklab } from '@orizont3d/viewer/core/ok-ramp';
 
 export interface Stop { value: number; color: string }
 export interface Ramp { id: string; unit: string; stops: Stop[]; /** 'diverging' has a neutral middle at `mid`. */ kind: 'sequential' | 'diverging'; mid?: number }

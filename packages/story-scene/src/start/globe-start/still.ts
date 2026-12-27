@@ -11,7 +11,7 @@ import { createEffects } from "./scene/effects";
 import type { FrameState } from "./scene/frame";
 import { stillCamera, stillLabels, type StillLabel, type StillOptions } from "./still-camera";
 import { withGlobeMoment } from "./utils/sun";
-import { END_SERIAL_FLAG } from "@opencity/viewer/core/end-prep-serial";
+import { END_SERIAL_FLAG } from "@orizont3d/viewer/core/end-prep-serial";
 
 /** The frame, or null when it cannot be made (no WebGL, a texture that does not load within `timeoutMs`). */
 export async function globeStill(o: StillOptions, timeoutMs = 20000): Promise<{ image: OffscreenCanvas; labels: StillLabel[] } | null> {

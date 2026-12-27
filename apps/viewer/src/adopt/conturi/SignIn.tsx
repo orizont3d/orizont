@@ -1,6 +1,6 @@
 // The sign-in the account screens open: the email + password dialog (PasswordDialog.tsx) by default, the email code
 // dialog (SignInDialog.tsx) when the build chose it (mode.ts). Both take the same onDone / onClose.
-import { googleButtonOn } from '@opencity/viewer/core/google-signin-flag';
+import { googleButtonOn } from '@orizont3d/viewer/core/google-signin-flag';
 import type { Account, EmailLink } from './core';
 import type { GoogleReturn } from './google';
 import { signInMode, turnstileSiteKey } from './mode';

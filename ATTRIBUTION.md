@@ -1,6 +1,6 @@
 # Attribution
 
-Generated from the files of this repository (`node tools/public-export/attribution.mjs`). The code is Apache-2.0 (see `LICENSE`); the data, fonts and images below keep their own licenses.
+Gathered from the files of this repository. The code is Apache-2.0 (see `LICENSE`); the data, fonts and images below keep their own licenses.
 
 ## Data of the example place
 

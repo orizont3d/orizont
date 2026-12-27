@@ -5,8 +5,8 @@
 // "Loading the globe", in a role="status" line. On a slow GPU or when WebGL never draws, the poster stays and the
 // places stay in the panel; nothing else waits for it.
 import { useLayoutEffect, useRef, useState } from "react";
-import type { Lang } from "@opencity/viewer/core/types";
-import { isBelow } from "@opencity/viewer/core/breakpoints";
+import type { Lang } from "@orizont3d/viewer/core/types";
+import { isBelow } from "@orizont3d/viewer/core/breakpoints";
 
 /** The poster's file, its size and the globe's radius in it (px). */
 export const POSTER = { src: "start/globe-poster.webp", size: 640, radius: 300 } as const;

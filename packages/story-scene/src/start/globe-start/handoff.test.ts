@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { handoffView } from './start-view';
-import { mapGlobeOutlinePx, sphereOutlinePx } from '@opencity/viewer/core/handoff';
+import { mapGlobeOutlinePx, sphereOutlinePx } from '@orizont3d/viewer/core/handoff';
 
 describe('the start globe hands its view to the map', () => {
   it('centres the map on the city, north up, at the zoom whose globe outline is the same size', () => {

@@ -9,7 +9,7 @@
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
 
-    /* The workspace packages (tools/monorepo/packages.json), read from their sources: nothing is linked or installed.
+    /* The workspace packages (scripts/workspace-alias.ts), read from their sources: nothing is linked or installed.
        A package has no node_modules of its own, so the npm packages its files import are named here too.
        The last entry reads any package from the app's node_modules. */
     "paths": {
@@ -18,10 +18,10 @@
       "@od/story-scene/scene/host": ["../../packages/story-scene/src/scene/host.d.ts"],
       "@od/story-scene/*": ["../../packages/story-scene/src/*"],
       "@orizont3d/maplibre-story/layout/*": ["../../packages/story-scene/vendor/maplibre-story/layout/*"],
-      "@opencity/viewer/*": ["./src/*"],
-      "@opencity/modules/*": ["../../modules/*"],
-      "@opencity/themes/*": ["../../themes/*"],
-      "@opencity/schemas/*": ["../../schemas/*"],
+      "@orizont3d/viewer/*": ["./src/*"],
+      "@orizont3d/modules/*": ["../../modules/*"],
+      "@orizont3d/themes/*": ["../../themes/*"],
+      "@orizont3d/schemas/*": ["../../schemas/*"],
       "geojson": ["./node_modules/@types/geojson/index.d.ts"],
       "react": ["./node_modules/@types/react/index.d.ts"],
       "vitest": ["./node_modules/vitest/dist/index.d.ts"],

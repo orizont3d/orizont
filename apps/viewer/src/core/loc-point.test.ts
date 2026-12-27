@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import cells from './fixtures/loc-point-cells.json';
-import { cellOf, cellPath, cellsAround, clearCellCache, loadCell, nearestPlace, pickNearest, snapCell, type CellRow } from '@opencity/viewer/core/loc-point';
+import { cellOf, cellPath, cellsAround, clearCellCache, loadCell, nearestPlace, pickNearest, snapCell, type CellRow } from '@orizont3d/viewer/core/loc-point';
 
 // The cells are rows of the real index (GeoNames, CC BY 4.0; the three cells near Cluj trimmed to 25 km around the points
 // the tests use, the others whole). A cell that is not in the fixture answers 404, like an empty cell on the host.

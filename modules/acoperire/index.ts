@@ -1,4 +1,4 @@
-import type { OdModule, Stat } from '@opencity/viewer/core/module.ts';
+import type { OdModule, Stat } from '@orizont3d/viewer/core/module.ts';
 
 const CLASSES: [string, string, string][] = [
   ['#006400', 'Copaci', 'Tree cover'], ['#ffbb22', 'Arbusti', 'Shrubland'], ['#ffff4c', 'Pajisti', 'Grassland'],

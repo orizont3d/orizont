@@ -10,7 +10,7 @@ import axe from 'axe-core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import AccountMenu from './AccountMenu';
 import { DOCK } from './dock';
-import { clearPending } from '@opencity/viewer/adopt/conturi/gate';
+import { clearPending } from '@orizont3d/viewer/adopt/conturi/gate';
 import { projectFromView, type Account, type AccountsClient } from './core';
 import { memoryStore, type LocalStore } from './local';
 import { resetSession, setAccount, setSharedClient } from './session';

@@ -1,4 +1,4 @@
-import type { OdModule } from '@opencity/viewer/core/module.ts';
+import type { OdModule } from '@orizont3d/viewer/core/module.ts';
 
 export const DEPTHS: [number, string][] = [[-10000, '#020a16'], [-6000, '#06203a'], [-4000, '#0a3354'], [-2000, '#0f4a6e'], [-500, '#17668a'], [-120, '#2b8ca3'], [-20, '#5fb4bf']];
 

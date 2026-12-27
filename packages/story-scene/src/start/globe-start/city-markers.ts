@@ -8,7 +8,7 @@ import pulseVertex from "./shaders/pulse.vert?raw";
 import pulseFragment from "./shaders/pulse.frag?raw";
 import { latLngToVector3 } from "./utils/coordinates";
 import { pulseLook } from "./utils/pulse-look";
-import { prefersReducedMotion } from "@opencity/viewer/core/motion";
+import { prefersReducedMotion } from "@orizont3d/viewer/core/motion";
 import { frozen } from "./utils/frozen";
 import type { FrameState } from "./scene/frame";
 

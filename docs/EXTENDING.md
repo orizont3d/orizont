@@ -62,3 +62,9 @@ registerBaseTools([{ flag: 'measure', descriptor: () => import('./tools/measure'
 - `withEngineFiles` and the second argument of `ownerOf` (`core/engine.ts`) add your folders to the engine registry.
 - `requiredContent`, `publicInputs` and `fxPrivateNeeded` (`apps/viewer/scripts/public-allow.mjs`) take your content folders and
   the slots you fill, for a gate of your own.
+
+## Your hosts
+
+The build writes the Content-Security-Policy with the origins the public app reads from. Yours come from the environment of the
+build, comma separated: `HEADERS_EXTRA_ORIGINS` (called and shown: a tile host, a data host) and `HEADERS_EXTRA_CONNECT` (only
+called: a service of yours).

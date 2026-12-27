@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import StartRing from './StartRing';
-import type { Story } from '@opencity/viewer/core/stories';
+import type { Story } from '@orizont3d/viewer/core/stories';
 
 const st = (id: string, day: number, challenge: string) => ({ id, day, place: 'cluj-napoca', challenge, title: { ro: id, en: id }, steps: [] }) as unknown as Story;
 

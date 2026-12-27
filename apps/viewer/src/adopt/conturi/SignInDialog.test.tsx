@@ -3,7 +3,7 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import axe from 'axe-core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { clearPending } from '@opencity/viewer/adopt/conturi/gate';
+import { clearPending } from '@orizont3d/viewer/adopt/conturi/gate';
 import SignInDialog, { type SignInDialogProps } from './SignInDialog';
 import { AccountsError, type Account, type AccountsClient } from './core';
 

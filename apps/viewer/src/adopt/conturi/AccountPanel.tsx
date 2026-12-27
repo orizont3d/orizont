@@ -208,7 +208,7 @@ export default function AccountPanel({ client, lang, currentProject, onOpen, lin
   };
   const exportAll = () => run(async () => {
     const doc = await client!.exportAccount();
-    save(`oras-deschis-account-${new Date().toISOString().slice(0, 10)}.json`, 'application/json', JSON.stringify(doc, null, 2));
+    save(`account-${new Date().toISOString().slice(0, 10)}.json`, 'application/json', JSON.stringify(doc, null, 2));
     setStatus(t.exported);
   });
   const signOut = (all: boolean) => run(async () => {

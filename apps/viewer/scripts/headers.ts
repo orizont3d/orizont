@@ -21,9 +21,9 @@ export interface CspOrigin {
 }
 
 /** Every outside origin the public app reads from. A new one is added here (the test lists the ones found in the loaders). */
-// Tiles.mapterhorn.com and services.arcgis.com (only the private module zone-inundabile) left the list: the public
-// build never requests them, and an origin in the CSP that nothing needs is an origin a stray request could use. A
-// module that moves to the public build adds its origin back, with its evidence.
+// An origin in the CSP that nothing needs is an origin a stray request could use: a host the public build never requests
+// is not here. The origins an app of your own adds come from its environment (HEADERS_EXTRA_ORIGINS,
+// HEADERS_EXTRA_CONNECT).
 export const CSP_ORIGINS: CspOrigin[] = [
   { origin: 'https://tiles.openfreemap.org', directives: ['connect-src', 'img-src'], evidence: { file: 'themes/noapte/theme.json', needle: 'https://tiles.openfreemap.org/styles/' }, why: 'base map style, vector tiles, sprites and glyph fonts' },
   { origin: 'https://s3.amazonaws.com', directives: ['connect-src', 'img-src'], evidence: { file: 'apps/viewer/src/map/home-globe.ts', needle: 'https://s3.amazonaws.com/elevation-tiles-prod' }, why: 'terrain and bathymetry tiles (AWS Open Data terrarium)' },
@@ -40,6 +40,7 @@ export const CSP_ORIGINS: CspOrigin[] = [
 export interface HeaderEnv {
   dataBase?: string; liveProxy?: string;
   /** more origins, comma separated (a custom tile host, a second data host) */ extra?: string;
+  /** more origins that are only called (fetch, sendBeacon), comma separated: connect-src only. */ extraConnect?: string;
   /** VITE_ACCOUNTS_URL, the accounts service the account screens call (fetch with credentials): connect-src only. */
   accounts?: string;
   /** VITE_VITALS_URL, where the page's vitals go (navigator.sendBeacon): connect-src only. */
@@ -54,11 +55,13 @@ const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
 const OFM_ORIGIN = 'https://tiles.openfreemap.org';
 const originOf = (u: string | undefined): string | null => { try { const x = new URL(u ?? ''); return x.protocol === 'https:' || x.protocol === 'http:' ? x.origin : null; } catch { return null; } };
 
+const listed = (list: string | undefined) => (list ?? '').split(',').map((s) => originOf(s.trim()));
+
 /** The CSP of the app's page, from the table and the build's own hosts. `frameAncestors`: who may frame it (the embed is the app in an iframe). */
 export function appCsp(env: HeaderEnv, frameAncestors: string): string {
-  const own = [originOf(env.dataBase), originOf(env.liveProxy), originOf(env.basemap), ...(env.extra ?? '').split(',').map((s) => originOf(s.trim()))].filter((x): x is string => !!x);
+  const own = [originOf(env.dataBase), originOf(env.liveProxy), originOf(env.basemap), ...listed(env.extra)].filter((x): x is string => !!x);
   // the accounts service and the vitals endpoint are only called (fetch / sendBeacon), never shown as images
-  const calls = [originOf(env.accounts), originOf(env.vitals)].filter((x): x is string => !!x);
+  const calls = [originOf(env.accounts), originOf(env.vitals), ...listed(env.extraConnect)].filter((x): x is string => !!x);
   const per = (d: Directive) => [...new Set([...own, ...(d === 'connect-src' ? calls : []), ...CSP_ORIGINS.filter((o) => o.directives.includes(d) && !(originOf(env.basemap) && o.origin === OFM_ORIGIN)).map((o) => o.origin)])];
   const dirs: Record<string, string[]> = {
     'default-src': ["'self'"],
@@ -123,7 +126,7 @@ export function securityHeaders(): Plugin {
     configResolved(c) {
       outDir = c.build.outDir;
       const e = c.env as Record<string, string | undefined>;
-      env = { dataBase: e.VITE_DATA_BASE, liveProxy: e.VITE_LIVE_PROXY_URL, extra: process.env.HEADERS_EXTRA_ORIGINS, accounts: e.VITE_ACCOUNTS_URL, vitals: e.VITE_VITALS_URL, turnstile: e.VITE_TURNSTILE_SITE, basemap: e.VITE_BASEMAP_BASE };
+      env = { dataBase: e.VITE_DATA_BASE, liveProxy: e.VITE_LIVE_PROXY_URL, extra: process.env.HEADERS_EXTRA_ORIGINS, extraConnect: process.env.HEADERS_EXTRA_CONNECT, accounts: e.VITE_ACCOUNTS_URL, vitals: e.VITE_VITALS_URL, turnstile: e.VITE_TURNSTILE_SITE, basemap: e.VITE_BASEMAP_BASE };
     },
     closeBundle() { writeFileSync(join(outDir, '_headers'), buildHeaders(env)); },
   };

@@ -6,11 +6,11 @@
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { TopHud } from '@opencity/viewer/ui/TopHud';
-import type { AppState, Place, Theme } from '@opencity/viewer/core/types';
+import { TopHud } from '@orizont3d/viewer/ui/TopHud';
+import type { AppState, Place, Theme } from '@orizont3d/viewer/core/types';
 import AccountMenu from './AccountMenu';
 import { AccountsError, type Account, type AccountsClient } from './core';
-import { accountsOn, clearPending, readPending, savePending } from '@opencity/viewer/adopt/conturi/gate';
+import { accountsOn, clearPending, readPending, savePending } from '@orizont3d/viewer/adopt/conturi/gate';
 import { memoryStore } from './local';
 import { resetSession, setAccount, setSharedClient } from './session';
 import { setSignInMode } from './mode';

@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import type { Flight } from "./start-view";
 import { vector3ToLatLng } from "./utils/coordinates";
-import type { Lang } from "@opencity/viewer/core/types";
+import type { Lang } from "@orizont3d/viewer/core/types";
 
 /** The id a picked point lands with (app/HomeScreen.tsx reads it back with `pointOfFlight`). */
 export const flightOfPoint = (lat: number, lng: number): Flight => ({ id: `loc:${lat.toFixed(6)},${lng.toFixed(6)}`, lat, lng });

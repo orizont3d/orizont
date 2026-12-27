@@ -4,7 +4,7 @@ import { EXPORT_SIZE } from '../core/video-timeline';
 import { safeInsets, type Format } from '../core/series-cards';
 import { sourceRow } from './clip-layout';
 import { counterBox, fieldBox, toggleBox } from './data-story/ask-field';
-import { expandCustomMedia } from '@opencity/viewer/core/breakpoints';
+import { expandCustomMedia } from '@orizont3d/viewer/core/breakpoints';
 
 const FORMATS: Format[] = ['16x9', '4x5', '9x16'];
 type R = { x: number; y: number; w: number; h: number };

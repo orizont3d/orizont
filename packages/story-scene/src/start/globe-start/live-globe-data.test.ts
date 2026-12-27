@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { drawnLayers, gibsGlobeUrl, liveCredit, liveImages, livePoints, onSphere, ramp, RADIUS, SHAPE, windLines, type LiveGlobe } from './live-globe-data';
 import { latLngToVector3, vector3ToLatLng } from './utils/coordinates';
-import type { GlobeLayerId } from '@opencity/viewer/core/global-layers';
-import type { Quake } from '@opencity/viewer/core/quakes';
+import type { GlobeLayerId } from '@orizont3d/viewer/core/global-layers';
+import type { Quake } from '@orizont3d/viewer/core/quakes';
 
 const q = (mag: number, depth = 10, daysBefore = 0): Quake => ({ id: `q${mag}`, mag, depth, place: 'x', time: 0, lng: 26.6, lat: 45.7, daysBefore });
 const live = (on: GlobeLayerId[], over: Partial<LiveGlobe['draw']> = {}, quakes: Quake[] = []): LiveGlobe => ({

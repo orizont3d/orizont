@@ -3,7 +3,7 @@
 // from this code.
 import { describe, expect, it } from 'vitest';
 import fx from './__fixtures__/flood-flow-somes.json';
-import { ARROW_SPACING_M, UNCLEAR_DEG, arrowsAt, bearingOf, readFlow, readFlowRivers, reachesOf, sectorWord, summaryOf } from '@opencity/viewer/core/flood-flow';
+import { ARROW_SPACING_M, UNCLEAR_DEG, arrowsAt, bearingOf, readFlow, readFlowRivers, reachesOf, sectorWord, summaryOf } from '@orizont3d/viewer/core/flood-flow';
 
 const points = readFlow(fx.flow as never), lines = readFlowRivers(fx.rivers as never);
 const reaches = reachesOf(lines, points);

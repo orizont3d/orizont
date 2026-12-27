@@ -1,7 +1,7 @@
 // M - climbing in a natural place: the climbing zones as points sized by their number of routes, and the routes in
 // the table (name, pitches or length, grade, year, first ascensionists, state), from a curated list kept with the
 // place. For Cheile Aiudului: the list published on cheileaiudului.ro in 2012; the zone points are approximate.
-import type { OdModule, Row, Stat } from '@opencity/viewer/core/module.ts';
+import type { OdModule, Row, Stat } from '@orizont3d/viewer/core/module.ts';
 
 const catarare: OdModule = {
   id: 'catarare',

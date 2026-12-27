@@ -9,8 +9,8 @@
 // cleaned), before the app paces it for its own Play. The per-step `layers` of the built file are not written: the page
 // drops them on reading (story.html) and shows each step's `x-modules`.
 import { fillNumbers, type Manifest } from '@orizont3d/data/manifest';
-import type { Story } from '@opencity/viewer/core/stories';
-import type { Lang, Place } from '@opencity/viewer/core/types';
+import type { Story } from '@orizont3d/viewer/core/stories';
+import type { Lang, Place } from '@orizont3d/viewer/core/types';
 
 /** What the conversion needs besides the story. */
 export interface PageContext {

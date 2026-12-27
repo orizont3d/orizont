@@ -6,12 +6,12 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { setGlobeMoment } from "./utils/sun";
 import type { HomeCity } from "./city-markers";
 import { CityLabels } from "./city-labels";
-import type { HandoffCamera, Lang } from "@opencity/viewer/core/types";
-import { startCredit } from "@opencity/viewer/core/start-credit";
+import type { HandoffCamera, Lang } from "@orizont3d/viewer/core/types";
+import { startCredit } from "@orizont3d/viewer/core/start-credit";
 import { GlobePoster } from "./poster";
 import { mountStartGlobe, type StartGlobeEngine } from "./engine";
 import type { SceneLoadedPart } from "./scene/globe-scene";
-import { PUBLIC } from "@opencity/viewer/core/public-build";
+import { PUBLIC } from "@orizont3d/viewer/core/public-build";
 import { drawnLayers, liveCredit, type GlobeImage, type LiveGlobe } from "./live-globe-data";
 
 /** `still`: no slow turn (only=map, reduced motion). `pointPick` (flag `loc`): any point of the globe can be picked;

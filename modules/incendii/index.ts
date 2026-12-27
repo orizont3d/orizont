@@ -2,7 +2,7 @@
 // M fires), single fires closer in, sized by their radiative power (FRP) and as opaque as the detection is certain;
 // the count per month under the layer (the manifest's series). Cluj: Romania 2020-2025, the stubble burning of spring
 // and autumn. Manhattan: Quebec and the north-east in 2023, the smoke of June.
-import type { OdModule, Row, Stat } from '@opencity/viewer/core/module.ts';
+import type { OdModule, Row, Stat } from '@orizont3d/viewer/core/module.ts';
 
 const HOT = ['#fde68a', '#f59e0b', '#dc2626', '#7f1d1d'];
 const HEX_UNTIL = 7;

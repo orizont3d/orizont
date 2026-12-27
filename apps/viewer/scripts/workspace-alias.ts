@@ -1,9 +1,9 @@
-// The workspace packages (tools/monorepo/packages.json: import name -> directory) as bundler aliases, for every
+// The workspace packages (import name -> directory) as bundler aliases, for every
 // bundle of the app's sources: the dev server and the build (vite.config.ts), the tests (vitest.config.ts, through it),
 // the story page's map chunk (story-static/map-build.ts) and the bundles the tests make themselves. The packages are
 // read from their sources: `@orizont3d/core/project/model` is packages/core/src/project/model.ts, `@orizont3d/data/manifest` is
 // packages/data/src/manifest.ts. Nothing is linked or
-// installed. The same table is in tsconfig.app.json (`paths`), for the type check.
+// installed. The same table is in tsconfig.base.json (`paths`), for the type check.
 import { resolve } from 'node:path';
 
 export const WORKSPACE_ALIAS: Record<string, string> = {
@@ -15,12 +15,12 @@ export const WORKSPACE_ALIAS: Record<string, string> = {
   // the story library as the Map Stories examples vendor it (its `index.js`, its `page.js`), the files the examples'
   // story page imports by this name (their import map); packages/story-scene/vendor/maplibre-story/VENDOR.md
   '@orizont3d/maplibre-story': resolve(import.meta.dirname, '../../../packages/story-scene/vendor/maplibre-story'),
-  // Private code names OpenCity's own folders by these names (tools/monorepo/packages.json `aliases`); after the
-  // split they point into the opencity dependency.
-  '@opencity/viewer': resolve(import.meta.dirname, '../src'),
-  '@opencity/modules': resolve(import.meta.dirname, '../../../modules'),
-  '@opencity/themes': resolve(import.meta.dirname, '../../../themes'),
-  '@opencity/schemas': resolve(import.meta.dirname, '../../../schemas'),
+  // The app's own folders, as the code beside it (packages/story-scene, an app built on the viewer) names them; these
+  // four are not npm packages.
+  '@orizont3d/viewer': resolve(import.meta.dirname, '../src'),
+  '@orizont3d/modules': resolve(import.meta.dirname, '../../../modules'),
+  '@orizont3d/themes': resolve(import.meta.dirname, '../../../themes'),
+  '@orizont3d/schemas': resolve(import.meta.dirname, '../../../schemas'),
 };
 
 /** The table with the packages an app built on the viewer adds (`extraPackages` of scripts/viewer-config.ts: import name ->

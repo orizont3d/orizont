@@ -1,7 +1,7 @@
 // ANM stations (observations, CC BY 4.0, level A) coloured by how far the last 30 days sit from the 1991-2020 normal
 // at the same station, and the ANM warnings in force (official statements). A station is an OBSERVATION, the 1 km grid
 // in the story's chart is a MODEL; every row says which (core/weather-label.ts).
-import type { OdModule, Row, Stat } from '@opencity/viewer/core/module.ts';
+import type { OdModule, Row, Stat } from '@orizont3d/viewer/core/module.ts';
 import { kindLabel, provenance } from '../../apps/viewer/src/core/weather-label.ts';
 import { ANOMALY_RAMP, rampExpression } from '../../apps/viewer/src/core/weather-ramps.ts';
 import { formatDelta } from '../../apps/viewer/src/core/weather-units.ts';

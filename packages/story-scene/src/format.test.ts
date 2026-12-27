@@ -8,9 +8,9 @@
 // place's data are missing.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import type { Story } from '@opencity/viewer/core/stories';
+import type { Story } from '@orizont3d/viewer/core/stories';
 import { cutPlace, cutStory, readCutConfig, repoContext, type PlaceLike } from '../../../apps/viewer/scripts/public-story-cut';
 import { storyToPage, type PageContext } from './format';
 // the page's own changes: the package's copy of the examples' tools/page-overrides.json (one file for both)
@@ -61,19 +61,9 @@ function builtFiles(): Map<string, { place: string; file: string }> {
   return out;
 }
 
-/** The working notes cleaned as the live build's plugin does (its note cleaner stays in the private repository; the
- *  public one has its stories cleaned already). */
-async function noteCleaner(): Promise<(s: Obj) => Obj> {
-  const file = join(ROOT, 'tools/public-export/live-notes.mjs');
-  if (!existsSync(file)) return (s) => s;
-  const m = await import(/* @vite-ignore */ pathToFileURL(file).href);
-  const strings = (v: unknown, f: (s: string) => string): unknown => (typeof v === 'string' ? f(v) : Array.isArray(v) ? v.map((x) => strings(x, f)) : isObj(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, strings(x, f)])) : v);
-  return (s) => strings(m.cleanStory(s), (x) => m.cleanLaunch(x)) as Obj;
-}
-
 describe.skipIf(!ready)('a story as the Map Stories page reads it', () => {
   it('equals the examples\' built story for every published story', async () => {
-    const built = builtFiles(), clean = await noteCleaner();
+    const built = builtFiles();
     const config = readCutConfig(), repo = repoContext(ROOT);
     const places = new Map<string, PageContext['place']>(), manifests = new Map<string, PageContext['manifest']>();
     const unexplained: string[] = [], used = new Set<number>();
@@ -83,7 +73,7 @@ describe.skipIf(!ready)('a story as the Map Stories page reads it', () => {
       if (!manifests.has(place)) { const m = join(ROOT, 'data', place, 'manifest.json'); manifests.set(place, existsSync(m) ? json(m) : null); }
       const cut = cutStory(json(join(ROOT, 'stories', `${id}.json`)), { ...repo, edit: config.storyEdits[id] });
       expect(cut.problems, id).toEqual([]);
-      const got = storyToPage(clean(cut.story) as unknown as Story, { manifest: manifests.get(place)!, place: places.get(place)!, overrides: pageOverrides(place).steps?.[id] });
+      const got = storyToPage(cut.story as unknown as Story, { manifest: manifests.get(place)!, place: places.get(place)!, overrides: pageOverrides(place).steps?.[id] });
       const want = json(file) as Obj;
       for (const st of want.steps as Obj[]) delete st.layers;
       for (const d of diff(got, want, '')) {

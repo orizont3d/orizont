@@ -3,7 +3,7 @@
 // app reads host.tsx through this file (apps/viewer/tsconfig.app.json `paths`), so the examples' file is bundled as
 // written and not held to the app's stricter settings (two unused imports, two casts). The interface is host.tsx's own.
 import type { Map as MLMap } from 'maplibre-gl';
-import type { Story } from '@opencity/viewer/core/stories';
+import type { Story } from '@orizont3d/viewer/core/stories';
 
 type Lang = 'en' | 'ro';
 type Listener = (e: { type: 'step' | 'video' | 'end' | 'pause' | 'notes'; index: number; open?: boolean }) => void;

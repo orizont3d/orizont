@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PUBLIC_THEMES } from '../../scripts/public-content';
-import { resolveTheme } from '@opencity/viewer/core/config';
-import { fxDefaults, fxOf } from '@opencity/viewer/core/fx';
+import { resolveTheme } from '@orizont3d/viewer/core/config';
+import { fxDefaults, fxOf } from '@orizont3d/viewer/core/fx';
 
 describe('Extra realism, off on every public theme', () => {
   it('the defaults are off', () => {

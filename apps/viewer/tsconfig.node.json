@@ -17,10 +17,10 @@
     "paths": {
       "@orizont3d/core/*": ["../../packages/core/src/*.ts"],
       "@orizont3d/data/*": ["../../packages/data/src/*.ts"],
-      "@opencity/viewer/*": ["./src/*.ts", "./src/*.tsx", "./src/*"],
-      "@opencity/modules/*": ["../../modules/*.ts", "../../modules/*"],
-      "@opencity/themes/*": ["../../themes/*"],
-      "@opencity/schemas/*": ["../../schemas/*"],
+      "@orizont3d/viewer/*": ["./src/*.ts", "./src/*.tsx", "./src/*"],
+      "@orizont3d/modules/*": ["../../modules/*.ts", "../../modules/*"],
+      "@orizont3d/themes/*": ["../../themes/*"],
+      "@orizont3d/schemas/*": ["../../schemas/*"],
       "react": ["./node_modules/@types/react/index.d.ts"]
     },
 

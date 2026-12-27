@@ -107,7 +107,7 @@ copy for both:
   depth, never overlapping, clear of the credit and the signature), from `apps/viewer/src/core/`.
 
 The layout `start/{globe-start,ui,core}` keeps the imports between them as they were; what stays in the app is
-imported as `@opencity/viewer/...`, as `scene/host.tsx` does. The app's start screen (`app/lazy-views.ts`,
+imported as `@orizont3d/viewer/...`, as `scene/host.tsx` does. The app's start screen (`app/lazy-views.ts`,
 `HomeScreen.tsx`) and the clip's ending (`ui/end-card-draw.ts`, which stays in the app with `core/ending.ts`) import
 them from here.
 

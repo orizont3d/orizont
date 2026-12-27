@@ -4,14 +4,14 @@
 import './start-ring.css';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DAYS, LATE_THEMES, SERIES_TITLE, campaignDay, turnTo } from '../core/end-card';
-import { dayCards, stripKey } from '@opencity/viewer/core/day-strip';
+import { dayCards, stripKey } from '@orizont3d/viewer/core/day-strip';
 import { layoutRing } from '../core/start-ring-layout';
-import type { Story } from '@opencity/viewer/core/stories';
-import type { Lang } from '@opencity/viewer/core/types';
-import { isBelow, media } from '@opencity/viewer/core/breakpoints';
-import { thumbs } from '@opencity/viewer/ui/story-thumbs';
+import type { Story } from '@orizont3d/viewer/core/stories';
+import type { Lang } from '@orizont3d/viewer/core/types';
+import { isBelow, media } from '@orizont3d/viewer/core/breakpoints';
+import { thumbs } from '@orizont3d/viewer/ui/story-thumbs';
 
-import { catalogPair } from '@opencity/viewer/i18n';
+import { catalogPair } from '@orizont3d/viewer/i18n';
 interface Props {
   stories: Story[];
   lang: Lang;

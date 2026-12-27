@@ -4,8 +4,8 @@
 // change to look at, not noise.
 import { describe, expect, it } from 'vitest';
 import smoke from './__fixtures__/loc-ro-smoke.json';
-import { LOC_HEIGHT_ORDER, locHeight } from '@opencity/viewer/core/loc-buildings';
-import { locBoundary, type DivisionFeature } from '@opencity/viewer/core/loc-boundary';
+import { LOC_HEIGHT_ORDER, locHeight } from '@orizont3d/viewer/core/loc-buildings';
+import { locBoundary, type DivisionFeature } from '@orizont3d/viewer/core/loc-boundary';
 
 type Pt = { lonlat: [number, number]; buildings_n: number; h_src_n: Record<string, number>; samples: Record<string, Record<string, unknown>>; divisions: DivisionFeature[] };
 const points = smoke.points as unknown as Record<string, Pt>;

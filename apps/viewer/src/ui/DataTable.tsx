@@ -64,7 +64,7 @@ export function DataTable({ spec, lang, compact, fileName, sources, onSky, gate 
     }
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `${fileName ?? 'oras-deschis'}.csv`; a.click();
+    a.href = URL.createObjectURL(blob); a.download = `${fileName ?? 'table'}.csv`; a.click();
     URL.revokeObjectURL(a.href);
   };
   return (

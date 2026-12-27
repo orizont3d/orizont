@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { chartCopySize } from './scene/story-overlay';
-import { chartText } from '@opencity/viewer/ui/clip-overlay/prepare-charts';
+import { chartText } from '@orizont3d/viewer/ui/clip-overlay/prepare-charts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (p: string) => readFileSync(join(here, p), 'utf8');

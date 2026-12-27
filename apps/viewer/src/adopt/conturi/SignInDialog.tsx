@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { AccountsError, codeProblem, isEmail, normalizeCode, type Account, type AccountsClient, type VerifyResult } from './core';
 import { FLOW_STRINGS } from './flowStrings';
-import { readPending, savePending } from '@opencity/viewer/adopt/conturi/gate';
+import { readPending, savePending } from '@orizont3d/viewer/adopt/conturi/gate';
 import './account.css';
 
 type Step = 'email' | 'code' | 'age' | 'under16' | 'link';

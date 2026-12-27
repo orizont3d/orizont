@@ -22,7 +22,7 @@ await loadContent();
 const problems: string[] = [];
 let texts = 0;
 for (const id of ids) {
-  // the story as the public build ships it (the public cut: tools/public-export/example.json's edits)
+  // the story as the public build ships it (the public cut, scripts/public-story-cut.ts)
   const src = join(root, 'stories', `${id}.json`);
   const file = existsSync(src) ? (publicStory(root, JSON.parse(readFileSync(src, 'utf8'))).story as unknown as { id: string; place: string; theme?: string; modules?: string[]; steps: { modules?: string[] }[] }) : null;
   const known = storyById(id), place = file ? places[file.place] : undefined;

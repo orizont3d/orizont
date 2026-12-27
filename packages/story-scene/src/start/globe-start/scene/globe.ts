@@ -3,7 +3,7 @@ import { Group, type Texture } from "three";
 import { createAtmosphere } from "./atmosphere";
 import { createClouds } from "./clouds";
 import { createSurface } from "./surface";
-import { startCloudsOn } from "@opencity/viewer/core/start-credit";
+import { startCloudsOn } from "@orizont3d/viewer/core/start-credit";
 import type { FrameState, ScenePart } from "./frame";
 
 export const DAY_URL = "./textures/day.jpg";

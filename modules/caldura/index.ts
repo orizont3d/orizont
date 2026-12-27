@@ -2,7 +2,7 @@
 // June-August scenes of the last two summers at 30 m, coloured from cool blue to hot red over the city's own range.
 // A SURFACE temperature at about 11:00 on clear days, not the air's: roofs and asphalt run far hotter than the air.
 // The neighbourhoods' means are the sorted bars under the layer (the manifest's series).
-import type { OdModule, Stat } from '@opencity/viewer/core/module.ts';
+import type { OdModule, Stat } from '@orizont3d/viewer/core/module.ts';
 
 const caldura: OdModule = {
   id: 'caldura',

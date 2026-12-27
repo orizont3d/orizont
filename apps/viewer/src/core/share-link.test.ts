@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { nativeShareFor, shareData, sharedView, storyShareUrl } from '@opencity/viewer/core/share-link';
+import { nativeShareFor, shareData, sharedView, storyShareUrl } from '@orizont3d/viewer/core/share-link';
 import { INDEX_DESCRIPTION } from '../../scripts/seo-app';
 import { readFileSync } from 'node:fs';
 

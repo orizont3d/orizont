@@ -3,12 +3,12 @@
 // ribbon's head, the trees' stock to the bloom, every other series whole; and its values as a table for a screen reader.
 import { useEffect, useState } from 'react';
 import type { Series } from '@orizont3d/data/manifest';
-import { Chart } from '@opencity/viewer/ui/Chart';
-import { watchRibbon } from '@opencity/viewer/core/ribbon-draw';
-import { profileCursor, profileStep } from '@opencity/viewer/core/height-profile';
-import { onTreeProgress } from '@opencity/viewer/core/tree-order';
-import { stockCursor } from '@opencity/viewer/core/stock';
-import type { Lang } from '@opencity/viewer/core/types';
+import { Chart } from '@orizont3d/viewer/ui/Chart';
+import { watchRibbon } from '@orizont3d/viewer/core/ribbon-draw';
+import { profileCursor, profileStep } from '@orizont3d/viewer/core/height-profile';
+import { onTreeProgress } from '@orizont3d/viewer/core/tree-order';
+import { stockCursor } from '@orizont3d/viewer/core/stock';
+import type { Lang } from '@orizont3d/viewer/core/types';
 
 export function StepChart({ series, lang, still }: { series: Series; lang: Lang; still: boolean }) {
   return <><Drawn series={series} lang={lang} still={still} /><Table series={series} lang={lang} /></>;

@@ -1,8 +1,8 @@
 // Who lives within a 10-minute WALK of a park, on H3 cells of three sizes (the MAUP). Colour = the class of the cell's
 // residents served (the pipeline's cuts, core/park-access.ts), height = residents per km2, the same scale at every
 // size, so only the cell size changes between the three views. The people are a model (GHS-POP).
-import type { OdModule, Row, Stat } from '@opencity/viewer/core/module.ts';
-import { BINS, CLASS_COLORS, HEIGHT_FULL_DENSITY, HEIGHT_FULL_M, legendItems, type ParkCell, type Res } from '@opencity/viewer/core/park-access.ts';
+import type { OdModule, Row, Stat } from '@orizont3d/viewer/core/module.ts';
+import { BINS, CLASS_COLORS, HEIGHT_FULL_DENSITY, HEIGHT_FULL_M, legendItems, type ParkCell, type Res } from '@orizont3d/viewer/core/park-access.ts';
 
 const SIZE: Record<Res, { ro: string; en: string }> = {
   9: { ro: 'celule de 0,11 km2', en: 'cells of 0.11 km2' },

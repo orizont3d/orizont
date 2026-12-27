@@ -1,6 +1,6 @@
 // Units and their words. Pure. A value that is missing is said as "no data", never as 0. Temperature in degrees
 // Celsius (ANM's unit), wind in m/s, rain in mm; Fahrenheit, km/h and mph only for display.
-import type { Lang } from '@opencity/viewer/core/types';
+import type { Lang } from '@orizont3d/viewer/core/types';
 
 export type TempUnit = 'C' | 'F';
 export const NO_DATA: Record<Lang, string> = { ro: 'fără date', en: 'no data' };

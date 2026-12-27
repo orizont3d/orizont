@@ -2,7 +2,7 @@
 // grid: every cell is exactly 1 ha) coloured by the epoch of its first construction, in three classes: before 1975,
 // 1975 to 2000, after 2000. Counted per commune in hectares, so the comparison does not depend on the projection the
 // map is drawn in. The figures come from pipeline/sources/urban_expansion.py.
-import type { OdModule, Row, Stat } from '@opencity/viewer/core/module.ts';
+import type { OdModule, Row, Stat } from '@orizont3d/viewer/core/module.ts';
 
 const EPOCHS = [1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020];
 const NAMES: Record<string, string> = { cluj: 'Cluj-Napoca', floresti: 'Florești', baciu: 'Baciu', apahida: 'Apahida' };

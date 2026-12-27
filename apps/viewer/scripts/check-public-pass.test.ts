@@ -1,4 +1,4 @@
-// The proof check:public leaves for deploy-viewer.mjs.
+// The proof check:public leaves for a deploy.
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: a plain .mjs script without types
 import { passProblems, stampProblem } from './check-public-pass.mjs';

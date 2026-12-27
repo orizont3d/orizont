@@ -51,7 +51,7 @@ const HERE = fileURLToPath(new URL('.', import.meta.url));
 const EXAMPLES = process.env.MAP_STORIES_EXAMPLES ?? join(resolve(HERE, '../../../../../../..'), 'orizont3d/maplibre-story-examples');
 const BUILT = join(EXAMPLES, 'stories');
 const stories = existsSync(BUILT) ? readdirSync(BUILT).flatMap((p) => (existsSync(join(BUILT, p)) && !p.includes('.') ? readdirSync(join(BUILT, p)).filter((f) => f.endsWith('.story.json')).map((f) => join(BUILT, p, f)) : [])) : [];
-const PRIVATE = existsSync(resolve(HERE, '../../../tools/public-export/rules.json'));
+const NAMED = !!process.env.MAP_STORIES_EXAMPLES;
 
 function laidOut(heights: number[], H: number, low: boolean) {
   const tops: number[] = [];
@@ -61,7 +61,7 @@ function laidOut(heights: number[], H: number, low: boolean) {
   return { tops, railH: y + tail };
 }
 
-describe.skipIf(!stories.length && !PRIVATE)('every story: the card in its place is the step', () => {
+describe.skipIf(!stories.length && !NAMED)('every story: the card in its place is the step', () => {
   it('the examples\' built stories are there', () => { expect(stories.length).toBeGreaterThan(20); });
   const H = 900;
   for (const file of stories) {
