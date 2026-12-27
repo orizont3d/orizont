@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest';
 import type { Plugin } from 'vite';
 import { contentPath, contentRootsPlugin, contentSwaps, withContentRoots } from './content-roots.ts';
@@ -75,8 +75,16 @@ describe('content roots', () => {
     const patterns = JSON.parse(/\((\["[^\]]*\])/.exec(out)![1]) as string[];
     expect(patterns.map((p) => resolve(join(src, '..'), p.replace('!', '')))).toEqual([join(roots.stories, '*.json'), join(roots.stories, 'b.json')]);
     expect(patterns[1]).toMatch(/^!/);
-    const glob = () => ({ [patterns[0].replace('*', 'a')]: 1 });
+    const glob = () => ({ [patterns[0].replace(/\*/g, 'a')]: 1 });
     expect(new Function('glob', out.replace(/import\.meta\.glob<X<Y>>/, 'glob').replace('const a =', 'return'))(glob)).toEqual({ '../../../../stories/a.json': 1 });
+  });
+
+  it('escapes what a folder name could break the code with', () => {
+    const odd = [{ from: swaps[0].from, to: join(ROOT, 'a<b\u2028') }];
+    const from = `import.meta.glob('${relative(join(src, '..'), swaps[0].from).split(sep).join('/')}/*.json')`;
+    const out = withContentRoots(from, src, odd);
+    expect(out).toContain('a\\u003cb\\u2028');
+    expect(out).not.toMatch(/[<\u2028]/);
   });
 
   it('leaves every other glob as it is', () => {

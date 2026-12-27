@@ -39,6 +39,9 @@ const posix = (p: string) => p.split(sep).join('/');
 const fromDir = (dir: string, p: string) => { const r = posix(relative(dir, p)); return r.startsWith('.') ? r : `./${r}`; };
 const under = (dir: string, p: string) => p === dir || p.startsWith(dir + sep);
 
+/** A value as a JavaScript literal, with the characters that JSON leaves but code or a script tag may read otherwise escaped. */
+const literal = (v: unknown) => JSON.stringify(v).replace(/[<>\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+
 /** `code` (of the file `file`) with every glob that reaches a swapped folder pointed at the folder named for it, its keys
  *  written back as they were. Pure. */
 export function withContentRoots(code: string, file: string, swaps: Swap[]): string {
@@ -58,7 +61,7 @@ export function withContentRoots(code: string, file: string, swaps: Swap[]): str
       return `${not}${to}/${rest}`;
     });
     if (!keys.size) return whole;
-    return `Object.fromEntries(Object.entries(import.meta.glob${generic ?? ''}(${JSON.stringify(pats)}${options ?? ''})).map(([k, v]) => { const s = ${JSON.stringify([...keys])}.find(([to]) => k.startsWith(to)); return [s ? s[1] + k.slice(s[0].length) : k, v]; }))`;
+    return `Object.fromEntries(Object.entries(import.meta.glob${generic ?? ''}(${literal(pats)}${options ?? ''})).map(([k, v]) => { const s = ${literal([...keys])}.find(([to]) => k.startsWith(to)); return [s ? s[1] + k.slice(s[0].length) : k, v]; }))`;
   });
 }
 
