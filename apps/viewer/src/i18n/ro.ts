@@ -846,8 +846,7 @@ export const ro: Catalog = {
     box: 'Straturi și legendă',
     layers: 'Straturile hărții',
     mark: 'Marcat pe scară',
-    sheet: 'La acest pas, o foaie desenată acoperă harta: straturile de sub ea nu se văd.',
-    drawsOwn: 'Semnele de pe hartă la acest pas sunt desenate de povestea însăși; textul pasului le explică.',
+    drawsOwn: 'Semnele de pe hartă sunt explicate în text.',
     baseOnly: 'Doar harta de bază la acest pas.',
   },
   playCorner: {

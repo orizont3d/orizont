@@ -10,7 +10,7 @@ export type SwatchKind = 'line' | 'dashed' | 'dotted' | 'point' | 'fill' | 'case
 export type PointLook = 'halo' | 'field' | 'soft';
 export interface LegendRow { label: string; color: string; kind?: SwatchKind; /** a point drawn as the map draws it */ look?: PointLook; core?: string; /** shaded relief: from its light to its shadow */ shade?: { light: string; dark: string } }
 export interface LegendRamp { colors: string[]; low?: string; high?: string }
-export interface LegendText { box: string; layers: string; mark: string; sheet: string; drawsOwn: string; baseOnly: string }
+export interface LegendText { box: string; layers: string; mark: string; drawsOwn: string; baseOnly: string }
 export interface SoundData { text: Record<string, string>; bands: [number, string][]; ramp: [number, string][] }
 export interface StepLike { fx?: Record<string, unknown>; key?: { colors?: string[] } }
 
@@ -102,7 +102,7 @@ export function legendSections(src: LegendSource, now: LegendNow): { title: stri
   const t = src.text, fill = src.fill;
   // a drawn sheet over the whole map: the map's layers under it are not seen, so not listed
   const dr = fx.drawn as { enabled?: boolean; sheet?: number } | undefined;
-  if (dr?.enabled && (dr.sheet ?? 1) >= 0.9) return { note: t.sheet };
+  if (dr?.enabled && (dr.sheet ?? 1) >= 0.9) return { note: '' };
   const out: { title: string; body: Node[] }[] = [];
   // the step's own key (the clip's: its title, its colours, its note), first: the clip named the step's colours there
   const key = now.key, colors = st.key?.colors;
@@ -143,6 +143,8 @@ export function legendSections(src: LegendSource, now: LegendNow): { title: stri
     out.push({ title: src.title(m) || m, body });
   }
   if (out.length) return out;
+  // only buildings not colored by height: nothing to explain
+  if (now.modules.length) return { note: '' };
   // a step without modules may still draw on the map through its effects
   return { note: Object.entries(fx).some(([k, v]) => !FRAME_FX.test(k) && isOn(v)) ? t.drawsOwn : t.baseOnly };
 }
@@ -179,7 +181,9 @@ export function buildLegend(container: HTMLElement, src: LegendSource, now: Lege
   const show = (n: LegendNow) => {
     setLayers(n.layers);
     const s = legendSections(src, n);
-    if ('note' in s) { body.replaceChildren(h('p', { class: 'od-lg-note' }, s.note)); holds.textContent = ''; return; }
+    // nothing to explain and no switches: no box
+    box.style.display = 'note' in s && !s.note && layers.hidden ? 'none' : '';
+    if ('note' in s) { body.replaceChildren(...(s.note ? [h('p', { class: 'od-lg-note' }, s.note)] : [])); holds.textContent = ''; return; }
     body.replaceChildren(...s.map((x) => h('section', { class: 'od-lg-mod', ...(x.title ? { 'aria-label': x.title } : {}) }, x.title ? h('p', { class: 'od-lg-head' }, x.title) : null, ...x.body)));
     const titles = s.map((x) => x.title).filter(Boolean);
     holds.textContent = titles.length ? `: ${titles.join(', ')}` : '';

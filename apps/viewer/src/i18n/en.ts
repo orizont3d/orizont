@@ -846,8 +846,7 @@ export const en = {
     box: 'Layers and legend',
     layers: 'Map layers',
     mark: 'Marked on the scale',
-    sheet: 'On this step a drawn sheet covers the map: the layers under it are not seen.',
-    drawsOwn: 'The marks on the map at this step are drawn by the story itself; the step\'s text explains them.',
+    drawsOwn: 'The marks on the map are explained in the text.',
     baseOnly: 'Only the base map on this step.',
   },
   playCorner: {

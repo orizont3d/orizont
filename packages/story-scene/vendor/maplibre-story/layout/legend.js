@@ -69,12 +69,14 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
     const dark = col(hs.paint?.["hillshade-shadow-color"], "#000"), light = col(hs.paint?.["hillshade-highlight-color"], it.color);
     return h("span", { class: "lg-sw", style: `background:linear-gradient(135deg, ${light} 0%, ${light} 30%, ${dark} 100%)` });
   };
+  // a step with nothing to explain has no box
   const show = (i) => {
+    box.style.display = "";
     // a drawn sheet over the whole map: the map's layers under it are not seen, so they are not listed (they showed
     // "Buildings in 3D" over a sheet with none)
     const dr = story.steps[i]["x-effects"]?.drawn;
     if (dr?.enabled && (dr.sheet ?? 1) >= 0.9) {
-      body.replaceChildren(h("p", { class: "lg-note" }, lang === "ro" ? "La acest pas, o foaie desenată acoperă harta: straturile de sub ea nu se văd." : "On this step a drawn sheet covers the map: the layers under it are not seen."));
+      body.replaceChildren(); box.style.display = "none";
       return;
     }
     // a module the step keeps loaded but at opacity 0 is not seen: not listed
@@ -150,15 +152,16 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
     };
     const sections = listed.map(section).filter(Boolean);
     // a step whose layers have nothing to explain names them, so the box is not empty
-    const names = own.length || sections.length ? [] : mods.map((m) => h("section", { class: "lg-mod" }, head(m)));
+    const names = own.length || sections.length ? [] : mods.filter((m) => !notByHeight(m)).map((m) => h("section", { class: "lg-mod" }, head(m)));
     body.replaceChildren(...own, ...(mods.length ? [...sections, ...names]
       : own.length ? [] : [h("p", { class: "lg-note" }, drawsOwn
-        ? (lang === "ro" ? "Semnele de pe hartă la acest pas sunt desenate de povestea însăși; textul pasului le explică." : "The marks on the map at this step are drawn by the story itself; the step's text explains them.")
+        ? (lang === "ro" ? "Semnele de pe hartă sunt explicate în text." : "The marks on the map are explained in the text.")
         : (lang === "ro" ? "Doar harta de bază la acest pas." : "Only the base map on this step."))]));
     // the step's scales (the relief's exaggeration), after what the box already says; the sources stay in the credits
     // at the foot of the page
     const line = scaleLine(i, saidOf());
     if (line) body.append(h("p", { class: "lg-note lg-scale" }, line));
+    if (!body.childElementCount) box.style.display = "none";
   };
   // The relief's part is the map's own, as it draws it now (scene.relief, the words of the map's foot); the scene's
   // other scales after it. The line follows the terrain as a lift runs. A factor the box already writes is not written
