@@ -27,6 +27,10 @@ describe('plain text', () => {
     expect(cleanText('3 < 5 <<b>b>', 80)).toBe('3  5 b>');
     expect(cleanText('<scr<b>ipt>x', 80)).toBe('ipt>x');
   });
+  it('removes a tag hidden by an invisible character', () => {
+    expect(cleanText('a<\u0000script>b', 80)).toBe('ab');
+    expect(cleanText('a<\u200B/b>b', 80)).toBe('ab');
+  });
   it('stays fast on deeply nested tags', () => {
     const t0 = performance.now();
     expect(cleanText('<'.repeat(50_000) + 'b>'.repeat(50_000), 80)).toBe('b>'.repeat(40));

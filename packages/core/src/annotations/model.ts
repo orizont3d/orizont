@@ -61,17 +61,32 @@ export function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+const TAG_START = /<\/?[a-zA-Z!?]/, STARTS_WITH_TAG = /^<\/?[a-zA-Z!?]/;
+
+/** The text without its tag-like sequences: from a `<` that starts a tag to the next `>`, or to the end. One pass. */
+function withoutTags(s: string): string {
+  let out = '', from = 0;
+  for (let lt = s.indexOf('<'); lt >= 0; lt = s.indexOf('<', from)) {
+    const tag = STARTS_WITH_TAG.test(s.slice(lt, lt + 3));
+    out += s.slice(from, tag ? lt : lt + 1);
+    if (!tag) { from = lt + 1; continue; }
+    const gt = s.indexOf('>', lt);
+    if (gt < 0) return out;
+    from = gt + 1;
+  }
+  return out + s.slice(from);
+}
+
 /** Plain text only: tag-like sequences and control / invisible characters are removed, the rest kept as typed. */
 export function cleanText(s: unknown, max: number): string {
   if (typeof s !== 'string') return '';
-  let u = s.replace(/<\/?[a-zA-Z!?][^>]*>?/g, '');
+  // The invisible characters go first: one between `<` and a tag's name would hide the tag until it is removed.
+  // eslint-disable-next-line no-control-regex
+  let t = withoutTags(s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F​-‏‪-‮⁦-⁩﻿]/g, ''));
   // Tags nested in each other (`<<b>b>`) leave a tag after one pass: then no `<` is kept at all (linear, unlike passes
   // repeated until nothing changes).
-  if (/<\/?[a-zA-Z!?]/.test(u)) u = u.replace(/</g, '');
-  const t = u
-    // eslint-disable-next-line no-control-regex
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F​-‏‪-‮⁦-⁩﻿]/g, '')
-    .trim();
+  if (TAG_START.test(t)) t = t.replaceAll('<', '');
+  t = t.trim();
   return Array.from(t).slice(0, max).join('');
 }
 
