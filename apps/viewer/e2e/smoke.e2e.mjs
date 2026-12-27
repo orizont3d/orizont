@@ -28,7 +28,9 @@ test('the README example story plays step by step, with no console error and no 
   page.on('pageerror', (e) => errors.push(`uncaught: ${e.message}`));
 
   await page.goto(`${APP}/?place=${story.place}&story=${story.id}&l=en`, { waitUntil: 'load' });
-  await page.locator('#root *').first().waitFor({ timeout: 30000 });
+  // A story's link opens the story's own page (app/story-page-route.ts): its header is in the body, and #root holds only
+  // the loading line, gone once the page is up. So the header is what says that the page has opened.
+  await page.locator('.oc-story-header').waitFor({ timeout: 30000 });
   await mapIdle(page);
   await page.getByRole('button', { name: new RegExp(story.title.en) }).first().click();
 
