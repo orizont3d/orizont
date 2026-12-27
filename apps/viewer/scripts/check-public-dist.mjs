@@ -53,7 +53,7 @@ const all = assets.map((f) => readFileSync(join(dist, 'assets', f), 'utf8')).joi
 const bboxOf = (p) => JSON.parse(readFileSync(join(root, 'places', p, 'place.json'), 'utf8')).bbox;
 // A place's own bbox, not a region box equal to it (firesRegion.bbox, after its `years`: the 1918 map's box is
 // Romania's)
-const hasPlace = (p) => { const b = bboxOf(p).join(',').replace(/\./g, '\\.'); return new RegExp(`(?<!"?years"?:\\[[\\d,]*\\],)"?bbox"?:\\[${b}\\]`).test(all); };
+const hasPlace = (p) => { const b = bboxOf(p).join(',').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return new RegExp(`(?<!"?years"?:\\[[\\d,]*\\],)"?bbox"?:\\[${b}\\]`).test(all); };
 const placeLeft = foreign.filter(hasPlace);
 (placeLeft.length ? fails : ok).push(`foreign places absent from the catalog: ${placeLeft.length ? `FOUND ${placeLeft.join(', ')}` : foreign.join(', ')}`);
 // The zones published stories use stay in the build (not listed as cities, opened by their stories)

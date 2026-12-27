@@ -733,7 +733,9 @@ function withUrlOff(v: FxValues): FxValues {
   const o = v as unknown as Record<string, unknown>;
   for (const k of URL_OFF) {
     const [fam, param] = k.split('.');
-    const f = o[fam];
+    // A name from the address bar: never a key that reaches Object.prototype, and only the values' own families.
+    if (fam === '__proto__' || fam === 'constructor' || fam === 'prototype' || param === '__proto__' || param === 'constructor' || param === 'prototype') continue;
+    const f = Object.hasOwn(o, fam) ? o[fam] : undefined;
     if (param && f && typeof f === 'object') { const r = f as Record<string, unknown>; r[param] = typeof r[param] === 'number' ? 0 : typeof r[param] === 'string' ? '' : false; }
     else if (fam === 'windowLights') o[fam] = 'off';
     else if (f && typeof f === 'object' && 'enabled' in (f as object)) (f as Record<string, unknown>).enabled = false;

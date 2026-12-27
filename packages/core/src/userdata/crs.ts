@@ -12,7 +12,7 @@ export function epsgFromText(s: string): number | null {
   let m = /EPSG(?:::|:)(\d{4,6})$/i.exec(t) ?? /epsg\/\d+(?:\.\d+)*\/(\d{4,6})$/i.exec(t);
   if (m) return Number(m[1]);
   if (/CRS84$/i.test(t)) return 4326;
-  m = /AUTHORITY\["EPSG","(\d{4,6})"\]\s*\]?\s*$/i.exec(t);
+  m = /AUTHORITY\["EPSG","(\d{4,6})"\]\s*(?:\]\s*)?$/i.exec(t);
   return m ? Number(m[1]) : null;
 }
 

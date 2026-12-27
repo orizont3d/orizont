@@ -1,7 +1,8 @@
 // The sheet as text: Markdown (README / report), CSV (a spreadsheet), JSON (the project file's report), SOURCES.txt.
 import type { SheetRow, SourceSheet } from './types';
 
-const mdCell = (s: string | number | null) => String(s ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+// A backslash is escaped too, or a cell ending in one would escape the column's `|`.
+const mdCell = (s: string | number | null) => String(s ?? '').replace(/[\\|]/g, '\\$&').replace(/\r?\n/g, ' ');
 const licenceOf = (r: SheetRow) => r.licence.spdx ?? r.licence.written ?? '';
 
 const HEAD = {

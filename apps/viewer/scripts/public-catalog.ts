@@ -114,8 +114,9 @@ const DATA = /(^|\/)(places|stories|themes)\//;
 /** The source with every data glob extended by the foreign places' negative patterns. Pure (for the test). */
 export function withoutForeign(code: string, foreign: string[], stories: string[] = [], themes: string[] = []): string {
   if ((!foreign.length && !themes.length) || !code.includes('import.meta.glob')) return code;
-  // import.meta.glob<T>( 'one' | ['a', 'b'] , ...)
-  return code.replace(/import\.meta\.glob(<[^>(]*(?:<[^>]*>[^>(]*)*>)?\(\s*(\[[^\]]*\]|'[^']*'|"[^"]*")/g, (whole, generic: string | undefined, arg: string) => {
+  // import.meta.glob<T>( 'one' | ['a', 'b'] , ...); the type argument nests one level at most and holds no `<` of its
+  // own outside a nested pair, which keeps the match linear on any text
+  return code.replace(/import\.meta\.glob(<[^<>(]*(?:<[^<>]*>[^<>(]*)*>)?\(\s*(\[[^\]]*\]|'[^']*'|"[^"]*")/g, (whole, generic: string | undefined, arg: string) => {
     const pats = [...arg.matchAll(/'([^']*)'|"([^"]*)"/g)].map((m) => m[1] ?? m[2]);
     const pos = pats.filter((p) => !p.startsWith('!') && DATA.test(p) && p.includes('*'));
     if (!pos.length) return whole;
