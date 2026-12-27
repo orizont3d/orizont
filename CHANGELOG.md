@@ -10,6 +10,8 @@ All notable changes to this project are listed here. The format follows
 
 - With the 3D map on, the ground stands at its real heights wherever the place has elevation tiles, picked points
   included; the Terrain layer's row says so while the layer is off.
+- An app of your own can use a checkout of this repository as its engine: `createViewerConfig`, `createVitestConfig` and
+  `tsconfig.base.json` take its plugins, packages, content folders and pages (`docs/EXTENDING.md`).
 
 ### Security
 

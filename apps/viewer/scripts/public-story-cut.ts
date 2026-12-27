@@ -9,19 +9,20 @@
 //   - the private-only credits leave every credit list of the story, and the private sources and those credits leave the
 //     public place.json (so no module offers them and no credit line names them);
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import type { Plugin } from 'vite';
+import { contentDirs, type ContentDirs } from './content-roots.ts';
 
 export interface SourceLike { credit?: string; private?: boolean; [k: string]: unknown }
 export interface PlaceLike { sources: Record<string, SourceLike>; credits?: Record<string, unknown>; [k: string]: unknown }
-/** One story's edit in tools/public-export/example.json `storyEdits`. */
+/** One story's edit in the story edits file (`storyEdits`). */
 export interface StoryEdit { dropSteps?: number[]; howToRead?: Record<string, Record<string, string>>; [k: string]: unknown }
 export interface CutContext {
   /** The place a step plays in (the step's own `place`, else the story's). */
   placeOf: (id: string) => PlaceLike | null;
   /** The sources a module requires (its `requires`), null when unknown. */
   requiresOf: (moduleId: string) => string[] | null;
-  /** This story's edit (tools/public-export/example.json `storyEdits`), if any. */
+  /** This story's edit (the story edits file), if any. */
   edit?: StoryEdit;
 }
 type Json = unknown;
@@ -79,7 +80,7 @@ export function cutStory(story: Obj, ctx: CutContext): { story: Obj; dropped: nu
   steps.forEach((st, i) => {
     const why = privateReasons(st, story, ctx);
     const title = isObj(st.title) ? String((st.title as Obj).en ?? '') : '';
-    if (why.length && !dropped.includes(i)) problems.push(`step ${i} (${title}) stands on a private source (${why.join(', ')}) and is not in tools/public-export/example.json storyEdits.dropSteps`);
+    if (why.length && !dropped.includes(i)) problems.push(`step ${i} (${title}) stands on a private source (${why.join(', ')}) and is not in storyEdits.dropSteps of the story edits file`);
   });
   const privCredits = new Set<string>();
   const privSources = new Set<string>();
@@ -141,16 +142,18 @@ export function requiresFromCode(code: string): string[] | null {
 }
 
 export interface CutConfig { storyEdits: Record<string, StoryEdit> }
-export const CONFIG_FILE = join(import.meta.dirname, '../../../tools/public-export/example.json');
-export const readCutConfig = (file = CONFIG_FILE): CutConfig => ({ storyEdits: (JSON.parse(readFileSync(file, 'utf8')) as { storyEdits?: Record<string, StoryEdit> }).storyEdits ?? {} });
+/** The story edits: a file `{ "storyEdits": { "<story id>": { "dropSteps": [...], "howToRead": {...} } } }`, given by the
+ *  build (`storyEdits` of createViewerConfig) or by STORY_EDITS for the checks run after it. None given: the stories are
+ *  taken as written. A file that is named and is not there stops the build. */
+export const readCutConfig = (file = process.env.STORY_EDITS): CutConfig => (!file ? { storyEdits: {} } : { storyEdits: (JSON.parse(readFileSync(file, 'utf8')) as { storyEdits?: Record<string, StoryEdit> }).storyEdits ?? {} });
 
-/** The context of the repository at `root`. */
-export function repoContext(root: string): { placeOf: (id: string) => PlaceLike | null; requiresOf: (id: string) => string[] | null } {
+/** The context of the repository at `root` (its content folders in `dirs`). */
+export function repoContext(root: string, dirs: ContentDirs = contentDirs(root)): { placeOf: (id: string) => PlaceLike | null; requiresOf: (id: string) => string[] | null } {
   const places = new Map<string, PlaceLike | null>();
   const reqs = new Map<string, string[] | null>();
   return {
     placeOf: (id) => {
-      if (!places.has(id)) { const f = join(root, 'places', id, 'place.json'); places.set(id, existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as PlaceLike) : null); }
+      if (!places.has(id)) { const f = join(dirs.places, id, 'place.json'); places.set(id, existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as PlaceLike) : null); }
       return places.get(id)!;
     },
     requiresOf: (id) => {
@@ -164,30 +167,30 @@ export function repoContext(root: string): { placeOf: (id: string) => PlaceLike 
 }
 
 /** The public form of one story of the repository (the test, the public data list). */
-export function publicStory(root: string, story: Obj, config: CutConfig = readCutConfig()): { story: Obj; dropped: number[]; problems: string[] } {
-  const ctx = repoContext(root);
+export function publicStory(root: string, story: Obj, config: CutConfig = readCutConfig(), dirs: ContentDirs = contentDirs(root)): { story: Obj; dropped: number[]; problems: string[] } {
+  const ctx = repoContext(root, dirs);
   return cutStory(story, { ...ctx, edit: config.storyEdits[String(story.id)] });
 }
 
-const STORY = /\/stories\/[^/]+\.json$/;
-const PLACE = /\/places\/[^/]+\/place\.json$/;
+const STORY = /^[^/]+\.json$/;
+const PLACE = /^[^/]+\/place\.json$/;
 
 /** The public build's plugin (vite.config.ts, with VITE_PUBLIC=1 only). */
-export function publicStoryCut(root: string): Plugin {
-  const config = readCutConfig();
+export function publicStoryCut(root: string, dirs: ContentDirs = contentDirs(root), edits?: string): Plugin {
+  const config = readCutConfig(edits);
+  const within = (dir: string, path: string) => (path.startsWith(dir + sep) ? path.slice(dir.length + 1) : '');
   return {
     name: 'od-public-story-cut',
     enforce: 'pre',
     buildStart() {
-      for (const id of Object.keys(config.storyEdits)) if (!existsSync(join(root, 'stories', `${id}.json`))) this.error(`public story cut: tools/public-export/example.json storyEdits names ${id}, which is not in stories/`);
+      for (const id of Object.keys(config.storyEdits)) if (!existsSync(join(dirs.stories, `${id}.json`))) this.error(`public story cut: the story edits file names ${id}, which is not in stories/`);
     },
     transform(code, id) {
       const path = id.split('?')[0];
-      if (!path.startsWith(join(root, '/'))) return null;
-      if (PLACE.test(path)) return { code: JSON.stringify(cutPlace(JSON.parse(code) as PlaceLike)), map: null };
-      if (!STORY.test(path) || path.includes('/stories/proposed/')) return null;
+      if (PLACE.test(within(dirs.places, path))) return { code: JSON.stringify(cutPlace(JSON.parse(code) as PlaceLike)), map: null };
+      if (!STORY.test(within(dirs.stories, path))) return null;
       const story = JSON.parse(code) as Obj;
-      const r = publicStory(root, story, config);
+      const r = publicStory(root, story, config, dirs);
       if (r.problems.length) this.error(`public story cut, ${String(story.id)}:\n  ${r.problems.join('\n  ')}`);
       return r.story === story ? null : { code: JSON.stringify(r.story), map: null };
     },

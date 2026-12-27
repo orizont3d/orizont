@@ -33,6 +33,9 @@ function fxKeys(o, out = new Set()) {
   return out;
 }
 
+/** The repository's own content folders; a build may name others (scripts/content-roots.ts). */
+const ownDirs = (root) => ({ stories: join(root, 'stories'), places: join(root, 'places') });
+
 /**
  * What the public build needs, generated. `published`: the story ids that ship; `places`: the public places and the
  * zones of their stories. Returns { stories, modules, themes, fx } as Map id -> Set of reasons.
@@ -41,12 +44,12 @@ function fxKeys(o, out = new Set()) {
  *  No story or place names them, so they are required here: without them the public point would open with no layer. */
 export const LOC_MODULES = ['acoperire'];
 
-export function requiredContent(root, { published, places, mainThemes = [] }) {
+export function requiredContent(root, { published, places, mainThemes = [] }, dirs = ownDirs(root)) {
   const modulesKnown = dirsWith(join(root, 'modules'), 'index.ts');
   const themesKnown = dirsWith(join(root, 'themes'), 'theme.json');
   const stories = new Map(), modules = new Map(), themes = new Map(), fx = new Map(), missing = new Map();
-  for (const f of readdirSync(join(root, 'stories')).filter((x) => x.endsWith('.json'))) {
-    const s = readJson(join(root, 'stories', f));
+  for (const f of readdirSync(dirs.stories).filter((x) => x.endsWith('.json'))) {
+    const s = readJson(join(dirs.stories, f));
     if (!s?.id || !published.includes(s.id)) continue;
     add(stories, s.id, 'published');
     for (const m of keyed(s, /^(modules|everyStep|layer|module)$/)) if (modulesKnown.includes(m)) add(modules, m, `story ${s.id}`);
@@ -58,7 +61,7 @@ export function requiredContent(root, { published, places, mainThemes = [] }) {
     for (const k of Object.keys(s.effects ?? {})) add(fx, k, `story ${s.id} (effects)`);
   }
   for (const p of places) {
-    const place = readJson(join(root, 'places', p, 'place.json'));
+    const place = readJson(join(dirs.places, p, 'place.json'));
     if (!place) continue;
     if (place.defaultTheme) add(themes, place.defaultTheme, `default theme of ${p}`);
     for (const k of fxKeys(place)) add(fx, k, `place ${p}`);
@@ -104,7 +107,7 @@ export function requiredContent(root, { published, places, mainThemes = [] }) {
   }
   const heldOut = new Map();
   for (const m of [...modules.keys()]) {
-    const why = privateOnly(root, m, places);
+    const why = privateOnly(root, m, places, dirs.places);
     if (why) { heldOut.set(m, why); modules.delete(m); }
   }
   return { stories, modules, themes, fx, missing, heldOut, places: new Set(places) };
@@ -115,14 +118,14 @@ export const moduleRequires = (text) => [...(/\brequires:\s*\[([^\]]*)\]/.exec(t
 
 /** Why module `id` has nothing public to draw (every source it requires is private in every public place that has
  *  it), or null. A module with no source, or one a public place shows, stays. */
-export function privateOnly(root, id, places) {
+export function privateOnly(root, id, places, placesDir = join(root, 'places')) {
   const f = join(root, 'modules', id, 'index.ts');
   if (!existsSync(f)) return null;
   const req = moduleRequires(readFileSync(f, 'utf8'));
   if (!req.length) return null;
   const seen = [];
   for (const p of places) {
-    const src = readJson(join(root, 'places', p, 'place.json'))?.sources ?? {};
+    const src = readJson(join(placesDir, p, 'place.json'))?.sources ?? {};
     for (const r of req) {
       if (!src[r]) continue;
       if (!src[r].private) return null;
@@ -251,10 +254,10 @@ export function gateProblems(list, ctx) {
 export const decidedFor = (allow, m, env = {}) => (allow.decided?.rows ?? []).find((r) => new RegExp(r.re).test(m) && (!r.when || !!env?.[r.when]));
 
 /** The published story ids and the places of the public build (scripts/public-catalog.ts), as the build reads them. */
-export async function publicInputs(root) {
+export async function publicInputs(root, dirs = ownDirs(root)) {
   const cat = await import(new URL('./public-catalog.ts', import.meta.url).href);
   const published = cat.PUBLISHED.filter((id) => !cat.HELD_STORIES.includes(id));
-  const places = [...cat.PUBLIC_PLACES, ...cat.publicZones(join(root, 'places'), join(root, 'stories'))];
+  const places = [...cat.PUBLIC_PLACES, ...cat.publicZones(dirs.places, dirs.stories)];
   const mt = readFileSync(join(root, 'apps/viewer/src/core/main-themes.ts'), 'utf8');
   const mainThemes = [...mt.matchAll(/\{ cls: '[a-z]+', id: '([a-z0-9-]+)'/g)].map((m) => m[1]);
   return { published, places, mainThemes };

@@ -23,19 +23,29 @@ export const WORKSPACE_ALIAS: Record<string, string> = {
   '@opencity/schemas': resolve(import.meta.dirname, '../../../schemas'),
 };
 
+/** The table with the packages an app built on the viewer adds (`extraPackages` of scripts/viewer-config.ts: import name ->
+ *  folder); a name of the table itself is never taken over. */
+export function workspaceAlias(extra: Record<string, string> = {}): Record<string, string> {
+  for (const name of Object.keys(extra)) if (name in WORKSPACE_ALIAS) throw new Error(`extraPackages: ${name} is already a workspace package`);
+  return { ...WORKSPACE_ALIAS, ...extra };
+}
+
 /** The folders outside the app whose files import the app's npm packages (react, three, maplibre-gl) and have no
  *  node_modules of their own: a bare import from one of them is resolved as if the app's entry had written it. */
 export const OUTSIDE_DIRS = ['packages/story-scene'].map((d) => resolve(import.meta.dirname, '../../..', d) + '/');
 
-/** The plugin for it (the build, the dev server, the tests). Typed loosely: this file imports nothing of Vite. */
-export function appPackages(): { name: string; enforce: 'pre'; resolveId(this: { resolve(source: string, importer?: string, options?: object): Promise<unknown> }, source: string, importer: string | undefined, options: object): Promise<unknown> | null } {
+/** The plugin for it (the build, the dev server, the tests). `extraDirs`: more such folders (an npm package the app does not
+ *  have is then looked up from the folder itself). Typed loosely: this file imports nothing of Vite. */
+export function appPackages(extraDirs: string[] = [], alias: Record<string, string> = WORKSPACE_ALIAS): { name: string; enforce: 'pre'; resolveId(this: { resolve(source: string, importer?: string, options?: object): Promise<unknown> }, source: string, importer: string | undefined, options: object): Promise<unknown> | null } {
   const entry = resolve(import.meta.dirname, '../src/main.tsx');
+  const dirs = [...OUTSIDE_DIRS, ...extraDirs.map((d) => resolve(d) + '/')];
+  const workspace = (source: string) => Object.keys(alias).some((n) => source === n || source.startsWith(`${n}/`));
   return {
     name: 'od-app-packages',
     enforce: 'pre',
     resolveId(source, importer, options) {
-      if (!importer || !/^[@a-z]/i.test(source) || source.startsWith('@od/') || source.startsWith('@opencity/') || source.startsWith('@incubator')) return null;
-      if (!OUTSIDE_DIRS.some((d) => importer.startsWith(d))) return null;
+      if (!importer || !/^[@a-z]/i.test(source) || workspace(source)) return null;
+      if (!dirs.some((d) => importer.startsWith(d))) return null;
       return this.resolve(source, entry, { ...options, skipSelf: true });
     },
   };

@@ -83,6 +83,7 @@ the schema.
 - [Add a place](docs/ADD-A-PLACE.md): a `place.json`, its sources and credits, a data layer, the manifest.
 - [Add a module](docs/ADD-A-MODULE.md): a new layer, its list view and its contract, step by step.
 - [Write a story](docs/WRITING-A-STORY.md): steps, cameras, layers per step, numbers from the data.
+- [Build your own app on the viewer](docs/EXTENDING.md): your plugins, content and pages, in a repository of your own.
 - [One module on a plain MapLibre map](examples/module-on-a-map/README.md): the engine outside the viewer.
 
 ## The module contract

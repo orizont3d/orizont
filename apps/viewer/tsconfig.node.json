@@ -30,6 +30,5 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "vitest.config.ts", "scripts/*.ts"],
-  "exclude": ["scripts/export-castel-glb.ts", "scripts/public-content.test.ts", "scripts/check-data.test.ts", "scripts/check-data-absent.test.ts"]
+  "include": ["vite.config.ts", "vitest.config.ts", "scripts/*.ts"]
 }

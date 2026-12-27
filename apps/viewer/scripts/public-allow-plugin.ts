@@ -10,6 +10,7 @@
 import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import type { Plugin } from 'vite';
+import { contentDirs, contentPath, type ContentDirs } from './content-roots.ts';
 import { fxAlwaysOn, fxStrip, listFileOf, loadAllow, publicInputs, requiredContent, withExt } from './public-allow.mjs';
 
 const STUB = '\0od-public-stub:';
@@ -30,7 +31,8 @@ export function stubCode(names: string[], why: string): string {
   return `// public build: stubbed (scripts/public-allow.json): ${why.replace(/\n/g, ' ')}\n${names.map((n) => `export const ${n} = ${fn};`).join('\n')}\nexport default ${fn};\n`;
 }
 
-export function publicAllow(root: string): Plugin {
+/** `dirs`: the folders the stories and the places are read from. */
+export function publicAllow(root: string, dirs: ContentDirs = contentDirs(root)): Plugin {
   const allow = loadAllow();
   let outDir = '';
   let strip = new Map<string, string>();
@@ -46,8 +48,8 @@ export function publicAllow(root: string): Plugin {
     apply: (_c, env) => env.command === 'build' && process.env.VITE_PUBLIC === '1',
     configResolved(c) { outDir = resolve(c.root, c.build.outDir); },
     async buildStart() {
-      const inputs = await publicInputs(root);
-      const req = requiredContent(root, inputs);
+      const inputs = await publicInputs(root, dirs);
+      const req = requiredContent(root, inputs, dirs);
       for (const k of fxAlwaysOn(join(root, 'apps/viewer/src'))) if (!req.fx.has(k)) req.fx.set(k, new Set(['on by default']));
       strip = new Map(Object.entries(allow.strip ?? {}).filter(([k]) => !k.startsWith('_')) as [string, string][]);
       // The account menu only in a build with VITE_ACCOUNTS_URL; without it, a stub
@@ -105,7 +107,7 @@ export function publicAllow(root: string): Plugin {
         if (c.type === 'asset') { if (c.fileName.endsWith('.html') && !c.fileName.includes('/')) html.push(c.fileName); continue; }
         for (const id of Object.keys(c.modules)) {
           // the bundler's own runtime (\0vite/preload-helper, \0rolldown/runtime, __vite-browser-external) is not a file of the repo
-          const key = id.startsWith(STUB) ? `od-public-stub:${id.slice(STUB.length)}` : id.startsWith('\0') || !isAbsolute(id) ? `virtual:${id.replace(/^\0/, '')}` : relative(root, id.split('?')[0]);
+          const key = id.startsWith(STUB) ? `od-public-stub:${id.slice(STUB.length)}` : id.startsWith('\0') || !isAbsolute(id) ? `virtual:${id.replace(/^\0/, '')}` : contentPath(dirs, id.split('?')[0]) ?? relative(root, id.split('?')[0]);
           (modules[key] ??= { chunks: [] }).chunks.push(c.fileName);
         }
       }
