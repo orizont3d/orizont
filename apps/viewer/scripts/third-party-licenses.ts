@@ -55,7 +55,7 @@ export function thirdPartyLicenses(fileName = 'THIRD-PARTY-LICENSES.txt'): Plugi
         .sort((a, b) => a.name.localeCompare(b.name));
 
       const header =
-        'Oras Deschis includes the following open-source packages.\n' +
+        'This app includes the following open-source packages.\n' +
         'Data and map credits are listed in the app and in each module.\n';
       const body = entries
         .map((e) => [`${e.name} ${e.version} (${e.license})`, '-'.repeat(72), ...e.texts].join('\n\n'))

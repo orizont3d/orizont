@@ -3,7 +3,7 @@
 // by its phase at the moment of the link; only the dense clouds, at most 0.12 to 0.18, so the city lights stay. Day and
 // night meet through the terminator's gradient; no warm band. A child of the cloud shell, so it turns with it.
 import * as THREE from "three";
-import { moonPhase } from "@opencity/viewer/core/moon-phase";
+import { moonPhase } from "@orizont3d/viewer/core/moon-phase";
 import { computeSunDirection, getGlobeMoment } from "./utils/sun";
 
 // Off by default (a grey veil over the night otherwise); nightclouds=1 turns it on.

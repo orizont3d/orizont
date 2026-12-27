@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import { caughtErrors, dismissErrors, keepError } from '../core/errors';
 import { ErrorNotice } from './ErrorNotice';
-import { expandCustomMedia } from '@opencity/viewer/core/breakpoints';
+import { expandCustomMedia } from '@orizont3d/viewer/core/breakpoints';
 
 afterEach(() => dismissErrors());
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// The start globe's parity gate. In the private repository a missing examples folder fails (MAP_STORIES_EXAMPLES, else
-// beside it in ~/suns/work/orizont3d); the public copy, which has no examples beside it, skips.
+// The start globe's parity gate. The examples' folder is MAP_STORIES_EXAMPLES: once it is named, a missing one
+// fails; without the variable and without the folder beside this repository, the gate skips.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -11,7 +11,7 @@ const HERE = fileURLToPath(new URL('.', import.meta.url));
 const ROOT = resolve(HERE, '../../../..');
 const APP = join(ROOT, 'apps/viewer/src');
 const EXAMPLES = process.env.MAP_STORIES_EXAMPLES ?? resolve(ROOT, '../../../../orizont3d/maplibre-story-examples');
-const PRIVATE = existsSync(join(ROOT, 'tools/public-export/rules.json'));
+const NAMED = !!process.env.MAP_STORIES_EXAMPLES;
 const SOURCE = join(EXAMPLES, 'campaign/SOURCE.json');
 const sha = (p: string) => createHash('sha256').update(readFileSync(p)).digest('hex');
 
@@ -28,8 +28,8 @@ describe('the start globe and its ring: one copy, in this package', () => {
   });
 });
 
-describe.skipIf(!existsSync(SOURCE) && !PRIVATE)('the campaign page on the globe is built from these files', () => {
-  it('the examples\' campaign page is there (the gate does not skip in the private repository)', () => {
+describe.skipIf(!existsSync(SOURCE) && !NAMED)('the campaign page on the globe is built from these files', () => {
+  it('the examples\' campaign page is there (the gate does not skip when the folder is named)', () => {
     expect(existsSync(SOURCE), `${SOURCE} is missing`).toBe(true);
   });
 

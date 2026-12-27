@@ -27,7 +27,7 @@ export function dayTarget(id: string, lang: 'ro' | 'en', isPublic: boolean = pro
   return `${up}?${q}${lang === 'en' ? '&l=en' : ''}`;
 }
 
-export function dayAddresses(storiesDir: string, site = process.env.SITE_URL): Plugin {
+export function dayAddresses(storiesDir: string, site = process.env.SITE_URL, placesDir?: string): Plugin {
   let outDir = 'dist';
   return {
     name: 'day-addresses',
@@ -40,7 +40,7 @@ export function dayAddresses(storiesDir: string, site = process.env.SITE_URL): P
       // The recap, one figure a day.
       mkdirSync(join(root, 'recap'), { recursive: true });
       writeFileSync(join(root, 'recap', 'index.html'), page('../../?zi=recap', 'Recapitularea celor 30 de zile', { description: 'Recapitularea celor 30 de zile MapTheClouds Map Stories: o cifră pe zi, din date deschise, cu sursele la vedere.' }));
-      const stories = readStories(storiesDir), meta = { ro: dayMeta(stories, 'ro'), en: dayMeta(stories, 'en') };
+      const stories = readStories(storiesDir, placesDir), meta = { ro: dayMeta(stories, 'ro'), en: dayMeta(stories, 'en') };
       const o = site ? (() => { try { return new URL(site).origin; } catch { return null; } })() : null;
       for (const s of stories) {
         mkdirSync(join(root, s.id, 'en'), { recursive: true });

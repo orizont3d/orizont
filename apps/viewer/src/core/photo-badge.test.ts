@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { expandCustomMedia } from '@opencity/viewer/core/breakpoints';
+import { expandCustomMedia } from '@orizont3d/viewer/core/breakpoints';
 
 // On a narrow photo the status row and the attribution shared the bottom line.
 describe('the narrow photo keeps its attribution clear', () => {

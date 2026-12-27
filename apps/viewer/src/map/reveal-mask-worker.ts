@@ -1,6 +1,6 @@
 // The visible area drawn into its mask off the main
 // thread (core/reveal-mask.ts); the arrays go back as transferred buffers.
-import { maskArrays, pxOf, type MaskJob } from '@opencity/viewer/core/reveal-mask';
+import { maskArrays, pxOf, type MaskJob } from '@orizont3d/viewer/core/reveal-mask';
 
 self.onmessage = (e: MessageEvent<MaskJob & { id: number }>) => {
   const { id, ...job } = e.data;

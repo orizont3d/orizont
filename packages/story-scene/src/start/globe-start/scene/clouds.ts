@@ -2,9 +2,9 @@
 import { Mesh, MeshStandardMaterial, SphereGeometry, SRGBColorSpace, Vector3, type Texture } from "three";
 // The night clouds as a child of this shell, so they turn with it.
 import { createNightClouds, nightCloudsOn } from "../night-clouds";
-import { earthTex, earthTexture } from "@opencity/viewer/core/earth-textures";
+import { earthTex, earthTexture } from "@orizont3d/viewer/core/earth-textures";
 import { frozen } from "../utils/frozen";
-import { prefersReducedMotion } from "@opencity/viewer/core/motion";
+import { prefersReducedMotion } from "@orizont3d/viewer/core/motion";
 import { computeSunDirection, getGlobeMoment } from "../utils/sun";
 import { NIGHT_CLOUD_HI, NIGHT_CLOUD_LO, NIGHT_EDGE_DAY, NIGHT_EDGE_NIGHT } from "../utils/night";
 import type { ScenePart } from "./frame";

@@ -18,7 +18,7 @@ describe('seo files', () => {
     expect(headTags(d, 'ro', O, 'not-absolute')).not.toContain('og:image');
   });
   it('json-ld: the app and a dataset (only with a licence)', () => {
-    expect(JSON.parse(jsonLdApp('Oras Deschis', O, 'x')!)['@type']).toBe('WebApplication');
+    expect(JSON.parse(jsonLdApp('Orizont', O, 'x')!)['@type']).toBe('WebApplication');
     const ds = { name: 'Trees', description: 'x', licence: 'https://creativecommons.org/licenses/by/4.0/', source: 'https://data.example/', url: '/data/trees' };
     expect(JSON.parse(jsonLdDataset(ds, O)!).url).toBe('https://example.org/data/trees'); expect(jsonLdDataset({ ...ds, licence: '' }, O)).toBeNull();
   });

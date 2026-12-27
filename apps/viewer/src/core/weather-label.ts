@@ -1,6 +1,6 @@
 // What a number IS. A station reading is an observation, the 1 km grid is a model fitted to stations, a warning
 // is an official forecast statement; every weather row and card says which. Pure.
-import type { Lang } from '@opencity/viewer/core/types';
+import type { Lang } from '@orizont3d/viewer/core/types';
 
 export type WeatherKind = 'observation' | 'model' | 'official warning';
 

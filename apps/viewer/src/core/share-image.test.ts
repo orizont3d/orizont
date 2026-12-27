@@ -45,7 +45,7 @@ describe('the credit strip on a saved image', () => {
   });
   it('names the file for the place and the day, in ASCII', () => {
     expect(imageFileName('Cluj-Napoca', new Date('2026-11-17T10:00:00Z'))).toBe('cluj-napoca-2026-11-17.png');
-    expect(imageFileName('Oraș Deschis', new Date('2026-11-17T10:00:00Z'))).toBe('oras-deschis-2026-11-17.png');
+    expect(imageFileName('Orașe și hărți', new Date('2026-11-17T10:00:00Z'))).toBe('orase-si-harti-2026-11-17.png');
     expect(imageFileName('???', new Date('2026-11-17T10:00:00Z'))).toBe('map-2026-11-17.png');
   });
 });

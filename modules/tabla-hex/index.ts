@@ -3,11 +3,11 @@
 // accessible table. The prisms themselves are the Three layer a step turns on with fx.hexBoard (and
 // ?f=zi20-tabla); without it this module is only the flat cells. Not listed in any place.json: it shows only where
 // a story names it.
-import type { OdModule, Row, Stat } from '@opencity/viewer/core/module.ts';
-import { BINS, CLASS_COLORS, classOf, CLASS_LABEL } from '@opencity/viewer/core/park-access.ts';
-import { boardLegend, boardTable, HEX_BOARD, NO_DATA_COLOR, VIOLET_CLASSES } from '@opencity/viewer/core/hex-board.ts';
-import { HATCH_PREFIX } from '@opencity/viewer/core/epoch-new.ts';
-import { captionText, day20CaptionNow } from '@opencity/viewer/core/day20-caption.ts';
+import type { OdModule, Row, Stat } from '@orizont3d/viewer/core/module.ts';
+import { BINS, CLASS_COLORS, classOf, CLASS_LABEL } from '@orizont3d/viewer/core/park-access.ts';
+import { boardLegend, boardTable, HEX_BOARD, NO_DATA_COLOR, VIOLET_CLASSES } from '@orizont3d/viewer/core/hex-board.ts';
+import { HATCH_PREFIX } from '@orizont3d/viewer/core/epoch-new.ts';
+import { captionText, day20CaptionNow } from '@orizont3d/viewer/core/day20-caption.ts';
 
 /** The hatch image the map draws on request (core/epoch-new.ts HATCH_PREFIX): diagonal lines in the no-data gray. */
 export const NO_DATA_HATCH = `${HATCH_PREFIX}${NO_DATA_COLOR.slice(1)}`;

@@ -51,7 +51,7 @@ function kindOf(spec, file, dir) {
 }
 
 /** Names the app or the private code uses for themselves: a package never imports one. */
-const FORBIDDEN_NPM = /^npm:(@opencity\/|@incubator|app$|studio$)/;
+const FORBIDDEN_NPM = /^npm:(@orizont3d\/(viewer|modules|themes|schemas)$|app$)/;
 
 test('a package imports nothing of the viewer or of any folder outside packages/ (tests included)', () => {
   const bad = [];
@@ -66,11 +66,11 @@ test('a package imports nothing of the viewer or of any folder outside packages/
   assert.deepEqual(bad, []);
 });
 
-test('the boundary check sees a reach into the viewer, a private alias and core -> data', () => {
+test('the boundary check sees a reach into the viewer, an alias of the app and core -> data', () => {
   const f = join(HERE, 'core/src/x.ts');
   assert.equal(kindOf('../../../apps/viewer/src/core/stories', f, 'core'), 'outside:apps/viewer/src/core/stories');
   assert.equal(kindOf('./project/model', f, 'core'), 'self');
-  assert.match(kindOf('@opencity/viewer/core/fx', f, 'core'), FORBIDDEN_NPM);
+  assert.match(kindOf('@orizont3d/viewer/core/fx', f, 'core'), FORBIDDEN_NPM);
   assert.equal(kindOf(`${NAME.data}/manifest`, f, 'core'), 'data');
   assert.equal(kindOf('node:fs', f, 'core'), 'node');
   assert.deepEqual(specifiers("import a from './a';\n// import b from './b';\nexport { c } from \"../c\";\ntype L = import('./limits').Limits;\nimport './side';"), ['./a', '../c', './limits', './side']);

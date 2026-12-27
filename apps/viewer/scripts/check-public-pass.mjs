@@ -1,4 +1,4 @@
-// The proof that `npm run check:public` passed, which deploy-viewer.mjs requires before anything else. node
+// The proof that `npm run check:public` passed, which a deploy asks for before anything else. node
 // scripts/check-public-pass.mjs clear first step of check:public: removes an old proof node
 // scripts/check-public-pass.mjs write dist-public last step of check:public (reached only when every step passed) The
 // proof (apps/viewer/.check-public-pass.json, not tracked) carries the full HEAD sha, the build stamp of dist-public's
@@ -63,7 +63,7 @@ function main() {
   const st = stampProblem(id.stamp, head);
   if (st) { console.error(`pass: FAIL, ${st}`); return 1; }
   writeFileSync(PASS_FILE, `${JSON.stringify({ sha: head, dist, ...id, at: new Date().toISOString() }, null, 1)}\n`);
-  console.log(`pass: check:public passed on ${head.slice(0, 9)} (${id.stamp}); deploy-viewer may run`);
+  console.log(`pass: check:public passed on ${head.slice(0, 9)} (${id.stamp}); ready to deploy`);
   return 0;
 }
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) process.exit(main());

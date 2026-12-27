@@ -34,8 +34,8 @@ export function pickDecisions(data, published, idOf) {
 }
 
 /** The story id of a story file (relative to `root`), from its `id` field; null when it cannot be read. */
-export function storyIdReader(root) {
-  return (file) => { try { const id = JSON.parse(readFileSync(join(root, file), 'utf8')).id; return typeof id === 'string' && id ? id : null; } catch { return null; } };
+export function storyIdReader(root, storiesDir = join(root, 'stories')) {
+  return (file) => { try { const id = JSON.parse(readFileSync(file.startsWith('stories/') ? join(storiesDir, file.slice('stories/'.length)) : join(root, file), 'utf8')).id; return typeof id === 'string' && id ? id : null; } catch { return null; } };
 }
 
 /** Fields of a day that are not picked but not internal either: the challenge (the story's own, already public), the

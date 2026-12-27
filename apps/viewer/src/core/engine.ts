@@ -99,6 +99,10 @@ export const ENGINES: EngineInfo[] = [
     checks: ['apps/viewer/src/core/request-register*.test.ts', 'apps/viewer/src/core/cetateni-module.test.ts'] },
 ];
 
+/** The registry with the files another repository adds to some engines (its own folders, as the paths it checks). */
+export const withEngineFiles = (extra: Partial<Record<EngineId, { owns?: string[]; checks?: string[] }>>, engines: readonly EngineInfo[] = ENGINES): EngineInfo[] =>
+  engines.map((e) => ({ ...e, owns: [...e.owns, ...(extra[e.id]?.owns ?? [])], checks: [...e.checks, ...(extra[e.id]?.checks ?? [])] }));
+
 export const ENGINE_IDS: EngineId[] = ENGINES.map((e) => e.id);
 export const engineById = (id: EngineId): EngineInfo | undefined => ENGINES.find((e) => e.id === id);
 export const pillarOf = (id: EngineId): PillarId => engineById(id)?.pillar ?? 'code';
@@ -108,9 +112,9 @@ const rx = (glob: string) => new RegExp(`^${glob.replace(/[.+^${}()|[\]\\]/g, '\
 
 /** The engine that owns a repo-relative path: the one whose matching glob is the most specific (the longest literal
  *  part); null when no engine claims it yet. */
-export function ownerOf(path: string): EngineId | null {
+export function ownerOf(path: string, engines: readonly EngineInfo[] = ENGINES): EngineId | null {
   let best: { id: EngineId; weight: number } | null = null;
-  for (const e of ENGINES) {
+  for (const e of engines) {
     for (const g of e.owns) {
       if (!rx(g).test(path)) continue;
       const weight = g.replace(/\*/g, '').length;

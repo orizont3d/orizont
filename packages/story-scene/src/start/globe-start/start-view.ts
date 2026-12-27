@@ -7,10 +7,10 @@
 import * as THREE from "three";
 import type { OrbitControls } from "three-stdlib";
 import { latLngToVector3 } from "./utils/coordinates";
-import type { Camera } from "@opencity/viewer/core/types";
-import { HOME_TRANSITION } from "@opencity/viewer/core/home-flight";
-import { HANDOFF, handoffCamera } from "@opencity/viewer/core/handoff";
-import { prefersReducedMotion } from "@opencity/viewer/core/motion";
+import type { Camera } from "@orizont3d/viewer/core/types";
+import { HOME_TRANSITION } from "@orizont3d/viewer/core/home-flight";
+import { HANDOFF, handoffCamera } from "@orizont3d/viewer/core/handoff";
+import { prefersReducedMotion } from "@orizont3d/viewer/core/motion";
 import { frozen, onlyMap } from "./utils/frozen";
 
 const DISTANCE = 3;

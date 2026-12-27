@@ -11,8 +11,8 @@ import * as THREE from "three";
 import { latLngToVector3, vector3ToLatLng } from "./utils/coordinates";
 import { seenOverGlobe, type HomeCity } from "./city-markers";
 import type { StartGlobeEngine } from "./engine";
-import { prefersReducedMotion } from "@opencity/viewer/core/motion";
-import type { Lang } from "@opencity/viewer/core/types";
+import { prefersReducedMotion } from "@orizont3d/viewer/core/motion";
+import type { Lang } from "@orizont3d/viewer/core/types";
 
 const T: Record<Lang, { none: string; places: string; close: string }> = {
   en: { none: "No map stories here yet.", places: "Places with map stories:", close: "Close" },

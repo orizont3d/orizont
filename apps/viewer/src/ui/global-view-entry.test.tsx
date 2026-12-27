@@ -4,7 +4,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { useGlobalView } from '@opencity/viewer/ui/use-global-layers';
+import { useGlobalView } from '@orizont3d/viewer/ui/use-global-layers';
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 let root: Root | null = null, host: HTMLElement | null = null;

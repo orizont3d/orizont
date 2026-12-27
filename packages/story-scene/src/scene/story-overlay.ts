@@ -4,21 +4,21 @@
 // texts are left to the page's panel. The moment drawn is the scroll's: a step read from its start to its end is the
 // step's clip from its first second to its last. The chart is drawn into the step's card on the page.
 import type { Map as MLMap } from 'maplibre-gl';
-import type { Story } from '@opencity/viewer/core/stories';
+import type { Story } from '@orizont3d/viewer/core/stories';
 import type { Manifest } from '@orizont3d/data/manifest';
-import type { Lang, Theme } from '@opencity/viewer/core/types';
-import type { Format } from '@opencity/viewer/core/series-cards';
-import { totalSeconds, clockAt } from '@opencity/viewer/core/video-timeline';
+import type { Lang, Theme } from '@orizont3d/viewer/core/types';
+import type { Format } from '@orizont3d/viewer/core/series-cards';
+import { totalSeconds, clockAt } from '@orizont3d/viewer/core/video-timeline';
 import { readingClip, readingOnly } from './reading-clip';
-import { withFormatCams } from '@opencity/viewer/core/format-cams';
-import { themeVars } from '@opencity/viewer/core/theme-vars';
-import { cardsBare, chartOfManifest, prepareStepCards, type StepCards } from '@opencity/viewer/ui/clip-card';
-import { clipColors } from '@opencity/viewer/ui/clip-theme';
-import { readCardColors, type CardColors } from '@opencity/viewer/ui/draw-cards';
-import { compassBox, sourceRow } from '@opencity/viewer/ui/clip-layout';
-import { clipCards, drawClipFrame, loadBrand, prepareCharts, type ClipCharts } from '@opencity/viewer/ui/clip-overlay';
-import { ensureGlobeFonts } from '@opencity/viewer/ui/clip-overlay/snowglobe-card';
-import { drawStepRide, type RideFx } from '@opencity/viewer/ui/clip-minimap';
+import { withFormatCams } from '@orizont3d/viewer/core/format-cams';
+import { themeVars } from '@orizont3d/viewer/core/theme-vars';
+import { cardsBare, chartOfManifest, prepareStepCards, type StepCards } from '@orizont3d/viewer/ui/clip-card';
+import { clipColors } from '@orizont3d/viewer/ui/clip-theme';
+import { readCardColors, type CardColors } from '@orizont3d/viewer/ui/draw-cards';
+import { compassBox, sourceRow } from '@orizont3d/viewer/ui/clip-layout';
+import { clipCards, drawClipFrame, loadBrand, prepareCharts, type ClipCharts } from '@orizont3d/viewer/ui/clip-overlay';
+import { ensureGlobeFonts } from '@orizont3d/viewer/ui/clip-overlay/snowglobe-card';
+import { drawStepRide, type RideFx } from '@orizont3d/viewer/ui/clip-minimap';
 
 /** The step's texts, which the panel carries: emptied, not removed (the drawing reads them). The scale bar, the
  *  sources row and the mark are the page's own (its scale and its credits at the foot, the same on every map). */

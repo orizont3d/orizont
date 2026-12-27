@@ -1,8 +1,8 @@
 // The module's extrusions and the shader's volumes hand the city over to each other, never both
 // drawn, never neither: checked on the text, since neither MapLibre nor the GPU run here.
 import { describe, expect, it } from 'vitest';
-import volumesSource from '@opencity/viewer/three/volumes-layer.ts?raw';
-import moduleSource from '@opencity/modules/cladiri-3d/index.ts?raw';
+import volumesSource from '@orizont3d/viewer/three/volumes-layer.ts?raw';
+import moduleSource from '@orizont3d/modules/cladiri-3d/index.ts?raw';
 
 describe('the extrusions stay until the volumes are ready', () => {
   it('adds the module\'s extrusion layers visible even with fx.extrusion.shader', () => {

@@ -9,7 +9,7 @@ import { exportNames, staticImport, stubCode, withoutContent } from './public-al
 
 const allow = loadAllow();
 const MUST: string[] = (allow.decided.rows as { mustShip?: string[] }[]).flatMap((r) => r.mustShip ?? []);
-const classOf = (m: string) => (/\/(studio|ops)\//.test(m) || m.includes('TunePanel') ? 'studio' : 'core');
+const classOf = (m: string) => (m.includes('TunePanel') ? 'other' : 'core');
 const required = { stories: new Map([['01-copacii-cluj', new Set(['published'])]]), modules: new Map([['copaci', new Set(['x'])]]), themes: new Map([['civic', new Set(['x'])]]), fx: new Map() };
 /** A list as the build writes it: many app modules (so the gate reads something), plus `extra`. */
 const listOf = (...extra: string[]) => ({
@@ -27,8 +27,8 @@ describe('the public modules gate', () => {
     expect(gate(listOf('modules/batimetrie/index.ts'))[0]).toMatch(/module not required/);
     expect(gate(listOf('themes/tron/theme.json'))[0]).toMatch(/theme not required/);
   });
-  it('FAILS a file rules.json classes studio without a decided row, and a stripped module', () => {
-    expect(gate(listOf('apps/viewer/src/ui/TunePanel.tsx')).join('\n')).toMatch(/stripped module still in the build[\s\S]*classed studio/);
+  it('FAILS a file of another class without a decided row, and a stripped module', () => {
+    expect(gate(listOf('apps/viewer/src/ui/TunePanel.tsx')).join('\n')).toMatch(/stripped module still in the build[\s\S]*classed other/);
   });
   it('FAILS a flag module not on the list, and a stripped flag whose module is in the build', () => {
     expect(gate(listOf('apps/viewer/src/core/brand-new-flag.ts'))[0]).toMatch(/flag not on the list/);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eyeInPrism, polysInBox, type P } from '@opencity/viewer/core/volume-view';
+import { eyeInPrism, polysInBox, type P } from '@orizont3d/viewer/core/volume-view';
 import fx from './__fixtures__/horseshoe-somes.json';
 
 // MapLibre's camera at zoom 19.9, pitch 81 (512 px world tiles, a 36.87 degree field of view: the eye 1.5 view

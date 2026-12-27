@@ -2,8 +2,9 @@
 // here. The public build (VITE_PUBLIC=1) fails when a story it ships names a module or a theme that is not public,
 // when the list and the folders disagree, or when a file of a private folder reaches the bundle (publicContent below).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { isAbsolute, join, relative } from 'node:path';
 import type { Plugin } from 'vite';
+import { contentDirs, contentPath, type ContentDirs } from './content-roots.ts';
 import { publicLeftOut, publicZones, PUBLIC_PLACES } from './public-catalog.ts';
 
 /** The modules of the launch stories (Cluj-Napoca + Manhattan, the held stories apart), with the modules those are built
@@ -80,8 +81,8 @@ export function storyRefs(story: unknown, known: { modules: string[]; themes: st
 export interface PublicContentReport { stories: string[]; missingModules: string[]; missingThemes: string[]; unlisted: string[]; notInFolder: string[]; extendsPrivate: string[] }
 
 /** The check of the list against the repository: every problem by name; all lists empty = the public content is whole. */
-export function checkPublicContent(root: string): PublicContentReport {
-  const storiesDir = join(root, 'stories'), placesDir = join(root, 'places');
+export function checkPublicContent(root: string, content: ContentDirs = contentDirs(root)): PublicContentReport {
+  const { stories: storiesDir, places: placesDir } = content;
   const left = new Set(publicLeftOut(storiesDir, placesDir));
   const known = { modules: allModuleDirs(root).map(([id]) => id), themes: allThemeDirs(root).map(([id]) => id) };
   const stories = readdirSync(storiesDir).filter((f) => f.endsWith('.json')).flatMap((f) => { const s = readJson<{ id?: string }>(join(storiesDir, f)); return s?.id && !left.has(s.id) ? [s as { id: string }] : []; });
@@ -119,16 +120,23 @@ export function isPrivateFile(root: string, id: string): boolean {
   return PRIVATE_DIRS.some((d) => path.startsWith(join(root, d) + '/'));
 }
 
-/** The public build's guard: fails at start on any problem of the list, and at the end when a private file is in a chunk. */
-export function publicContent(root: string): Plugin {
+/** A file from outside the repository that is neither an npm package nor one of the content folders the build was given. */
+export function isOutsideFile(root: string, id: string, content: ContentDirs = contentDirs(root)): boolean {
+  const path = id.split('?')[0];
+  return isAbsolute(path) && !path.startsWith(join(root, '/')) && !path.includes('/node_modules/') && contentPath(content, path) === null;
+}
+
+/** The public build's guard: fails at start on any problem of the list, and at the end when a private file, or a file from
+ *  outside the repository, is in a chunk. */
+export function publicContent(root: string, content: ContentDirs = contentDirs(root)): Plugin {
   return {
     name: 'od-public-content',
     buildStart() {
-      const problems = publicContentProblems(checkPublicContent(root));
+      const problems = publicContentProblems(checkPublicContent(root, content));
       if (problems.length) this.error(`public content:\n  ${problems.join('\n  ')}`);
     },
     generateBundle(_options, bundle) {
-      const found = Object.values(bundle).flatMap((c) => (c.type === 'chunk' ? Object.keys(c.modules).filter((id) => isPrivateFile(root, id)).map((id) => `${id.slice(root.length + 1)} (in ${c.fileName})`) : []));
+      const found = Object.values(bundle).flatMap((c) => (c.type === 'chunk' ? Object.keys(c.modules).filter((id) => isPrivateFile(root, id) || isOutsideFile(root, id, content)).map((id) => `${relative(root, id)} (in ${c.fileName})`) : []));
       if (found.length) this.error(`public build: ${found.length} private file(s) in the bundle:\n  ${found.slice(0, 40).join('\n  ')}`);
     },
   };

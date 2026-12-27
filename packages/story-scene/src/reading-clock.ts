@@ -4,11 +4,11 @@
 // chart (step-chart.tsx), which follows the bloom and the ribbon, grows with the scroll. Under reduced motion no clock:
 // the step as it ends (its effects shown whole, not missing).
 import type { Manifest } from '@orizont3d/data/manifest';
-import type { Story } from '@opencity/viewer/core/stories';
-import type { Lang } from '@opencity/viewer/core/types';
-import { setClipState } from '@opencity/viewer/ui/clip-state';
-import { pushTrailProgress } from '@opencity/viewer/map/trail-progress';
-import { pushZoneDraw } from '@opencity/viewer/map/zone-draw';
+import type { Story } from '@orizont3d/viewer/core/stories';
+import type { Lang } from '@orizont3d/viewer/core/types';
+import { setClipState } from '@orizont3d/viewer/ui/clip-state';
+import { pushTrailProgress } from '@orizont3d/viewer/map/trail-progress';
+import { pushZoneDraw } from '@orizont3d/viewer/map/zone-draw';
 import { readingClip } from './scene/reading-clip';
 
 /** The step's clip ends with its chart and cards fading out: the reading never shows the clip's last 5 % (its exit). */

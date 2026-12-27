@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Home } from './Home';
 import type { Place } from '../core/types';
-import { expandCustomMedia } from '@opencity/viewer/core/breakpoints';
+import { expandCustomMedia } from '@orizont3d/viewer/core/breakpoints';
 
 const css = (f: string) => expandCustomMedia(readFileSync(f, 'utf8'));
 const base = { days: { x: 3 }, onPick: () => {}, onTour: () => {}, quakes: [], onWhen: () => {}, onShow: () => {} };

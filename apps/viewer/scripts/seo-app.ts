@@ -154,7 +154,7 @@ export const datasetTags = (sets: DatasetMeta[], site: string): string => sets.m
 // ---- the plugin ----------------------------------------------------------------------------------------------------
 const gitDate = (file: string): string | undefined => { try { const d = execFileSync('git', ['log', '-1', '--format=%cI', '--', file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); return d ? d.slice(0, 10) : undefined; } catch { return undefined; } };
 
-export function seoApp(storiesDir: string, site = process.env.SITE_URL, publicDir = 'public', catalog = '../../docs/catalog.csv'): Plugin {
+export function seoApp(storiesDir: string, site = process.env.SITE_URL, publicDir = 'public', catalog = '../../docs/catalog.csv', placesDir = join(resolve(storiesDir), '..', 'places')): Plugin {
   let outDir = 'dist';
   return {
     name: 'seo-app', apply: 'build',
@@ -169,8 +169,7 @@ export function seoApp(storiesDir: string, site = process.env.SITE_URL, publicDi
       if (about) {
         let sets = '';
         try {
-          const places = join(resolve(storiesDir), '..', 'places');
-          const name = (id: string) => { try { return (JSON.parse(readFileSync(join(places, id, 'place.json'), 'utf8')) as { name?: { en?: string } }).name?.en ?? id; } catch { return id; } };
+          const name = (id: string) => { try { return (JSON.parse(readFileSync(join(placesDir, id, 'place.json'), 'utf8')) as { name?: { en?: string } }).name?.en ?? id; } catch { return id; } };
           sets = datasetTags(datasetsFromCatalog(readFileSync(catalog, 'utf8'), name), o);
         } catch { /* no catalog: no Dataset (null over wrong) */ }
         const desc = /<meta name="description" content="([^"]*)"/.exec(about)?.[1] ?? INDEX_DESCRIPTION.en;
@@ -178,7 +177,7 @@ export function seoApp(storiesDir: string, site = process.env.SITE_URL, publicDi
           alternates: [{ hreflang: 'en', href: `${o}/about.html` }, { hreflang: 'ro', href: `${o}/about.html?lang=ro` }, { hreflang: 'x-default', href: `${o}/about.html` }] });
         writeFileSync(join(outDir, 'about.html'), injectHead(about, `${tags}${sets ? `\n    ${sets}` : ''}`));
       }
-      const stories = readStories(storiesDir), ro = dayMeta(stories, 'ro'), en = dayMeta(stories, 'en');
+      const stories = readStories(storiesDir, placesDir), ro = dayMeta(stories, 'ro'), en = dayMeta(stories, 'en');
       const days: Day[] = stories.map((s) => ({ id: s.id, day: s.day, title: { ro: ro.get(s.id)!.title, en: en.get(s.id)!.title }, lastmod: gitDate(s.file) }));
       const pub = (f: string) => gitDate(join(publicDir, f));
       const extra = [{ path: '/about.html', lastmod: pub('../about.html'), en: undefined as string | undefined }, ...['privacy', 'accessibility', 'terms'].map((n) => ({ path: `/${n}.html`, lastmod: pub(`${n}.html`), en: undefined }))];

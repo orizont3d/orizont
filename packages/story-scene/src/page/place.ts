@@ -3,8 +3,8 @@
 // read from the same modules with the same theme as the examples' build (tools/build.mts: the story's theme,
 // `legend(theme, undefined, place)`), and the page's own changes over them (page-overrides.json, moved here from the
 // examples' tools: one file for both). The legend box reads it (legend.ts).
-import type { OdModule } from '@opencity/viewer/core/module';
-import type { Place, Theme } from '@opencity/viewer/core/types';
+import type { OdModule } from '@orizont3d/viewer/core/module';
+import type { Place, Theme } from '@orizont3d/viewer/core/types';
 import type { PagePlace } from '@orizont3d/maplibre-story/layout/story-page.js';
 import OVERRIDES from './page-overrides.json';
 

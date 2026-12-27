@@ -7,28 +7,13 @@
   "index.html": "the app",
   "about.html": "How it is made / about"
  },
- "strip": {
-  "apps/viewer/src/ui/TunePanel.tsx": "",
-  "apps/viewer/src/ui/EpociPanel.tsx": "",
-  "apps/viewer/src/ui/FlowPanel.tsx": "",
-  "apps/viewer/src/ui/PinsPanel.tsx": "",
-  "apps/viewer/src/ui/SimulatorHud.tsx": "",
-  "apps/viewer/src/ui/XrStatue.tsx": "",
-  "apps/viewer/src/three/gpu/GpuLayersHost.tsx": "",
-  "apps/viewer/src/map/unire.ts": "",
-  "apps/viewer/src/map/dish-morph.ts": "",
-  "apps/viewer/src/ui/ModuleDataNotice.tsx": ""
- },
+ "strip": {},
  "stripUnless": {
   "apps/viewer/src/adopt/conturi/AccountMenu.tsx": {
    "env": "VITE_ACCOUNTS_URL"
   }
  },
- "replace": {
-  "apps/viewer/src/ui/clip-overlay/harta1918-frame.ts": {
-   "with": "apps/viewer/src/ui/clip-overlay/harta1918-frame.public.ts"
-  }
- },
+ "replace": {},
  "flags": {
   "fix-osm-flag.ts": {
    "flag": "osm",

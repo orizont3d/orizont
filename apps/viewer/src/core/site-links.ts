@@ -8,8 +8,7 @@ import { HOWTO_INDEX, HOWTO_TEXT, howtoOn } from './howto-flag';
 export const CONTACT_HREF: string | null = 'mailto:alexa@maptheclouds.com';
 // Until the repository is public (then its issues page).
 export const REPORT_HREF: string | null = `mailto:alexa@maptheclouds.com?subject=${encodeURIComponent('Report a problem: MapTheClouds Map Stories · OpenCity')}`;
-/** The public repository the free code is published to: the address the export writes (tools/public-export/repo.json,
- *  CITATION.cff `repository-code`; tools/public-export/repo.test.mjs checks they agree). */
+/** The repository of this code (the same address as CITATION.cff `repository-code`). */
 export const PUBLIC_REPO = 'https://github.com/orizont3d/orizont';
 /** The repository the footer's Source code link opens; null hides the link. The code is Apache-2.0, which asks for no
  *  such link: it stays our choice, and the terms, section 16, say it leads to the published code. The repository goes

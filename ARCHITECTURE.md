@@ -109,7 +109,7 @@ This repository is the open engine. These parts are not in it:
 - the modules and stories whose data is not confirmed as open.
 
 The viewer has a few optional slots for parts that are not in this repository (`apps/viewer/src/core/private-slots.ts`).
-Here they stay empty and draw nothing.
+Here they stay empty and draw nothing. `docs/EXTENDING.md` shows how an app of your own fills them.
 
 ## 8. Checks
 

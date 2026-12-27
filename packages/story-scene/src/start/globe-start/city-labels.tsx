@@ -5,9 +5,9 @@
 // the count opens under the name (start-globe.css). On a touch screen, with no hover, the count stays on the point
 // ("Cluj-Napoca · 3 map stories").
 import { useEffect, useRef } from "react";
-import { GLOBE_F2_FLAG } from "@opencity/viewer/core/globe-f2-flag";
+import { GLOBE_F2_FLAG } from "@orizont3d/viewer/core/globe-f2-flag";
 import type { HomeCity, LabelRefs } from "./city-markers";
-import { warmPlace } from "@opencity/viewer/core/place-warm";
+import { warmPlace } from "@orizont3d/viewer/core/place-warm";
 
 export function CityLabels({ cities, onPick, refs }: { cities: HomeCity[]; onPick: (id: string) => void; refs: LabelRefs }) {
   const layer = useRef<HTMLDivElement>(null);

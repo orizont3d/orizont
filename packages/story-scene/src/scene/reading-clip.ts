@@ -3,8 +3,8 @@
 // the page is its index here. The video drops the steps marked `clip: false` (core/video-timeline/clip-story.ts);
 // the reading shows them, and with the video's indices every step after the first such one got another step's state.
 // Those steps are marked, and draw nothing of the clip.
-import type { Story } from '@opencity/viewer/core/stories';
-import { clipStory } from '@opencity/viewer/core/video-timeline';
+import type { Story } from '@orizont3d/viewer/core/stories';
+import { clipStory } from '@orizont3d/viewer/core/video-timeline';
 
 const READING = '__readingOnly';
 export function readingClip<S extends Story>(s: S): S {

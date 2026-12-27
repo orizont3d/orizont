@@ -1,5 +1,5 @@
 // Schools and kindergartens as their own map, with the numbers per neighbourhood.
-import { serviceModule } from '@opencity/modules/_shared/services-by-kind.ts';
+import { serviceModule } from '@orizont3d/modules/_shared/services-by-kind.ts';
 
 export default serviceModule({
   id: 'scoli', engine: 'g5-people', cat: 'schools',

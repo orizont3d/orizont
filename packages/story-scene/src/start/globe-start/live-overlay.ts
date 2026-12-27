@@ -5,7 +5,7 @@
 // A picture is asked once per address and kept for the visit; its load or failure is told to the live status, so the
 // panel says "No data" for a picture that did not come instead of "On".
 import * as THREE from "three";
-import { markLive } from "@opencity/viewer/core/live-status";
+import { markLive } from "@orizont3d/viewer/core/live-status";
 import { RADIUS, livePoints, liveImages, onSphere, windLines, type GlobeImage, type LiveGlobe } from "./live-globe-data";
 
 /** What the overlay needs of the running globe (engine.ts). */

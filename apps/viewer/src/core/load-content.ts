@@ -28,11 +28,12 @@ function privateStories<S>(p: { privateStoryFiles: Record<string, S> } | null, p
 /** `?f=sabloane` (also inside a list, `?f=a,sabloane`). */
 export const templatesFlag = (search: string): boolean => new URLSearchParams(search).getAll('f').flatMap((v) => v.split(',')).map((v) => v.trim().toLowerCase()).includes('sabloane');
 
-/** Public and private files as one table, in the order one folder would give (by the path, the `-private` apart), so
+/** Public and added files as one table, in the order one folder would give (by the path inside the folder of modules or
+ *  themes, wherever that folder is and whatever follows its name), so
  *  the lists the app shows (themes, layers) keep the order they had when everything was in one folder. */
 export function inFolderOrder<T>(pub: Record<string, T>, priv?: Record<string, T> | null): Record<string, T> {
   if (!priv) return pub;
-  const key = (k: string) => k.replace(/\/(modules|themes)-private\//, '/$1/');
+  const key = (k: string) => k.replace(/^.*\/(modules|themes)[^/]*\//, '/$1/');
   return Object.fromEntries(Object.entries({ ...pub, ...priv }).sort(([a], [b]) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0)));
 }
 

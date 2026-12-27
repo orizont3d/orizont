@@ -5,15 +5,15 @@
 // it blows, night lights and the daily imagery as images over the Earth (NASA GIBS, one equirectangular picture per
 // layer from its EPSG:4326 WMS, asked once and kept). A layer's credit is in the globe's credit line only while it
 // is drawn.
-import type { GlobeLayerId } from '@opencity/viewer/core/global-layers';
-import type { GlobalDraw } from '@opencity/viewer/map/global-layers-map';
-import type { Quake } from '@opencity/viewer/core/quakes';
-import { DAILY_IMAGERY_LAYER } from '@opencity/viewer/core/daily-imagery';
-import { lodAircraft, lodFires, lodShips } from '@opencity/viewer/core/live-feeds';
-import { liveSource } from '@opencity/viewer/core/live-source';
-import type { LiveId } from '@opencity/viewer/core/live-status';
-import { GLOBE_LOOK } from '@opencity/viewer/ui/globe-skin';
-import type { Lang } from '@opencity/viewer/core/types';
+import type { GlobeLayerId } from '@orizont3d/viewer/core/global-layers';
+import type { GlobalDraw } from '@orizont3d/viewer/map/global-layers-map';
+import type { Quake } from '@orizont3d/viewer/core/quakes';
+import { DAILY_IMAGERY_LAYER } from '@orizont3d/viewer/core/daily-imagery';
+import { lodAircraft, lodFires, lodShips } from '@orizont3d/viewer/core/live-feeds';
+import { liveSource } from '@orizont3d/viewer/core/live-source';
+import type { LiveId } from '@orizont3d/viewer/core/live-status';
+import { GLOBE_LOOK } from '@orizont3d/viewer/ui/globe-skin';
+import type { Lang } from '@orizont3d/viewer/core/types';
 
 /** What the start globe draws: the global view's layers and data (ui/use-global-layers.ts `draw`) and the quakes. */
 export interface LiveGlobe { draw: GlobalDraw; quakes: Quake[] }

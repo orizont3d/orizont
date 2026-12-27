@@ -6,71 +6,71 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { fillNumbers } from '@orizont3d/data/manifest';
-import { pitchesAt, type PitchesLook } from '@opencity/viewer/ui/data-story/pitches';
+import { pitchesAt, type PitchesLook } from '@orizont3d/viewer/ui/data-story/pitches';
 import { createRoot } from 'react-dom/client';
 
-import { clipScale } from '@opencity/viewer/ui/clip-overlay/hectare-run';
-import { reliefNote } from '@opencity/viewer/core/scale';
-import { sourceAt } from '@opencity/viewer/ui/clip-source';
-import { specLegendRows, type LegendSpec } from '@opencity/viewer/ui/clip-minimap';
+import { clipScale } from '@orizont3d/viewer/ui/clip-overlay/hectare-run';
+import { reliefNote } from '@orizont3d/viewer/core/scale';
+import { sourceAt } from '@orizont3d/viewer/ui/clip-source';
+import { specLegendRows, type LegendSpec } from '@orizont3d/viewer/ui/clip-minimap';
 import { useOwnDem } from './dem';
 
 declare const __OWN_DEM__: string;
 useOwnDem(__OWN_DEM__ || undefined);
-import '@opencity/viewer/index.css';
+import '@orizont3d/viewer/index.css';
 import type { Map as MLMap } from 'maplibre-gl';
 import { NavigationControl } from 'maplibre-gl';
 import content from 'virtual:scene-content';
-import { loadContent } from '@opencity/viewer/core/load-content';
-import { fillPlaces, places } from '@opencity/viewer/core/config';
-import { fillStories, storyById, type Story } from '@opencity/viewer/core/stories';
-import { prepareStory, storyFiles } from '@opencity/viewer/core/content';
-import { fxOf } from '@opencity/viewer/core/fx';
-import { activeModules } from '@opencity/viewer/core/module';
-import { modules as allModules } from '@opencity/viewer/core/modules';
-import { stepState } from '@opencity/viewer/core/step-state';
-import { stepThemes } from '@opencity/viewer/core/step-theme';
-import { modules as allModulesReg } from '@opencity/viewer/core/modules';
-import { clockAtProgress, epochAtProgress, scrubs } from '@opencity/viewer/core/scroll-scrub';
-import { initialState } from '@opencity/viewer/core/initial-state';
-import { prefersReducedMotion } from '@opencity/viewer/core/motion';
-import { clipShows } from '@opencity/viewer/core/clip-shows';
-import { useBoundary } from '@opencity/viewer/core/boundary';
-import { getClipReveal, setClipReveal, subscribeClipReveal } from '@opencity/viewer/core/clip-reveal';
-import { clipYear } from '@opencity/viewer/ui/clip-overlay/clip-year';
-import { defaultClipCards } from '@opencity/viewer/core/series-cards';
-import type { AppState, Camera, HandoffCamera } from '@opencity/viewer/core/types';
-import { MapView } from '@opencity/viewer/map/MapView';
-import { setClip } from '@opencity/viewer/map/clip-plan';
-import { setClipState } from '@opencity/viewer/ui/clip-state';
+import { loadContent } from '@orizont3d/viewer/core/load-content';
+import { fillPlaces, places } from '@orizont3d/viewer/core/config';
+import { fillStories, storyById, type Story } from '@orizont3d/viewer/core/stories';
+import { prepareStory, storyFiles } from '@orizont3d/viewer/core/content';
+import { fxOf } from '@orizont3d/viewer/core/fx';
+import { activeModules } from '@orizont3d/viewer/core/module';
+import { modules as allModules } from '@orizont3d/viewer/core/modules';
+import { stepState } from '@orizont3d/viewer/core/step-state';
+import { stepThemes } from '@orizont3d/viewer/core/step-theme';
+import { modules as allModulesReg } from '@orizont3d/viewer/core/modules';
+import { clockAtProgress, epochAtProgress, scrubs } from '@orizont3d/viewer/core/scroll-scrub';
+import { initialState } from '@orizont3d/viewer/core/initial-state';
+import { prefersReducedMotion } from '@orizont3d/viewer/core/motion';
+import { clipShows } from '@orizont3d/viewer/core/clip-shows';
+import { useBoundary } from '@orizont3d/viewer/core/boundary';
+import { getClipReveal, setClipReveal, subscribeClipReveal } from '@orizont3d/viewer/core/clip-reveal';
+import { clipYear } from '@orizont3d/viewer/ui/clip-overlay/clip-year';
+import { defaultClipCards } from '@orizont3d/viewer/core/series-cards';
+import type { AppState, Camera, HandoffCamera } from '@orizont3d/viewer/core/types';
+import { MapView } from '@orizont3d/viewer/map/MapView';
+import { setClip } from '@orizont3d/viewer/map/clip-plan';
+import { setClipState } from '@orizont3d/viewer/ui/clip-state';
 import { readingClip } from './reading-clip';
 // the steps a reader sees (the Video's, the checked ones): the one rule of the page and the engine
 import { SHOWN_RULE, shownSteps, shownStory } from '@orizont3d/maplibre-story/layout/story-settings.js';
-import { drawnCapOf, drawnFromOf, drawnInputOf, drawnSourcesReady, setDrawnSources } from '@opencity/viewer/map/drawn-scene';
-import { drapeDrawnSheet, sheetBuildings, undrapeDrawnSheet } from '@opencity/viewer/map/drawn-sheet';
-import { circleOnScreen, sheetWindowOnScreen } from '@opencity/viewer/map/sheet-window';
-import { DrawnPaper } from '@opencity/viewer/ui/DrawnPaper';
-import { clipCardVars, clipColors } from '@opencity/viewer/ui/clip-theme';
-import { readCardColors } from '@opencity/viewer/ui/draw-cards';
+import { drawnCapOf, drawnFromOf, drawnInputOf, drawnSourcesReady, setDrawnSources } from '@orizont3d/viewer/map/drawn-scene';
+import { drapeDrawnSheet, sheetBuildings, undrapeDrawnSheet } from '@orizont3d/viewer/map/drawn-sheet';
+import { circleOnScreen, sheetWindowOnScreen } from '@orizont3d/viewer/map/sheet-window';
+import { DrawnPaper } from '@orizont3d/viewer/ui/DrawnPaper';
+import { clipCardVars, clipColors } from '@orizont3d/viewer/ui/clip-theme';
+import { readCardColors } from '@orizont3d/viewer/ui/draw-cards';
 // the next step's density relief waits at its start while the clip is still on this step (else it ran on its own clock)
-import { setDensity } from '@opencity/viewer/core/density-relief';
-import { drawnBackfill, DRAWN } from '@opencity/viewer/core/drawn-reveal';
-import { portalNow } from '@opencity/viewer/map/portal';
+import { setDensity } from '@orizont3d/viewer/core/density-relief';
+import { drawnBackfill, DRAWN } from '@orizont3d/viewer/core/drawn-reveal';
+import { portalNow } from '@orizont3d/viewer/map/portal';
 import { dataUrl as paperDataUrl } from '@orizont3d/data/data';
-import { useClockRun, useEpochRun } from '@opencity/viewer/ui/use-clocks';
-import { useMapTheme, useShownTheme, useStepLook, useStepLookSync } from '@opencity/viewer/app/use-shown-theme';
-import { useOpenStory } from '@opencity/viewer/app/use-open-story';
-import { useStoryPlayback } from '@opencity/viewer/app/use-story-playback';
-import { useStepMapFx } from '@opencity/viewer/app/use-step-map-fx';
-import { useFxSources } from '@opencity/viewer/app/use-map-effects';
-import { useStoryStepOnMap } from '@opencity/viewer/app/use-story-step-on-map';
-import { useThemeCssVars } from '@opencity/viewer/app/use-page-sync';
-import { useSubunits } from '@opencity/viewer/core/subunits';
-import { useLayerInspection } from '@opencity/viewer/app/use-layer-inspection';
+import { useClockRun, useEpochRun } from '@orizont3d/viewer/ui/use-clocks';
+import { useMapTheme, useShownTheme, useStepLook, useStepLookSync } from '@orizont3d/viewer/app/use-shown-theme';
+import { useOpenStory } from '@orizont3d/viewer/app/use-open-story';
+import { useStoryPlayback } from '@orizont3d/viewer/app/use-story-playback';
+import { useStepMapFx } from '@orizont3d/viewer/app/use-step-map-fx';
+import { useFxSources } from '@orizont3d/viewer/app/use-map-effects';
+import { useStoryStepOnMap } from '@orizont3d/viewer/app/use-story-step-on-map';
+import { useThemeCssVars } from '@orizont3d/viewer/app/use-page-sync';
+import { useSubunits } from '@orizont3d/viewer/core/subunits';
+import { useLayerInspection } from '@orizont3d/viewer/app/use-layer-inspection';
 
 import { StepChart } from './step-chart';
 import { createStoryOverlay, type StoryOverlay } from './story-overlay';
-const ClipPreview = lazy(() => import('@opencity/viewer/ui/ClipPreview').then((m) => ({ default: m.ClipPreview })));
+const ClipPreview = lazy(() => import('@orizont3d/viewer/ui/ClipPreview').then((m) => ({ default: m.ClipPreview })));
 
 type Lang = 'en' | 'ro';
 type Listener = (e: { type: 'step' | 'video' | 'end' | 'pause' | 'notes'; index: number; open?: boolean }) => void;
@@ -357,7 +357,7 @@ function Host({ id, lang, remote, emit, onMap, allSteps = false }: { id: string;
             onPause={() => { if (storyRun) { setStoryRun(false); storyFrame(null); setPlay((p) => (p ? { step: p.step, paused: true } : p)); emit({ type: 'pause', index: playRef.current?.step ?? 0 }); return; } setVideo(false); setPlay((p) => (p ? { step: p.step, paused: true } : p)); emit({ type: 'video', index: playRef.current?.step ?? 0, open: false }); }}
             onEnded={() => { setStoryRun(false); storyFrame(null); setVideo(false); setPlay((p) => (p ? { step: p.step, paused: true } : p)); emit({ type: 'end', index: playRef.current?.step ?? 0 }); }}
             held={!!play!.held}
-            onClock={(t) => { const m = mapInst; if (t) update({ t }); if (m) void import('@opencity/viewer/map/style-layers').then((x) => { if (m.isStyleLoaded()) x.applyTime(m, place, theme, t ?? state.t); }); }}
+            onClock={(t) => { const m = mapInst; if (t) update({ t }); if (m) void import('@orizont3d/viewer/map/style-layers').then((x) => { if (m.isStyleLoaded()) x.applyTime(m, place, theme, t ?? state.t); }); }}
             onHold={(held, into) => setPlay((p) => (p && p.held && held && p.into !== undefined ? p : p && { ...p, held, into }))}
             onStep={moveTo} startInto={play!.held ? play!.into : undefined} still={still && !!play!.held} cover={play!.held ? coverStill : false} />
         </Suspense>

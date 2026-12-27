@@ -1,7 +1,7 @@
 // The warnings in force (ANM, CAP / GeoJSON, level A). Pure. A warning is an official statement about a forecast,
 // not a measurement; the colour code (yellow, orange, red) is ANM's and is always printed as a word beside the
 // colour and as a different line pattern, so it never relies on hue.
-import type { Lang } from '@opencity/viewer/core/types';
+import type { Lang } from '@orizont3d/viewer/core/types';
 
 export interface WarningProps {
   id: string; feed: string; area_code: string; area_name: string; level: number | null; level_name: string | null; level_en: string | null;

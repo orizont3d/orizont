@@ -19,7 +19,7 @@ import { ssoResult } from './orgs';
 import { WiredLocal, WiredPanel, WiredSignIn } from './host';
 import { getAccount, setAccount, sharedClient, subscribe, wasSignedIn } from './session';
 import { DOCK, DOCK_INNER } from './dock';
-import { clearPending, readPending } from '@opencity/viewer/adopt/conturi/gate';
+import { clearPending, readPending } from '@orizont3d/viewer/adopt/conturi/gate';
 import { STRINGS } from './strings';
 import './account.css';
 

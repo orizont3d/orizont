@@ -6,9 +6,9 @@
 // a full outline, so it stays visible. CDI is a measure of what people said, not of shaking measured by instruments
 // and not of damage; "no reports" is not "no shaking". The seconds between the waves are a model (iasp91), labeled as
 // such.
-import type { LegendItem, OdModule, Row, Stat } from '@opencity/viewer/core/module.ts';
-import { contrast } from '@opencity/viewer/core/color.ts';
-import { todayColor } from '@opencity/viewer/core/quake-pulses.ts';
+import type { LegendItem, OdModule, Row, Stat } from '@orizont3d/viewer/core/module.ts';
+import { contrast } from '@orizont3d/viewer/core/color.ts';
+import { todayColor } from '@orizont3d/viewer/core/quake-pulses.ts';
 
 /** CDI 1..5, one violet-blue family (the atmosphere's 0x8e86c0 and the secondary blues),
  *  lightness monotone, so what was felt never reads as a magnitude (the red sparks) nor as last night's event (the

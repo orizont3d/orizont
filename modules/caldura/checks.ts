@@ -1,4 +1,4 @@
-import { defineChecks } from '@opencity/viewer/core/module-checks.ts';
+import { defineChecks } from '@orizont3d/viewer/core/module-checks.ts';
 
 export default defineChecks({
   module: "caldura",

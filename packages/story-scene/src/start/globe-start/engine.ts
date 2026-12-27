@@ -8,7 +8,7 @@
 // Gone for good at dispose: the loop, the listeners, the GPU objects, then the context itself and the canvas.
 import * as THREE from "three";
 import { OrbitControls } from "three-stdlib";
-import { releaseRenderer } from "@opencity/viewer/three/renderers";
+import { releaseRenderer } from "@orizont3d/viewer/three/renderers";
 import { createGlobeScene, type SceneLoadedPart } from "./scene/globe-scene";
 import { createEffects } from "./scene/effects";
 import type { FrameState } from "./scene/frame";

@@ -2,7 +2,7 @@
 // C-11). A one-character hint in localStorage ("1", no email, no id) lets the button say "Account" after a reload;
 // the first menu choice then asks the service.
 import { accountsBase, createClient, type Account, type AccountsClient } from './core';
-import { HINT_KEY } from '@opencity/viewer/adopt/conturi/gate';
+import { HINT_KEY } from '@orizont3d/viewer/adopt/conturi/gate';
 
 let client: AccountsClient | null | undefined;
 export function sharedClient(): AccountsClient | null {
