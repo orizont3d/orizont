@@ -4,11 +4,11 @@ import type { OdModule, Row, Stat } from '../../apps/viewer/src/core/module.ts';
 const sesizari: OdModule = {
   id: 'sesizari-zgomot',
   engine: 'p5-participation',
-  title: { ro: 'Sesizari de zgomot (ultimul an)', en: 'Noise complaints (last 12 months)' },
-  question: { ro: 'De unde se plang oamenii de zgomot?', en: 'Where do people complain about noise?' },
+  title: { ro: 'Sesizări de zgomot (ultimul an)', en: 'Noise complaints (last 12 months)' },
+  question: { ro: 'De unde se plâng oamenii de zgomot?', en: 'Where do people complain about noise?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['noise-reports'],
-  subunit: { metric: 'noise_reports', label: { ro: 'sesizari pe km² (numarul)', en: 'reports per km² (the count)' }, perKm2: true, noun: { ro: 'sesizari', en: 'reports' } },
+  subunit: { metric: 'noise_reports', label: { ro: 'sesizări pe km² (numărul)', en: 'reports per km² (the count)' }, perKm2: true, noun: { ro: 'sesizări', en: 'reports' } },
   credits: (place) => [place.sources['noise-reports']?.credit ?? 'osm'],
   layers: (t) => [{
     id: 'sesizari-zgomot', type: 'circle', source: 'noise-reports', 'source-layer': 'reports',
@@ -18,7 +18,7 @@ const sesizari: OdModule = {
       'circle-opacity': 0.45, 'circle-blur': 0.6,
     },
   }],
-  legend: (t) => [{ label: { ro: 'sesizari pe 100 m (marimea = numarul)', en: 'complaints per 100 m (size = count)' }, color: t.mode === 'dark' ? '#ff6b9d' : '#c2185b', kind: 'point' as const }],
+  legend: (t) => [{ label: { ro: 'sesizări pe 100 m (mărimea = numărul)', en: 'complaints per 100 m (size = count)' }, color: t.mode === 'dark' ? '#ff6b9d' : '#c2185b', kind: 'point' as const }],
   rows: (features) => {
     const byId = new Map<string, Row>();
     for (const f of features) {
@@ -28,15 +28,15 @@ const sesizari: OdModule = {
     return [...byId.values()];
   },
   listView: (rows, lang) => ({
-    caption: { ro: 'Celulele cu cele mai multe sesizari din zona vizibila', en: 'Cells with the most complaints in view' },
-    columns: [{ key: 'id', label: { ro: 'Celula (lat/lon)', en: 'Cell (lat/lon)' } }, { key: 'n', label: { ro: lang === 'ro' ? 'Sesizari' : 'Complaints', en: 'Complaints' }, format: 'number' }],
+    caption: { ro: 'Celulele cu cele mai multe sesizări din zona vizibilă', en: 'Cells with the most complaints in view' },
+    columns: [{ key: 'id', label: { ro: 'Celula (lat/lon)', en: 'Cell (lat/lon)' } }, { key: 'n', label: { ro: lang === 'ro' ? 'Sesizări' : 'Complaints', en: 'Complaints' }, format: 'number' }],
     rows: [...rows].sort((a, b) => Number(b.n) - Number(a.n)).slice(0, 30),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Sesizari in zona vizibila', en: 'Complaints in view' }, value: rows.reduce((a, r) => a + Number(r.n), 0) },
+    { label: { ro: 'Sesizări în zona vizibilă', en: 'Complaints in view' }, value: rows.reduce((a, r) => a + Number(r.n), 0) },
     { label: { ro: 'Celule de 100 m', en: '100 m cells' }, value: rows.length },
   ],
-  story: (s, p, lang) => lang === 'ro' ? `${p.name.ro}: ${s[0].value} sesizari de zgomot in zona vizibila, in ultimul an.` : `${p.name.en}: ${s[0].value} noise complaints in view, in the last 12 months.`,
+  story: (s, p, lang) => lang === 'ro' ? `${p.name.ro}: ${s[0].value} sesizări de zgomot în zona vizibilă, în ultimul an.` : `${p.name.en}: ${s[0].value} noise complaints in view, in the last 12 months.`,
 };
 
 export default sesizari;

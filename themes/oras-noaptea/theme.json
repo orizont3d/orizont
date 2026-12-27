@@ -3,7 +3,7 @@
   "extends": "noapte",
   "mode": "dark",
   "name": {
-    "ro": "Orasul noaptea",
+    "ro": "Orașul noaptea",
     "en": "City at night"
   },
   "group": "propuse",

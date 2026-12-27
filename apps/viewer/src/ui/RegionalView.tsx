@@ -24,7 +24,7 @@ export interface Shapes { viewBox: [number, number, number, number]; paths: Reco
 
 const T = {
   ro: {
-    title: 'Analize regionale', skip: 'Sari la tabel', draft: 'Schiță provizorie: regulile de comparație așteaptă deciziile ei.', choose: 'Alegere',
+    title: 'Analize regionale', skip: 'Sări la tabel', draft: 'Schiță provizorie: regulile de comparație așteaptă deciziile ei.', choose: 'Alegere',
     level: 'Nivel', year: 'An', indicators: (n: number) => `Indicatorii (cel mult ${n})`, filter: 'Filtru pe UAT-uri', none: 'toate',
     type: 'tipul', size: 'mărimea (2021)', deg: 'gradul de urbanizare', county: 'județul', units: 'Unități', search: 'Caută o unitate', pick: 'Adaugă',
     remove: 'Scoate', all: 'Toate unitățile nivelului', clear: 'Toate unitățile', tabs: 'Formă', table: 'Tabel', map: 'Hartă', unit: 'Unitate', inCounty: 'Județ',

@@ -23,7 +23,7 @@ const m: OdModule = {
         'text-variable-anchor': ['top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.5, 'text-allow-overlap': false, 'text-ignore-placement': false, 'symbol-sort-key': ['-', 0, ['get', 'in_place_ha']] as never },
       paint: { 'text-color': '#1f5a35', 'text-halo-color': '#ffffff', 'text-halo-width': 2 } },
   ],
-  legend: (): LegendItem[] => [{ label: { ro: 'Arie protejata care intra in Cluj-Napoca', en: 'Protected area reaching into Cluj-Napoca' }, color: LINE, kind: 'dashed' }],
+  legend: (): LegendItem[] => [{ label: { ro: 'Arie protejată care intră în Cluj-Napoca', en: 'Protected area reaching into Cluj-Napoca' }, color: LINE, kind: 'dashed' }],
   rows: () => [],
   listView: () => ({ caption: { ro: 'Ariile protejate din oraș', en: 'Protected areas in the city' }, columns: [], rows: [] }),
   stats: () => [],

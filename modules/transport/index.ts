@@ -6,7 +6,7 @@ const MODES: Record<string, { ro: string; en: string; color: string }> = {
   trolleybus: { ro: 'Troleibuz', en: 'Trolleybus', color: '#3fb950' },
   bus: { ro: 'Autobuz', en: 'Bus', color: '#4a90d9' },
   subway: { ro: 'Metrou', en: 'Subway', color: '#e5484d' },
-  light_rail: { ro: 'Tren usor', en: 'Light rail', color: '#c870f8' },
+  light_rail: { ro: 'Tren ușor', en: 'Light rail', color: '#c870f8' },
   train: { ro: 'Tren', en: 'Train', color: '#8a8f98' },
   ferry: { ro: 'Feribot', en: 'Ferry', color: '#29b6c9' },
 };
@@ -24,7 +24,7 @@ const transport: OdModule = {
   question: { ro: 'Pe unde merg liniile orașului?', en: 'Where do the city lines run?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['transit'],
-  subunit: { metric: 'stops', label: { ro: 'statii pe km² (numarul)', en: 'stops per km² (the count)' }, perKm2: true, noun: { ro: 'statii', en: 'stops' } },
+  subunit: { metric: 'stops', label: { ro: 'stații pe km² (numărul)', en: 'stops per km² (the count)' }, perKm2: true, noun: { ro: 'stații', en: 'stops' } },
   credits: (place) => [place.sources.transit?.credit ?? 'osm'],
   // A click on a line (or its name in the inspector's list) brings it forward; the others fade.
   pick: { layer: 'transport', variant: (p) => (p.id ? `l:${p.id}` : undefined), picked: (v) => !!v && v.startsWith('l:') },
@@ -73,7 +73,7 @@ const transport: OdModule = {
     return [...byId.values()];
   },
   listView: (rows, lang) => ({
-    caption: { ro: 'Liniile din zona vizibila', en: 'Lines in view' },
+    caption: { ro: 'Liniile din zona vizibilă', en: 'Lines in view' },
     columns: [
       { key: 'label', label: { ro: 'Linia', en: 'Line' } },
       { key: 'modeLabel', label: { ro: 'Tip', en: 'Mode' } },
@@ -88,8 +88,8 @@ const transport: OdModule = {
     const lines = rows.filter((r) => r.kind === 'line');
     const modes = new Set(lines.map((r) => r.mode));
     return [
-      { label: { ro: 'Linii in zona vizibila', en: 'Lines in view' }, value: lines.length },
-      { label: { ro: 'Statii in zona vizibila', en: 'Stops in view' }, value: rows.length - lines.length },
+      { label: { ro: 'Linii în zona vizibilă', en: 'Lines in view' }, value: lines.length },
+      { label: { ro: 'Stații în zona vizibilă', en: 'Stops in view' }, value: rows.length - lines.length },
       { label: { ro: 'Tipuri', en: 'Modes' }, value: modes.size },
     ];
   },

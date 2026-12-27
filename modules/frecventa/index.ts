@@ -6,8 +6,8 @@ import type { OdModule, Row, Stat } from '../../apps/viewer/src/core/module.ts';
 const frecventa: OdModule = {
   id: 'frecventa',
   engine: 'g5-people',
-  title: { ro: 'Cat de des trec trenurile', en: 'How often the trains pass' },
-  question: { ro: 'Pe unde trec cele mai multe trenuri intr-o ora de dimineata?', en: 'Where do the most trains pass in a morning hour?' },
+  title: { ro: 'Cât de des trec trenurile', en: 'How often the trains pass' },
+  question: { ro: 'Pe unde trec cele mai multe trenuri într-o oră de dimineață?', en: 'Where do the most trains pass in a morning hour?' },
   appliesTo: ['oras'],
   requires: ['segments'],
   credits: (place) => [place.sources.segments?.credit ?? 'mta'],
@@ -23,7 +23,7 @@ const frecventa: OdModule = {
     ];
   },
   legend: (t) => [
-    { label: { ro: '10 trenuri pe ora', en: '10 trains an hour' }, color: t.ui?.['accent-graphic'] ?? t.palette.accent, kind: 'line' },
+    { label: { ro: '10 trenuri pe oră', en: '10 trains an hour' }, color: t.ui?.['accent-graphic'] ?? t.palette.accent, kind: 'line' },
     { label: { ro: 'grosimea crește până la ~80 pe oră (ambele sensuri)', en: 'the width grows to ~80 an hour (both directions)' }, color: t.ui?.['accent-graphic'] ?? t.palette.accent, kind: 'line' },
   ],
   rows: (features) => {
@@ -37,7 +37,7 @@ const frecventa: OdModule = {
     return [...by.values()];
   },
   listView: (rows) => ({
-    caption: { ro: 'Tronsoanele din zona vizibila, cele mai circulate intai', en: 'Stretches in view, the busiest first' },
+    caption: { ro: 'Tronsoanele din zona vizibilă, cele mai circulate întâi', en: 'Stretches in view, the busiest first' },
     columns: [
       { key: 'stretch', label: { ro: 'Tronson', en: 'Stretch' } },
       { key: 'tph', label: { ro: 'Trenuri 8-9', en: 'Trains 8-9' }, format: 'number' },
@@ -46,10 +46,10 @@ const frecventa: OdModule = {
     rows: [...rows].sort((a, b) => Number(b.tph) - Number(a.tph)).slice(0, 100),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Tronsoane in zona vizibila', en: 'Stretches in view' }, value: rows.length },
-    { label: { ro: 'Cel mai circulat, trenuri pe ora', en: 'Busiest, trains an hour' }, value: rows.length ? Math.max(...rows.map((r) => Number(r.tph))) : null },
+    { label: { ro: 'Tronsoane în zona vizibilă', en: 'Stretches in view' }, value: rows.length },
+    { label: { ro: 'Cel mai circulat, trenuri pe oră', en: 'Busiest, trains an hour' }, value: rows.length ? Math.max(...rows.map((r) => Number(r.tph))) : null },
   ],
-  story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} tronsoane, cel mai circulat cu ${s[1].value} trenuri pe ora.` : `${p.name.en}: ${s[0].value} stretches, the busiest with ${s[1].value} trains an hour.`),
+  story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} tronsoane, cel mai circulat cu ${s[1].value} trenuri pe oră.` : `${p.name.en}: ${s[0].value} stretches, the busiest with ${s[1].value} trains an hour.`),
 };
 
 export default frecventa;

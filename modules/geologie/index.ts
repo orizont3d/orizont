@@ -4,7 +4,7 @@ const PERIODS: { id: string; color: string; ro: string; en: string }[] = [
   { id: 'holocene', color: '#fef2e0', ro: 'Holocen (aluviuni de azi)', en: 'Holocene (today\'s alluvium)' },
   { id: 'quaternary', color: '#f9f97f', ro: 'Cuaternar (terase, depozite fluviatile)', en: 'Quaternary (terraces, river deposits)' },
   { id: 'pliocene', color: '#ffff99', ro: 'Pliocen', en: 'Pliocene' },
-  { id: 'miocene', color: '#ffff00', ro: 'Miocen (inclusiv Sarmatian)', en: 'Miocene (Sarmatian included)' },
+  { id: 'miocene', color: '#ffff00', ro: 'Miocen (inclusiv Sarmațian)', en: 'Miocene (Sarmatian included)' },
   { id: 'oligocene', color: '#fec07a', ro: 'Oligocen', en: 'Oligocene' },
   { id: 'eocene', color: '#fdb46c', ro: 'Eocen', en: 'Eocene' },
   { id: 'paleocene', color: '#fda75f', ro: 'Paleocen', en: 'Paleocene' },
@@ -21,7 +21,7 @@ const NAME = Object.fromEntries(PERIODS.map((p) => [p.id, p]));
 const geologie: OdModule = {
   id: 'geologie',
   engine: 'g3-terrain',
-  title: { ro: 'Geologia, ce e sub oras', en: 'Geology, what lies under the city' },
+  title: { ro: 'Geologia, ce e sub oraș', en: 'Geology, what lies under the city' },
   question: { ro: 'Pe ce roci stă orașul și cât de vechi sunt?', en: 'What rocks does the city stand on, and how old are they?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['geology'],
@@ -51,15 +51,15 @@ const geologie: OdModule = {
     return [...byUnit.values()];
   },
   listView: (rows, lang) => ({
-    caption: { ro: 'Unitatile geologice din zona vizibila', en: 'Geological units in view' },
-    columns: [{ key: 'unit', label: { ro: 'Unitatea', en: 'Unit' } }, { key: 'label', label: { ro: 'Simbol', en: 'Symbol' } }, { key: 'age', label: { ro: 'Varsta', en: 'Age' } }],
+    caption: { ro: 'Unitățile geologice din zona vizibilă', en: 'Geological units in view' },
+    columns: [{ key: 'unit', label: { ro: 'Unitatea', en: 'Unit' } }, { key: 'label', label: { ro: 'Simbol', en: 'Symbol' } }, { key: 'age', label: { ro: 'Vârstă', en: 'Age' } }],
     rows: rows.map((r) => ({ id: String(r.id), unit: r.unit, label: r.label, age: NAME[String(r.period)]?.[lang] ?? '-' })),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Unitati geologice in zona', en: 'Geological units in view' }, value: rows.length },
-    { label: { ro: 'Varste diferite', en: 'Different ages' }, value: new Set(rows.map((r) => r.period)).size },
+    { label: { ro: 'Unități geologice în zonă', en: 'Geological units in view' }, value: rows.length },
+    { label: { ro: 'Vârste diferite', en: 'Different ages' }, value: new Set(rows.map((r) => r.period)).size },
   ],
-  story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} unitati geologice in zona vizibila, de ${s[1].value} varste.` : `${p.name.en}: ${s[0].value} geological units in view, of ${s[1].value} ages.`),
+  story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} unități geologice în zona vizibilă, de ${s[1].value} vârste.` : `${p.name.en}: ${s[0].value} geological units in view, of ${s[1].value} ages.`),
 };
 
 export default geologie;

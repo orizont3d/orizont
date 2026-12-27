@@ -29,9 +29,9 @@ const contururiCartiere: OdModule = {
     }
     return [...out.values()];
   },
-  listView: (rows) => ({ caption: { ro: 'Cartierele din zona vizibila', en: 'Districts in view' }, columns: [{ key: 'name', label: { ro: 'Nume', en: 'Name' } }], rows }),
-  stats: (rows): Stat[] => [{ label: { ro: 'Cartiere in zona vizibila', en: 'Districts in view' }, value: rows.length }],
-  story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} cartiere in zona vizibila.` : `${p.name.en}: ${s[0].value} districts in view.`),
+  listView: (rows) => ({ caption: { ro: 'Cartierele din zona vizibilă', en: 'Districts in view' }, columns: [{ key: 'name', label: { ro: 'Nume', en: 'Name' } }], rows }),
+  stats: (rows): Stat[] => [{ label: { ro: 'Cartiere în zona vizibilă', en: 'Districts in view' }, value: rows.length }],
+  story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} cartiere în zona vizibilă.` : `${p.name.en}: ${s[0].value} districts in view.`),
 };
 
 export default contururiCartiere;

@@ -31,7 +31,7 @@ export const TOUR: Record<Lang, { steps: TourStep[]; back: string; next: string;
       { anchor: ['stories'], title: 'Povești pe hartă', text: 'Vrei exemple? Stories deschide poveștile de pe harta orașului. Apasă Play pentru un tur ghidat, iar Esc ca să te oprești și să explorezi singur.', opens: 'stories' },
       { anchor: ['share', 'data'], title: 'Distribuie sau adaugă datele tale', text: 'Share copiază linkul către exact această vedere. La Data îți poți pune propriul fișier pe hartă. Atât, spor la explorat.' },
     ],
-    back: 'Înapoi', next: 'Mai departe', skip: 'Sari peste tur', done: 'Gata', start: 'Începe aici', of: (i, n) => `Pasul ${i} din ${n}`,
+    back: 'Înapoi', next: 'Mai departe', skip: 'Sări peste tur', done: 'Gata', start: 'Începe aici', of: (i, n) => `Pasul ${i} din ${n}`,
   },
 };
 

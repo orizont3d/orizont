@@ -220,7 +220,7 @@ export function endTitleProblems(steps: StepLike[]): string[] {
         if (/[\u2013\u2014]/.test(x)) out.push(`ET-12 ${where} ${lang}: a long dash in "${x}"`);
         if (/\S - \S/.test(x)) out.push(`ET-12 ${where} ${lang}: " - " in "${x}"`);
         // In Romanian the decimal comma (2,13) and the thousands with a space (5 881): no point between digits
-        if (lang === 'ro' && /\d\.\d/.test(x)) out.push(`ET-12 ${where} ro: a point between digits in "${x}" (2,13 / 5 881)`);
+        if (lang === 'ro' && /\d\.\d/.test(x)) out.push(`ET-12 ${where} ro: a point between digits în "${x}" (2,13 / 5 881)`);
       }
     }
   });

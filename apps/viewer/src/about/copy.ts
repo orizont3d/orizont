@@ -91,7 +91,7 @@ export const COPY: Record<AboutLang, {
     readTitle: 'Ce spune harta, și ce nu spune',
     reading: [
       { name: 'Necunoscutul rămâne necunoscut', text: 'O clădire fără înălțime e desenată joasă și gri, sau ca o fantomă transparentă: e acolo, dar nemăsurată. Nimic nu e ghicit în scala de culoare.' },
-      { name: 'Modelele spun că sunt modele', text: 'Felinarele așezate de-a lungul drumurilor, acoperișurile estimate din contur, strada udă după ploaie: fiecare e numit model în legenda lui.' },
+      { name: 'Modelele spun că sunt modele', text: 'Felinarele așezate de-a lungul drumurilor, acoperișurile estimate din contur, stradă udă după ploaie: fiecare e numit model în legenda lui.' },
       { name: 'Fiecare strat își spune sursa', text: 'Sursa, licența, nivelul și data citirii, în legendă, în inspector și în cartușul clipului.' },
     ],
     openEyebrow: 'Deschis',

@@ -8,7 +8,7 @@ import type { Lang } from '../../apps/viewer/src/core/types.ts';
 const retea: OdModule = {
   id: 'retea',
   engine: 'g5-people',
-  title: { ro: 'Reteaua, ca schema', en: 'The network as a diagram' },
+  title: { ro: 'Rețeaua, ca schemă', en: 'The network as a diagram' },
   question: { ro: 'Cum se leagă liniile, fără geografie?', en: 'How do the lines connect, without the geography?' },
   appliesTo: ['oras'],
   requires: ['transit-schematic'],
@@ -31,8 +31,8 @@ const retea: OdModule = {
       paint: { 'text-color': t.ui?.['text-primary'] ?? t.palette.ink, 'text-halo-color': t.palette.bg, 'text-halo-width': 1.4 } },
   ],
   legend: (t): LegendItem[] => [
-    { label: { ro: 'linie (culoarea ei; paralele pe acelasi coridor)', en: 'a line (its color; side by side on a shared corridor)' }, color: t.ui?.['accent-primary'] ?? t.palette.accent, kind: 'line' as const },
-    { label: { ro: 'statie', en: 'station' }, color: '#ffffff', kind: 'point' as const },
+    { label: { ro: 'linie (culoarea ei; paralele pe același coridor)', en: 'a line (its color; side by side on a shared corridor)' }, color: t.ui?.['accent-primary'] ?? t.palette.accent, kind: 'line' as const },
+    { label: { ro: 'stație', en: 'station' }, color: '#ffffff', kind: 'point' as const },
   ],
   rows: (features) => {
     const byLine = new Map<string, Row>();
@@ -51,12 +51,12 @@ const retea: OdModule = {
   listView: (rows, lang: Lang) => ({
     caption: { ro: 'Liniile și stațiile din zona vizibilă', en: 'Lines and stations in view' },
     columns: [{ key: 'kindLabel', label: { ro: 'Ce', en: 'What' } }, { key: 'name', label: { ro: 'Nume', en: 'Name' } }, { key: 'stretches', label: { ro: 'Tronsoane', en: 'Stretches' } }],
-    rows: rows.map((r) => ({ ...r, kindLabel: r.kind === 'line' ? (lang === 'ro' ? 'linie' : 'line') : (lang === 'ro' ? 'statie' : 'station') }))
+    rows: rows.map((r) => ({ ...r, kindLabel: r.kind === 'line' ? (lang === 'ro' ? 'linie' : 'line') : (lang === 'ro' ? 'stație' : 'station') }))
       .sort((a, b) => String((a as Row).kind).localeCompare(String((b as Row).kind)) || String((a as Row).name).localeCompare(String((b as Row).name), undefined, { numeric: true })),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Linii in zona vizibila', en: 'Lines in view' }, value: rows.filter((r) => r.kind === 'line').length },
-    { label: { ro: 'Statii in zona vizibila', en: 'Stations in view' }, value: rows.filter((r) => r.kind === 'station').length },
+    { label: { ro: 'Linii în zona vizibilă', en: 'Lines in view' }, value: rows.filter((r) => r.kind === 'line').length },
+    { label: { ro: 'Stații în zona vizibilă', en: 'Stations in view' }, value: rows.filter((r) => r.kind === 'station').length },
   ],
   story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} linii și ${s[1].value} stații, ca schemă.` : `${p.name.en}: ${s[0].value} lines and ${s[1].value} stations, as a diagram.`),
 };

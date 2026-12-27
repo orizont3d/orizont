@@ -9,7 +9,7 @@ const m: OdModule & { uats: string[] } = {
   engine: 'g5-people',
   uats: ['cluj-napoca', 'floresti'],
   title: { ro: 'Limitele UAT', en: 'UAT boundaries' },
-  question: { ro: 'Unde sunt limitele celor doua UAT?', en: 'Where are the boundaries of the two UATs?' },
+  question: { ro: 'Unde sunt limitele celor două UAT?', en: 'Where are the boundaries of the two UATs?' },
   helper: true,
   appliesTo: ['oras'],
   requires: ['green', 'green-boundaries', 'budget-neighbors-points'],   // BOTH sources: a layer on a source the module does not require is never added

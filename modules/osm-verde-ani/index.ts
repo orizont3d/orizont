@@ -7,8 +7,8 @@ const YEARS = Array.from({ length: 19 }, (_, i) => 2008 + i);
 const m: OdModule = {
   id: 'osm-verde-ani',
   engine: 'g1-data',
-  title: { ro: 'Spatii verzi cartate in OSM, pe ani', en: 'Green areas mapped in OSM, by year' },
-  question: { ro: 'Cand au aparut spatiile verzi pe harta OpenStreetMap?', en: 'When did the green areas appear on the OpenStreetMap map?' },
+  title: { ro: 'Spații verzi cartate în OSM, pe ani', en: 'Green areas mapped in OSM, by year' },
+  question: { ro: 'Când au apărut spațiile verzi pe harta OpenStreetMap?', en: 'When did the green areas appear on the OpenStreetMap map?' },
   appliesTo: ['oras'],
   requires: ['green'],
   epochs: { field: 'year', values: YEARS, label: { ro: 'Spații verzi cartate până la sfârșitul anului', en: 'Green areas mapped by the end of the year' } },
@@ -23,8 +23,8 @@ const m: OdModule = {
   layers: () => [],
   legend: (): LegendItem[] => [{ label: { ro: 'Cartat în OpenStreetMap până în anul arătat', en: 'Mapped in OpenStreetMap by the year shown' }, color: KIT_GREEN, kind: 'fill' }],
   rows: () => [],
-  listView: () => ({ caption: { ro: 'Spatii verzi cartate', en: 'Mapped green areas' }, columns: [], rows: [] }),
+  listView: () => ({ caption: { ro: 'Spații verzi cartate', en: 'Mapped green areas' }, columns: [], rows: [] }),
   stats: () => [],
-  story: (_s, p, lang) => (lang === 'ro' ? `${p.name.ro}: spatiile verzi cartate in OpenStreetMap, pe ani.` : `${p.name.en}: the green areas mapped in OpenStreetMap, by year.`),
+  story: (_s, p, lang) => (lang === 'ro' ? `${p.name.ro}: spațiile verzi cartate în OpenStreetMap, pe ani.` : `${p.name.en}: the green areas mapped in OpenStreetMap, by year.`),
 };
 export default m;

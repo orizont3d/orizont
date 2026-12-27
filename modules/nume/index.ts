@@ -36,19 +36,19 @@ const nume: OdModule = {
     return [...by.values()];
   },
   listView: (rows) => ({
-    caption: { ro: 'Numele din zona vizibila', en: 'The names in view' },
+    caption: { ro: 'Numele din zona vizibilă', en: 'The names in view' },
     columns: [
       { key: 'name', label: { ro: 'Azi', en: 'Today' } }, { key: 'old', label: { ro: 'Vechi', en: 'Old' } },
-      { key: 'hu', label: { ro: 'Maghiara', en: 'Hungarian' } }, { key: 'de', label: { ro: 'Germana', en: 'German' } },
+      { key: 'hu', label: { ro: 'Maghiară', en: 'Hungarian' } }, { key: 'de', label: { ro: 'Germană', en: 'German' } },
     ],
     rows: [...rows].sort((a, b) => String(a.name).localeCompare(String(b.name))),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Nume in zona vizibila', en: 'Names in view' }, value: rows.length },
+    { label: { ro: 'Nume în zona vizibilă', en: 'Names in view' }, value: rows.length },
     { label: { ro: 'Cu nume vechi', en: 'With an old name' }, value: rows.filter((r) => r.old).length },
   ],
   story: (s, p, lang) => lang === 'ro'
-    ? `${p.name.ro}, in zona vizibila: ${s[0].value} locuri cu un alt nume in OSM, ${s[1].value} cu un nume vechi.`
+    ? `${p.name.ro}, în zona vizibilă: ${s[0].value} locuri cu un alt nume în OSM, ${s[1].value} cu un nume vechi.`
     : `${p.name.en}, in view: ${s[0].value} places with another name in OSM, ${s[1].value} with an old name.`,
 };
 

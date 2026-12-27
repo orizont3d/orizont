@@ -4,7 +4,7 @@ import { fxOf } from '../../apps/viewer/src/core/fx.ts';
 // Roughly the busiest cell of a city centre, for the colour ramps and heights of the single-variable views.
 const SCALE = { trees: 120, pois: 80, buildings: 150 };
 
-const FIELDS = { trees: { ro: 'copaci', en: 'trees', color: '#d2fa23' }, pois: { ro: 'servicii', en: 'services', color: '#ffd166' }, buildings: { ro: 'cladiri', en: 'buildings', color: '#4fd1f0' } };
+const FIELDS = { trees: { ro: 'copaci', en: 'trees', color: '#d2fa23' }, pois: { ro: 'servicii', en: 'services', color: '#ffd166' }, buildings: { ro: 'clădiri', en: 'buildings', color: '#4fd1f0' } };
 
 /** The cells' opacity by zoom: whole up to fadeFrom, down to fadeMin by fadeTo (a constant when the range is empty). */
 export function hexOpacity(h: { opacity: number; fadeFrom: number; fadeTo: number; fadeMin: number }): number | unknown[] {
@@ -14,17 +14,17 @@ export function hexOpacity(h: { opacity: number; fadeFrom: number; fadeTo: numbe
 const hexagoane: OdModule = {
   id: 'hexagoane',
   engine: 'g5-people',
-  title: { ro: 'Orasul pe hexagoane', en: 'The city on hexagons' },
+  title: { ro: 'Orașul pe hexagoane', en: 'The city on hexagons' },
   question: { ro: 'Unde e orașul cel mai dens, în copaci, servicii și clădiri?', en: 'Where is the city densest, in trees, services and buildings?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['hex'],
   credits: (place) => [place.sources.hex?.credit ?? 'osm'],
   // Sub-views: what dominates (default), or one variable at a time (colour and height from that count alone).
   variants: [
-    { id: 'dominant', label: { ro: 'Ce domina', en: 'What dominates' } },
+    { id: 'dominant', label: { ro: 'Ce domină', en: 'What dominates' } },
     { id: 'trees', label: { ro: 'Copaci', en: 'Trees' } },
     { id: 'pois', label: { ro: 'Servicii', en: 'Services' } },
-    { id: 'buildings', label: { ro: 'Cladiri', en: 'Buildings' } },
+    { id: 'buildings', label: { ro: 'Clădiri', en: 'Buildings' } },
   ],
   layers: (t, variant = 'dominant') => {
     const one = variant in FIELDS ? (variant as keyof typeof FIELDS) : null;
@@ -51,13 +51,13 @@ const hexagoane: OdModule = {
     // Numbers at the ramp's stops, the height's rule and its floor, and the scale said to be the same in every city
     // (course audit, G11 / V4 / V10): a cell is ~0.1 km2.
     if (one) return [
-      { label: { ro: `0 ${FIELDS[one].ro} pe celula`, en: `0 ${FIELDS[one].en} per cell` }, color: t.palette.bg },
+      { label: { ro: `0 ${FIELDS[one].ro} pe celulă`, en: `0 ${FIELDS[one].en} per cell` }, color: t.palette.bg },
       { label: { ro: `4 ${FIELDS[one].ro}`, en: `4 ${FIELDS[one].en}` }, color: t.mode === 'dark' ? '#2a3550' : '#d8d4cb' },
       { label: { ro: `${SCALE[one]} ${FIELDS[one].ro} și peste (aceeași scară în toate orașele)`, en: `${SCALE[one]} ${FIELDS[one].en} and more (the same scale in every city)` }, color: FIELDS[one].color },
       { label: { ro: `înălțimea: ${SCALE[one]} = 600 m, peste o podea de ${fxOf(t).hex.floor} m (și celulele goale)`, en: `height: ${SCALE[one]} = 600 m, over a ${fxOf(t).hex.floor} m floor (empty cells too)` }, color: FIELDS[one].color },
     ];
     return [
-      ...Object.values(FIELDS).map((f) => ({ label: { ro: `domina ${f.ro}`, en: `${f.en} dominate` }, color: f.color })),
+      ...Object.values(FIELDS).map((f) => ({ label: { ro: `domină ${f.ro}`, en: `${f.en} dominate` }, color: f.color })),
       { label: { ro: `înălțimea: totalul celulei, 1 = 2,5 m, peste o podea de ${fxOf(t).hex.floor} m`, en: `height: the cell's total, 1 = 2.5 m, over a ${fxOf(t).hex.floor} m floor` }, color: t.palette.ink },
     ];
   },
@@ -70,21 +70,21 @@ const hexagoane: OdModule = {
     return [...byId.values()];
   },
   listView: (rows, lang) => ({
-    caption: { ro: 'Cele mai dense hexagoane din zona vizibila (~0,1 km2 fiecare)', en: 'The densest hexagons in view (~0.1 km2 each)' },
+    caption: { ro: 'Cele mai dense hexagoane din zona vizibilă (~0,1 km2 fiecare)', en: 'The densest hexagons in view (~0.1 km2 each)' },
     columns: [
       { key: 'id', label: { ro: 'Celula H3', en: 'H3 cell' } },
-      { key: 'buildings', label: { ro: lang === 'ro' ? 'Cladiri' : 'Buildings', en: 'Buildings' }, format: 'number' },
+      { key: 'buildings', label: { ro: lang === 'ro' ? 'Clădiri' : 'Buildings', en: 'Buildings' }, format: 'number' },
       { key: 'trees', label: { ro: 'Copaci', en: 'Trees' }, format: 'number' },
       { key: 'pois', label: { ro: 'Servicii', en: 'Services' }, format: 'number' },
     ],
     rows: [...rows].sort((a, b) => Number(b.total) - Number(a.total)).slice(0, 30),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Hexagoane in zona', en: 'Hexagons in view' }, value: rows.length },
+    { label: { ro: 'Hexagoane în zonă', en: 'Hexagons in view' }, value: rows.length },
     { label: { ro: 'Copaci / servicii / clădiri', en: 'Trees / services / buildings' }, value: `${rows.reduce((a, r) => a + Number(r.trees), 0)} / ${rows.reduce((a, r) => a + Number(r.pois), 0)} / ${rows.reduce((a, r) => a + Number(r.buildings), 0)}` },
   ],
   distribution: (rows, _t, lang) => (Object.keys(FIELDS) as (keyof typeof FIELDS)[]).map((k) => ({
-    label: `${lang === 'ro' ? 'domina' : 'dominated by'} ${FIELDS[k][lang]}`,
+    label: `${lang === 'ro' ? 'domină' : 'dominated by'} ${FIELDS[k][lang]}`,
     value: rows.filter((r) => Number(r[k]) >= Math.max(...(Object.keys(FIELDS) as (keyof typeof FIELDS)[]).map((o) => Number(r[o])))).length,
     color: FIELDS[k].color,
   })).filter((d) => d.value > 0),

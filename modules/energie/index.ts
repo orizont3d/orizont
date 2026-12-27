@@ -15,14 +15,14 @@ export function powerLegend(t: { mode: 'light' | 'dark' }, publicData: boolean) 
   return publicData
     ? [
       { label: { ro: 'linii electrice', en: 'power lines' }, color: GLOW[t.mode], kind: 'line' as const },
-      { label: { ro: 'statii, centrale, generatoare', en: 'substations, plants, generators' }, color: GLOW[t.mode], kind: 'point' as const },
-      { label: { ro: 'acoperis cu potential solar; generatoare solare', en: 'roof with solar potential; solar generators' }, color: SOLAR[t.mode], kind: 'fill' as const },
+      { label: { ro: 'stații, centrale, generatoare', en: 'substations, plants, generators' }, color: GLOW[t.mode], kind: 'point' as const },
+      { label: { ro: 'acoperiș cu potențial solar; generatoare solare', en: 'roof with solar potential; solar generators' }, color: SOLAR[t.mode], kind: 'fill' as const },
     ]
     : [
       // the width follows the OSM kind (line, cable, minor line); the voltage is not read, the public data does not carry it.
-      { label: { ro: 'linii electrice (grosimea = tipul: linie, cablu, linie minora)', en: 'power lines (width = kind: line, cable, minor line)' }, color: GLOW[t.mode], kind: 'line' as const },
-      { label: { ro: 'statii, centrale, transformatoare', en: 'substations, plants, transformers' }, color: GLOW[t.mode], kind: 'point' as const },
-      { label: { ro: 'acoperis cu potential solar; generatoare solare', en: 'roof with solar potential; solar generators' }, color: SOLAR[t.mode], kind: 'fill' as const },
+      { label: { ro: 'linii electrice (grosimea = tipul: linie, cablu, linie minoră)', en: 'power lines (width = kind: line, cable, minor line)' }, color: GLOW[t.mode], kind: 'line' as const },
+      { label: { ro: 'stații, centrale, transformatoare', en: 'substations, plants, transformers' }, color: GLOW[t.mode], kind: 'point' as const },
+      { label: { ro: 'acoperiș cu potențial solar; generatoare solare', en: 'roof with solar potential; solar generators' }, color: SOLAR[t.mode], kind: 'fill' as const },
     ];
 }
 
@@ -33,7 +33,7 @@ const energie: OdModule = {
   question: { ro: 'Pe unde vine curentul, și cât ar putea face orașul singur?', en: 'Where does the power come from, and how much could the city make itself?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['power', 'buildings'],
-  subunit: { metric: 'power_nodes', label: { ro: 'noduri de retea pe km² (numarul)', en: 'grid nodes per km² (the count)' }, perKm2: true, noun: { ro: 'noduri', en: 'nodes' } },
+  subunit: { metric: 'power_nodes', label: { ro: 'noduri de rețea pe km² (numărul)', en: 'grid nodes per km² (the count)' }, perKm2: true, noun: { ro: 'noduri', en: 'nodes' } },
   // Where the place names the day's one source line (grid, yield, city hall counter), that line; else OpenStreetMap and PVGIS.
   credits: (place) => (place.credits['power-sources'] ? ['power-sources'] : [place.sources.power?.credit ?? 'osm', 'pvgis']),
   layers: (t) => [
@@ -83,23 +83,23 @@ const energie: OdModule = {
     return [...byId.values()];
   },
   listView: (rows, lang) => ({
-    caption: { ro: 'Reteaua electrica din zona vizibila', en: 'The power network in view' },
+    caption: { ro: 'Rețeaua electrică din zona vizibilă', en: 'The power network in view' },
     columns: [
       { key: 'label', label: { ro: 'Element', en: 'Element' } },
       { key: 'kindLabel', label: { ro: 'Tip', en: 'Kind' } },
     ],
     rows: rows.filter((r) => r.kind !== 'roof' && !r.unnumbered).sort((a, b) => rank(a) - rank(b)).slice(0, 40).map((r) => ({
-      ...r, label: r.name ?? (lang === 'ro' ? 'fara nume' : 'unnamed'),
-      kindLabel: ({ line: { ro: 'linie', en: 'line' }, cable: { ro: 'cablu', en: 'cable' }, minor_line: { ro: 'linie minora', en: 'minor line' }, substation: { ro: 'statie', en: 'substation' }, plant: { ro: 'centrala', en: 'plant' }, generator: { ro: 'generator', en: 'generator' }, transformer: { ro: 'transformator', en: 'transformer' } } as Record<string, { ro: string; en: string }>)[String(r.lineKind ?? r.kind)]?.[lang] ?? String(r.lineKind ?? r.kind),
+      ...r, label: r.name ?? (lang === 'ro' ? 'fără nume' : 'unnamed'),
+      kindLabel: ({ line: { ro: 'linie', en: 'line' }, cable: { ro: 'cablu', en: 'cable' }, minor_line: { ro: 'linie minoră', en: 'minor line' }, substation: { ro: 'stație', en: 'substation' }, plant: { ro: 'centrală', en: 'plant' }, generator: { ro: 'generator', en: 'generator' }, transformer: { ro: 'transformator', en: 'transformer' } } as Record<string, { ro: string; en: string }>)[String(r.lineKind ?? r.kind)]?.[lang] ?? String(r.lineKind ?? r.kind),
     })),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Linii electrice in zona', en: 'Power lines in view' }, value: rows.some((r) => r.unnumbered) && !rows.some((r) => r.kind === 'line' && !r.unnumbered) ? null : rows.filter((r) => r.kind === 'line' && !r.unnumbered).length },
-    { label: { ro: 'Statii si centrale', en: 'Substations and plants' }, value: rows.filter((r) => r.kind === 'substation' || r.kind === 'plant').length },
-    { label: { ro: 'Acoperisuri cu potential solar', en: 'Roofs with solar potential' }, value: Math.round(rows.filter((r) => r.kind === 'roof').reduce((a, r) => a + Number(r.ha), 0)), unit: 'ha' },
+    { label: { ro: 'Linii electrice în zonă', en: 'Power lines in view' }, value: rows.some((r) => r.unnumbered) && !rows.some((r) => r.kind === 'line' && !r.unnumbered) ? null : rows.filter((r) => r.kind === 'line' && !r.unnumbered).length },
+    { label: { ro: 'Stații și centrale', en: 'Substations and plants' }, value: rows.filter((r) => r.kind === 'substation' || r.kind === 'plant').length },
+    { label: { ro: 'Acoperișuri cu potențial solar', en: 'Roofs with solar potential' }, value: Math.round(rows.filter((r) => r.kind === 'roof').reduce((a, r) => a + Number(r.ha), 0)), unit: 'ha' },
   ],
   story: (s, p, lang) => lang === 'ro'
-    ? `${p.name.ro}: ${s[0].value === null ? '' : `${s[0].value} linii si `}${s[1].value} statii in zona vizibila; ${s[2].value} ha de acoperisuri cu potential solar.`
+    ? `${p.name.ro}: ${s[0].value === null ? '' : `${s[0].value} linii si `}${s[1].value} stații în zona vizibilă; ${s[2].value} ha de acoperișuri cu potențial solar.`
     : `${p.name.en}: ${s[0].value === null ? '' : `${s[0].value} lines and `}${s[1].value} substations in view; ${s[2].value} ha of roofs with solar potential.`,
 };
 

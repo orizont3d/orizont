@@ -52,7 +52,7 @@ const m: OdModule = {
     { label: { ro: 'de la {budget_neighbors.b2} la {budget_neighbors.b3} lei', en: '{budget_neighbors.b2} to {budget_neighbors.b3} lei' }, color: KIT_RAMP[2], kind: 'fill' },
     { label: { ro: 'de la {budget_neighbors.b1} la {budget_neighbors.b2} lei', en: '{budget_neighbors.b1} to {budget_neighbors.b2} lei' }, color: KIT_RAMP[1], kind: 'fill' },
     { label: { ro: 'sub {budget_neighbors.b1} lei', en: 'under {budget_neighbors.b1} lei' }, color: KIT_RAMP[0], kind: 'fill' },
-    { label: { ro: 'nicio cheltuiala raportata pe acest cod', en: 'no spending reported on this code' }, color: NO_DATA, kind: 'fill' },
+    { label: { ro: 'nicio cheltuială raportată pe acest cod', en: 'no spending reported on this code' }, color: NO_DATA, kind: 'fill' },
   ],
   rows: (features) => {
     const seen = new Map<string, Row>();
@@ -64,14 +64,14 @@ const m: OdModule = {
     return [...seen.values()];
   },
   listView: (rows) => ({
-    caption: { ro: 'Cheltuielile pe parcuri ale UAT-urilor din zona vizibila', en: 'Parks spending of the UATs in view' },
+    caption: { ro: 'Cheltuielile pe parcuri ale UAT-urilor din zona vizibilă', en: 'Parks spending of the UATs in view' },
     columns: [
       { key: 'name', label: { ro: 'UAT', en: 'UAT' } },
       { key: 'mean_per_resident', label: { ro: 'Lei pe locuitor pe an', en: 'Lei per resident a year' }, format: 'number' },
       { key: 'mean_lei', label: { ro: 'Lei pe an', en: 'Lei a year' }, format: 'number' },
       { key: 'years_with_data', label: { ro: 'Ani cu date (din 4)', en: 'Years with data (of 4)' }, format: 'number' },
-      { key: 'capital_pct', label: { ro: 'Lucrari de capital, %', en: 'Capital works, %' }, format: 'number' },
-      { key: 'population', label: { ro: 'Populatia (2021)', en: 'Population (2021)' }, format: 'number' },
+      { key: 'capital_pct', label: { ro: 'Lucrări de capital, %', en: 'Capital works, %' }, format: 'number' },
+      { key: 'population', label: { ro: 'Populația (2021)', en: 'Population (2021)' }, format: 'number' },
     ],
     rows: [...rows].sort((a, b) => Number(b.mean_per_resident ?? -1) - Number(a.mean_per_resident ?? -1)),
   }),

@@ -92,7 +92,7 @@ export function suggest(text: string, lang: Lang, gazetteer: Entry[], max = 6): 
   if (!kindHeard) {
     const last = t.split(' ').pop() ?? '';
     const head = raw.slice(0, raw.length - last.length).trimEnd();
-    const start = head || (lang === 'ro' ? 'cate' : 'how many');
+    const start = head || (lang === 'ro' ? 'câte' : 'how many');
     return KINDS.map((k) => k.label[lang]).filter((w) => !last || fold(w).startsWith(last)).slice(0, max).map((w) => `${start} ${w}`);
   }
   if (!DIST.test(t)) {

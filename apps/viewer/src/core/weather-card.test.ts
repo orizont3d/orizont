@@ -45,7 +45,7 @@ describe('the real weather card', () => {
     expect(weatherCard(snap(), '2026-10-26T13:00', '2026-10-26T12:40')?.forecast).toBe(true);
     expect(weatherCard(snap(), '2026-10-26T12:00', '2026-10-26T12:40')?.forecast).toBe(false);
     const l = weatherLines(weatherCard(snap(), '2026-10-26T13:00', '2026-10-21T21:29')!, 'ro', '2026-10-21T21:29');
-    expect(l.when).toBe('13:00, 26 oct · prognoza din 21 oct');
+    expect(l.when).toBe('13:00, 26 oct · prognoză din 21 oct');
   });
 
   it('writes the card in both languages', () => {

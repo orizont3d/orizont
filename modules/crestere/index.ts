@@ -23,24 +23,24 @@ export const rampOf = (name: unknown) => (RAMPS as Record<string, { light: strin
 export const RAMP = RAMPS.a;
 const themeRamp = (t: { mode: 'light' | 'dark'; fx?: unknown }) => rampOf((t.fx as { hectareRise?: { ramp?: string } } | undefined)?.hectareRise?.ramp)[t.mode];
 const label = (epoch: number, lang: 'ro' | 'en') =>
-  epoch === 1975 ? (lang === 'ro' ? 'inainte de 1975' : 'before 1975') : `${epoch - 5}-${epoch}`;
+  epoch === 1975 ? (lang === 'ro' ? 'înainte de 1975' : 'before 1975') : `${epoch - 5}-${epoch}`;
 
 const crestere: OdModule = {
   id: 'crestere',
   engine: 'g5-people',
-  title: { ro: 'Cresterea orasului', en: 'How the city grew' },
+  title: { ro: 'Creșterea orașului', en: 'How the city grew' },
   question: { ro: 'Când s-a construit fiecare bucată de oraș?', en: 'When was each patch of the city built?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['growth'],
   // The growth's own credit (the global file's on the map's copy of a place without one), ghsl as before
   credits: (place) => [place.sources.growth?.credit ?? 'ghsl'],
   // A counter over these epochs names their ranges, never a year.
-  epochs: { field: 'epoch', values: EPOCHS, label: { ro: 'Construit pana in', en: 'Built by' }, note: { ro: 'epoca primei construiri, celulă de 1 ha, nu anul clădirii', en: "epoch of first built-up, 1 ha cell, not the building's year" } },
+  epochs: { field: 'epoch', values: EPOCHS, label: { ro: 'Construit până în', en: 'Built by' }, note: { ro: 'epoca primei construiri, celulă de 1 ha, nu anul clădirii', en: "epoch of first built-up, 1 ha cell, not the building's year" } },
   // N14: how much more was built in each neighbourhood between the two census years (GHSL 2010 -> 2020 stands
   // for 2011 -> 2021); built-up area, not people: the census figures per neighbourhood are not open data. Each
   // neighbourhood's built-up hectares in 1975 and in 2020, one line each (GHSL).
   slope: { from: 'built_1975_ha', to: 'built_2020_ha', moments: ['1975', '2020'], label: { ro: 'Hectare construite pe cartiere, 1975 și 2020', en: 'Built-up hectares by neighborhood, 1975 and 2020' }, unit: 'ha' },
-  subunit: { metric: 'growth_2010_2020_pct', label: { ro: 'Construit in plus 2010-2020', en: 'Built-up growth 2010-2020' }, unit: '%', signed: true },
+  subunit: { metric: 'growth_2010_2020_pct', label: { ro: 'Construit în plus 2010-2020', en: 'Built-up growth 2010-2020' }, unit: '%', signed: true },
   // The planet tier of a point with no place of its own is a RASTER PMTiles (one colour per epoch, 100 m cells shown
   // at the tile pixel, ~150 m at the equator); a place's own cut stays vector. The map draws the layer that fits the
   // source (map/style-layers.ts).
@@ -63,7 +63,7 @@ const crestere: OdModule = {
     paint: { 'raster-opacity': 0.85, 'raster-resampling': 'nearest', 'raster-fade-duration': 0 },
   }],
   legend: (t) => [...EPOCHS.map((e, i) => ({ label: { ro: label(e, 'ro'), en: label(e, 'en') }, color: themeRamp(t)[i] })),
-    { label: { ro: 'hasurat: nou fata de pasul de dinainte', en: 'hatched: new since the step before' }, color: t.ui?.['text-primary'] ?? t.palette.ink }],
+    { label: { ro: 'hașurat: nou față de pasul de dinainte', en: 'hatched: new since the step before' }, color: t.ui?.['text-primary'] ?? t.palette.ink }],
   rows: (features) => {
     const byId = new Map<string, Row>();
     for (const f of features) {
@@ -77,7 +77,7 @@ const crestere: OdModule = {
     for (const r of rows) count.set(Number(r.epoch), (count.get(Number(r.epoch)) ?? 0) + Number(r.ha));
     const total = [...count.values()].reduce((a, b) => a + b, 0) || 1;
     return {
-      caption: { ro: 'Suprafata construita din zona vizibila, pe epoci', en: 'Built-up area in view, by epoch' },
+      caption: { ro: 'Suprafața construită din zona vizibilă, pe epoci', en: 'Built-up area in view, by epoch' },
       columns: [
         { key: 'label', label: { ro: 'Epoca', en: 'Epoch' } },
         { key: 'ha', label: { ro: 'Hectare', en: 'Hectares' }, format: 'number' },
@@ -92,9 +92,9 @@ const crestere: OdModule = {
     const before = ha((r) => Number(r.epoch) === 1975);
     const after2000 = ha((r) => Number(r.epoch) > 2000);
     return [
-      { label: { ro: 'Suprafata construita in zona vizibila', en: 'Built-up area in view' }, value: Math.round(n), unit: 'ha' },
+      { label: { ro: 'Suprafața construită în zona vizibilă', en: 'Built-up area in view' }, value: Math.round(n), unit: 'ha' },
       { label: { ro: 'Construit înainte de 1975', en: 'Built before 1975' }, value: Math.round((100 * before) / n), unit: '%' },
-      { label: { ro: 'Construit dupa 2000', en: 'Built after 2000' }, value: Math.round((100 * after2000) / n), unit: '%' },
+      { label: { ro: 'Construit după 2000', en: 'Built after 2000' }, value: Math.round((100 * after2000) / n), unit: '%' },
     ];
   },
   distribution: (rows, t, lang) => EPOCHS.map((e, i) => ({ label: label(e, lang), value: rows.filter((r) => Number(r.epoch) === e).reduce((a, r) => a + Number(r.ha), 0), color: themeRamp(t)[i] })).filter((d) => d.value > 0),

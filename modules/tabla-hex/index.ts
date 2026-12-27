@@ -18,7 +18,7 @@ const tablaHex: OdModule = {
   id: 'tabla-hex',
   engine: 'g5-people',
   group: 'acces-parc',
-  title: { ro: 'Tabla de hexagoane: drumul pe jos până la un parc', en: 'The hex board: the walk to a park' },
+  title: { ro: 'Tablă de hexagoane: drumul pe jos până la un parc', en: 'The hex board: the walk to a park' },
   question: { ro: 'Ce spune fiecare hexagon despre drumul pe jos până la un parc, și ce se schimbă când hexagonul crește?', en: 'What does each hexagon say about the walk to a park, and what changes when the hexagon grows?' },
   appliesTo: ['oras'],
   requires: ['play'],

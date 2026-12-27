@@ -95,7 +95,7 @@ export function controlsOf(parsed: { place: { name: string } | null; layer: stri
  *  estimated, 7 schools" / "straight line, 750 m, 9 schools". */
 export function valueText(c: Controls, count: number | null, lang: Lang): string {
   const n = count === null ? '' : `, ${countKind(count, c.kind, lang)}`;
-  if (lang === 'ro') return c.mode === 'walk' ? `izocrona pe jos de ${c.minutes} minute, pe rețeaua de străzi, 4,5 km/h, estimată${n}` : `linie dreaptă, ${distText(c.metres, lang)}${n}`;
+  if (lang === 'ro') return c.mode === 'walk' ? `izocronă pe jos de ${c.minutes} minute, pe rețeaua de străzi, 4,5 km/h, estimată${n}` : `linie dreaptă, ${distText(c.metres, lang)}${n}`;
   return c.mode === 'walk' ? `${c.minutes}-minute walking isochrone, on the street network, 4.5 km/h, estimated${n}` : `straight line, ${distText(c.metres, lang)}${n}`;
 }
 

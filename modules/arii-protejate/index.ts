@@ -5,9 +5,9 @@ import type { LegendItem, OdModule, Row, Stat } from '../../apps/viewer/src/core
 import type { Lang } from '../../apps/viewer/src/core/types.ts';
 
 const KINDS: Record<string, { ro: string; en: string; color: string }> = {
-  national: { ro: 'Rezervatie sau monument al naturii', en: 'Nature reserve or monument', color: '#2b9666' },
+  national: { ro: 'Rezervație sau monument al naturii', en: 'Nature reserve or monument', color: '#2b9666' },
   sci: { ro: 'Natura 2000, habitate (SCI / SAC)', en: 'Natura 2000, habitats (SCI / SAC)', color: '#56c08a' },
-  spa: { ro: 'Natura 2000, pasari (SPA)', en: 'Natura 2000, birds (SPA)', color: '#4c8fe0' },
+  spa: { ro: 'Natura 2000, păsări (SPA)', en: 'Natura 2000, birds (SPA)', color: '#4c8fe0' },
 };
 const kindLabel = (k: unknown, lang: Lang) => KINDS[String(k)]?.[lang] ?? String(k ?? '');
 
@@ -20,7 +20,7 @@ const arii: OdModule = {
   requires: ['protected'],
   credits: () => ['mmap-arii'],
   limits: {
-    ro: 'Setul national al Ministerului Mediului (2025), simplificat la ~10 m: contururile sunt orientative, nu cadastrale. OSM nu e folosit (are doar 9 obiecte in zona).',
+    ro: 'Setul național al Ministerului Mediului (2025), simplificat la ~10 m: contururile sunt orientative, nu cadastrale. OSM nu e folosit (are doar 9 obiecte în zonă).',
     en: 'The Ministry of Environment\'s national set (2025), simplified to ~10 m: the outlines are indicative, not cadastral. OSM is not used (it has only 9 objects here).',
   },
   layers: (t) => [
@@ -46,16 +46,16 @@ const arii: OdModule = {
     return [...by.values()];
   },
   listView: (rows, lang) => ({
-    caption: { ro: 'Ariile protejate din zona vizibila', en: 'Protected areas in view' },
+    caption: { ro: 'Ariile protejate din zona vizibilă', en: 'Protected areas in view' },
     columns: [
       { key: 'name', label: { ro: 'Nume', en: 'Name' } }, { key: 'code', label: { ro: 'Cod', en: 'Code' } }, { key: 'kindLabel', label: { ro: 'Tip', en: 'Kind' } },
-      { key: 'ha', label: { ro: 'ha in total', en: 'ha in all' }, format: 'number' }, { key: 'in_place_ha', label: { ro: 'ha in oras', en: 'ha in the city' }, format: 'number' },
+      { key: 'ha', label: { ro: 'ha în total', en: 'ha in all' }, format: 'number' }, { key: 'in_place_ha', label: { ro: 'ha în oraș', en: 'ha in the city' }, format: 'number' },
     ],
     rows: rows.map<Row>((r) => ({ ...r, kindLabel: kindLabel(r.kind, lang) })).sort((a, b) => Number(b.in_place_ha ?? 0) - Number(a.in_place_ha ?? 0) || String(a.name).localeCompare(String(b.name))),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Arii in zona vizibila', en: 'Areas in view' }, value: rows.length },
-    { label: { ro: 'Din care intra in oras', en: 'Of which enter the city' }, value: rows.filter((r) => Number(r.in_place_ha ?? 0) > 0).length },
+    { label: { ro: 'Arii în zona vizibilă', en: 'Areas in view' }, value: rows.length },
+    { label: { ro: 'Din care intră în oraș', en: 'Of which enter the city' }, value: rows.filter((r) => Number(r.in_place_ha ?? 0) > 0).length },
   ],
   story: (s, p, lang) => lang === 'ro'
     ? `${p.name.ro}: ${s[0].value} arii protejate în zona vizibilă, ${s[1].value} intră în oraș.`

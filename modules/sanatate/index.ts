@@ -3,12 +3,12 @@ import { serviceModule } from '../_shared/services-by-kind.ts';
 
 export default serviceModule({
   id: 'sanatate', engine: 'g5-people', cat: 'health',
-  title: { ro: 'Spitale si clinici', en: 'Hospitals and clinics' },
-  question: { ro: 'Cat de departe e cel mai apropiat medic?', en: 'How far is the nearest doctor?' },
-  noun: { ro: 'Locuri de sanatate', en: 'Health places' },
+  title: { ro: 'Spitale și clinici', en: 'Hospitals and clinics' },
+  question: { ro: 'Cât de departe e cel mai apropiat medic?', en: 'How far is the nearest doctor?' },
+  noun: { ro: 'Locuri de sănătate', en: 'Health places' },
   kinds: [
     { key: 'hospital', label: { ro: 'Spital', en: 'Hospital' }, color: '#d55e00' },
-    { key: 'clinic', label: { ro: 'Clinica', en: 'Clinic' }, color: '#e69f00' },
+    { key: 'clinic', label: { ro: 'Clinică', en: 'Clinic' }, color: '#e69f00' },
     { key: 'doctors', label: { ro: 'Cabinet medical', en: "Doctor's practice" }, color: '#cc79a7' },
   ],
   limits: {

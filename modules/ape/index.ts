@@ -18,7 +18,7 @@ function areaColor(t: Parameters<OdModule['layers']>[0]) {
 const ape: OdModule = {
   id: 'ape',
   engine: 'g3-terrain',
-  title: { ro: 'Apele, vazute si ascunse', en: 'Waters, seen and hidden' },
+  title: { ro: 'Apele, văzute și ascunse', en: 'Waters, seen and hidden' },
   question: { ro: 'Pe unde curge apa prin oraș, și pe unde curge pe dedesubt?', en: 'Where does water run through the city, and where does it run underneath?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['water'],
@@ -56,12 +56,12 @@ const ape: OdModule = {
   ],
   legend: (t) => [
     ...(rampAt(t, 0) ? [
-      { label: { ro: 'parau, sant', en: 'stream, ditch' }, color: rampAt(t, 0.3)!, kind: 'line' as const },
+      { label: { ro: 'pârâu, șanț', en: 'stream, ditch' }, color: rampAt(t, 0.3)!, kind: 'line' as const },
       { label: { ro: 'canal', en: 'canal' }, color: rampAt(t, 0.55)!, kind: 'line' as const },
-      { label: { ro: 'rau', en: 'river' }, color: rampAt(t, 0.85)!, kind: 'line' as const },
-    ] : [{ label: { ro: 'rau, parau, canal', en: 'river, stream, canal' }, color: WATER[t.mode], kind: 'line' as const }]),
+      { label: { ro: 'râu', en: 'river' }, color: rampAt(t, 0.85)!, kind: 'line' as const },
+    ] : [{ label: { ro: 'râu, pârâu, canal', en: 'river, stream, canal' }, color: WATER[t.mode], kind: 'line' as const }]),
     { label: { ro: 'curge ascuns (canalizat, acoperit)', en: 'runs hidden (culverted, covered)' }, color: t.mode === 'dark' ? '#d2fa23' : '#c2185b', kind: 'dashed' as const },
-    { label: { ro: 'lacuri, balti', en: 'lakes, ponds' }, color: rampAt(t, 0.7) ?? WATER[t.mode], kind: 'fill' },
+    { label: { ro: 'lacuri, bălți', en: 'lakes, ponds' }, color: rampAt(t, 0.7) ?? WATER[t.mode], kind: 'fill' },
   ],
   rows: (features) => {
     const byId = new Map<string, Row>();
@@ -75,22 +75,22 @@ const ape: OdModule = {
   listView: (rows, lang) => {
     const byName = new Map<string, { kind: string; hidden: number; n: number }>();
     for (const r of rows) {
-      const key = r.name ? String(r.name) : (lang === 'ro' ? 'fara nume' : 'unnamed');
+      const key = r.name ? String(r.name) : (lang === 'ro' ? 'fără nume' : 'unnamed');
       const g = byName.get(key) ?? { kind: String(r.kind), hidden: 0, n: 0 };
       byName.set(key, { kind: g.kind, hidden: g.hidden + Number(r.hidden), n: g.n + 1 });
     }
     return {
-      caption: { ro: 'Apele din zona vizibila', en: 'Waters in view' },
-      columns: [{ key: 'label', label: { ro: 'Apa', en: 'Water' } }, { key: 'kind', label: { ro: 'Tip', en: 'Kind' } }, { key: 'hiddenLabel', label: { ro: 'Ascunsa?', en: 'Hidden?' } }],
+      caption: { ro: 'Apele din zona vizibilă', en: 'Waters in view' },
+      columns: [{ key: 'label', label: { ro: 'Apa', en: 'Water' } }, { key: 'kind', label: { ro: 'Tip', en: 'Kind' } }, { key: 'hiddenLabel', label: { ro: 'Ascunsă?', en: 'Hidden?' } }],
       rows: [...byName.entries()].sort((a, b) => b[1].hidden - a[1].hidden || b[1].n - a[1].n).slice(0, 40)
-        .map(([name, g]) => ({ id: name, label: name, kind: g.kind, hiddenLabel: g.hidden ? (lang === 'ro' ? 'partial sub pamant' : 'partly underground') : '-' })),
+        .map(([name, g]) => ({ id: name, label: name, kind: g.kind, hiddenLabel: g.hidden ? (lang === 'ro' ? 'parțial sub pământ' : 'partly underground') : '-' })),
     };
   },
   stats: (rows): Stat[] => [
-    { label: { ro: 'Cursuri de apa in zona', en: 'Watercourses in view' }, value: rows.length },
+    { label: { ro: 'Cursuri de apă în zonă', en: 'Watercourses in view' }, value: rows.length },
     { label: { ro: 'Segmente ascunse', en: 'Hidden segments' }, value: rows.filter((r) => Number(r.hidden) === 1).length },
   ],
-  story: (s, p, lang) => lang === 'ro' ? `${p.name.ro}: ${s[0].value} cursuri de apa in zona vizibila, ${s[1].value} segmente curg ascunse.` : `${p.name.en}: ${s[0].value} watercourses in view, ${s[1].value} segments run hidden.`,
+  story: (s, p, lang) => lang === 'ro' ? `${p.name.ro}: ${s[0].value} cursuri de apă în zona vizibilă, ${s[1].value} segmente curg ascunse.` : `${p.name.en}: ${s[0].value} watercourses in view, ${s[1].value} segments run hidden.`,
 };
 
 export default ape;

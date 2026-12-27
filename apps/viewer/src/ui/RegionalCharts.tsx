@@ -23,7 +23,7 @@ export interface Shapes { viewBox: [number, number, number, number]; paths: Reco
 
 const T = {
   ro: {
-    svg: 'Descarcă SVG', png: 'Descarcă PNG', median: 'mediana', unstable: 'sub 500 de locuitori (instabil)', focus: 'Unitatea în centru', none: 'niciuna',
+    svg: 'Descarcă SVG', png: 'Descarcă PNG', median: 'mediană', unstable: 'sub 500 de locuitori (instabil)', focus: 'Unitatea în centru', none: 'niciuna',
     stripDesc: (n: number, med: string) => `Un punct pentru fiecare dintre cele ${n} unități cu date; mediana ${med}.`,
     ecological: 'Relația dintre unități nu descrie oamenii din ele și nu e o cauză (eroarea ecologică).', axes: 'Axele pornesc de la zero.',
     missing: (k: number) => `${k} unități fără una dintre cele două valori nu sunt desenate.`, needTwo: 'Alege doi indicatori numerici pentru dispersie.',

@@ -43,7 +43,7 @@ describe('the local answer note,', () => {
   }
   it('a kind only the service counts says "not available yet", in English and Romanian', () => {
     expect(text('en', 'story.onlyTheQueryServiceCounts')).toBe('Not available yet: only the question service can count this.');
-    expect(text('ro', 'story.onlyTheQueryServiceCounts')).toBe('Inca indisponibil: doar serviciul de intrebari poate numara asta.');
+    expect(text('ro', 'story.onlyTheQueryServiceCounts')).toBe('Încă indisponibil: doar serviciul de întrebări poate număra asta.');
     expect(serviceOnly('how many pharmacies within 10 minutes walk of Piata Unirii')).toBe(true);
     expect(serviceOnly('cate parcuri sunt la 10 minute de Piata Unirii')).toBe(true);
     expect(serviceOnly('how many schools within 10 minutes walk of Piata Unirii')).toBe(false);

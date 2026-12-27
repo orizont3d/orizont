@@ -8,8 +8,8 @@ import { KIT_GREEN, KIT_GREEN_DARK } from '../../apps/viewer/src/core/kit-colors
 const m: OdModule = {
   id: 'osm-verde',
   engine: 'g3-terrain',
-  title: { ro: 'Spatii verzi cartate in OSM', en: 'Green areas mapped in OSM' },
-  question: { ro: 'Unde sunt spatiile verzi cartate in OpenStreetMap?', en: 'Where are the green areas mapped in OpenStreetMap?' },
+  title: { ro: 'Spații verzi cartate în OSM', en: 'Green areas mapped in OSM' },
+  question: { ro: 'Unde sunt spațiile verzi cartate în OpenStreetMap?', en: 'Where are the green areas mapped in OpenStreetMap?' },
   appliesTo: ['oras'],
   requires: ['green'],
   credits: () => ['osm'],
@@ -22,10 +22,10 @@ const m: OdModule = {
     { id: 'osm-verde-fill', type: 'fill', source: 'green', filter: ['==', ['get', 'uat'], 'cluj-napoca'] as never, paint: { 'fill-color': KIT_GREEN, 'fill-opacity': 0.75 } },
     { id: 'osm-verde-contur', type: 'line', source: 'green', filter: ['==', ['get', 'uat'], 'cluj-napoca'] as never, paint: { 'line-color': KIT_GREEN_DARK, 'line-width': 0.8 } },
   ],
-  legend: (): LegendItem[] => [{ label: { ro: 'Cartat in OpenStreetMap', en: 'Mapped in OpenStreetMap' }, color: KIT_GREEN, kind: 'fill' }],
+  legend: (): LegendItem[] => [{ label: { ro: 'Cartat în OpenStreetMap', en: 'Mapped in OpenStreetMap' }, color: KIT_GREEN, kind: 'fill' }],
   rows: () => [],
-  listView: () => ({ caption: { ro: 'Spatii verzi cartate', en: 'Mapped green areas' }, columns: [], rows: [] }),
+  listView: () => ({ caption: { ro: 'Spații verzi cartate', en: 'Mapped green areas' }, columns: [], rows: [] }),
   stats: () => [],
-  story: (_s, p, lang) => (lang === 'ro' ? `${p.name.ro}: spatiile verzi cartate in OpenStreetMap.` : `${p.name.en}: the green areas mapped in OpenStreetMap.`),
+  story: (_s, p, lang) => (lang === 'ro' ? `${p.name.ro}: spațiile verzi cartate în OpenStreetMap.` : `${p.name.en}: the green areas mapped in OpenStreetMap.`),
 };
 export default m;

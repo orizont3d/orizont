@@ -20,17 +20,17 @@ export const CLASS_NAMES: Record<number, { ro: string; en: string }> = {
   30: { ro: 'centru urban', en: 'urban center' },
   23: { ro: 'cluster urban dens', en: 'dense urban cluster' },
   22: { ro: 'cluster urban semidens', en: 'semi-dense urban cluster' },
-  21: { ro: 'zona suburbana sau periurbana', en: 'suburban or peri-urban' },
+  21: { ro: 'zona suburbană sau periurbană', en: 'suburban or peri-urban' },
   13: { ro: 'sat (cluster rural)', en: 'rural cluster' },
-  12: { ro: 'rural, densitate mica', en: 'low density rural' },
-  11: { ro: 'rural, densitate foarte mica', en: 'very low density rural' },
-  10: { ro: 'apa', en: 'water' },
+  12: { ro: 'rural, densitate mică', en: 'low density rural' },
+  11: { ro: 'rural, densitate foarte mică', en: 'very low density rural' },
+  10: { ro: 'apă', en: 'water' },
 };
 const GROUP_NAMES: Record<string, { ro: string; en: string }> = {
   centre: { ro: 'centru urban', en: 'urban center' },
   cluster: { ro: 'cluster urban', en: 'urban cluster' },
   rural: { ro: 'rural', en: 'rural' },
-  water: { ro: 'apa', en: 'water' },
+  water: { ro: 'apă', en: 'water' },
 };
 // The pipeline writes the groups as urban_centre / urban_cluster / rural / water.
 const GROUP_OF: Record<string, string> = { urban_centre: 'centre', urban_cluster: 'cluster', rural: 'rural', water: 'water' };
@@ -52,7 +52,7 @@ const smod: OdModule = {
     en: "A model (JRC GHS-SMOD 2025, the DEGURBA method on 1 km cells), not Eurostat's official list and not the legal status of commune or town.",
   },
   limits: {
-    ro: 'Clasele vin din populatia modelata (GHS-POP 2025, 100 m): fiecare locuitor modelat al comunei ia clasa kilometrului patrat in care cade. Un model pe un model; celulele de 1 km trec peste hotarul comunei.',
+    ro: 'Clasele vin din populația modelată (GHS-POP 2025, 100 m): fiecare locuitor modelat al comunei ia clasa kilometrului pătrat în care cade. Un model pe un model; celulele de 1 km trec peste hotarul comunei.',
     en: 'The classes come from the modeled population (GHS-POP 2025, 100 m): each modeled resident of the commune takes the class of the square kilometer it falls in. A model of a model; the 1 km cells straddle the commune\'s boundary.',
   },
   layers: (t) => [
@@ -85,7 +85,7 @@ const smod: OdModule = {
     return [...by.values()];
   },
   listView: (rows, lang) => ({
-    caption: { ro: 'Celulele de 1 km din zona vizibila (model JRC GHS-SMOD 2025)', en: 'The 1 km cells in view (JRC GHS-SMOD 2025 model)' },
+    caption: { ro: 'Celulele de 1 km din zona vizibilă (model JRC GHS-SMOD 2025)', en: 'The 1 km cells in view (JRC GHS-SMOD 2025 model)' },
     columns: [
       { key: 'group_label', label: { ro: 'Grup', en: 'Group' } },
       { key: 'class_label', label: { ro: 'Clasa (cod)', en: 'Class (code)' } },
@@ -100,7 +100,7 @@ const smod: OdModule = {
   }),
   headline: (total) => {
     const v = total.stats?.urban_cluster_pct;
-    return typeof v === 'number' ? { label: { ro: 'din oamenii comunei, in cluster urban (model)', en: 'of the commune\'s people, in an urban cluster (model)' }, value: v, unit: '%' } : null;
+    return typeof v === 'number' ? { label: { ro: 'din oamenii comunei, în cluster urban (model)', en: 'of the commune\'s people, in an urban cluster (model)' }, value: v, unit: '%' } : null;
   },
   distribution: (rows, _t, lang) => (['centre', 'cluster', 'rural'] as const).map((g) => ({
     label: GROUP_NAMES[g][lang],
@@ -111,8 +111,8 @@ const smod: OdModule = {
     const sum = (g: string) => rows.filter((r) => r.group === g).reduce((s, r) => s + Number(r.residents ?? 0), 0);
     const all = sum('centre') + sum('cluster') + sum('rural');
     return [
-      { label: { ro: 'Locuitori ai comunei pe celulele din zona vizibila (model)', en: 'The commune\'s residents on the cells in view (model)' }, value: Math.round(all) },
-      { label: { ro: 'Dintre ei, in cluster urban', en: 'Of them, in an urban cluster' }, value: all ? Math.round(1000 * sum('cluster') / all) / 10 : 0, unit: '%' },
+      { label: { ro: 'Locuitori ai comunei pe celulele din zona vizibilă (model)', en: 'The commune\'s residents on the cells in view (model)' }, value: Math.round(all) },
+      { label: { ro: 'Dintre ei, în cluster urban', en: 'Of them, in an urban cluster' }, value: all ? Math.round(1000 * sum('cluster') / all) / 10 : 0, unit: '%' },
     ];
   },
   story: (s, p, lang) => lang === 'ro'

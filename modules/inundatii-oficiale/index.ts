@@ -20,17 +20,17 @@ export const COLOR = {
 const EDGE = { light: '#08306b', dark: '#deebf7' } as const;
 const DEPTH = [
   { ro: 'sub 0,5 m', en: 'under 0.5 m' }, { ro: '0,5 - 1 m', en: '0.5 to 1 m' }, { ro: '1 - 2 m', en: '1 to 2 m' }, { ro: 'peste 2 m', en: 'over 2 m' },
-  { ro: 'adancime nedata', en: 'depth not given' },
+  { ro: 'adâncime nedată', en: 'depth not given' },
 ];
 export const VERIFY = 'https://harticiclul2.inundatii.ro/';
-const LABEL = (rp: Rp) => ({ ro: `harta oficiala de hazard, scenariul unei inundatii cu probabilitatea ${PROB[rp]} pe an, nu o prognoza`, en: `official hazard map, scenario of a flood with probability ${PROB[rp]} per year, not a prediction` });
+const LABEL = (rp: Rp) => ({ ro: `harta oficială de hazard, scenariul unei inundații cu probabilitatea ${PROB[rp]} pe an, nu o prognoză`, en: `official hazard map, scenario of a flood with probability ${PROB[rp]} per year, not a prediction` });
 const num = (v: unknown) => (typeof v === 'number' ? v : null);
 
 const inundatiiOficiale: OdModule = {
   id: 'inundatii-oficiale',
   engine: 'g3-terrain',
   certainty: 'foreseeable',
-  title: { ro: 'Unde ajunge apa, pe harta oficiala', en: 'Where the water reaches, on the official map' },
+  title: { ro: 'Unde ajunge apa, pe harta oficială', en: 'Where the water reaches, on the official map' },
   question: { ro: 'Unde ajunge apa Someșului într-o inundație de 1 la 10, 1 la 100 sau 1 la 1000 de ani, după hărțile oficiale?', en: 'Where does the Somes reach in a flood of 1 in 10, 1 in 100 or 1 in 1000 years, on the official maps?' },
   appliesTo: ['oras'],
   requires: ['flood-anar'],
@@ -40,7 +40,7 @@ const inundatiiOficiale: OdModule = {
     en: 'The official ANAR hazard map (Floods Directive, cycle II): a SCENARIO with a probability per year, not a forecast and not a flood with a date. The waves and reflections are a look; the extent and the depth classes are the official map. Verify the source: harticiclul2.inundatii.ro.',
   },
   limits: {
-    ro: 'Doar ce modeleaza harta oficiala: Somesul, cu cate afluenti are modelati ANAR (daca un afluent lipseste, nu stim, nu desenam nimic). Adancimea e cea maxima a scenariului, pixel de 2 m, nu un nivel la un moment dat. Extinderile sunt CC BY 4.0 (ANAR Open Data); clasele de adancime vin din serviciul WCS, tot CC BY 4.0. Nu arata apa din ploaie in strazi (canalizarea).',
+    ro: 'Doar ce modelează harta oficială: Someșul, cu câte afluenți are modelați ANAR (dacă un afluent lipsește, nu știm, nu desenăm nimic). Adâncimea e cea maximă a scenariului, pixel de 2 m, nu un nivel la un moment dat. Extinderile sunt CC BY 4.0 (ANAR Open Data); clasele de adâncime vin din serviciul WCS, tot CC BY 4.0. Nu arată apa din ploaie în străzi (canalizarea).',
     en: 'Only what the official map models: the Somes, and the tributaries ANAR modeled (if one is missing we do not know, so nothing is drawn). The depth is the scenario\'s maximum on a 2 m pixel, not a level at a moment. The extents are CC BY 4.0 (ANAR Open Data); the depth classes come from the WCS, also CC BY 4.0. It does not show rain water in the streets (sewers).',
   },
   layers: (t) => [
@@ -63,14 +63,14 @@ const inundatiiOficiale: OdModule = {
   },
   listView: (rows, lang) => ({
     caption: {
-      ro: 'Scenariile hartii oficiale in vedere, cu adancimea maxima pe clase (harta oficiala de hazard ANAR, nu o prognoza)',
+      ro: 'Scenariile hărții oficiale în vedere, cu adâncimea maximă pe clase (harta oficială de hazard ANAR, nu o prognoză)',
       en: 'The official map\'s scenarios in view, with the maximum depth by class (ANAR official hazard map, not a prediction)',
     },
     columns: [
       { key: 'scenario', label: { ro: 'Scenariul', en: 'Scenario' } },
-      { key: 'depth', label: { ro: 'Adancimea maxima', en: 'Maximum depth' } },
+      { key: 'depth', label: { ro: 'Adâncimea maximă', en: 'Maximum depth' } },
       { key: 'label', label: { ro: 'Ce este', en: 'What it is' } },
-      { key: 'source', label: { ro: 'Strat sursa (de verificat)', en: 'Source layer (verify)' } },
+      { key: 'source', label: { ro: 'Strat sursă (de verificat)', en: 'Source layer (verify)' } },
     ],
     rows: [...rows].sort((a, b) => Number(a.rp) - Number(b.rp) || Number(a.band) - Number(b.band)).map((r) => ({
       id: r.id, scenario: SAY[Number(r.rp) as Rp]?.[lang ?? 'en'] ?? String(r.rp), depth: DEPTH[Number(r.band)]?.[lang ?? 'en'] ?? '',
@@ -81,8 +81,8 @@ const inundatiiOficiale: OdModule = {
     const seen = new Set(rows.map((r) => Number(r.rp)));
     const deepest = Math.max(-1, ...rows.filter((r) => Number(r.band) < 4).map((r) => Number(r.band)));
     return [
-      { label: { ro: 'Scenarii oficiale in vedere', en: 'Official scenarios in view' }, value: rows.length ? seen.size : null },
-      { label: { ro: 'Cea mai adanca clasa in vedere (m)', en: 'Deepest class in view (m)' }, value: deepest < 0 ? null : DEPTH[deepest].en },
+      { label: { ro: 'Scenarii oficiale în vedere', en: 'Official scenarios in view' }, value: rows.length ? seen.size : null },
+      { label: { ro: 'Cea mai adâncă clasă în vedere (m)', en: 'Deepest class in view (m)' }, value: deepest < 0 ? null : DEPTH[deepest].en },
     ];
   },
   headline: (total) => {
@@ -90,7 +90,7 @@ const inundatiiOficiale: OdModule = {
     return typeof v === 'number' ? { label: { ro: 'clădiri în extinderea "1 la 100 de ani" (harta oficială, scenariu, nu prognoză)', en: 'buildings in the "1 in 100 years" extent (official map, scenario, not a prediction)' }, value: v } : null;
   },
   story: (s, p, lang) => (s[0].value === null ? '' : lang === 'ro'
-    ? `${p.name.ro}, harta oficiala de hazard la inundatii (ANAR): in vedere, ${s[0].value} scenarii (1 la 10, 1 la 100, 1 la 1000 de ani). Un scenariu cu probabilitate pe an, nu o prognoza.`
+    ? `${p.name.ro}, harta oficială de hazard la inundații (ANAR): în vedere, ${s[0].value} scenarii (1 la 10, 1 la 100, 1 la 1000 de ani). Un scenariu cu probabilitate pe an, nu o prognoză.`
     : `${p.name.en}, the official flood hazard map (ANAR): ${s[0].value} scenarios in view (1 in 10, 1 in 100, 1 in 1000 years). A scenario with a probability per year, not a prediction.`),
 };
 

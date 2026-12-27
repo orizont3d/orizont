@@ -18,11 +18,11 @@ const mirosVerde: OdModule = {
   credits: () => ['osm', 'open-meteo'],
   certainty: 'hypothetical',
   simulation: {
-    ro: ['Nu exista masuratori de miros in Cluj-Napoca: nimic de aici nu e o concentratie, o intensitate sau o distanta la care ajunge un miros.', 'Pădurile sunt cele cartate în OpenStreetMap (Hoia și Făget, găsite după numele din OSM); ca miros, e doar o presupunere.', 'Cercul unui cartier arată cât din orele de zi ale sezonului vântul real bate dinspre cea mai apropiată pădure (la cel mult 3 km), în +-22,5 grade; la vânt uniform ar fi 12,5 %.'],
+    ro: ['Nu există măsurători de miros în Cluj-Napoca: nimic de aici nu e o concentrație, o intensitate sau o distanță la care ajunge un miros.', 'Pădurile sunt cele cartate în OpenStreetMap (Hoia și Făget, găsite după numele din OSM); ca miros, e doar o presupunere.', 'Cercul unui cartier arată cât din orele de zi ale sezonului vântul real bate dinspre cea mai apropiată pădure (la cel mult 3 km), în +-22,5 grade; la vânt uniform ar fi 12,5 %.'],
     en: ['There are no smell measurements in Cluj-Napoca: nothing here is a concentration, an intensity or a distance a smell travels.', 'The woods are those mapped in OpenStreetMap (Hoia and Faget, found by their OSM names); that they smell is only an assumption.', 'A neighborhood\'s circle shows how much of the season\'s daytime hours the real wind blows from its nearest wood (within 3 km), within +-22.5 degrees; with an even wind it would be 12.5%.'],
   },
   limits: {
-    ro: 'Vântul e reanaliza ERA5 (Open-Meteo, grila de ~30 km) într-un singur punct, aprilie-iunie 2025, orele 8-20, fără orele cu vânt sub 2 km/h; relieful canalizează altfel vântul la Hoia și în vale. Zonele "nimic înregistrat" sunt celule de 250 m fără nicio sursă de miros din date și fără pădure pe 500 m: lipsa din date, nu lipsa mirosului. Pe profilul public vântul poartă eticheta "necomercial" (Open-Meteo, nivel B).',
+    ro: 'Vântul e reanaliză ERA5 (Open-Meteo, grila de ~30 km) într-un singur punct, aprilie-iunie 2025, orele 8-20, fără orele cu vânt sub 2 km/h; relieful canalizează altfel vântul la Hoia și în vale. Zonele "nimic înregistrat" sunt celule de 250 m fără nicio sursă de miros din date și fără pădure pe 500 m: lipsa din date, nu lipsa mirosului. Pe profilul public vântul poartă eticheta "necomercial" (Open-Meteo, nivel B).',
     en: 'The wind is the ERA5 reanalysis (Open-Meteo, a ~30 km grid) at one point, April to June 2025, hours 8 to 20, hours under 2 km/h left out; the relief channels the wind differently at Hoia and in the valley. The "nothing recorded" areas are 250 m cells with no smell source in the data and no wood within 500 m: absence in the data, not absence of smell. On the public profile the wind carries the label "non-commercial" (Open-Meteo, level B).',
   },
   layers: (t) => {
@@ -64,7 +64,7 @@ const mirosVerde: OdModule = {
     ];
   },
   legend: (): LegendItem[] => [
-    { label: { ro: `padure cartata in OSM (verde, contur punctat: ${HOW_LABEL.hypothesis.ro})`, en: `wood mapped in OSM (green, dashed outline: ${HOW_LABEL.hypothesis.en})` }, color: WOOD, kind: 'fill' },
+    { label: { ro: `pădure cartată în OSM (verde, contur punctat: ${HOW_LABEL.hypothesis.ro})`, en: `wood mapped in OSM (green, dashed outline: ${HOW_LABEL.hypothesis.en})` }, color: WOOD, kind: 'fill' },
     { label: { ro: 'cerc = cât din orele de zi vântul bate dinspre cea mai apropiată pădure (aria după procent; vânt uniform = 12,5 %)', en: 'circle = how much of the daytime hours the wind blows from the nearest wood (area follows the share; an even wind = 12.5%)' }, color: WIND, kind: 'point' },
   ],
   rows: (features) => {
@@ -80,15 +80,15 @@ const mirosVerde: OdModule = {
     caption: { ro: 'Cartierele din zona vizibilă: cea mai apropiată pădure și cât din orele de zi bate vântul dinspre ea (ipoteză, nu măsurătoare)', en: 'Neighborhoods in view: the nearest wood and how much of the daytime the wind blows from it (a hypothesis, not a measurement)' },
     columns: [
       { key: 'name', label: { ro: 'Cartier', en: 'Neighborhood' } },
-      { key: 'wood', label: { ro: 'Cea mai apropiata padure', en: 'Nearest wood' } },
-      { key: 'dist_m', label: { ro: 'Distanta (m)', en: 'Distance (m)' }, format: 'number' },
-      { key: 'from_to', label: { ro: 'Directia padurii', en: 'Direction of the wood' } },
-      { key: 'downwind_pct', label: { ro: '% din orele de zi, vant dinspre padure', en: '% of daytime hours, wind from the wood' }, format: 'number' },
+      { key: 'wood', label: { ro: 'Cea mai apropiată pădure', en: 'Nearest wood' } },
+      { key: 'dist_m', label: { ro: 'Distanță (m)', en: 'Distance (m)' }, format: 'number' },
+      { key: 'from_to', label: { ro: 'Direcția pădurii', en: 'Direction of the wood' } },
+      { key: 'downwind_pct', label: { ro: '% din orele de zi, vânt dinspre pădure', en: '% of daytime hours, wind from the wood' }, format: 'number' },
     ],
     rows: [...rows].sort((a, b) => Number(b.downwind_pct ?? -1) - Number(a.downwind_pct ?? -1)),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Cartiere cu o padure pe 3 km', en: 'Neighborhoods with a wood within 3 km' }, value: rows.filter((r) => r.downwind_pct != null).length },
+    { label: { ro: 'Cartiere cu o pădure pe 3 km', en: 'Neighborhoods with a wood within 3 km' }, value: rows.filter((r) => r.downwind_pct != null).length },
     { label: { ro: 'Cartiere fără pădure pe 3 km (nimic spus)', en: 'Neighborhoods with no wood within 3 km (nothing said)' }, value: rows.filter((r) => r.downwind_pct == null).length },
   ],
   story: (s, p, lang) => lang === 'ro'

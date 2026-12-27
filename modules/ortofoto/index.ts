@@ -21,8 +21,8 @@ const ortofoto: OdModule = {
   ],
   legend: () => [{ label: { ro: 'ortofoto MApN 1:5000 (1,5 m, 2017-2020) drapat pe relief, fără exagerare', en: 'MApN 1:5000 orthophoto (1.5 m, 2017-2020) draped on the relief, no exaggeration' }, color: '#5a7a4a', kind: 'fill' }],
   rows: () => [],
-  listView: () => ({ caption: { ro: 'Imaginea nu are obiecte de listat; sursa si data zborului sunt in credite', en: 'The image has no objects to list; the source and the flight dates are in the credits' }, columns: [], rows: [] }),
-  stats: (): Stat[] => [{ label: { ro: 'Rezolutia la sol', en: 'Ground resolution' }, value: 1.5, unit: 'm' }],
+  listView: () => ({ caption: { ro: 'Imaginea nu are obiecte de listat; sursa și data zborului sunt în credite', en: 'The image has no objects to list; the source and the flight dates are in the credits' }, columns: [], rows: [] }),
+  stats: (): Stat[] => [{ label: { ro: 'Rezoluția la sol', en: 'Ground resolution' }, value: 1.5, unit: 'm' }],
   story: (_s, p, lang) => (lang === 'ro' ? `${p.name.ro} de sus: ortofoto la 1,5 m pe relieful real.` : `${p.name.en} from above: a 1.5 m orthophoto on the real relief.`),
 };
 

@@ -10,7 +10,7 @@ const HEX_UNTIL = 7;
 const incendii: OdModule = {
   id: 'incendii',
   engine: 'g4-environment',
-  title: { ro: 'Focurile vazute din spatiu', en: 'Fires seen from space' },
+  title: { ro: 'Focurile văzute din spațiu', en: 'Fires seen from space' },
   question: { ro: 'Unde și când ard câmpurile și pădurile din jur?', en: 'Where and when do the fields and forests around burn?' },
   appliesTo: ['oras', 'comuna', 'zona'],
   requires: ['fires'],
@@ -21,7 +21,7 @@ const incendii: OdModule = {
     { id: 'puncte', label: { ro: 'Doar puncte', en: 'Points only' } },
   ],
   limits: {
-    ro: 'Detectii de caldura ale satelitului VIIRS (375 m), produs in timp aproape real: NU de calitate stiintifica. Un punct poate fi un foc de miriste, de padure sau altceva fierbinte; norii ascund focuri. Sursele fixe (fabrici) sunt scoase.',
+    ro: 'Detecții de căldură ale satelitului VIIRS (375 m), produs în timp aproape real: NU de calitate științifică. Un punct poate fi un foc de miriște, de pădure sau altceva fierbinte; norii ascund focuri. Sursele fixe (fabrici) sunt scoase.',
     en: 'Heat detections by the VIIRS satellite (375 m), a near real time product: NOT science quality. A point can be a stubble, forest or other hot fire; clouds hide fires. Fixed sources (factories) are left out.',
   },
   layers: (t, variant) => {
@@ -47,11 +47,11 @@ const incendii: OdModule = {
   legend: () => [
     { label: { ro: 'foc mic (FRP < 10 MW)', en: 'small fire (FRP < 10 MW)' }, color: HOT[1], kind: 'point' },
     { label: { ro: 'foc mare (FRP > 50 MW)', en: 'large fire (FRP > 50 MW)' }, color: HOT[2], kind: 'point' },
-    { label: { ro: 'mai transparent = detectie mai nesigura', en: 'more transparent = less certain detection' }, color: HOT[0], kind: 'point' },
+    { label: { ro: 'mai transparent = detecție mai nesigură', en: 'more transparent = less certain detection' }, color: HOT[0], kind: 'point' },
     // The hexagons' colour runs on ln(1 + n): the stops at 0, 2, 4, 6.5 are 1, ~6, ~54, ~660 detections (course audit, V4 / V5).
-    { label: { ro: 'hexagon: 1 detectie (scara logaritmica)', en: 'hexagon: 1 detection (log scale)' }, color: HOT[0], kind: 'fill' },
-    { label: { ro: 'hexagon: ~6 detectii', en: 'hexagon: ~6 detections' }, color: HOT[1], kind: 'fill' },
-    { label: { ro: 'hexagon: ~54 detectii', en: 'hexagon: ~54 detections' }, color: HOT[2], kind: 'fill' },
+    { label: { ro: 'hexagon: 1 detecție (scara logaritmică)', en: 'hexagon: 1 detection (log scale)' }, color: HOT[0], kind: 'fill' },
+    { label: { ro: 'hexagon: ~6 detecții', en: 'hexagon: ~6 detections' }, color: HOT[1], kind: 'fill' },
+    { label: { ro: 'hexagon: ~54 detecții', en: 'hexagon: ~54 detections' }, color: HOT[2], kind: 'fill' },
     { label: { ro: 'hexagon: ~660 detecții și peste', en: 'hexagon: ~660 detections and more' }, color: HOT[3], kind: 'fill' },
   ],
   rows: (features) => {
@@ -69,19 +69,19 @@ const incendii: OdModule = {
     return rows.sort((a, b) => Number(b.frp) - Number(a.frp));
   },
   listView: (rows, lang) => ({
-    caption: { ro: 'Detectiile din zona vizibila, cele mai puternice intai', en: 'Detections in view, the strongest first' },
-    columns: [{ key: 'date', label: { ro: 'Data', en: 'Date' } }, { key: 'frp', label: { ro: 'Putere (MW)', en: 'Power (MW)' } }, { key: 'certainty', label: { ro: 'Incredere', en: 'Confidence' } }, { key: 'when', label: { ro: 'Zi / noapte', en: 'Day / night' } }],
+    caption: { ro: 'Detecțiile din zona vizibilă, cele mai puternice întâi', en: 'Detections in view, the strongest first' },
+    columns: [{ key: 'date', label: { ro: 'Data', en: 'Date' } }, { key: 'frp', label: { ro: 'Putere (MW)', en: 'Power (MW)' } }, { key: 'certainty', label: { ro: 'Încredere', en: 'Confidence' } }, { key: 'when', label: { ro: 'Zi / noapte', en: 'Day / night' } }],
     rows: rows.slice(0, 200).map((r) => ({
       id: r.id, date: r.date, frp: r.frp,
-      certainty: [lang === 'ro' ? 'scazuta' : 'low', lang === 'ro' ? 'normala' : 'nominal', lang === 'ro' ? 'ridicata' : 'high'][Number(r.conf)] ?? '-',
+      certainty: [lang === 'ro' ? 'scăzută' : 'low', lang === 'ro' ? 'normală' : 'nominal', lang === 'ro' ? 'ridicată' : 'high'][Number(r.conf)] ?? '-',
       when: Number(r.night) ? (lang === 'ro' ? 'noapte' : 'night') : (lang === 'ro' ? 'zi' : 'day'),
     })),
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Detectii in zona (punctele vizibile)', en: 'Detections in view (points shown)' }, value: rows.length },
+    { label: { ro: 'Detecții în zonă (punctele vizibile)', en: 'Detections in view (points shown)' }, value: rows.length },
     { label: { ro: 'Cel mai puternic foc', en: 'Strongest fire' }, value: rows.length ? Math.round(Number(rows[0].frp)) : null, unit: 'MW' },
   ],
-  story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} detectii de foc din satelit in zona vizibila; cel mai puternic, ${s[1].value ?? '-'} MW.` : `${p.name.en}: ${s[0].value} satellite fire detections in view; the strongest, ${s[1].value ?? '-'} MW.`),
+  story: (s, p, lang) => (lang === 'ro' ? `${p.name.ro}: ${s[0].value} detecții de foc din satelit în zona vizibilă; cel mai puternic, ${s[1].value ?? '-'} MW.` : `${p.name.en}: ${s[0].value} satellite fire detections in view; the strongest, ${s[1].value ?? '-'} MW.`),
 };
 
 export default incendii;

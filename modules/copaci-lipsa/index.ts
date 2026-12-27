@@ -17,18 +17,18 @@ const RAMP = {
 };
 const WIDTH = [1.2, 2.6, 4.4];
 const CLASS_LABEL = [
-  { ro: 'prioritate mai mica (scor sub 40,6)', en: 'lower priority (score under 40.6)' },
+  { ro: 'prioritate mai mică (scor sub 40,6)', en: 'lower priority (score under 40.6)' },
   { ro: 'prioritate medie', en: 'middle priority' },
-  { ro: 'clasa de sus (scorul cel mai mare, cu egalitatile)', en: 'the top class (the highest score, ties included)' },
+  { ro: 'clasa de sus (scorul cel mai mare, cu egalitățile)', en: 'the top class (the highest score, ties included)' },
 ];
 /** A MapLibre `match` on the segment's quantile class, three values for the five classes (SHOWN). */
 const byCls = (v: (string | number)[]) => ['match', ['get', 'cls'], 0, v[SHOWN[0]], 1, v[SHOWN[1]], 2, v[SHOWN[2]], 3, v[SHOWN[3]], 4, v[SHOWN[4]], v[0]];
 const HIGHWAY: Record<string, { ro: string; en: string }> = {
-  residential: { ro: 'strada rezidentiala', en: 'residential street' },
-  tertiary: { ro: 'strada terta', en: 'tertiary road' },
-  secondary: { ro: 'strada secundara', en: 'secondary road' },
-  primary: { ro: 'strada principala', en: 'primary road' },
-  pedestrian: { ro: 'pietonala', en: 'pedestrian street' },
+  residential: { ro: 'stradă rezidențială', en: 'residential street' },
+  tertiary: { ro: 'stradă terță', en: 'tertiary road' },
+  secondary: { ro: 'stradă secundară', en: 'secondary road' },
+  primary: { ro: 'stradă principală', en: 'primary road' },
+  pedestrian: { ro: 'pietonală', en: 'pedestrian street' },
 };
 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
@@ -49,7 +49,7 @@ const copaciLipsa: OdModule = {
   credits: () => ['osm', 'chm', 'esa-worldcover', 'overture'],   // WorldCover 2021, the second look at the trees
   certainty: 'foreseeable',
   notice: {
-    ro: 'EXPLORATORIU: o harta de prioritati de cercetat, nu o decizie si nu o lista oficiala. Scorul compara strazile orasului intre ele (clasa de sus pe cuantile, nu un prag fix; cu egalitatile, clasa de sus are 43% din lungimea strazilor, nu 10%) si combina coronamentul vazut din satelit (2018-2020, imagini aproape toate de iarna, fara frunze: coroanele par mai mici decat vara), copacii cartografiati si soarele de vara pe la amiaza lasat de cladiri. O strada cu scor mic poate avea totusi nevoie de copaci; spatiul de sub strada (retele, parcari) nu e cunoscut.',
+    ro: 'EXPLORATORIU: o hartă de priorități de cercetat, nu o decizie și nu o listă oficială. Scorul compară străzile orașului între ele (clasa de sus pe cuantile, nu un prag fix; cu egalitățile, clasa de sus are 43% din lungimea străzilor, nu 10%) și combină coronamentul văzut din satelit (2018-2020, imagini aproape toate de iarnă, fără frunze: coroanele par mai mici decât vara), copacii cartografiați și soarele de vară pe la amiază lăsat de clădiri. O stradă cu scor mic poate avea totuși nevoie de copaci; spațiul de sub stradă (rețele, parcări) nu e cunoscut.',
     en: 'EXPLORATORY: a map of priorities to look into, not a decision and not an official list. The score ranks the city\'s streets against each other (the top class by quantile, not a fixed threshold; with the ties, the top class holds 43% of the street length, not 10%) and combines the canopy seen from space (2018-2020, imagery almost all from winter, leaves off: the crowns look smaller than in summer), the mapped trees and the summer midday sun the buildings leave. A street with a low score may still need trees; the space under the street (utilities, parking) is not known.',
   },
   simulation: {
@@ -104,7 +104,7 @@ const copaciLipsa: OdModule = {
       en: 'Street segments in view, highest score first (exploratory; score 0-100 against the city\'s streets)',
     },
     columns: [
-      { key: 'label', label: { ro: 'Strada', en: 'Street' } },
+      { key: 'label', label: { ro: 'Stradă', en: 'Street' } },
       { key: 'kind', label: { ro: 'Clasa', en: 'Class' } },
       { key: 'score', label: { ro: 'Scor', en: 'Score' }, format: 'number' },
       { key: 'canopy', label: { ro: 'Coronament (%)', en: 'Canopy (%)' }, format: 'number' },
@@ -115,14 +115,14 @@ const copaciLipsa: OdModule = {
     rows: [...rows]
       .sort((a, b) => (num(b.score) ?? -1) - (num(a.score) ?? -1))
       .slice(0, 40)
-      .map((r) => ({ id: r.id, label: r.name ? String(r.name) : (lang === 'ro' ? 'fara nume' : 'unnamed'), kind: HIGHWAY[String(r.hw)]?.[lang] ?? String(r.hw ?? ''), score: num(r.score), canopy: num(r.canopy), trees: num(r.trees), sun: num(r.sun), len: num(r.len) })),
+      .map((r) => ({ id: r.id, label: r.name ? String(r.name) : (lang === 'ro' ? 'fără nume' : 'unnamed'), kind: HIGHWAY[String(r.hw)]?.[lang] ?? String(r.hw ?? ''), score: num(r.score), canopy: num(r.canopy), trees: num(r.trees), sun: num(r.sun), len: num(r.len) })),
   }),
   // The city-wide table: every named street with its mean score (the step writes it next to the layer; CSV in the inspector).
   fullList: {
     file: 'missing-trees-list.json',
     caption: { ro: 'Toate străzile cu nume, de la scorul cel mai mare (explorator)', en: 'Every named street, highest score first (exploratory)' },
     columns: [
-      { key: 'name', label: { ro: 'Strada', en: 'Street' } },
+      { key: 'name', label: { ro: 'Stradă', en: 'Street' } },
       { key: 'score', label: { ro: 'Scor mediu (0-100)', en: 'Mean score (0-100)' }, format: 'number' },
       { key: 'worst', label: { ro: 'Cel mai mare segment', en: 'Highest segment' }, format: 'number' },
       { key: 'canopy', label: { ro: 'Coronament (%)', en: 'Canopy (%)' }, format: 'number' },
@@ -136,9 +136,9 @@ const copaciLipsa: OdModule = {
     const top = rows.filter((r) => r.cls === 4);
     const km = (rs: Row[]) => Math.round(rs.reduce((a, r) => a + (num(r.len) ?? 0), 0) / 100) / 10;
     return [
-      { label: { ro: 'Segmente in zona vizibila', en: 'Segments in view' }, value: rows.length },
+      { label: { ro: 'Segmente în zona vizibilă', en: 'Segments in view' }, value: rows.length },
       { label: { ro: 'Lungime', en: 'Length' }, value: km(rows), unit: 'km' },
-      { label: { ro: 'In clasa de sus (scorul cel mai mare, cu egalitatile)', en: 'In the top class (the highest score, ties included)' }, value: km(top), unit: 'km' },
+      { label: { ro: 'În clasa de sus (scorul cel mai mare, cu egalitățile)', en: 'In the top class (the highest score, ties included)' }, value: km(top), unit: 'km' },
       { label: { ro: 'Coronament median', en: 'Median canopy' }, value: median(rows.map((r) => num(r.canopy)).filter((v): v is number => v !== null)), unit: '%' },
       { label: { ro: 'Soare direct median', en: 'Median direct sun' }, value: median(rows.map((r) => num(r.sun)).filter((v): v is number => v !== null)), unit: '%' },
     ];

@@ -8,7 +8,7 @@ const m: OdModule = {
   id: 'limite-uat-tema',
   engine: 'g5-people',
   title: { ro: 'Limitele UAT, accentuate', en: 'UAT boundaries, emphasised' },
-  question: { ro: 'Unde sunt limitele celor doua UAT?', en: 'Where are the boundaries of the two UATs?' },
+  question: { ro: 'Unde sunt limitele celor două UAT?', en: 'Where are the boundaries of the two UATs?' },
   helper: true,
   appliesTo: ['oras'],
   requires: ['green', 'green-boundaries', 'uat-shared-border'],   // BOTH sources: a layer on a source the module does not require is never added

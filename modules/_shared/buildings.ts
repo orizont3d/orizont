@@ -28,19 +28,19 @@ export function buildingStats(rows: Row[]): Stat[] {
   const years = rows.map((r) => r.year).filter((y): y is number => typeof y === 'number');
   const med = median(heights);
   return [
-    { label: { ro: 'Cladiri in zona vizibila', en: 'Buildings in view' }, value: rows.length },
-    { label: { ro: 'Inaltimea mediana', en: 'Median height' }, value: med === null ? null : Math.round(med), unit: 'm' },
-    { label: { ro: 'Cea mai inalta', en: 'Tallest' }, value: heights.length ? Math.round(Math.max(...heights)) : null, unit: 'm' },
-    { label: { ro: 'Cu inaltime cunoscuta', en: 'With a known height' }, value: pct(heights.length, rows.length), unit: '%' },
-    { label: { ro: 'Cu anul constructiei', en: 'With a construction year' }, value: pct(years.length, rows.length), unit: '%' },
+    { label: { ro: 'Clădiri în zona vizibilă', en: 'Buildings in view' }, value: rows.length },
+    { label: { ro: 'Înălțimea mediană', en: 'Median height' }, value: med === null ? null : Math.round(med), unit: 'm' },
+    { label: { ro: 'Cea mai înaltă', en: 'Tallest' }, value: heights.length ? Math.round(Math.max(...heights)) : null, unit: 'm' },
+    { label: { ro: 'Cu înălțime cunoscută', en: 'With a known height' }, value: pct(heights.length, rows.length), unit: '%' },
+    { label: { ro: 'Cu anul construcției', en: 'With a construction year' }, value: pct(years.length, rows.length), unit: '%' },
     { label: { ro: 'Cea mai veche (an)', en: 'Oldest (year)' }, value: years.length ? Math.min(...years) : null },
     // How honest the heights are (N2; the one method): measured, from the floors, from the Urban Atlas block height,
     // from 3D-GloBFP (a model's estimate per footprint, its own row), unknown (a failed QA counts as unknown).
-    { label: { ro: 'Inaltime masurata', en: 'Height measured' }, value: rows.length ? pct(rows.filter((r) => r.h_src === 'm').length, rows.length) : null, unit: '%' },
-    { label: { ro: 'Inaltime estimata din etaje', en: 'Height estimated from floors' }, value: rows.length ? pct(rows.filter((r) => r.h_src === 'l').length, rows.length) : null, unit: '%' },
-    { label: { ro: 'Inaltime din harta Urban Atlas (media blocului)', en: 'Height from Urban Atlas (block value)' }, value: rows.length ? pct(rows.filter((r) => r.h_src === 'ua' || (!GLOBFP_FLAG.enabled && r.h_src === 'globfp')).length, rows.length) : null, unit: '%' },
-    ...(GLOBFP_FLAG.enabled ? [{ label: { ro: 'Inaltime din 3D-GloBFP (estimata pe cladire)', en: 'Height from 3D-GloBFP (modeled per building)' }, value: rows.length ? pct(rows.filter((r) => r.h_src === 'globfp').length, rows.length) : null, unit: '%' }] : []),
-    { label: { ro: 'Inaltime necunoscuta', en: 'Height unknown' }, value: rows.length ? pct(rows.filter((r) => !['m', 'l', 'ua', 'globfp'].includes(r.h_src as string)).length, rows.length) : null, unit: '%' },
+    { label: { ro: 'Înălțime măsurată', en: 'Height measured' }, value: rows.length ? pct(rows.filter((r) => r.h_src === 'm').length, rows.length) : null, unit: '%' },
+    { label: { ro: 'Înălțime estimată din etaje', en: 'Height estimated from floors' }, value: rows.length ? pct(rows.filter((r) => r.h_src === 'l').length, rows.length) : null, unit: '%' },
+    { label: { ro: 'Înălțime din harta Urban Atlas (media blocului)', en: 'Height from Urban Atlas (block value)' }, value: rows.length ? pct(rows.filter((r) => r.h_src === 'ua' || (!GLOBFP_FLAG.enabled && r.h_src === 'globfp')).length, rows.length) : null, unit: '%' },
+    ...(GLOBFP_FLAG.enabled ? [{ label: { ro: 'Înălțime din 3D-GloBFP (estimată pe clădire)', en: 'Height from 3D-GloBFP (modeled per building)' }, value: rows.length ? pct(rows.filter((r) => r.h_src === 'globfp').length, rows.length) : null, unit: '%' }] : []),
+    { label: { ro: 'Înălțime necunoscută', en: 'Height unknown' }, value: rows.length ? pct(rows.filter((r) => !['m', 'l', 'ua', 'globfp'].includes(r.h_src as string)).length, rows.length) : null, unit: '%' },
   ];
 }
 
@@ -55,16 +55,16 @@ export const NO_DATA = { light: '#c9ccd1', dark: '#4a5162' };
 // Building types as the sources name them (Overture class, OSM building=*), in words a reader understands.
 const KINDS: Record<string, Record<Lang, string>> = {
   apartments: { ro: 'Bloc', en: 'Apartment block' },
-  residential: { ro: 'Locuinte', en: 'Residential building' },
+  residential: { ro: 'Locuințe', en: 'Residential building' },
   house: { ro: 'Casa', en: 'House' },
   detached: { ro: 'Casa', en: 'House' },
-  commercial: { ro: 'Cladire comerciala', en: 'Commercial building' },
+  commercial: { ro: 'Clădire comercială', en: 'Commercial building' },
   retail: { ro: 'Magazin', en: 'Shop' },
   office: { ro: 'Birouri', en: 'Office building' },
-  industrial: { ro: 'Cladire industriala', en: 'Industrial building' },
+  industrial: { ro: 'Clădire industrială', en: 'Industrial building' },
   warehouse: { ro: 'Depozit', en: 'Warehouse' },
-  construction: { ro: 'Santier', en: 'Under construction' },
-  school: { ro: 'Scoala', en: 'School' },
+  construction: { ro: 'Șantier', en: 'Under construction' },
+  school: { ro: 'Școală', en: 'School' },
   university: { ro: 'Universitate', en: 'University building' },
   hospital: { ro: 'Spital', en: 'Hospital' },
   church: { ro: 'Biserica', en: 'Church' },
@@ -78,9 +78,9 @@ export function buildingLabel(row: Row, lang: Lang): string {
   if (row.name) return String(row.name);
   const kind = row.kind ? KINDS[String(row.kind)]?.[lang] : null;
   if (row.addr) return kind ? `${kind}, ${row.addr}` : String(row.addr);
-  const base = kind ?? (lang === 'ro' ? 'Cladire' : 'Building');
+  const base = kind ?? (lang === 'ro' ? 'Clădire' : 'Building');
   const floors = row.levels ? (lang === 'ro' ? `, ${row.levels} etaje` : `, ${row.levels} floors`) : '';
-  return `${base} ${lang === 'ro' ? 'fara nume' : 'without a name'}${floors}`;
+  return `${base} ${lang === 'ro' ? 'fără nume' : 'without a name'}${floors}`;
 }
 
 export const withLabels = (rows: Row[], lang: Lang): Row[] => rows.map((r) => ({ ...r, label: buildingLabel(r, lang) }));

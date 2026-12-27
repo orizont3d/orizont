@@ -11,7 +11,7 @@ const zgomotBenzi: OdModule = {
   id: 'zgomot-benzi',
   engine: 'g4-environment',
   certainty: 'foreseeable',
-  title: { ro: 'Zgomotul estimat, in benzi de 5 dB', en: 'Estimated noise, in 5 dB bands' },
+  title: { ro: 'Zgomotul estimat, în benzi de 5 dB', en: 'Estimated noise, in 5 dB bands' },
   question: { ro: 'Unde ar fi străzile zgomotoase, după clasa drumului?', en: 'Where would the streets be loud, by road class?' },
   appliesTo: ['oras'],
   requires: ['noise-bands'],
@@ -24,7 +24,7 @@ const zgomotBenzi: OdModule = {
     { id: 'zgomot-benzi', type: 'fill', source: 'noise-bands', 'source-layer': 'bands', minzoom: 11,
       paint: { 'fill-color': colour as never, 'fill-opacity': 0.35 } },
   ],
-  legend: () => BANDS.map(([b, c], i) => ({ label: { ro: i === BANDS.length - 1 ? `${b} dB si peste` : `${b}-${b + 5} dB`, en: i === BANDS.length - 1 ? `${b} dB and over` : `${b}-${b + 5} dB` }, color: c, kind: 'fill' as const })),
+  legend: () => BANDS.map(([b, c], i) => ({ label: { ro: i === BANDS.length - 1 ? `${b} dB și peste` : `${b}-${b + 5} dB`, en: i === BANDS.length - 1 ? `${b} dB and over` : `${b}-${b + 5} dB` }, color: c, kind: 'fill' as const })),
   rows: (features) => {
     const by = new Map<number, Row>();
     for (const f of features) {
@@ -37,12 +37,12 @@ const zgomotBenzi: OdModule = {
     return [...by.values()].sort((a, b) => Number(b.db) - Number(a.db));
   },
   listView: (rows) => ({
-    caption: { ro: 'Benzile estimarii in zona vizibila', en: 'The estimate\'s bands in view' },
-    columns: [{ key: 'db', label: { ro: 'Banda (dB)', en: 'Band (dB)' }, format: 'number' }, { key: 'polygons', label: { ro: 'Poligoane in vedere', en: 'Polygons in view' }, format: 'number' }],
+    caption: { ro: 'Benzile estimării în zona vizibilă', en: 'The estimate\'s bands in view' },
+    columns: [{ key: 'db', label: { ro: 'Banda (dB)', en: 'Band (dB)' }, format: 'number' }, { key: 'polygons', label: { ro: 'Poligoane în vedere', en: 'Polygons in view' }, format: 'number' }],
     rows,
   }),
   stats: (rows): Stat[] => [
-    { label: { ro: 'Banda cea mai zgomotoasa in vedere', en: 'The loudest band in view' }, value: rows.length ? Number(rows[0].db) : null, unit: 'dB' },
+    { label: { ro: 'Banda cea mai zgomotoasă în vedere', en: 'The loudest band in view' }, value: rows.length ? Number(rows[0].db) : null, unit: 'dB' },
   ],
   story: (s, p, lang) => (s[0].value === null ? '' : lang === 'ro'
     ? `${p.name.ro}, estimarea după clasa drumului: în vedere, cea mai zgomotoasă bandă e ${s[0].value} dB. Nu sunt măsurători.`
