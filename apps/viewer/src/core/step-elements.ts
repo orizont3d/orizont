@@ -10,7 +10,7 @@
 // `type` is the element's kind in the story format; `fields` the story's fields that ask for it (scope.name).
 export type ElementHome = 'map' | 'card' | 'place' | 'text' | 'legend' | 'page';
 export type ElementType = 'text' | 'chart' | 'media' | 'legend' | 'layer' | 'ride' | 'label' | 'callout' | 'panel' | 'camera' | 'clock' | 'effect';
-export interface StepElementSpec { type: ElementType; home: ElementHome; fields: readonly string[]; exception?: 'sources' | 'scale' | 'brand' | 'north' | 'legendCard' | 'key' }
+export interface StepElementSpec { type: ElementType; home: ElementHome; fields: readonly string[]; exception?: 'title' | 'sources' | 'scale' | 'brand' | 'north' | 'legendCard' | 'key' }
 
 const map = (type: ElementType, ...fields: string[]): StepElementSpec => ({ type, home: 'map', fields });
 const card = (type: ElementType, ...fields: string[]): StepElementSpec => ({ type, home: 'card', fields });
@@ -66,7 +66,6 @@ export const STEP_ELEMENTS = {
   info: text('step.info', 'fx.infoAfter'),
   frameNote: text('fx.frameNote'),
   // the card's panels, in reading order
-  title: card('text', 'story.card', 'story.objective', 'story.challenge'),
   hook: card('text'),
   credit: card('text'),
   bigWords: card('text', 'step.heroFigure'),
@@ -124,6 +123,7 @@ export const STEP_ELEMENTS = {
   soundLegend: legend('fx.soundLegend'),
   layerLegend: legend('step.modules'),
   // the approved exceptions: the page has its own
+  title: page('text', 'title', 'story.card', 'story.objective', 'story.challenge'),
   sources: page('text', 'sources', 'step.credits'),
   brand: page('text', 'brand'),
   scaleBar: page('panel', 'scale', 'fx.scaleBar'),

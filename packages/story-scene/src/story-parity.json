@@ -2,6 +2,14 @@
  "about": "What the reading does not draw with the Video's own code. The elements and where each goes are in apps/viewer/src/core/step-elements.ts: those of home map, card and text are drawn by the shared code and need no entry here. The others have one: a renderer of the page (story: the file, which must name the field), an exception of the approved list (parity-exceptions.json), or a gap with its size (S under an hour, M a few hours, L a day or more) and what is missing. The gate (story-parity.mjs) fails on a field no renderer reads, on an element left to the page that is not listed here, on a renderer that no longer names its field, on a declared mode its exception does not allow, and on a new per-story branch in the renderers; mode block: a gap fails too (report: gaps are only listed). `tooling`: fields the clip-making scripts read, not a renderer (the file must name the field). `branchBaseline`: the per-story lines each renderer has today; one more fails.",
  "mode": "block",
  "videoOnly": {
+  "story.objective": {
+   "exception": "title",
+   "what": "the Video's title card; the page opens with the title"
+  },
+  "story.challenge": {
+   "exception": "title",
+   "what": "the Video's title card; the page opens with the title"
+  },
   "step.profile": {
    "story": "packages/story-scene/src/page/card-panels.js",
    "what": "profile"

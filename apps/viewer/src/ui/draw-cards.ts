@@ -133,7 +133,9 @@ function drawTitle(p: Pen) {
   const { g, u, pad, L, R, Tp, format, c, lang, cards, vis, frame, font, box, width } = p;
   if (vis.title > 0) {
     const tag = sentence ? '#30DayMapChallenge' : '#30DAYMAPCHALLENGE';
-    const eyebrow = cards.title.day > 0 ? `${tag} · ${up(T[lang].day)} ${cards.title.day} · ${up(cards.title.challenge)}` : `${tag} · ${up(cards.title.challenge)}`;
+    // a story outside the challenge has no theme of the day: the line says only what the story has
+    const theme = cards.title.challenge, day = cards.title.day > 0 ? `${up(T[lang].day)} ${cards.title.day}` : '';
+    const eyebrow = [theme || day ? tag : '', day, theme ? up(theme) : ''].filter(Boolean).join(' · ');
     // On a tall phone frame (TikTok) the title is the hook of the first second: much bigger.
     const big = format === '9x16' ? 1.9 : 1;
     const fE = font(1.5 * u * (big > 1 ? 1.3 : 1), c.mono, 600), fT = font(4.4 * u * big, c.display ?? c.ui, 600), fP = font(1.6 * u * (big > 1 ? 1.3 : 1), c.mono);

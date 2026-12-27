@@ -62,12 +62,12 @@ describe('Story and Video from one story file', () => {
     expect(storyParity({ ...base, stories: [], sources: { ...sources, 'r.ts': "if (place === 'cluj-napoca') a();" }, renderers: ['r.ts'], baseline: { 'r.ts': 1 } }).fail).toEqual([]);
   });
 
-  it("the files: every element left to the page is in the registry; the exceptions are the approved six", () => {
+  it("the files: every element left to the page is in the registry; the exceptions are the approved seven", () => {
     const reg = json('story-parity.json') as { videoOnly: Record<string, { exception?: string }> };
     const shared = new Set(Object.values(STEP_ELEMENTS).filter((e) => ['map', 'card', 'text'].includes(e.home)).flatMap((e) => e.fields as readonly string[]));
     for (const e of Object.values(STEP_ELEMENTS)) for (const f of e.fields) expect(shared.has(f) || !/^(step|fx|clip|story)\./.test(f) || !!reg.videoOnly[f], f).toBe(true);
     const ex = json('parity-exceptions.json') as { exceptions: Record<string, { fields: string[] }> };
-    expect(Object.keys(ex.exceptions).sort()).toEqual(['brand', 'key', 'legendCard', 'north', 'scale', 'sources']);
+    expect(Object.keys(ex.exceptions).sort()).toEqual(['brand', 'key', 'legendCard', 'north', 'scale', 'sources', 'title']);
     for (const [f, e] of Object.entries(reg.videoOnly)) if (e.exception) expect(ex.exceptions[e.exception]?.fields, f).toContain(f);
     // the candidates still to approve, each with its reason and none approved yet (a file the public repository does not hold)
     if (!existsSync(join(here, 'parity-exceptions.PROPOSAL.json'))) return;

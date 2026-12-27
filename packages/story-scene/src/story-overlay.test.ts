@@ -57,13 +57,19 @@ afterEach(() => { document.body.innerHTML = ''; });
 describe('the reading frame on the page', () => {
   it('puts each step\'s panels in its card, keeps them where they are, and takes them away', async () => {
     const { cards, map, on, box } = page();
-    const o = await createStoryOverlay({ map: map as never, story, manifest: null, lang: 'en', reduced: false, looks: () => ({ nightVeil: NIGHT_VEIL, timecode: true }), card: (i) => cards[i] ?? null });
+    const o = await createStoryOverlay({ map: map as never, story, manifest: {} as never, lang: 'en', reduced: false, looks: () => ({ nightVeil: NIGHT_VEIL, timecode: true }), card: (i) => cards[i] ?? null });
     await sleep(1500);
     const panels = () => cards.map((c) => [...c.querySelectorAll('canvas')].map((x) => `${x.className} ${x.width}x${x.height}`));
     const before = panels();
     expect(before.flat().length).toBeGreaterThan(0);
     // hidden from a screen reader, which gets their words
     for (const c of cards) for (const x of c.querySelectorAll('canvas')) { expect(x.getAttribute('aria-hidden')).toBe('true'); expect(parseFloat(x.style.width)).toBeLessThanOrEqual(480 + 1); }
+    // the card's own number, title and text are not drawn a second time under it
+    cards.forEach((c, i) => {
+      const said = c.querySelector('.visually-hidden')?.textContent ?? '', st = story.steps[i]!;
+      expect(said).not.toMatch(/\b\d\d \/ \d\d\b/);
+      if (st.title?.en) expect(said).not.toContain(st.title.en);
+    });
     for (let p = 0; p <= story.steps.length; p += 0.5) { o.at(p); on.get('render')?.(); await sleep(5); }
     expect(panels()).toEqual(before);
     o.destroy();

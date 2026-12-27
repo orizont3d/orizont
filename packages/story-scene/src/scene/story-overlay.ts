@@ -19,7 +19,7 @@ import { nightVeilAt, type NightVeilLook } from '@orizont3d/viewer/core/night-ve
 import type { RevealLook } from '@orizont3d/viewer/core/reveal';
 import { extractedLocalOf } from '@orizont3d/viewer/core/time';
 import { places } from '@orizont3d/viewer/core/config';
-import { cardsBare, prepareStepCards, type StepCards } from '@orizont3d/viewer/ui/clip-card';
+import { prepareStepCards, type StepCards } from '@orizont3d/viewer/ui/clip-card';
 import { clipColors } from '@orizont3d/viewer/ui/clip-theme';
 import { clipImages } from '@orizont3d/viewer/ui/clip-images';
 import { readCardColors, type CardColors, type CardsLook } from '@orizont3d/viewer/ui/draw-cards';
@@ -126,7 +126,8 @@ export async function createStoryOverlay(o: { map: MLMap; story: Story; manifest
     openT = view.opening(map, clipEnd, renderStep(win.clip, i, m.p, { mode: 'story', still: reduced }).time, win.clip, story, i, frameBox(), { still: reduced }, () => undefined);
   };
 
-  const stepCardsOf = (clip: Story, w: number, h: number, format: Format) => (manifest ? prepareStepCards(blank, clip, manifest, lang, w, h, format, colors, { bare: cardsBare('card', clip) }) : null);
+  // the page's card writes the step's number, title and text itself: of the Video's card only its chart is drawn
+  const stepCardsOf = (clip: Story, w: number, h: number, format: Format) => (manifest ? prepareStepCards(blank, clip, manifest, lang, w, h, format, colors, { bare: true }) : null);
   const sheetOf = async (format: Format, w: number, h: number, charts: boolean): Promise<Sheet> => {
     const clip = readingClip(withFormatCams(story, format));
     return { format, w, h, clip, stepCards: stepCardsOf(clip, w, h, format), charts: charts ? await prepareCharts(clip, manifest, lang, w, h, format) : null };
