@@ -1,4 +1,5 @@
 import { type CardKind, type Format } from '../../core/series-cards';
+import { thumbs } from '../story-thumbs';
 import { stories, type Story } from '../../core/stories';
 import { type Manifest } from '@orizont3d/data/manifest';
 import { dataLane, showsBigWords, type DataSlot } from '../../core/video-timeline';
@@ -68,7 +69,9 @@ export const showsOf = (s: Story) => { let v = shown.get(s); if (!v) { v = clipS
 /** The end card's language: the clip's own. */
 export const endCardLang = (_format: Format, lang: Lang): Lang => lang;
 
-export async function prepareClipEnd(story: Story, manifest: Manifest | null, w: number, h: number, format: Format, lang: Lang, scale = 1, captions = false, app = false) {
+export async function prepareClipEnd(story: Story, manifest: Manifest | null, w: number, h: number, format: Format, lang: Lang, scale = 1, captions = false, neutral = false) {
+  // the ring of days is drawn from the days' pictures (stories/thumbs): without any, the ending is the neutral one
+  const app = neutral || !Object.keys(thumbs).length;
   const { prepareEndCard, drawEndCard, endGlobePx, globeWidthOn, END_GLOBE_CY } = await import('../end-card-draw');
   const { differingSpan, ringStray } = await import('../../core/row-span');
   const { endPlaces, appEndOf } = await import('@od/story-scene/start/core/end-card');

@@ -137,13 +137,21 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
     const explained = fx.legendNone === true || !!(key && key.items?.length) || !!snd || rows.length > 0;
     const head = (m) => h("p", { class: "lg-head" }, filled(t(place.titles?.[m], lang)) || m);
     // a layer's title with what it explains under it; none for a title with nothing under it
+    // layers read on one scale (the same words and colors, as the streets' noise and its sea of sound) have it once,
+    // under both titles
+    const itemsOf = (m) => (place.legends?.[m] ?? []).filter((it) => it.color).map((it) => [it, filled(t(it.label, lang))]).filter(([, l]) => l);
+    const scaleOf = (m) => (notByHeight(m) ? "" : JSON.stringify(itemsOf(m).map(([it, l]) => [it.color, l])));
+    const listed = mods.filter((m) => !shownBy.has(m));
+    const sameScale = (m) => { const k = scaleOf(m); return k && k !== "[]" ? listed.filter((n) => scaleOf(n) === k) : [m]; };
     const section = (m) => {
       if (explained) return null;
+      const same = sameScale(m);
+      if (same[0] !== m) return null;
       if (notByHeight(m)) return h("section", { class: "lg-mod" }, head(m), h("p", { class: "lg-note" }, ownLook));
-      const items = (place.legends?.[m] ?? []).filter((it) => it.color).map((it) => [it, filled(t(it.label, lang))]).filter(([, l]) => l);
-      return items.length ? h("section", { class: "lg-mod" }, head(m), h("ul", { class: "lg-list" }, ...items.map(([it, l]) => h("li", {}, shade(m, it) ?? swatch(it), l)))) : null;
+      const items = itemsOf(m);
+      return items.length ? h("section", { class: "lg-mod" }, ...same.map(head), h("ul", { class: "lg-list" }, ...items.map(([it, l]) => h("li", {}, shade(m, it) ?? swatch(it), l)))) : null;
     };
-    const sections = mods.filter((m) => !shownBy.has(m)).map(section).filter(Boolean);
+    const sections = listed.map(section).filter(Boolean);
     // a step whose layers have nothing to explain names them, so the box is not empty
     const names = own.length || sections.length ? [] : mods.map((m) => h("section", { class: "lg-mod" }, head(m)));
     body.replaceChildren(...own, ...(mods.length ? [...sections, ...names]

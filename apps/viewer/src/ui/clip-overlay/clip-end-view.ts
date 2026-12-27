@@ -18,8 +18,9 @@ import type { prepareClipEnd } from './prepare-clip-end';
 
 export type ClipEnd = Awaited<ReturnType<typeof prepareClipEnd>>;
 /** The clip's frame: its size and its place in the canvas `el` (CSS px); `own`: the map holds the frame alone;
- *  `offset`: the zoom added to the clip's camera. */
-export interface EndFrame { el: Element; x: number; y: number; w: number; h: number; own: boolean; offset: number; format: Format }
+ *  `offset`: the zoom added to the clip's camera; `wide`: the sky goes on past the frame's left edge (Story, whose frame
+ *  starts right of the page's panel). */
+export interface EndFrame { el: Element; x: number; y: number; w: number; h: number; own: boolean; offset: number; format: Format; wide?: boolean }
 type Pad = ReturnType<MLMap['getPadding']>;
 
 export const endingModeOf = (story: Story, reduced: boolean): EndingMode => (reduced ? 'still' : endsOnCut(story) ? 'cut' : 'fly');
@@ -36,6 +37,7 @@ export class ClipEndView {
   private openSky: string | null = null;
   private stars = false;
   private landed = false;
+  private beside: HTMLElement | null = null;
 
   /** The ending's map at `t` seconds into it, flown out from the clip's last view `last`. */
   ending(m: MLMap, end: ClipEnd, t: number, mode: EndingMode, last: readonly number[], f: EndFrame, story: Story, lang: Lang) {
@@ -60,7 +62,7 @@ export class ClipEndView {
     // The map dissolves under the end card's globe disc as it fades in (mapAlpha).
     m.getCanvas().style.opacity = String(end.mapAlpha(t, mode, m.getZoom()));
     // The star sky behind the map's globe (its space transparent below zoom 8), the frame's own scale.
-    if (!this.stars) { this.stars = true; void end.backdropUrl().then((url: string | null) => { if (url && this.was) this.sky(m, url, `${f.w}px ${f.h}px`, `${fx}px ${fy}px`); }); }
+    if (!this.stars) { this.stars = true; void end.backdropUrl().then((url: string | null) => { if (url && this.was) { this.sky(m, url, `${f.w}px ${f.h}px`, `${fx}px ${fy}px`); this.skyBeside(m, url, f, fx, fy); } }); }
     this.landed = ph.fly === null;
   }
 
@@ -90,8 +92,8 @@ export class ClipEndView {
         if (dn && m.getProjection()?.type !== 'globe') whenStyleReady(m, () => { if (m.getProjection()?.type !== 'globe') m.setProjection({ type: 'globe' }); });
         if (dn) spaceAtmosphere(m, dn.atmosphere);
         const r = inMap(m, f), key = `${r.x},${r.y},${f.w},${f.h},${dn?.veil ?? ''}`;
-        if (this.openSky !== key) { this.openSky = key; void end.backdropUrl().then((url: string | null) => { if (!url || this.openSky !== key) return; m.getContainer().style.backgroundColor = '#03060c'; this.sky(m, url, `${f.w}px ${f.h}px`, `${r.x}px ${r.y}px`, dn ? `linear-gradient(${dn.veil}, ${dn.veil}), ` : ''); }); }
-      } else if (this.openSky !== null) { this.openSky = null; restoreFlyOut(m, this.openHidden); m.getContainer().style.backgroundImage = ''; m.getContainer().style.backgroundColor = ''; }
+        if (this.openSky !== key) { this.openSky = key; void end.backdropUrl().then((url: string | null) => { if (!url || this.openSky !== key) return; m.getContainer().style.backgroundColor = '#03060c'; this.sky(m, url, `${f.w}px ${f.h}px`, `${r.x}px ${r.y}px`, dn ? `linear-gradient(${dn.veil}, ${dn.veil}), ` : ''); this.skyBeside(m, url, f, r.x, r.y); }); }
+      } else if (this.openSky !== null) { this.openSky = null; restoreFlyOut(m, this.openHidden); m.getContainer().style.backgroundImage = ''; m.getContainer().style.backgroundColor = ''; this.dropBeside(); }
     }
     return t;
   }
@@ -112,7 +114,7 @@ export class ClipEndView {
     const box = m.getContainer().style;
     restoreFlyOut(m, this.openHidden); this.openSky = null; box.backgroundColor = '';
     this.closeOpening(m);
-    restoreFlyOut(m, this.flyHidden); clearCountryBorder(m); box.backgroundImage = ''; m.getCanvas().style.opacity = '';
+    restoreFlyOut(m, this.flyHidden); clearCountryBorder(m); box.backgroundImage = ''; this.dropBeside(); m.getCanvas().style.opacity = '';
     if (was) whenStyleReady(m, () => { m.setProjection(was.projection); m.setPadding(was.padding); m.setMinZoom(was.minZoom); if (was.terrain) m.setTerrain(was.terrain); });
   }
 
@@ -124,4 +126,14 @@ export class ClipEndView {
     const s = m.getContainer().style;
     s.backgroundImage = `${over}url(${url})`; s.backgroundRepeat = 'no-repeat'; s.backgroundSize = size; s.backgroundPosition = at;
   }
+  /** The sky left of the frame, behind the map: the picture's own left part mirrored, so its stars meet at the edge. */
+  private skyBeside(m: MLMap, url: string, f: EndFrame, x: number, y: number) {
+    this.dropBeside();
+    if (!f.wide || x < 1) return;
+    const d = this.beside = document.createElement('div');
+    d.className = 'story-sky-beside'; d.setAttribute('aria-hidden', 'true');
+    Object.assign(d.style, { position: 'absolute', left: '0', top: `${y}px`, width: `${x}px`, height: `${f.h}px`, pointerEvents: 'none', transform: 'scaleX(-1)', background: `url(${url}) 0 0 / ${f.w}px ${f.h}px no-repeat` });
+    m.getContainer().prepend(d);
+  }
+  private dropBeside() { this.beside?.remove(); this.beside = null; }
 }

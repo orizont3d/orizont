@@ -106,3 +106,12 @@ describe('no unfilled number in "Layers and legend"', () => {
     }
   });
 });
+
+describe('layers read on one scale', () => {
+  it('list it once, under both titles; another scale keeps its own', () => {
+    const scale = [{ label: { en: 'under 50 dB' }, color: '#2ca58d' }, { label: { en: '75 dB or more' }, color: '#a01a7d' }];
+    const p = { layers: {}, legends: { streets: scale, sea: scale.map((x) => ({ ...x })), parks: [{ label: { en: 'Park' }, color: '#38c078' }] }, titles: { streets: { en: 'Street noise' }, sea: { en: 'Sea of sound' }, parks: { en: 'Parks' } } };
+    const box = buildLegend(document.createElement('div'), null as never, { index: 0, on: () => {} } as never, { steps: [{ 'x-modules': ['streets', 'parks', 'sea'] }] } as never, p, 'en');
+    expect([...box.querySelectorAll('.lg-mod')].map((m) => [...m.querySelectorAll('.lg-head, li')].map((x) => x.textContent))).toEqual([['Street noise', 'Sea of sound', 'under 50 dB', '75 dB or more'], ['Parks', 'Park']]);
+  });
+});

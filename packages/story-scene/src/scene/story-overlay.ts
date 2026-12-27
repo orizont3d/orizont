@@ -109,7 +109,7 @@ export async function createStoryOverlay(o: { map: MLMap; story: Story; manifest
   const dz = dissolves(whole, reduced) ? new PlayDissolve() : null;
   dz?.attach(map);
   let clipEnd: ClipEnd | null = null, endSize = '', ending: number | null = null, shownEnd = NaN, openT: number | null = null, dk = 0, dzStep = 0, dzOn = false;
-  const frameBox = (): EndFrame => { const r = canvas.getBoundingClientRect(); return { el: canvas, x: 0, y: 0, w: r.width, h: r.height, own: false, offset: 0, format: win?.format ?? '16x9' }; };
+  const frameBox = (): EndFrame => { const r = canvas.getBoundingClientRect(); return { el: canvas, x: 0, y: 0, w: r.width, h: r.height, own: false, offset: 0, format: win?.format ?? '16x9', wide: true }; };
   const leaveEnd = () => { view.restore(map); setFlyOutLabels(false); if (ending !== null) setNodeMarksShown(map, true); shownEnd = NaN; };
   /** Its scene is heavy on the GPU: made when the reader nears it (at once for an opening), again for another window. */
   const prepareEnd = () => {
