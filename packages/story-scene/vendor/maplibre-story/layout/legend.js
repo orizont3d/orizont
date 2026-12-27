@@ -131,13 +131,21 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
     const snd = fx.soundLegend?.kind ? soundKey(fx.soundLegend, lang) : null;
     if (snd) own.push(snd);
     const shownBy = new Set(sl?.modules ?? []);
-    // the video showed no module legend on this step (fx.legendNone), or the step's key already names the
-    // colors: the module legends are left out, their titles kept
-    const titlesOnly = fx.legendNone === true || !!(key && key.items?.length) || !!snd || rows.length > 0;
-    body.replaceChildren(...own, ...(mods.length ? mods.filter((m) => !shownBy.has(m)).map((m) => h("section", { class: "lg-mod" },
-      h("p", { class: "lg-head" }, filled(t(place.titles?.[m], lang)) || m),
-      titlesOnly ? null : notByHeight(m) ? h("p", { class: "lg-note" }, ownLook)
-        : h("ul", { class: "lg-list" }, ...(place.legends?.[m] ?? []).filter((it) => it.color).map((it) => [it, filled(t(it.label, lang))]).filter(([, l]) => l).map(([it, l]) => h("li", {}, shade(m, it) ?? swatch(it), l)))))
+    // the video showed no module legend on this step (fx.legendNone), or the step's key already names the colors
+    // (the key and the same module twice): the module legends are left out, with their titles
+    const explained = fx.legendNone === true || !!(key && key.items?.length) || !!snd || rows.length > 0;
+    const head = (m) => h("p", { class: "lg-head" }, filled(t(place.titles?.[m], lang)) || m);
+    // a layer's title with what it explains under it; none for a title with nothing under it
+    const section = (m) => {
+      if (explained) return null;
+      if (notByHeight(m)) return h("section", { class: "lg-mod" }, head(m), h("p", { class: "lg-note" }, ownLook));
+      const items = (place.legends?.[m] ?? []).filter((it) => it.color).map((it) => [it, filled(t(it.label, lang))]).filter(([, l]) => l);
+      return items.length ? h("section", { class: "lg-mod" }, head(m), h("ul", { class: "lg-list" }, ...items.map(([it, l]) => h("li", {}, shade(m, it) ?? swatch(it), l)))) : null;
+    };
+    const sections = mods.filter((m) => !shownBy.has(m)).map(section).filter(Boolean);
+    // a step whose layers have nothing to explain names them, so the box is not empty
+    const names = own.length || sections.length ? [] : mods.map((m) => h("section", { class: "lg-mod" }, head(m)));
+    body.replaceChildren(...own, ...(mods.length ? [...sections, ...names]
       : own.length ? [] : [h("p", { class: "lg-note" }, drawsOwn
         ? (lang === "ro" ? "Semnele de pe hartă la acest pas sunt desenate de povestea însăși; textul pasului le explică." : "The marks on the map at this step are drawn by the story itself; the step's text explains them.")
         : (lang === "ro" ? "Doar harta de bază la acest pas." : "Only the base map on this step."))]));

@@ -40,7 +40,7 @@ export function declaredModes(story) {
 }
 
 const name = (f) => f.slice(f.indexOf('.') + 1);
-const mentions = (text, key) => new RegExp(`(^|[^\\w$])${key.replace(/[$]/g, '\\$')}([^\\w$]|$)`).test(text);
+const mentions = (text, key) => new RegExp(`(^|[^\\w$])${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w$]|$)`).test(text);
 
 /** The lines of a renderer that pick a story, a day, a place or a theme by its name or number: a story's own code. */
 export const BRANCH = [
