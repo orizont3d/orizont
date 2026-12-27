@@ -32,7 +32,7 @@ export interface GlobeScene {
   /** The frame's work before the camera's own (the lights, the pulses, the names), then after it (the sky, the globe). */
   frameFirst(f: FrameState): void;
   frameLast(f: FrameState): void;
-  /** Resolves when both the sky and the globe are in. */
+  /** Resolves when both the sky and the globe are in; rejects as soon as one of their pictures cannot load. */
   loaded: Promise<void>;
   dispose(): void;
 }
@@ -47,12 +47,13 @@ export function createGlobeScene(o: GlobeSceneOptions): GlobeScene {
   // The sky and the globe, in the order their textures come in.
   const late: ScenePart[] = [];
   let gone = false;
-  // Resolved once both parts are in; a texture that fails leaves the poster (and the still's timeout) in charge.
-  let resolveLoaded = () => {};
-  const loaded = new Promise<void>((r) => { resolveLoaded = r; });
+  // Resolved once both parts are in; a texture that fails leaves the poster in charge.
+  let resolveLoaded = () => {}, rejectLoaded = (_e: unknown) => {};
+  const loaded = new Promise<void>((r, no) => { resolveLoaded = r; rejectLoaded = no; });
+  loaded.catch(() => undefined);   // a caller that does not wait for it
   let parts = 0;
   const done = (part: SceneLoadedPart) => { o.onLoaded?.(part); if (++parts === 2) resolveLoaded(); };
-  const failed = (part: SceneLoadedPart) => (e: unknown) => { if (!gone) console.warn(`start globe: the ${part} textures did not load`, e); };
+  const failed = (part: SceneLoadedPart) => (e: unknown) => { if (!gone) console.warn(`start globe: the ${part} textures did not load`, e); rejectLoaded(new Error(`the ${part} textures did not load`)); };
   loadTexture(STARS_URL).then((tex) => {
     if (gone) return;
     const stars = createStars(tex);

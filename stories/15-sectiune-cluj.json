@@ -163,6 +163,22 @@
       },
       "credits": [
         "copernicus-s2"
+      ],
+      "short": [
+        {
+          "text": {
+            "en": "Canalul Morii, Cluj-Napoca.",
+            "ro": "Canalul Morii, Cluj-Napoca."
+          },
+          "at": 0.4
+        },
+        {
+          "text": {
+            "en": "The Someșul Mic, from the {mountains.range_name} to Cluj-Napoca.",
+            "ro": "Someșul Mic, din Munții Apuseni până la Cluj-Napoca."
+          },
+          "at": 2.6
+        }
       ]
     },
     {
@@ -244,6 +260,29 @@
       },
       "credits": [
         "basin-dem"
+      ],
+      "short": [
+        {
+          "text": {
+            "en": "Where the water comes from.",
+            "ro": "De unde vine apa."
+          },
+          "at": 0.4
+        },
+        {
+          "text": {
+            "en": "The canal is fed from the Someșul Mic at the Mănăștur dam.",
+            "ro": "Canalul e alimentat din Someșul Mic la barajul Mănăștur."
+          },
+          "at": 2.6
+        },
+        {
+          "text": {
+            "en": "About {rivers.intake_basin_km2} km², mostly in the Apuseni Mountains, drain to that intake (modeled from the terrain).",
+            "ro": "Circa {rivers.intake_basin_km2} km², mai ales în Munții Apuseni, se scurg spre această priză (modelat din teren)."
+          },
+          "at": 6.6
+        }
       ]
     },
     {
@@ -359,7 +398,23 @@
       "credits": [
         "mapn-ortho"
       ],
-      "cut": true
+      "cut": true,
+      "short": [
+        {
+          "text": {
+            "en": "One canal, two ends, {canal.drop_m} m apart.",
+            "ro": "Un canal, două capete, la {canal.drop_m} m diferență."
+          },
+          "at": 0.4
+        },
+        {
+          "text": {
+            "en": "It leaves the Someșul Mic at {canal.z_in_m} m and returns to it at {canal.z_out_m} m.",
+            "ro": "Pleacă din Someșul Mic la {canal.z_in_m} m și se întoarce în el la {canal.z_out_m} m."
+          },
+          "at": 3.4
+        }
+      ]
     },
     {
       "key": {
@@ -423,7 +478,23 @@
           }
         }
       },
-      "cut": true
+      "cut": true,
+      "short": [
+        {
+          "text": {
+            "en": "The whole canal, {canal.total_km} km.",
+            "ro": "Tot canalul, {canal.total_km} km."
+          },
+          "at": 0.4
+        },
+        {
+          "text": {
+            "en": "{canal.hidden_m} m of it mapped in culverts, in {canal.pieces} stretches.",
+            "ro": "{canal.hidden_m} m cartați în podețe, în {canal.pieces} bucăți."
+          },
+          "at": 2.4
+        }
+      ]
     },
     {
       "key": {
@@ -506,7 +577,30 @@
           }
         }
       },
-      "cut": true
+      "cut": true,
+      "short": [
+        {
+          "text": {
+            "en": "Inside the city.",
+            "ro": "În interiorul orașului."
+          },
+          "at": 0.4
+        },
+        {
+          "text": {
+            "en": "The ground cut across the longest covered stretch, {canal.longest_m} m.",
+            "ro": "Terenul tăiat peste cea mai lungă bucată acoperită, {canal.longest_m} m."
+          },
+          "at": 2.4
+        },
+        {
+          "text": {
+            "en": "Height x4; no rock, no depth shown. Cetățuia is not on the line.",
+            "ro": "Înălțime x4; fără rocă, fără adâncime. Cetățuia nu e pe linie."
+          },
+          "at": 6.5
+        }
+      ]
     },
     {
       "key": {
@@ -575,7 +669,23 @@
             "seconds": 1.8
           }
         }
-      }
+      },
+      "short": [
+        {
+          "text": {
+            "en": "The same water, as a diagram.",
+            "ro": "Aceeași apă, ca schemă."
+          },
+          "at": 0.4
+        },
+        {
+          "text": {
+            "en": "Intake, {canal.pieces} covered stretches, outfall. Schematic, not to scale.",
+            "ro": "Priză, {canal.pieces} bucăți acoperite, vărsare. Schematic, nu la scară."
+          },
+          "at": 2.7
+        }
+      ]
     },
     {
       "key": {
@@ -645,7 +755,16 @@
         "ape"
       ],
       "fx": {},
-      "cut": true
+      "cut": true,
+      "short": [
+        {
+          "text": {
+            "en": "The Someșul Mic, where the canal returns its water.",
+            "ro": "Someșul Mic, unde canalul își întoarce apa."
+          },
+          "at": 0.4
+        }
+      ]
     },
     {
       "key": {
@@ -742,7 +861,30 @@
           ]
         }
       },
-      "cut": true
+      "cut": true,
+      "short": [
+        {
+          "text": {
+            "en": "Flowing west to east, one way.",
+            "ro": "Curge de la vest la est, într-un singur sens."
+          },
+          "at": 0.4
+        },
+        {
+          "text": {
+            "en": "The pulses show the direction, not a measured flow.",
+            "ro": "Pulsurile arată sensul, nu un debit măsurat."
+          },
+          "at": 3.6
+        },
+        {
+          "text": {
+            "en": "{canal.pieces} covered stretches: {canal.pieces_en}.",
+            "ro": "{canal.pieces} bucăți acoperite: {canal.pieces_ro}."
+          },
+          "at": 7.2
+        }
+      ]
     },
     {
       "key": {
@@ -829,7 +971,30 @@
             }
           ]
         }
-      }
+      },
+      "short": [
+        {
+          "text": {
+            "en": "The water is still there.",
+            "ro": "Apa e tot acolo."
+          },
+          "at": 0.4
+        },
+        {
+          "text": {
+            "en": "In parts out of sight, in parts not yet mapped.",
+            "ro": "Pe alocuri nu se vede, pe alocuri încă nu e cartată."
+          },
+          "at": 2.5
+        },
+        {
+          "text": {
+            "en": "Which stretches are covered but not yet mapped?",
+            "ro": "Ce bucăți sunt acoperite, dar încă necartate?"
+          },
+          "at": 6.1
+        }
+      ]
     },
     {
       "key": {
@@ -914,8 +1079,54 @@
     "dir": "ziua15"
   },
   "clip": {
+    "text": "short",
+    "music": {
+      "file": "music/tomomi_kato-in-search-of-hidden-treasure-415928.mp3",
+      "credit": "Music: Tomomi Kato (Pixabay)",
+      "license": "Pixabay Content License, ID 415928",
+      "lufs": -29,
+      "sourceLufs": -15.5,
+      "fadeIn": 1,
+      "at": {
+        "full": 0,
+        "x": 0,
+        "linkedin": 0,
+        "tiktok": 0
+      },
+      "duck": [
+        {
+          "at": 0,
+          "seconds": 27,
+          "db": -6,
+          "in": 0.01,
+          "out": 3
+        },
+        {
+          "at": 67.0,
+          "seconds": 7,
+          "db": -5,
+          "in": 1.2,
+          "out": 1.5
+        },
+        {
+          "at": 91.0,
+          "seconds": 4.5,
+          "db": -14,
+          "in": 1.2,
+          "out": 0.5
+        }
+      ]
+    },
+    "timecode": false,
+    "weather": false,
+    "landmarks": false,
     "sourcePlural": false,
     "lineClear": false,
-    "northWhen": "turned"
+    "northWhen": "turned",
+    "cards": [
+      "title",
+      "stamp",
+      "conclusion"
+    ]
   }
 }

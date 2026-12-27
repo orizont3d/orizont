@@ -52,7 +52,9 @@ const body = (text: Txt, title: Txt): Txt => {
   return Object.fromEntries(Object.entries(text).map(([l, v]) => {
     const tl = (title as Obj)[l];
     if (typeof tl !== 'string' || !tl || typeof v !== 'string') return [l, v];
-    const rest = v.replace(new RegExp(`^${tl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[:.\\-]\\s*`, 'i'), '');
+    // "A sea of sound" and "The sea of sound: ..." are the same words: the article in front does not count
+    const words = tl.replace(/^(?:an?|the)\s+/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const rest = v.replace(new RegExp(`^(?:(?:an?|the)\\s+)?${words}\\s*[:.,·\\-]\\s+(?=\\S)`, 'i'), '');
     return [l, rest === v ? v : rest.charAt(0).toUpperCase() + rest.slice(1)];
   }));
 };
@@ -74,11 +76,11 @@ function overlay(s: Obj, st: Obj, dur: number, ctx: PageContext): Obj[] {
     lines.forEach((ln, j) => {
       const start = ats[j]!, end = Math.min(ln.to ?? Infinity, ats[j + 1] ?? dur);
       const at = { ...(start > 0 ? { start: +start.toFixed(2) } : {}), ...(end < dur ? { end: +end.toFixed(2) } : {}) };
-      out.push({ kind: j === 0 ? 'headline' : 'line', text: fill(ln.text, ctx.manifest), ...at });
+      out.push({ kind: j === 0 ? 'headline' : 'line', text: fill(j === 0 ? body(ln.text, st.title as Txt) : ln.text, ctx.manifest), ...at });
       if (ln.sub) out.push({ kind: 'line', text: fill(ln.sub, ctx.manifest), ...at });
     });
   } else {
-    const sub = fill(st.sub as Txt, ctx.manifest);
+    const sub = fill(body(st.sub as Txt, st.title as Txt), ctx.manifest);
     if (sub) out.push({ kind: 'headline', text: sub });
   }
   const en = credit(st.credits, 'en', ctx.place.credits).join('; '), ro = credit(st.credits, 'ro', ctx.place.credits).join('; ');

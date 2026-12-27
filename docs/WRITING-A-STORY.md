@@ -187,5 +187,8 @@ Write numbers this way rather than by hand. A number typed into a text is wrong 
 
 - **No story editor.** You write the JSON by hand.
 - **No video export.** The fields for clips (`clip`, `cover`, `board`, `sub` and others) are in the schema because the
-  same files feed the video tools, which are not in this repository. Leave them out of your own stories.
+  same files feed the video tools, which are not in this repository. The Video reads three of them: `clip.text: "short"`
+  with each step's `short` lines (without them each step lasts as long as its full text takes to read), and
+  `clip.music`. The tracks are not in this repository: put the file in a `music/` folder at its root to hear it with
+  `npm run dev`; without it there is no sound button.
 - **No validator command.** The schema is the reference; the test of this guide shows how to check a file with `ajv`.

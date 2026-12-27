@@ -98,6 +98,22 @@
       ],
       "modules": [
         "relief"
+      ],
+      "short": [
+        {
+          "text": {
+            "ro": "Someșul Mic curge prin mijlocul orașului Cluj-Napoca.",
+            "en": "The Someșul Mic runs through the middle of Cluj-Napoca."
+          },
+          "at": 0.6
+        },
+        {
+          "text": {
+            "ro": "Unde ar ajunge apa lui la o inundație?",
+            "en": "Where would its water reach in a flood?"
+          },
+          "at": 4.2
+        }
       ]
     },
     {
@@ -268,7 +284,23 @@
           }
         ]
       },
-      "theme": "realism-max-cluj-alb"
+      "theme": "realism-max-cluj-alb",
+      "short": [
+        {
+          "text": {
+            "ro": "Harta oficială: unde ajunge apa la o inundație de 1 la 100 de ani.",
+            "en": "The official map: where water reaches in a 1 in 100 year flood."
+          },
+          "at": 0.8
+        },
+        {
+          "text": {
+            "ro": "Acoperă {flood-anar.f100_area_km2} km² din oraș, până la {flood-anar.f100_buildings} clădiri.",
+            "en": "It covers {flood-anar.f100_area_km2} km² of the city, up to {flood-anar.f100_buildings} buildings."
+          },
+          "at": 5.5
+        }
+      ]
     },
     {
       "cam": [
@@ -1416,7 +1448,31 @@
       },
       "flyMax": 3.5,
       "reversal": "the frame for the rising water",
-      "t": "2026-11-26T16:20"
+      "t": "2026-11-26T16:20",
+      "short": [
+        {
+          "text": {
+            "en": "Here, by the Someș in the center of Cluj-Napoca.",
+            "ro": "Aici, lângă Someș, în centrul orașului Cluj-Napoca."
+          },
+          "at": 0.8
+        },
+        {
+          "text": {
+            "en": "At true scale: 1 in 10, 1 in 100, 1 in 1,000 years.",
+            "ro": "La scara reală: 1 la 10, 1 la 100, 1 la 1 000 de ani."
+          },
+          "at": 7.0
+        },
+        {
+          "text": {
+            "en": "The official extent, its edge smoothed; the rise is an animation.",
+            "ro": "Extinderea oficială, marginea netezită; urcarea e o animație."
+          },
+          "at": 12.6,
+          "to": 19.2
+        }
+      ]
     },
     {
       "cam": [
@@ -2564,7 +2620,16 @@
       },
       "flyMax": 3.5,
       "t": "2026-11-26T16:20",
-      "reversal": "after the rise, the camera turns to the view along the Someș (-128 to -13)"
+      "reversal": "after the rise, the camera turns to the view along the Someș (-128 to -13)",
+      "short": [
+        {
+          "text": {
+            "en": "Rare, not impossible: {flood-scene.buildings_f1000} buildings within {flood-scene.window_half_km} km of here.",
+            "ro": "Rar, dar nu imposibil: {flood-scene.buildings_f1000} de clădiri la cel mult {flood-scene.window_half_km} km de aici."
+          },
+          "at": 0.6
+        }
+      ]
     },
     {
       "cam": [
@@ -2613,7 +2678,16 @@
           "enabled": false
         },
         "traffic": "off"
-      }
+      },
+      "short": [
+        {
+          "text": {
+            "ro": "Acesta e un scenariu de cotă, nu o hartă oficială.",
+            "en": "This is a height scenario, not an official map."
+          },
+          "at": 0.8
+        }
+      ]
     },
     {
       "cam": [
@@ -2776,7 +2850,30 @@
       },
       "flyMax": 4,
       "reversal": "back to the wide view after the frame on the Someș (-128 to 5)",
-      "theme": "realism-max-cluj-alb"
+      "theme": "realism-max-cluj-alb",
+      "short": [
+        {
+          "text": {
+            "en": "1 in 10 years: {flood-anar.f10_area_km2} km² of the city.",
+            "ro": "1 la 10 ani: {flood-anar.f10_area_km2} km² din oraș."
+          },
+          "at": 1.4
+        },
+        {
+          "text": {
+            "en": "1 in 100 years: {flood-anar.f100_area_km2} km².",
+            "ro": "1 la 100 de ani: {flood-anar.f100_area_km2} km²."
+          },
+          "at": 4.6
+        },
+        {
+          "text": {
+            "en": "1 in 1,000 years: {flood-anar.f1000_area_km2} km², up to {flood-anar.f1000_buildings} buildings.",
+            "ro": "1 la 1 000 de ani: {flood-anar.f1000_area_km2} km², până la {flood-anar.f1000_buildings} clădiri."
+          },
+          "at": 7.3
+        }
+      ]
     },
     {
       "cam": [
@@ -2903,7 +3000,8 @@
         "ro": "Clădiri atinse, până la, în fiecare scenariu oficial. Scenarii, nu prognoze."
       },
       "clip": false,
-      "theme": "realism-max-cluj-alb"
+      "theme": "realism-max-cluj-alb",
+      "short": []
     },
     {
       "cam": [
@@ -2947,7 +3045,62 @@
       "credits": [
         "osm"
       ],
-      "reversal": "the last turn back to north after the frame on the Someș"
+      "reversal": "the last turn back to north after the frame on the Someș",
+      "short": [
+        {
+          "text": {
+            "ro": "Tu știi ce arată harta oficială pentru strada ta?",
+            "en": "Do you know what the official map shows for your street?"
+          },
+          "at": 0.6
+        },
+        {
+          "text": {
+            "ro": "O găsești pe inundatii.ro, la hărțile de hazard.",
+            "en": "You can find it on inundatii.ro, under the hazard maps."
+          },
+          "at": 4.8
+        }
+      ]
     }
-  ]
+  ],
+  "clip": {
+    "text": "short",
+    "timecode": false,
+    "safeBottomFor": {
+      "4x5": 0.06,
+      "9x16": 0.15
+    },
+    "lineScaleFor": {
+      "4x5": 0.8
+    },
+    "layout": "harta-turistica",
+    "sourceBottom": {
+      "4x5": 0.035,
+      "16x9": 0.03,
+      "9x16": 0.15
+    },
+    "music": {
+      "file": "music/the_mountain-water-152238.mp3",
+      "credit": "Music: “Water”, Dmitrii Kolesnikov (The_Mountain, Pixabay)",
+      "license": "Pixabay Content License (Pixabay #152238, The_Mountain)",
+      "lufs": -30,
+      "fadeOut": 3,
+      "at": {
+        "full": 0,
+        "x": 0,
+        "linkedin": 0,
+        "tiktok": 0
+      },
+      "sourceLufs": -12.6
+    },
+    "chapterLabel": "kicker",
+    "chapterOnFirst": true,
+    "endNoSources": true,
+    "cards": [
+      "title",
+      "stamp",
+      "conclusion"
+    ]
+  }
 }

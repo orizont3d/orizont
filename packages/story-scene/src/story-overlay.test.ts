@@ -26,9 +26,11 @@ import { fillStories, type Story } from '@orizont3d/viewer/core/stories';
 import { NIGHT_VEIL } from '@orizont3d/viewer/core/night-veil';
 import { createStoryOverlay } from './scene/story-overlay';
 
-const ID = '26-ape-cluj';
+const ID = '27-copaci-lipsa-cluj';
 const story = prepareStory(JSON.parse(readFileSync(join(import.meta.dirname, `../../../stories/${ID}.json`), 'utf8'))) as unknown as Story;
 fillStories({ [`stories/${ID}.json`]: story } as never);
+// the series the story's charts read, as the place's manifest has it
+const manifest = { 'missing-trees': { series: [{"id": "missing_trees_shade_whole", "kind": "categories", "whole": true, "unit": "km", "label": {"ro": "Străzile cu nume, km (estimat)", "en": "Named streets, km (estimated)"}, "x": ["none", "some"], "xl": {"ro": ["fără umbră de copac la amiază", "cu ceva umbră de copac"], "en": ["no tree shade at noon", "some tree shade"]}, "values": [272.3, 232.8], "barColors": ["#7f0000", "#6e665a"]}, {"id": "missing_trees_shade_by_hour", "kind": "hours", "unit": "%", "label": {"ro": "Strazi in umbra, ora cu ora, 15 iulie (estimat)", "en": "Streets in shade, hour by hour, 15 July (estimated)"}, "x": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], "values": [73.3, 44.7, 26.4, 17.6, 12.1, 8.3, 5.9, 4.6, 4.3, 5.3, 7.4, 10.5, 17.0, 30.5, 53.5, 77.4], "max": 100, "layers": [{"values": [68.3, 37.4, 20.3, 12.6, 8.0, 4.8, 2.8, 1.8, 1.5, 2.3, 4.2, 6.9, 12.8, 25.3, 47.2, 72.6], "color": "#4a4a7c", "label": {"ro": "clădiri", "en": "buildings"}}, {"values": [5.1, 7.3, 6.1, 4.9, 4.1, 3.6, 3.2, 2.8, 2.7, 3.0, 3.2, 3.6, 4.2, 5.2, 6.4, 4.8], "color": "#3f6a86", "label": {"ro": "copaci", "en": "trees"}}]}] } };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const rect = (w: number, h: number) => () => ({ left: 0, top: 0, right: w, bottom: h, width: w, height: h, x: 0, y: 0, toJSON() { /* none */ } }) as DOMRect;
 
@@ -57,7 +59,9 @@ afterEach(() => { document.body.innerHTML = ''; });
 describe('the reading frame on the page', () => {
   it('puts each step\'s panels in its card, keeps them where they are, and takes them away', async () => {
     const { cards, map, on, box } = page();
-    const o = await createStoryOverlay({ map: map as never, story, manifest: {} as never, lang: 'en', reduced: false, looks: () => ({ nightVeil: NIGHT_VEIL, timecode: true }), card: (i) => cards[i] ?? null });
+    // told in its full texts (no short lines), the case where the Video's card has words of its own
+    const long = { ...story, clip: { ...story.clip, text: undefined } } as unknown as Story;
+    const o = await createStoryOverlay({ map: map as never, story: long, manifest: manifest as never, lang: 'en', reduced: false, looks: () => ({ nightVeil: NIGHT_VEIL, timecode: true }), card: (i) => cards[i] ?? null });
     await sleep(1500);
     const panels = () => cards.map((c) => [...c.querySelectorAll('canvas')].map((x) => `${x.className} ${x.width}x${x.height}`));
     const before = panels();

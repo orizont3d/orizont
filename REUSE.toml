@@ -75,7 +75,7 @@ SPDX-License-Identifier = "OFL-1.1"
 
 # Textures of the globe.
 [[annotations]]
-path = ["apps/viewer/public/textures/earth-day.jpg", "apps/viewer/public/textures/earth-night.jpg", "apps/viewer/public/textures/earth-night-glow.jpg", "apps/viewer/public/textures/earth-clouds.jpg"]
+path = ["apps/viewer/public/textures/earth-day.jpg", "apps/viewer/public/textures/earth-night.jpg", "apps/viewer/public/textures/earth-night-glow.jpg", "apps/viewer/public/textures/earth-clouds.jpg", "apps/viewer/public/textures/clouds-nasa.png"]
 SPDX-FileCopyrightText = "NASA Visible Earth and NASA Earth Observatory (Blue Marble, Black Marble 2016)"
 SPDX-License-Identifier = "LicenseRef-NASA-Imagery"
 
