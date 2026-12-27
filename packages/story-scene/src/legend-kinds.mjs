@@ -97,6 +97,8 @@ export function legendKindProblems(stories, places) {
         if (!it?.color) return;
         const where = `${s.id} step ${i + 1} key ${n + 1} "${label(it)}"`;
         const of = typeof it.of === 'string' ? it.of : null;
+        // in a step's key `square` is the access symbol (small, no outline), never an area
+        if (!of && it.shape === 'square') { fail.push(`${where}: an area is kind: 'fill'; shape 'square' is the access symbol`); return; }
         const ref = of ? /^legend:([\w-]+):(\d+)$/.exec(of) : null;
         if (ref) {
           const target = p.legends?.[ref[1]]?.[Number(ref[2])];

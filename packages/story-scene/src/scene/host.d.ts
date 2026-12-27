@@ -15,7 +15,9 @@ export interface Scene {
   show(i: number, running?: boolean, left?: number): void;
   notes(): { scale: string | null; source: string | null }[];
   relief(): string;
-  scroll(progress: number, step: number, share?: number, look?: number): void;
+  scroll(progress: number, step: number, share?: number): void;
+  arrival(i: number): number;
+  docked: readonly string[];
   charts(at: Map<number, HTMLElement>): void;
   fill(text: string): string | null;
   epoch(): number | null;

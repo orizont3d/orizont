@@ -45,7 +45,7 @@ function Harness(): ReactElement {
   const update = (patch: Partial<AppState>) => setState((s) => ({ ...s, ...patch }));
   const open = state.story === story.id ? story : undefined;
   const clipView = !!(open && play && !play.paused && state.mode !== 'slides');
-  const playback = useStoryPlayback({ state, setState, update, goTo, place, reducedMotion: true, story: open, play, setPlay, clipView, stopClock: noop, runClock: noop, setEpochRun: noop, runEpochs: noop, unlock: noop, markPlayed: noop, setMapLocked: noop, setStepLook: noop, setStepZoom: noop } as never);
+  const playback = useStoryPlayback({ state, setState, update, goTo, reducedMotion: true, story: open, play, setPlay, clipView, stopClock: noop, runClock: noop, setEpochRun: noop, runEpochs: noop, unlock: noop, markPlayed: noop, setMapLocked: noop, setStepLook: noop, setStepZoom: noop } as never);
   const view = { state, update, goTo, lang: 'en', place, theme, looks: fxDefaults(theme), mapInst: null, manifest: null, reducedMotion: true, story: open, play };
   return (
     <>

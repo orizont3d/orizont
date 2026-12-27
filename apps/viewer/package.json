@@ -20,6 +20,7 @@
     "scan-keys": "vite-node scripts/scan-keys.mts",
     "check:legend-kinds": "vite-node scripts/check-legend-kinds.mts",
     "check:story-parity": "vite-node scripts/check-story-parity.mts",
+    "check:stories": "vite-node scripts/check-legend-kinds.mts --here && vite-node scripts/check-story-parity.mts --here",
     "build:public": "VITE_PUBLIC=1 vite build --outDir dist-public",
     "check:public": "node scripts/check-public-pass.mjs clear && node scripts/bundle-public.mjs dist-public && node scripts/check-no-studio.mjs dist-public && node scripts/check-public-dist.mjs dist-public && node scripts/check-public-decisions.mjs dist-public && node scripts/check-public-assets.mjs dist-public && node scripts/check-public-og.mjs dist-public && node scripts/check-public-modules.mjs dist-public && vite-node scripts/check-public-position.mts dist-public && vite-node scripts/check-public-steps.mts dist-public && vite-node scripts/check-public-tokens.mts && vite-node scripts/check-legend-kinds.mts && vite-node scripts/check-story-parity.mts && node scripts/check-public-console.mjs dist-public && node scripts/check-public-heights.mjs && node scripts/check-public-dates.mjs --strict && node scripts/check-public-pass.mjs write dist-public"
   },

@@ -1,4 +1,4 @@
-import { Suspense, useCallback } from 'react';
+import { Suspense, useCallback, useEffect } from 'react';
 import { type Story } from '../core/stories';
 import { SlideShow } from '../ui/incubator-tools';
 import type { PlayState } from '../ui/PlayStory';
@@ -48,7 +48,7 @@ interface StoryHudProps {
 /** The open story over the map: the slides, or the clip (while Play runs) with the story's page and its controls. */
 export function StoryHud({ view, story, play, playback, setPlay, playCut, playPitch, still, coverStill, clipView, mapLocked, setMapLocked, terrainBase, realSky, fxSrc, layers }: StoryHudProps) {
   const { state, update, lang, place, theme, looks, mapInst, manifest, reducedMotion } = view;
-  const { moveTo, onStopStory, onLeave, pauseTour, endTour, onScrollProgress, togglePlay } = playback;
+  const { moveTo, onStopStory, onLeave, pauseTour, endTour, onScrollProgress, setPageMoment, togglePlay } = playback;
   // The reader moved the map on a paused step (Story, not the clip, not the scroll): its card offers the step's view
   // again. Only the camera goes back (goTo), so no source, layer or theme is made again between steps.
   const stepIndex = Math.min(play.step, story.steps.length - 1);
@@ -57,7 +57,8 @@ export function StoryHud({ view, story, play, playback, setPlay, playCut, playPi
   // In Story the scroll is the step's clock (the bloom, the ribbon, the card's chart), as in the examples
   const clockOn = !clipView && state.mode !== 'slides';
   const toClock = useReadingClock(story, lang, manifest, reducedMotion, clockOn, play.step);
-  const onScroll = useCallback((progress: number, at: number) => { onScrollProgress(progress, at); toClock(progress, at); }, [onScrollProgress, toClock]);
+  useEffect(() => { setPageMoment((step, p) => toClock(step + p - 0.5, step)); return () => setPageMoment(null); }, [setPageMoment, toClock]);
+  const onScroll = useCallback((progress: number, at: number) => onScrollProgress(progress, at), [onScrollProgress]);
   // The "Layers and legend" box at the top right, in Story only (Video's clip has its own legend)
   const legend: StoryLegendData | undefined = !clipView && layers ? {
     place, theme, activeIds: state.modules, variant: state.variant, available: layers.available, onToggle: layers.onToggle,

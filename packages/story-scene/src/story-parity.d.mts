@@ -10,7 +10,7 @@ export function storyParity(o: {
   registry: { mode?: string; videoOnly: Record<string, unknown>; tooling?: Record<string, string> };
   approved: { exceptions?: Record<string, { fields?: string[] }> };
   sources: Record<string, string>;
-  panels?: Record<string, string[]>;
+  elements?: Record<string, { home: string; fields: readonly string[] }>;
   renderers?: string[];
   baseline?: Record<string, number>;
 }): { fail: string[]; gaps: ParityGap[]; branches: string[] };

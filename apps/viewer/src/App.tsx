@@ -239,10 +239,11 @@ export default function App() {
   const clipView = !!(story && play && !play.paused && state.mode !== 'slides' && !state.uiFull && state.view === 'map' && !exportOpen && !driving);
   // a day opened here goes to the examples' story page (app/use-story-page-nav.ts; the old Story: `?f=story-vechi`, dev only)
   useStoryPageNav(story, state, still || exportOpen);
+  const [mapInst, setMapInst] = useState<MLMap | null>(null);
   const playback = useStoryPlayback({
-    state, setState, update, goTo, place, reducedMotion, story, play, setPlay, clipView, stopClock, runClock, setEpochRun, runEpochs, unlock, markPlayed, setMapLocked, setStepLook, setStepZoom,
+    state, setState, update, goTo, reducedMotion, story, play, setPlay, clipView, stopClock, runClock, setEpochRun, runEpochs, unlock, markPlayed, setMapLocked, setStepLook, setStepZoom, map: mapInst,
   });
-  const { onExplore, onPlay, onStory, follow, moveTo } = playback;
+  const { onExplore, onPlay, onStory, moveTo } = playback;
   useGenStory(onPlay);   // ?f=generator&gen=<seed> (P5): off without the flag, never in the public build
 
   // The inspector shows one active module: the one picked in the layer stack, else the last one turned on.
@@ -250,7 +251,6 @@ export default function App() {
   // The live viewshed (N9): from the point a click picked (the Sight module's variant), else the place's first viewpoint.
   const [viewshedInfo, setViewshedInfo] = useState<ViewshedInfo | null>(null);
   // Two years side by side (N14): the map instance for the second map to ride on, and the module with epochs shown.
-  const [mapInst, setMapInst] = useState<MLMap | null>(null);
   const linkQuery = useLinkQuery({ state, update, goTo, place, lang, mapInst, namesFor, streets, gazetteer, openSearch, askQ });
   // The drawing order of the active modules, in the shared layer store and the link (`lo=`)
   const moduleOrder = useModuleOrder(ORDER_FLAG, state.modules, available, place.id, lang, mapInst);
@@ -406,7 +406,6 @@ export default function App() {
           camera={state.cam}
           reducedMotion={reducedMotion}
           drift={!!play && !play.paused}
-          follow={play ? follow : undefined}
           still={!!state.bare}
           home={!!state.home}
           moment={{ when, quakes: globalView.quakes }}

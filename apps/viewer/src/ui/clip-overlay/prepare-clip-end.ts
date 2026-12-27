@@ -208,14 +208,14 @@ export async function prepareClipEnd(story: Story, manifest: Manifest | null, w:
     /** When the clip's last short line has gone, with the step's cards, at the fly-out's start; none during the
      *  ending. */
     // A story's own ride, within the fly-out.
-    lineOut: (mode: EndingMode) => (mode === 'fly' ? Math.min(flyS - ENDING.fade, lineOutOf(story, ENDING.cardsOut)) : 0),
+    lineOut: (mode: EndingMode) => (mode === 'fly' ? Math.min(flyS - ENDING.fade, lineOutOf(story)) : 0),
     /** The fly-out's camera and the map's padding at `t` seconds into the ending, from the last step's view `from`, on
      *  a map canvas `canvasH` px tall whose clip frame starts `frameY` px down it. It lands on the place, north up,
-     *  straight down, at the zoom that shows MapLibre's globe as wide as the end card's, centred where that one stands. */
-    fly: (from: Cam, t: number, canvasH: number, frameY = 0, across?: { frameX: number; canvasW: number }) => {
+     *  straight down (the map's padding from `fromPad`, none by default), at the zoom that shows MapLibre's globe as wide as the end card's, centred where that one stands. */
+    fly: (from: Cam, t: number, canvasH: number, frameY = 0, across?: { frameX: number; canvasW: number }, fromPad?: Parameters<typeof flyOutPadding>[3]) => {
       const k = t / flyS, pad = centreAt(frameY + h * END_GLOBE_CY, canvasH, across ? across.frameX + w / 2 : undefined, across?.canvasW), land = globeZoom(globePx / 2, canvasH, at[1]);
       zooms = { from: from[2], land, canvasH };
-      return { cam: flyOutCam(from, [at[0], at[1], land], k, flyEase), pad: flyOutPadding(pad, k, flyEase) };
+      return { cam: flyOutCam(from, [at[0], at[1], land], k, flyEase), pad: flyOutPadding(pad, k, flyEase, fromPad) };
     },
     /** The end card at `t` seconds into the ending, over what the canvas holds (the map's last frame): nothing during
      *  the fly-out, then faded in, then whole. `scale`: the canvas's pixels per frame pixel (the preview's ratio). */

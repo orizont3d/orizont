@@ -1,41 +1,30 @@
-// Every chart copied from the Video into a card keeps its own shape (the card's width, the height that follows),
-// the second chart in a canvas of its own under the first, the first kept whole; nothing in a card is stretched.
+// Every panel of the Video drawn into a card keeps its own shape, at a size its text reads at; nothing is stretched.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { chartCopySize } from './scene/story-overlay';
+import { READ_PX, bestDock, dockScale, type Dock } from '@orizont3d/viewer/ui/clip-overlay/story-dock';
 import { chartText } from '@orizont3d/viewer/ui/clip-overlay/prepare-charts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (p: string) => readFileSync(join(here, p), 'utf8');
 
-describe('a chart in a card keeps its shape', () => {
-  // card widths at 360, 768, 1280 and 2560 wide windows; chart rectangles of the Video (frame pixels), wide and tall
-  const cards = [{ win: 360, card: 328 }, { win: 768, card: 520 }, { win: 1280, card: 560 }, { win: 2560, card: 900 }];
-  // (a copy is whole pixels: a strip under ~50 px tall rounds by more than 1 %, none of the Video's charts is one)
-  const charts = [[720, 300], [900, 160], [640, 640], [300, 520], [1600, 260]];
-  for (const { win, card } of cards) it(`${win} px: the copy's shape is the chart's, within 1 %`, () => {
-    for (const dpr of [1, 2]) for (const [w, h] of charts) {
-      const c = chartCopySize(card, dpr, w!, h!);
-      expect(c.width).toBe(card * dpr);
-      expect(Math.abs(c.width / c.height - w! / h!) / (w! / h!)).toBeLessThan(0.01);
+describe('a panel in a card keeps its shape', () => {
+  const dock = (w: number, h: number, px: number): Dock => ({ format: '16x9', box: { x: 100, y: 50, w, h }, px, words: ['a'] });
+  it('one scale both ways: never wider than the card, never over the height kept for it, its text not blown up', () => {
+    for (const card of [294, 486, 526, 866]) for (const [w, h, px] of [[1200, 800, 30], [160, 36, 20], [860, 1050, 14], [486, 180, 18]] as const) {
+      const { scale, px: read } = dockScale(dock(w, h, px), card, 400);
+      expect(w * scale).toBeLessThanOrEqual(card + 1e-6); expect(h * scale).toBeLessThanOrEqual(400 + 1e-6);
+      expect(read).toBeCloseTo(px * scale); expect(read).toBeLessThanOrEqual(READ_PX + 1e-6);
     }
   });
-  it('the second chart has its own canvas and its own shape; the first is kept whole beside it', () => {
-    const src = read('scene/story-overlay.ts');
-    expect(src).toMatch(/className = 'ex-chart-clip ex-chart-second'/);
-    expect(src).toMatch(/chartCopySize\(el\.clientWidth, window\.devicePixelRatio \|\| 1, b\.w, b\.h\)/);
-    expect(src).not.toMatch(/drawImage\(off, b\.x, b\.y, b\.w, b\.h, 0, 0, cw, ch\)/);
-    expect(src).toMatch(/cg\.globalAlpha = both \? 1 :/);
+  it('of two frames, the one whose text reads larger; the window\'s own on a tie; none without either', () => {
+    const wide = dock(1100, 400, 16), tall = { ...dock(700, 500, 22), format: '9x16' as const };
+    expect(bestDock([wide, tall], 526, 500)).toBe(tall);
+    expect(bestDock([wide, { ...wide, format: '9x16' }], 526, 500)).toBe(wide);
+    expect(bestDock([undefined, undefined], 526, 500)).toBeNull();
   });
-  it('the card\'s charts are scaled whole to the card\'s width, their height their own; no stretching SVG in the page', () => {
-    const css = read('../vendor/maplibre-story/layout/story.css');
-    expect(css).toMatch(/\.ex-low \.ex-chart svg, \.ex-low \.ex-chart canvas\.ex-chart-clip \{ width: 100% !important; height: auto !important; max-height: none !important; \}/);
-    expect(css).not.toMatch(/\d+vh !important; max-height: \d+vh !important/);
-    expect(css).toMatch(/\.ex-chart-clip \{ display: none; width: 100%; height: auto; \}/);
-    expect(css).toMatch(/\.ex-chart\[data-seen\] > \.ex-chart-clip:not\(\[data-on\]\), \.ex-chart\[data-seen\] > \.ex-chart-head:not\(\[data-on\]\) \{ display: block; visibility: hidden; \}/);
-    expect(read('scene/story-overlay.ts')).toMatch(/el\.append\(c\); el\.dataset\.seen = ''; \}/);
+  it('nothing in the page is stretched', () => {
     for (const f of ['page/card-panels.js', '../vendor/maplibre-story/layout/story-page.js', '../vendor/maplibre-story/layout/legend.js', 'page/day-drawings.js']) expect(read(f), f).not.toMatch(/preserveAspectRatio:\s*"none"|preserveAspectRatio="none"/);
   });
 });

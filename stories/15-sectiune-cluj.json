@@ -912,5 +912,10 @@
   ],
   "film": {
     "dir": "ziua15"
+  },
+  "clip": {
+    "sourcePlural": false,
+    "lineClear": false,
+    "northWhen": "turned"
   }
 }

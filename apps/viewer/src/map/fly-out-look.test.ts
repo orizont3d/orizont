@@ -47,9 +47,9 @@ describe('the star sky behind the fly-out\'s globe', () => {
   });
   it('the export lays the backdrop under the map frame on the ending frames; Play puts it behind the map; the hand-over is a disc', () => {
     expect(read('../ui/VideoExport.tsx')).toContain('if (out && end) end.backdrop(sg, mw, mh);');
-    const play = read('../ui/ClipPreview.tsx');
-    expect(play).toContain('box.style.backgroundSize = `${f.w}px ${f.h}px`');
-    expect(play).toContain("m.getContainer().style.backgroundImage = ''");
+    const play = read('../ui/clip-overlay/clip-end-view.ts'); // Play's and Story's map side of the ending
+    expect(play).toContain('`${f.w}px ${f.h}px`, `${fx}px ${fy}px`'); expect(play).toContain('s.backgroundSize = size');
+    expect(play).toContain("box.backgroundImage = ''");
     const card = read('../ui/end-card-draw.ts'), hand = card.slice(card.indexOf('function drawHandover('), card.indexOf('export function drawEndCard('));
     expect(hand).toContain('g.arc(cx, cy, r + 1, 0, Math.PI * 2); g.clip();');
     expect(hand).not.toContain('fillRect(0, 0, w, h)');
@@ -63,7 +63,7 @@ describe('the star sky behind the fly-out\'s globe', () => {
     expect(over).toContain('lg.setTransform(1, 0, 0, 1, 0, 0); lg.clearRect(0, 0, lw, lh);');
     expect(read('../ui/VideoExport.tsx')).toContain('sg.globalAlpha = weight * (out && end ? end.mapAlpha(time - endAt, endMode) : om); sg.drawImage(map, 0, 0, mw, mh);');
     // The disc follows the map's own zoom each frame, no flicker at the hand-over.
-    expect(play).toContain('m.getCanvas().style.opacity = String(L.end.mapAlpha(t, mode, m.getZoom()));');
+    expect(play).toContain('m.getCanvas().style.opacity = String(end.mapAlpha(t, mode, m.getZoom()));');
   });
 });
 

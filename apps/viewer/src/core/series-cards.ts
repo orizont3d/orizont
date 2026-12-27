@@ -18,9 +18,9 @@ export function parseFormat(s: string | null | undefined): Format | null {
   return s === '16x9' || s === '4x5' || s === '1x1' || s === '9x16' ? s : null;
 }
 
-/** The cards a clip carries when nobody chose: the export dialog's default, and what Play shows (the layer legend on
- *  Manhattan's clips). */
-export const defaultClipCards = (story: Pick<Story, 'place'>): CardKind[] => ['title', 'number', 'compare', 'stamp', 'conclusion', ...(story.place === 'manhattan' ? ['legend' as const] : [])];
+/** The cards a clip carries when nobody chose: the export dialog's default, and what Play shows. A story names its own
+ *  (`clip.cards`). */
+export const defaultClipCards = (story: Pick<Story, 'clip'>): CardKind[] => story.clip?.cards ?? ['title', 'number', 'compare', 'stamp', 'conclusion'];
 
 export function parseCards(s: string | null | undefined): CardKind[] {
   if (s === 'all') return [...CARD_KINDS];

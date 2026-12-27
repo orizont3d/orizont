@@ -73,7 +73,7 @@ describe('one relief line in the legend, the number the map draws', () => {
   it('one source: the box, the map\'s foot and the map\'s terrain; the Video\'s scales line is not drawn on the reading\'s map', () => {
     expect(read('scene/host.tsx')).toMatch(/relief: \(\) => reliefNote\(map\.getTerrain\(\)\?\.exaggeration/);
     expect(readFileSync(resolve(here, '../../../apps/viewer/src/map/MapView.tsx'), 'utf8')).toMatch(/reliefNote\(m\.getTerrain\(\)\?\.exaggeration, lang\)/);
-    expect(read('scene/story-overlay.ts')).toMatch(/cards: bare, scales: false \}/);
+    expect(read('scene/story-overlay.ts')).toMatch(/grow: !reduced, scales: false,/);
     expect(readFileSync(resolve(here, '../../../apps/viewer/src/ui/clip-overlay/draw-clip-frame.ts'), 'utf8')).toMatch(/const scale = f\.scales !== false && /);
   });
 });

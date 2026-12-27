@@ -159,9 +159,8 @@ export function drawWalkScale(g: Ctx, box: ReturnType<typeof scaleBarBox>, walk:
  *  frame's height. The boxes stay inside the format's safe area and above `foot` (the source row's top), off each
  *  other; one with no room is left out. `alpha` of a label: its own share of the frame's (the block's labels go with
  *  the block). */
-export function drawLeaderLabels(g: Ctx, w: number, h: number, format: Format, labels: { at: [number, number] | null; text: string; dx: number; dy: number; alpha?: number }[], c: CardColors, alpha0: number, foot: number, lake = false) {
+export function drawLeaderLabels(g: Ctx, w: number, h: number, format: Format, labels: { at: [number, number] | null; text: string; dx: number; dy: number; alpha?: number }[], c: CardColors, alpha0: number, foot: number) {
   if (!labels.length || alpha0 <= 0) return;
-  if (lake) return drawLakeLeaders(g, w, h, format, labels, alpha0, foot);
   const k = format === '4x5' ? 0.78 : format === '1x1' ? 0.7 : format === '9x16' ? 0.52 : 1;
   const u = (h / 100) * k, s = safeInsets(format);
   const size = Math.max(1.5 * u, 13), pad = 0.8 * u;
@@ -242,33 +241,3 @@ export const cycleCard = (u: number, c: { at: number; each: number }, n: number)
 /** How many of a dumbbell's `n` rows are shown at `u` s after its chart appears (none before `at`, one more each `each`
  *  s), -1 once all are (the full image). Pure. */
 export const rowsShown = (u: number, c: { at: number; each: number }, n: number) => { if (u < c.at) return 0; const k = Math.floor((u - c.at) / c.each) + 1; return k >= n ? -1 : k; };
-
-function drawLakeLeaders(g: Ctx, w: number, h: number, format: Format, labels: { at: [number, number] | null; text: string; dx: number; dy: number; alpha?: number }[], alpha0: number, foot: number) {
-  const k = (format === '16x9' ? h : Math.min(w, h)) / 1440, s = safeInsets(format);
-  const size = Math.max(30 * k, 13), pad = 6 * k, u = h / 100;
-  g.save();
-  g.textBaseline = 'top'; g.textAlign = 'left';
-  g.font = `500 ${size}px Inter, system-ui, sans-serif`;
-  const safe = { x: s.left * w, y: s.top * h, w: w - (s.left + s.right) * w, h: Math.min(foot, h - s.bottom * h) - s.top * h };
-  const placed = placeLeaders(labels.map((l) => ({ anchor: l.at ? [l.at[0] * w, l.at[1] * h] : null, w: g.measureText(l.text).width + 2 * pad, h: size + 2 * pad, dx: (l.dx / 100) * h, dy: (l.dy / 100) * h })), { x: 0, y: 0, w, h }, safe, 0.6 * u);
-  g.lineCap = 'round';
-  for (const p of placed) {
-    const alpha = alpha0 * (labels[p.i].alpha ?? 1), [ax, ay] = p.anchor, [fx, fy] = p.from;
-    g.globalAlpha = alpha;
-    for (const [color, width] of [['rgba(10, 16, 22, 0.7)', 4.4], ['rgba(255, 255, 255, 0.9)', 1.4]] as [string, number][]) {
-      g.strokeStyle = color; g.lineWidth = Math.max(width * k, width / 2); g.beginPath(); g.moveTo(fx, fy); g.lineTo(ax, ay); g.stroke();
-    }
-    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(ax, ay, Math.max(5 * k, 2.5), 0, Math.PI * 2); g.fill();
-    g.strokeStyle = 'rgba(10, 16, 22, 0.75)'; g.lineWidth = Math.max(2 * k, 1); g.stroke();
-  }
-  for (const p of placed) {
-    const alpha = alpha0 * (labels[p.i].alpha ?? 1);
-    g.globalAlpha = alpha; g.fillStyle = '#ffffff';
-    for (const [color, blur, dy] of [['rgba(0,0,0,0.35)', 18, 0], ['rgba(0,0,0,0.55)', 2, 1]] as [string, number, number][]) {
-      g.shadowColor = color; g.shadowBlur = blur * k; g.shadowOffsetY = dy * k;
-      g.fillText(labels[p.i].text, p.box.x + pad, p.box.y + pad);
-    }
-    g.shadowColor = 'transparent';
-  }
-  g.restore();
-}

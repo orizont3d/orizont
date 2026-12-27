@@ -16,7 +16,12 @@ import type { Ctx } from './step-at-time';
 export interface BlockSpec { row: Record<Lang, string>[] }
 export const blockSpecOf = (step: StoryStep | undefined): BlockSpec | null => { const b = (stepLegendOf(step?.fx) as { block?: BlockSpec } | null)?.block; return b && Array.isArray(b.row) ? b : null; };
 export const rankPanelOf = (step: StoryStep | undefined): { series: string } | null => { const r = (step?.fx as { rankPanel?: { series?: string } } | undefined)?.rankPanel; return r && typeof r.series === 'string' ? { series: r.series } : null; };
-export const cityLabelsOf = (step: StoryStep | undefined): { from: string } | null => { const r = (step?.fx as { cityLabels?: { from?: string } } | undefined)?.cityLabels; return r && typeof r.from === 'string' ? { from: r.from } : null; };
+type Side = 'right' | 'left' | 'top' | 'bottom';
+/** `from`: the manifest layer of the labels; `order`: their places in order of need, first come first placed (else the
+ *  layer's own order); `sides`: the sides a place's label tries, in order; `host`: the place whose circle holds the
+ *  reference's dot. */
+export interface CityLabelsSpec { from: string; order?: string[]; sides?: Record<string, Side[]>; host?: string }
+export const cityLabelsOf = (step: StoryStep | undefined): CityLabelsSpec | null => { const r = (step?.fx as { cityLabels?: CityLabelsSpec } | undefined)?.cityLabels; return r && typeof r.from === 'string' ? r : null; };
 
 const statOf = (manifest: unknown, key: string): unknown => { const [layer, k] = key.split('.'); return (manifest as Record<string, { stats?: Record<string, unknown> }> | null)?.[layer]?.stats?.[k]; };
 
@@ -36,10 +41,6 @@ export function blockParts(step: StoryStep, clip: Story, manifest: unknown, lang
   }
   return { title: fill(spec.title?.[lang] ?? ''), parts };
 }
-
-/** The sides each label tries first: away from the country's middle (Bucharest right or under, Sibiu and Timișoara left, Cluj-Napoca above,
- *  Florești left of Cluj-Napoca's circle, its pin crossing it). */
-const PREFER: Record<string, ('right' | 'left' | 'top' | 'bottom')[]> = { bucuresti: ['right', 'bottom', 'top', 'left'], sibiu: ['left', 'bottom', 'right', 'top'], 'cluj-napoca': ['top', 'right', 'left', 'bottom'], timisoara: ['left', 'bottom', 'top', 'right'], floresti: ['left', 'bottom', 'top', 'right'] };
 
 export interface CitiesScene { block: BlockLayout; frame: CitiesFrame; rank: RankLayout | null; labels: CityLabelOut[]; missing: string[]; circles: { at: [number, number]; r: number }[] }
 
@@ -81,10 +82,9 @@ export function cityLabelsScene(step: StoryStep, manifest: unknown, lang: Lang, 
   const want = statOf(manifest, `${cl.from}.map_labels`) as { slug: string; en: string; ro: string; value: number; lng: number; lat: number; mean_lei_m: number; reference: boolean }[] | undefined;
   const pos = new Map<string, { at: [number, number]; r: number }>();
   for (const c of all ?? []) { const p = project([c.lng, c.lat]); if (p) { const v = { at: p, r: cityRadius(c.mean_per_resident, S) }; pos.set(c.slug, v); circles.push(v); } }
-  const host = pos.get('cluj-napoca');
-  // the labels in order of need: Bucharest (what it sums) and Cluj-Napoca first, then Florești, Sibiu, Timișoara
-  const ORDER = ['bucuresti', 'cluj-napoca', 'floresti', 'sibiu', 'timisoara'], rank0 = (x: string) => (ORDER.indexOf(x) < 0 ? 99 : ORDER.indexOf(x));
-  const ins = [...(want ?? [])].sort((a, b) => rank0(a.slug) - rank0(b.slug)).flatMap((l) => { const p = l.reference ? project([l.lng, l.lat]) : pos.get(l.slug)?.at ?? null; if (!p) return []; const nm = l[lang], par = nm.indexOf(' ('); return [{ slug: l.slug, text: par > 0 ? `${nm.slice(0, par)} ${l.value} lei\n${nm.slice(par + 1)}` : `${nm} ${l.value} lei`, at: p, r: l.reference ? 4 * S : pos.get(l.slug)!.r, reference: l.reference, ...(PREFER[l.slug] ? { prefer: PREFER[l.slug] } : {}), ...(l.reference && host ? { host } : {}) }]; });
+  const host = cl.host ? pos.get(cl.host) : undefined;
+  const order = cl.order ?? [], rank0 = (x: string) => (order.indexOf(x) < 0 ? 99 : order.indexOf(x));
+  const ins = [...(want ?? [])].sort((a, b) => rank0(a.slug) - rank0(b.slug)).flatMap((l) => { const p = l.reference ? project([l.lng, l.lat]) : pos.get(l.slug)?.at ?? null; if (!p) return []; const nm = l[lang], par = nm.indexOf(' ('); return [{ slug: l.slug, text: par > 0 ? `${nm.slice(0, par)} ${l.value} lei\n${nm.slice(par + 1)}` : `${nm} ${l.value} lei`, at: p, r: l.reference ? 4 * S : pos.get(l.slug)!.r, reference: l.reference, ...(cl.sides?.[l.slug] ? { prefer: cl.sides[l.slug] } : {}), ...(l.reference && host ? { host } : {}) }]; });
   const { placed, missing } = placeCityLabels(ins, circles, zone, obstacles, Math.max(14 * (h / 1080), 14), measure, memoOf(step));
   return { labels: placed, missing, circles };
 }

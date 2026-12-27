@@ -1,4 +1,5 @@
 import { type Story } from '../stories';
+import { hasEnding } from '../story-ending';
 import { shortTurn } from './direct-view';
 import { finalView, viewOfStep } from './pace-story';
 
@@ -11,7 +12,7 @@ export function reversalsOf(s: Story, idx: number[]): number {
     if (j > 0) turns.push(shortTurn(viewOfStep(st)[3] - finalView(s.steps[idx[j - 1]])[3]));
     if (st.hold?.bearing) turns.push(st.hold.bearing);
   });
-  if (s.day > 0 && idx.length) turns.push(shortTurn(-finalView(s.steps[idx[idx.length - 1]])[3]));
+  if (hasEnding(s) && idx.length) turns.push(shortTurn(-finalView(s.steps[idx[idx.length - 1]])[3]));
   let n = 0, last = 0;
   for (const t of turns) if (Math.abs(t) >= 1) { if (last && Math.sign(t) !== last) n++; last = Math.sign(t); }
   return n;

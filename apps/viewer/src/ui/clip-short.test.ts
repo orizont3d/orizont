@@ -73,7 +73,7 @@ describe('a clip in short lines', () => {
   it("the clip's last line, there to the end, keeps its cue while it is on screen: out with the cards at the fly-out's start", () => {
     const last = { ...clip, steps: [clip.steps[0], st(6, [{ text: { en: 'Two.', ro: 'Doi.' }, at: 1 }])] } as Story;
     const cues = cuesOf(last, null, 'ro');
-    expect(cues[1].end).toBeCloseTo(11 + 0.5 - 0.08);
+    expect(cues[1].end).toBeCloseTo(11 + 2.2 - 0.08);
   });
   it('a cut that shortens a step keeps its lines inside it and in order', () => {
     const cut = { ...clip, steps: [clip.steps[0], { ...clip.steps[1], duration: 2 }] } as Story;

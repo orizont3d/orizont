@@ -968,5 +968,10 @@
   ],
   "effects": [
     "boundary-mask"
-  ]
+  ],
+  "clip": {
+    "sourcePlural": false,
+    "lineClear": false,
+    "northWhen": "turned"
+  }
 }

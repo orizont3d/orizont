@@ -8,6 +8,8 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- A story read by scrolling opens and ends as its video does: the flight from and to the globe, and the end card after
+  the last step (the end card alone under reduced motion).
 - With the 3D map on, the ground stands at its real heights wherever the place has elevation tiles, picked points
   included; the Terrain layer's row says so while the layer is off.
 - An app of your own can use a checkout of this repository as its engine: `createViewerConfig`, `createVitestConfig` and

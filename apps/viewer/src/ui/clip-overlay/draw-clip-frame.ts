@@ -1,3 +1,4 @@
+import { frameRules } from '../../core/frame-rules';
 import { filmAt } from '../clip-images';
 import { zoneMapRect, drawStepRide, drawCircuitMarks, drawPointTo, drawPhotoBubbles, drawCanvasLabels, drawZoneShadow, zoneRing, drawCountryMap, drawMiniMap, drawSpecLegend, drawTourLegend, drawTrailList, drawZoneMap, type LegendSpec, type MiniMap, type RideFx, type TrailList, type ZoneMap } from '../clip-minimap';
 import { CASLON, project } from './frame-geo';
@@ -24,7 +25,7 @@ import { isShort } from '../../core/short-lines';
 import { clipYear } from './clip-year';
 import { growShare } from '../../core/stock';
 import { drawStepLegend, stepLegendRects, stepLegendRectsOverStep, cueTopOfStep, cueRectOfStep, setCitiesAvoid } from './step-legend-draw';
-import { uatFocusAt } from '../../core/uat-focus';
+import { uatFocusAt, UATS } from '../../core/uat-focus';
 import { epochCursor, laneOf, showsOf, stockAt, titleEndsAt, yearCursor } from './prepare-clip-end';
 import { clearCueRect, drawFeatureCard, featureLines, legendFoot, lineFont, setBrandClear, setLineScale, lineScaleOf, setLineTop, shortLineLayout, shortRoom } from '../clip-short';
 import { clockAt, cardsAt, landsAt, numberStartsAt, ribbonAt, showsBigWords, slotAlpha, timecode, treeOrderAt, type DataKind } from '../../core/video-timeline';
@@ -128,6 +129,7 @@ import { drawClujSlide, clujOutline, type ClujSlideFx } from './cluj-slide';
 import { drawStereoPlane, type StereoPlaneFx } from './stereo-plane';
 import { drawExplorerStep, type ProjectionExplorerFx } from './projection-explorer-draw';
 import { drawEndTitles, wantsEndTitles } from './end-title-draw';
+import { type ElementId } from '../../core/step-elements';
 
 /** A feature's attributes once read (the same for the rest of the clip, whatever tiles come and go). */
 const featureMemo = new Map<string, Record<string, unknown>>();
@@ -193,9 +195,12 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
   (globalThis as { __clipChart?: unknown }).__clipChart = null;   // Set below when this frame draws a chart
   const g = f.boxes ? recordCards(g0, f.colors.panel, f.boxes) : g0;
   const { clip, time, total, lang, cards } = f;
+  // Every element goes through here, by its name: on the Video's frame it is drawn as it comes; Story's surface gives
+  // it its own place (core/step-elements.ts)
+  const el = <T,>(id: ElementId, on: Ctx, draw: (g: Ctx) => T): T | undefined => (f.surface ? f.surface.draw(id, on, draw) : draw(on));
   // The drawn end titles are the whole frame (the sheet, the drawings, their boxes); nothing else of the clip's
   // furniture is drawn over them (ui/clip-overlay/end-title-draw.ts)
-  if (wantsEndTitles(clip)) { drawEndTitles(g0, w, h, format, clip.steps, time, lang === 'ro' ? 'ro' : 'en', f.fade === false); return; }
+  if (wantsEndTitles(clip)) { const draw = (g: Ctx) => drawEndTitles(g, w, h, format, clip.steps, time, lang === 'ro' ? 'ro' : 'en', f.fade === false, clip.day); if (f.surface) f.surface.draw('endTitles', g0, draw); else draw(g0); return; }
   const sheetClip = (clip.clip as { furniture?: string } | undefined)?.furniture === 'harta1918';
   const colors = sheetClip ? { ...bistroColors(f.colors, clip), ui: CASLON, mono: CASLON, panel: 'rgba(244,239,228,0.96)', text: '#2b2420', secondary: '#4a3d31', border: '#2b2420', sheet: true } : bistroColors(f.colors, clip);
   setThousands(clip.thousands);
@@ -203,7 +208,8 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
   const { i: stepNow, start: startNow } = stepAtTime(clip, time);
   const tourist9 = (clip.clip as { furniture?: string } | undefined)?.furniture === 'tourist';
   const step = clip.steps[stepNow];
-  { const cc = clipSettingsOf(clip.clip as { legendScale?: number; creditScale?: number; lineScale?: number; lineScaleTall?: number; sourceBottom?: Record<string, number> } | undefined); setLegendScale(cc?.legendScale); setSourceScale(cc?.creditScale); { const lsf = cc as { lineScale?: number; lineScaleFor?: Partial<Record<Format, number>> } | undefined; if (lsf?.lineScaleFor) setLineScale(lineScaleOf(lsf, format)); else setLineScale(cc?.lineScale, cc?.lineScaleTall); } setSourceBottom(cc?.sourceBottom); setSourceLeft((cc as { sourceLeft?: Record<string, number> } | undefined)?.sourceLeft); { const map1918 = (clip.clip as { furniture?: string } | undefined)?.furniture === 'harta1918' && format !== '16x9'; setSourceCenter((cc as { sourceCenter?: boolean } | undefined)?.sourceCenter || map1918, clip.day >= 22 || map1918, map1918 ? 0.9 : 0.52); } setSourcePlural(clip.day >= 22); setBrandClear(clip.day >= 24); setSafeBottom((clip.clip as { safeBottomFor?: Partial<Record<Format, number>> } | undefined)?.safeBottomFor); }
+  const rules = frameRules(clip);
+  { const cc = clipSettingsOf(clip.clip as { legendScale?: number; creditScale?: number; lineScale?: number; lineScaleTall?: number; sourceBottom?: Record<string, number> } | undefined); setLegendScale(cc?.legendScale); setSourceScale(cc?.creditScale); { const lsf = cc as { lineScale?: number; lineScaleFor?: Partial<Record<Format, number>> } | undefined; if (lsf?.lineScaleFor) setLineScale(lineScaleOf(lsf, format)); else setLineScale(cc?.lineScale, cc?.lineScaleTall); } setSourceBottom(cc?.sourceBottom); setSourceLeft((cc as { sourceLeft?: Record<string, number> } | undefined)?.sourceLeft); { const map1918 = (clip.clip as { furniture?: string } | undefined)?.furniture === 'harta1918' && format !== '16x9'; setSourceCenter((cc as { sourceCenter?: boolean } | undefined)?.sourceCenter || map1918, rules.sourceClear || map1918, map1918 ? 0.9 : 0.52); } setSourcePlural(rules.sourcePlural); setBrandClear(rules.lineClear); setSafeBottom((clip.clip as { safeBottomFor?: Partial<Record<Format, number>> } | undefined)?.safeBottomFor); }
   const chapterSet = chapterSettings(clip);
   const chapterRaw = f.ending || chapterSet.kicker ? null : kickerAt(clip, time, f.fade !== false, chapterSet.first);
   const chapterNow = chapterRaw ? { ...chapterRaw, text: { ro: plainMarks(fillNumbers(chapterRaw.text.ro, f.manifest, 'ro')), en: plainMarks(fillNumbers(chapterRaw.text.en, f.manifest, 'en')) } } : null;
@@ -228,15 +234,15 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
   const regClear = regAvoid && format !== '16x9' ? regAvoid.y + regAvoid.h + 16 * (h / 1080) : 0;
   setPackAvoid(regAvoid); setHeartAvoid(regAvoid);
   // The step's veil first, under every card and line, so its question stands alone over a muted map.
-  if (step?.veil && !f.ending) drawVeil(g0, w, h, colors.bg ?? '#000', (step.veil.alpha ?? VEIL_ALPHA) * windowAlpha(time - startNow, step.veil.at, step.veil.to, f.fade !== false));
-  if (f.night && f.night.alpha > 0.002 && !f.ending) drawVeil(g0, w, h, f.night.color, f.night.alpha);
+  if (step?.veil && !f.ending) el('veil', g0, (g) => drawVeil(g, w, h, colors.bg ?? '#000', (step.veil!.alpha ?? VEIL_ALPHA) * windowAlpha(time - startNow, step.veil!.at, step.veil!.to, f.fade !== false)));
+  if (f.night && f.night.alpha > 0.002 && !f.ending) { const n = f.night; el('nightVeil', g0, (g) => drawVeil(g, w, h, n.color, n.alpha)); }
   // The sunrise front's sweep to the frame (core/sunrise-front.ts; the map draws it), and the warm veil that
   // follows the Sun at the clip's clock (fx.sunWarmth), under every card.
   setSunriseClip(f.ending ? null : sunriseClipAt(clip, time, f.fade === false));
   // The clip's clock to the frame for the modeled movement (core/mobility.ts; the map's is to the minute).
   { const ms = f.ending ? undefined : clipClockMs(clip, time); setMobilityClip(ms === undefined ? null : secondsOfMs(ms)); }
-  { const warm = f.ending ? undefined : sunWarmthAt(step?.fx, places[clip.place], f.clock); if (warm && warm.alpha > 0.002) drawVeil(g0, w, h, warm.color, warm.alpha); }
-  if (!f.ending) drawArtGlobe(g0, w, h, { clip, time, still: f.fade === false, cam: f.cam, project: f.project, ink: colors.text, mapSize: f.mapSize });
+  { const warm = f.ending ? undefined : sunWarmthAt(step?.fx, places[clip.place], f.clock); if (warm && warm.alpha > 0.002) el('sunWarmth', g0, (g0) => drawVeil(g0, w, h, warm.color, warm.alpha)); }
+  if (!f.ending) el('artGlobe', g0, (g0) => drawArtGlobe(g0, w, h, { clip, time, still: f.fade === false, cam: f.cam, project: f.project, ink: colors.text, mapSize: f.mapSize }));
   // A step's picture over the whole frame, faded in at its start and out over the next step's first IMAGE_FADE
   // seconds (core/image-step.ts: the dissolve between the views), under the cards and the lines.
   if (f.images && !f.ending) {
@@ -245,7 +251,7 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     // A step may keep the picture shrunk into a corner over the map (`inset`); the full picture stands on the
     // theme's paper, so no frame edge or scan margin shows dark.
     const pic = own ?? before, fr = pic ? (own && step ? imageFrame(pic.width, pic.height, w, h, step.duration, u, null, step.image?.inset && f.imageHold !== undefined && (step.image.inset.seconds ?? 1) > 0.1 ? { ...step.image.inset, hold: Math.max(step.image.inset.hold ?? 0, f.imageHold) } : step.image?.inset && format !== '16x9' && tourist9 ? { ...step.image.inset, side: 'top-center', width: format === '9x16' ? 0.66 : 0.6 } as never : step.image?.inset, f.fade !== false, (step.image as { fadeIn?: number } | undefined)?.fadeIn) : prev ? imageFrame(pic.width, pic.height, w, h, prev.duration, 0, u, prev.image?.inset, f.fade !== false) : null) : null;
-    if (pic && fr && fr.alpha > 0.002) {
+    if (pic && fr && fr.alpha > 0.002) el('picture', g0, (g0) => {
       // A film follows its step's time (ui/clip-images.ts); the step before's holds its last frame.
       if (typeof HTMLVideoElement !== "undefined" && pic instanceof HTMLVideoElement) filmAt(pic, own ? u : pic.duration);
       const b = { ...fr.box }; g0.save(); g0.globalAlpha = fr.alpha;
@@ -266,11 +272,11 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
         if (capText) { g0.fillStyle = '#4a3f35'; g0.font = `400 ${Math.round(13 * u)}px Inter, "Noto Sans", sans-serif`; g0.textAlign = 'left'; g0.textBaseline = 'middle'; g0.fillText(capText, b.x, b.y + b.h + cap / 2 + 2 * u); }
       } else g0.drawImage(pic, b.x - 1, b.y - 1, b.w + 2, b.h + 2);
       g0.restore();
-    }
+    });
   }
   // The step's small orientation map, faded in with the step, opposite its film.
   { const mm = (step as { miniMap?: MiniMap } | undefined)?.miniMap;
-    if (mm && step && !f.ending) drawMiniMap(g0 as CanvasRenderingContext2D, w, h, format, mm, step.follow, time - startNow, f.fade !== false ? Math.min(1, Math.max(0, (time - startNow) / 0.5)) : 1, step.image?.inset); }
+    if (mm && step && !f.ending) el('miniMap', g0, (g0) => drawMiniMap(g0 as CanvasRenderingContext2D, w, h, format, mm, step.follow, time - startNow, f.fade !== false ? Math.min(1, Math.max(0, (time - startNow) / 0.5)) : 1, step.image?.inset)); }
   const tourist = (clip.clip as { furniture?: string } | undefined)?.furniture === 'tourist';
   // 20:30: the first second of the clip is the map alone (the cover frame at 0.7 s): no cartouche, legend, scale,
   // north or overview map; they come in after it
@@ -292,15 +298,15 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     const minorAll = (step.fx as { minorLabels?: { name: string; at: [number, number]; kind: 'peak' | 'water' | 'place' }[] } | undefined)?.minorLabels ?? [];
     const tallNames = (clip.clip as { minorLabelsTall?: string[] } | undefined)?.minorLabelsTall;
     const minor = format === '9x16' && tallNames ? minorAll.filter((m) => tallNames.includes(m.name)) : minorAll;
-    if (zmx?.labels) drawCanvasLabels(g0 as CanvasRenderingContext2D, w, h, zmx.labels, names, f.project as never, ex, blk, minor);
+    if (zmx?.labels) el('mapLabels', g0, (g0) => drawCanvasLabels(g0 as CanvasRenderingContext2D, w, h, zmx.labels!, names, f.project as never, ex, blk, minor));
     const pids = (step.fx as { photoIds?: string[] } | undefined)?.photoIds ?? [], psrc = (zmx as { photos?: string } | undefined)?.photos;
     // the step's ride, as much as the film has ridden (the reading draws it with the same function, story-overlay.ts)
-    drawStepRide(g0 as CanvasRenderingContext2D, w, h, step.fx as RideFx | undefined, time - startNow, f.project as never);
+    el('ride', g0, (g0) => drawStepRide(g0 as CanvasRenderingContext2D, w, h, step.fx as RideFx | undefined, time - startNow, f.project as never));
     const circ = (step.fx as { circuit?: { line: [number, number][]; name: string; km: number } } | undefined)?.circuit;
-    if (circ) drawCircuitMarks(g0 as CanvasRenderingContext2D, w, h, circ, f.project as never, f.fade !== false ? Math.min(1, Math.max(0, (time - startNow - 0.5) / 0.4)) : 1);
+    if (circ) el('circuit', g0, (g0) => drawCircuitMarks(g0 as CanvasRenderingContext2D, w, h, circ, f.project as never, f.fade !== false ? Math.min(1, Math.max(0, (time - startNow - 0.5) / 0.4)) : 1));
     const pto = (step.fx as { pointTo?: { name: string; at: [number, number]; kind: string; km: number } } | undefined)?.pointTo;
-    if (pto) drawPointTo(g0 as CanvasRenderingContext2D, w, h, pto, f.project as never, f.fade !== false ? Math.min(1, Math.max(0, (time - startNow - 0.8) / 0.4)) : 1);
-    if (psrc && pids.length) drawPhotoBubbles(g0 as CanvasRenderingContext2D, w, h, psrc, format === '16x9' ? pids : format === '9x16' ? pids.filter((x) => ((step.fx as { photoIdsTall?: string[] } | undefined)?.photoIdsTall ?? pids).includes(x)) : pids.slice(0, 4), f.project as never, (_nature, k) => { /* 17:03: all the prints at the step's end, in order */ const t0 = ((step.fx as { photosAt?: number } | undefined)?.photosAt ?? step.duration - 4) + k * 0.3; return f.fade !== false ? Math.min(1, Math.max(0, (time - startNow - t0) / 0.4)) : (time - startNow >= t0 ? 1 : 0); }, lang as 'en' | 'ro', (step.fx as { castel?: boolean } | undefined)?.castel ? [[23.58125, 46.3765]] : []);
+    if (pto) el('pointTo', g0, (g0) => drawPointTo(g0 as CanvasRenderingContext2D, w, h, pto, f.project as never, f.fade !== false ? Math.min(1, Math.max(0, (time - startNow - 0.8) / 0.4)) : 1));
+    if (psrc && pids.length) el('photoBubbles', g0, (g0) => drawPhotoBubbles(g0 as CanvasRenderingContext2D, w, h, psrc, format === '16x9' ? pids : format === '9x16' ? pids.filter((x) => ((step.fx as { photoIdsTall?: string[] } | undefined)?.photoIdsTall ?? pids).includes(x)) : pids.slice(0, 4), f.project as never, (_nature, k) => { /* 17:03: all the prints at the step's end, in order */ const t0 = ((step.fx as { photosAt?: number } | undefined)?.photosAt ?? step.duration - 4) + k * 0.3; return f.fade !== false ? Math.min(1, Math.max(0, (time - startNow - t0) / 0.4)) : (time - startNow >= t0 ? 1 : 0); }, lang as 'en' | 'ro', (step.fx as { castel?: boolean } | undefined)?.castel ? [[23.58125, 46.3765]] : []));
   }
   // On the overview and the zone shots, only what the step shows.
   const talked = !!((step?.fx as { highlightTrails?: string[]; highlightRoad?: string } | undefined)?.highlightTrails?.length || (step?.fx as { highlightRoad?: string } | undefined)?.highlightRoad);
@@ -323,12 +329,12 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     const uu = time - startNow, la = f.fade !== false ? Math.min(1, Math.max(0, (uu - (stepNow === 0 ? 1.0 : 0)) / 0.4)) : 1;
     // 18:30: the legend anchored over the scale bar
     const legendFoot16 = format === '16x9' ? sourceRow(w, h, format, f.captions, 1).B - 4 * u - 52 * u : undefined;
-    legendBox = format !== '16x9' && step.image ? null : drawSpecLegend(g0 as CanvasRenderingContext2D, w, h, format, format === '4x5' ? spec.slice(0, spec[0]?.t === 'title' ? 5 : 4) : spec, top, lang as 'en' | 'ro', la, format === '16x9' ? undefined : w * 0.23, leftX, legendFoot16); /* 17:36: max 4 rows */
+    legendBox = format !== '16x9' && step.image ? null : el('specLegend', g0, (g0) => drawSpecLegend(g0 as CanvasRenderingContext2D, w, h, format, format === '4x5' ? spec.slice(0, spec[0]?.t === 'title' ? 5 : 4) : spec, top, lang as 'en' | 'ro', la, format === '16x9' ? undefined : w * 0.23, leftX, legendFoot16)) ?? null; /* 17:36: max 4 rows */
   }
   else if (tourist && step && !f.ending && !spec && (step.image || step.elevation)) {
     const u = Math.min(w, h) / 1080, chartH = 170 * u;
     const ride = !!(step.fx as { rideReveal?: boolean } | undefined)?.rideReveal;
-    drawTourLegend(g0 as CanvasRenderingContext2D, w, h, format, ride ? ['ride', 'marked'] : talked ? ['talked'] : ['marked'], step.elevation ? shortRoom(w, h, format).bottom - 8 * u - chartH - 8 * u : shortRoom(w, h, format).bottom, lang as 'en' | 'ro', 1, !step.elevation);
+    el('tourLegend', g0, (g0) => drawTourLegend(g0 as CanvasRenderingContext2D, w, h, format, ride ? ['ride', 'marked'] : talked ? ['talked'] : ['marked'], step.elevation ? shortRoom(w, h, format).bottom - 8 * u - chartH - 8 * u : shortRoom(w, h, format).bottom, lang as 'en' | 'ro', 1, !step.elevation));
   }
   if (tourist && step && !f.ending && !spec && !step.image && !step.elevation) {
     const mods = step.modules ?? [], zone = (step.fx as { trailZone?: string } | undefined)?.trailZone;
@@ -336,23 +342,23 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     // 15:21: from afar one row, the main trails in red; the marks' colors and the rest only in a zone.
     if (mods.includes('trasee-tur')) rows.push(zone ? 'trails' : 'main');
     if (mods.includes('drumuri-moto')) rows.push('roads');
-    if (mods.includes('partii') && zone === 'baisoara') rows.push('ski');
+    if (mods.includes('partii') && (step.fx as { skiLegend?: boolean } | undefined)?.skiLegend) rows.push('ski');
     if (talked) rows.push('talked');
-    if (!mods.includes('izocrone-mers')) drawTourLegend(g0 as CanvasRenderingContext2D, w, h, format, rows, shortRoom(w, h, format).bottom, lang as 'en' | 'ro', f.fade !== false ? Math.min(1, Math.max(0, (time - startNow) / 0.5)) : 1);
+    if (!mods.includes('izocrone-mers')) el('tourLegend', g0, (g0) => drawTourLegend(g0 as CanvasRenderingContext2D, w, h, format, rows, shortRoom(w, h, format).bottom, lang as 'en' | 'ro', f.fade !== false ? Math.min(1, Math.max(0, (time - startNow) / 0.5)) : 1));
   }
   // The map's furniture (cartouche with the zone's card, rose, scale, vignette, grain).
   const zmU = (clip.clip as { zoneMap?: ZoneMap } | undefined)?.zoneMap, underMap = tourist && zmU && step && !step.image && (format === '16x9' || stepNow === 0 || stepNow === clip.steps.length - 1) ? zoneMapRect(w, h, format, zmU, !(step.fx as { trailZone?: string } | undefined)?.trailZone && !!(zmU as { country?: string }).country) : null;
   if (tourist && step && !f.ending && !step.image && !coverQuiet && !periodSheet) {
     const c = f.cam as unknown as number[] | undefined;
-    drawMapFurniture(g0 as CanvasRenderingContext2D, w, h, format, {
+    el('key', g0, (g0) => drawMapFurniture(g0 as CanvasRenderingContext2D, w, h, format, {
       card: step.key ? { title: fillNumbers(step.key.title[lang], f.manifest, lang), items: (step.key.items ?? []).slice(0, format === '16x9' ? 99 : format === '9x16' ? 0 : 1).map((i) => ({ label: fillNumbers(i.label[lang], f.manifest, lang), color: i.color, shape: i.shape === 'dot' ? 'dot' : 'line' })) } : null,
       cardAlpha: keyAlpha(clip.steps, stepNow, time - startNow, f.fade !== false),
       bearing: c?.[3], pitch: c?.[4], lat: c?.[1], zoom: c?.[2], bottom: shortRoom(w, h, format).bottom, scaleFoot: format === '16x9' ? sourceRow(w, h, format, f.captions, 1).B : undefined,
       // On a tilted frame (pitch over 20) no scale (wrong in perspective) and, instead of the rose, a small north
       // arrow turning with the camera; from above, both.
       scale: format === '16x9', compass: false, under: underMap, // 18:20: one north symbol everywhere, the arrow in its disc
-    } as never);
-    if (!isBistro(clip)) {
+    } as never));
+    if (!isBistro(clip)) el('north', g0, (g0) => {
       const L = furnitureLayout(w, h, format, shortRoom(w, h, format).bottom, underMap), r = L.compass.r * 0.5, b = (-(c?.[3] ?? 0) * Math.PI) / 180;
       g0.save(); g0.translate(L.compass.cx, L.compass.cy); g0.rotate(b);
       g0.fillStyle = '#fbf6ea'; g0.strokeStyle = '#4a3f35'; g0.lineWidth = Math.max(1, L.u1);
@@ -360,7 +366,7 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
       g0.fillStyle = '#4a3f35'; g0.beginPath(); g0.moveTo(0, -r * 0.9); g0.lineTo(r * 0.4, r * 0.5); g0.lineTo(0, r * 0.25); g0.lineTo(-r * 0.4, r * 0.5); g0.closePath(); g0.fill();
       g0.font = `600 ${Math.round(r * 0.7)}px "Cormorant SC", serif`; g0.textAlign = 'center'; g0.textBaseline = 'bottom'; g0.fillText('N', 0, -r * 0.95);
       g0.restore();
-    }
+    });
   }
   // The old sheet's border, title block, scale and north, written by a pen in the first seconds.
   if ((clip.clip as { furniture?: string } | undefined)?.furniture === 'harta1918' && step && !f.ending && !step.image) {
@@ -368,39 +374,39 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     const pf = (clip.clip as { penFinale?: { step: number; at: number; dur: number; en: string[]; ro: string[]; brush?: boolean; flag?: { at: number; dur: number } } } | undefined)?.penFinale;
     const pfStart = pf ? clip.steps.slice(0, pf.step).reduce((a, st) => a + st.duration, 0) : 0;
     const us = unireAt(clip, time), rh = us && us.route > 0 && us.route < 1 && c && (c[4] ?? 0) < 1 ? project(...along(us.route), { lng: c[0], lat: c[1], zoom: c[2], mapScale: (f as unknown as { mapScale?: number }).mapScale }, w, h) : null;
-    drawHarta1918Frame(g0, w, h, format, { finale: pf && stepNow >= pf.step ? { local: time - pfStart - pf.at, dur: pf.dur, lines: lang === 'ro' ? pf.ro : pf.en, brush: pf.brush } : null, routeHead: rh, t: time, lng: c?.[0], pitch: c?.[4], bearing: c?.[3], lat: c?.[1], zoom: c?.[2], mapScale: (f as unknown as { mapScale?: number }).mapScale, bottom: shortRoom(w, h, format).bottom, lang, last: stepNow === clip.steps.length - 1, state: us, proj: f.project as never, step: stepNow, flag: pf?.flag && stepNow >= pf.step ? { local: time - pfStart - pf.flag.at, dur: pf.flag.dur } : null, notes: ((clip.clip as { annotations?: { step: number }[] } | undefined)?.annotations ?? []).filter((a) => a.step === stepNow) as never, local: time - startNow, legend: (step?.fx as { unire?: Partial<UnireSpec> } | undefined)?.unire ? legendOn((step!.fx as { unire: Partial<UnireSpec> }).unire, step!.duration) : undefined });
+    el('sheet', g0, (g0) => drawHarta1918Frame(g0, w, h, format, { finale: pf && stepNow >= pf.step ? { local: time - pfStart - pf.at, dur: pf.dur, lines: lang === 'ro' ? pf.ro : pf.en, brush: pf.brush } : null, routeHead: rh, t: time, lng: c?.[0], pitch: c?.[4], bearing: c?.[3], lat: c?.[1], zoom: c?.[2], mapScale: (f as unknown as { mapScale?: number }).mapScale, bottom: shortRoom(w, h, format).bottom, lang, last: stepNow === clip.steps.length - 1, state: us, proj: f.project as never, step: stepNow, flag: pf?.flag && stepNow >= pf.step ? { local: time - pfStart - pf.flag.at, dur: pf.flag.dur } : null, notes: ((clip.clip as { annotations?: { step: number }[] } | undefined)?.annotations ?? []).filter((a) => a.step === stepNow) as never, local: time - startNow, legend: (step?.fx as { unire?: Partial<UnireSpec> } | undefined)?.unire ? legendOn((step!.fx as { unire: Partial<UnireSpec> }).unire, step!.duration) : undefined }));
   }
   { const zm = (clip.clip as { zoneMap?: ZoneMap } | undefined)?.zoneMap, zone = (step?.fx as { trailZone?: string } | undefined)?.trailZone;
     const mapOn = !coverQuiet && (format === '16x9' || stepNow === 0 || stepNow === clip.steps.length - 1); // 18:00: the end too (where are we) // 17:33: on 4:5 / 9:16 the overview map on the first step only
-    if (mapOn && zm && step && !f.ending && !step.image && !zone && (zm as { country?: string }).country) drawCountryMap(g0 as CanvasRenderingContext2D, w, h, format, zm, f.cam as unknown as number[]);
+    if (mapOn && zm && step && !f.ending && !step.image && !zone && (zm as { country?: string }).country) el('overviewMap', g0, (g0) => drawCountryMap(g0 as CanvasRenderingContext2D, w, h, format, zm, f.cam as unknown as number[]));
     const tl = (step?.fx as { trailList?: TrailList } | undefined)?.trailList;
-    if (format === '16x9' && zm && tl && step && !f.ending && !step.image) drawTrailList(g0 as CanvasRenderingContext2D, w, h, format, zm, tl, lang as 'en' | 'ro', time - startNow >= step.duration / 2 ? 1 : 0, legendBox ? (format === '16x9' ? { x: legendBox.x, y: (cardMeasured ? cardMeasured.y + cardMeasured.h : safeInsets(format).top * h) + 16 * (Math.min(w, h) / 1080), w: Math.max(legendBox.w, w * 0.25), maxY: legendBox.y - 16 * (Math.min(w, h) / 1080) } : { x: legendBox.x, y: legendBox.y + legendBox.h + 8 * (Math.min(w, h) / 1080), w: legendBox.w }) : undefined); /* 17:15: whole or nothing */
+    if (format === '16x9' && zm && tl && step && !f.ending && !step.image) el('trailList', g0, (g0) => drawTrailList(g0 as CanvasRenderingContext2D, w, h, format, zm, tl, lang as 'en' | 'ro', time - startNow >= step.duration / 2 ? 1 : 0, legendBox ? (format === '16x9' ? { x: legendBox.x, y: (cardMeasured ? cardMeasured.y + cardMeasured.h : safeInsets(format).top * h) + 16 * (Math.min(w, h) / 1080), w: Math.max(legendBox.w, w * 0.25), maxY: legendBox.y - 16 * (Math.min(w, h) / 1080) } : { x: legendBox.x, y: legendBox.y + legendBox.h + 8 * (Math.min(w, h) / 1080), w: legendBox.w }) : undefined)); /* 17:15: whole or nothing */
     if (zm && step && !f.ending && !step.image && !zone && (zm as { country?: string }).country) { /* drawn above */ }
-    else if (mapOn && zm && step && !f.ending && !step.image) drawZoneMap(g0 as CanvasRenderingContext2D, w, h, format, zm, zone ?? '', 1, tourist ? '#5c4a3a' : colors.accent, f.cam as unknown as number[]); }
+    else if (mapOn && zm && step && !f.ending && !step.image) el('overviewMap', g0, (g0) => drawZoneMap(g0 as CanvasRenderingContext2D, w, h, format, zm, zone ?? '', 1, tourist ? '#5c4a3a' : colors.accent, f.cam as unknown as number[])); }
   { const pr = (step as { elevation?: StepProfile } | undefined)?.elevation;
     if (pr && step && !f.ending && format !== '9x16' && (format === '16x9' || !step.image)) { const u = time - startNow, km = pr.sweep ? Math.min(1, Math.max(0, (u - 0.6) / Math.max(0.1, step.duration - 1.6))) : Math.max(0, u) * (step.follow?.speed ?? 0) / 1000;
       // 17:20: the chart belongs to the step's first line; it leaves (0.3 s) when the prints come (fx.photosAt)
       const pa = (step.fx as { photosAt?: number } | undefined)?.photosAt, out = pa === undefined ? 1 : Math.min(1, Math.max(0, (pa - u) / 0.3));
-      drawProfile(g0 as CanvasRenderingContext2D, w, h, format, pr, km, (f.fade !== false ? Math.min(1, Math.max(0, u / 0.5)) : 1) * out, lang, legendBox ? (format === '4x5' ? { y: ((cardMeasured ?? card4)?.y ?? legendBox.y) + ((cardMeasured ?? card4)?.h ?? 0) + 16 * (Math.min(w, h) / 1080), w: w * 0.44, x: w * (1 - safeInsets(format).right) - w * 0.44 } : { y: (cardMeasured ? cardMeasured.y + cardMeasured.h : safeInsets(format).top * h) + 16 * (Math.min(w, h) / 1080), w: Math.max(legendBox.w, w * 0.2) }) : undefined); } }
+      el('elevation', g0, (g0) => drawProfile(g0 as CanvasRenderingContext2D, w, h, format, pr, km, (f.fade !== false ? Math.min(1, Math.max(0, u / 0.5)) : 1) * out, lang, legendBox ? (format === '4x5' ? { y: ((cardMeasured ?? card4)?.y ?? legendBox.y) + ((cardMeasured ?? card4)?.h ?? 0) + 16 * (Math.min(w, h) / 1080), w: w * 0.44, x: w * (1 - safeInsets(format).right) - w * 0.44 } : { y: (cardMeasured ? cardMeasured.y + cardMeasured.h : safeInsets(format).top * h) + 16 * (Math.min(w, h) / 1080), w: Math.max(legendBox.w, w * 0.2) }) : undefined)); } }
   // The lens flare on the map's Sun, under the cards.
   const flareLook = (step?.fx as { lensFlare?: Partial<LensFlareLook> } | undefined)?.lensFlare;
-  if (flareLook?.enabled && !f.ending && f.clock && f.cam) drawLensFlare(g0, w, h, f.cam, f.clock, clip.steps[stepNow]?.place ?? clip.place, { ...LENS_FLARE, ...flareLook });
+  if (flareLook?.enabled && !f.ending && f.clock && f.cam) { const { cam, clock } = f; el('lensFlare', g0, (g) => drawLensFlare(g, w, h, cam, clock, clip.steps[stepNow]?.place ?? clip.place, { ...LENS_FLARE, ...flareLook })); }
   // The mini-globe on the step that asks for it, faded within it (core/hud.ts), in the safe top-left.
   const globeAlpha = f.globe && !f.ending ? miniGlobeAlpha(clip.steps, stepNow, time - startNow, f.fade !== false) : 0;
-  if (globeAlpha > 0 && f.globe) {
+  if (globeAlpha > 0 && f.globe) { const globe = f.globe; el('miniGlobe', g0, (g0) => {
     const s = safeInsets(format), b = miniGlobeBox(w, h, s);
     g0.save();
     g0.globalAlpha = globeAlpha;
-    g0.drawImage(f.globe, b.x, b.y, b.d, b.d);
+    g0.drawImage(globe, b.x, b.y, b.d, b.d);
     g0.beginPath(); g0.arc(b.x + b.d / 2, b.y + b.d / 2, b.d / 2, 0, Math.PI * 2);
     g0.strokeStyle = colors.accent; g0.lineWidth = Math.max(1, b.d * 0.012); g0.stroke();
     g0.restore();
-  }
+  }); }
   // The split view's line and labels drawn first, under every card, line, legend and the source row.
   {
     const slEarly = soundLegendAt(clip, time, f.fade === false);
     const spl = slEarly?.kind === 'split' ? splitShown(soundAt(clip, time, f.fade === false)) : null;
-    if (spl != null && !f.ending) drawSplitLine(g0, w, h, format, lang, colors, spl, slEarly!.alpha);
+    if (spl != null && !f.ending) el('splitLine', g0, (g0) => drawSplitLine(g0, w, h, format, lang, colors, spl, slEarly!.alpha));
   }
   // A story may drop the big year counter (`clip.yearCounter: false`): the year shows on its chart's axis instead
   const year = (clip.clip as { yearCounter?: boolean } | undefined)?.yearCounter === false ? undefined : clipYear(clip, time, f.revealLook, f.manifest).of(lang);
@@ -426,19 +432,19 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     const cueRoom = cueTop ? Math.max(0, ...(step!.short ?? []).map((l) => shortLineLayout(w, h, format, l.text[lang] ?? '', colors.ui, (t, fnt) => { g0.font = fnt; return g0.measureText(t).width; }, rows).r.h)) : 0;
     const foot = cueTop ? sourceRow(w, h, format, f.captions, rows).above - 16 * (Math.min(w, h) / 1080) : room?.bottom;
     if (cueTop) setLineTop(mfx?.projectionMorph?.enabled ? morphLayout(w, h, format, { ...PROJECTION_MORPH, ...mfx.projectionMorph }, top, foot, cam, mapH, cueRoom).cueTop : top ?? safeInsets(format).top * h);
-    if (pm) drawProjectionMorph(g0, w, h, format, pm, colors, lang, { top, bottom: foot, cam, mapH, cueRoom });
-    else if (step && stepNow > 0 && !f.ending) { const held = projectionMorphHeld((clip.steps[stepNow - 1].fx as { projectionMorph?: ProjectionMorphFx } | undefined)?.projectionMorph, u, f.fade === false); if (held) drawProjectionMorph(g0, w, h, format, held, colors, lang, { top, cam, mapH }); } }
+    if (pm) el('projectionMorph', g0, (g0) => drawProjectionMorph(g0, w, h, format, pm, colors, lang, { top, bottom: foot, cam, mapH, cueRoom }));
+    else if (step && stepNow > 0 && !f.ending) { const held = projectionMorphHeld((clip.steps[stepNow - 1].fx as { projectionMorph?: ProjectionMorphFx } | undefined)?.projectionMorph, u, f.fade === false); if (held) el('projectionMorph', g0, (g0) => drawProjectionMorph(g0, w, h, format, held, colors, lang, { top, cam, mapH })); } }
   { const fxs = step && !f.ending ? (step.fx as { areaSquares?: AreaSquaresFx; northDiagram?: NorthDiagramFx } | undefined) : undefined, u = time - startNow;
     const topRoom = infoLay ? belowChapter(infoLay, h) : chapterLay ? belowChapter(chapterLay, h) : undefined;
-    if (fxs?.areaSquares?.enabled !== false && fxs?.areaSquares && step) drawAreaSquares(g0, w, h, format, fxs.areaSquares, u, step.duration, f.manifest, lang, colors, topRoom, clujOutline(fxs.areaSquares.outline));
-    if (fxs?.northDiagram?.enabled !== false && fxs?.northDiagram && step) drawNorthDiagram(g0, w, h, format, fxs.northDiagram, u, step.duration, f.manifest, lang, colors, topRoom); }
+    if (fxs?.areaSquares?.enabled !== false && fxs?.areaSquares && step) { const v = fxs.areaSquares; el('areaSquares', g0, (g) => drawAreaSquares(g, w, h, format, v, u, step.duration, f.manifest, lang, colors, topRoom, clujOutline(v.outline))); }
+    if (fxs?.northDiagram?.enabled !== false && fxs?.northDiagram && step) { const v = fxs.northDiagram; el('northDiagram', g0, (g) => drawNorthDiagram(g, w, h, format, v, u, step.duration, f.manifest, lang, colors, topRoom)); } }
   { const sfx = step && !f.ending ? step.fx as { convergenceField?: ConvergenceFieldFx & { enabled?: boolean }; clujSlide?: ClujSlideFx & { enabled?: boolean } } | undefined : undefined, top = infoLay ? belowChapter(infoLay, h) : chapterLay ? belowChapter(chapterLay, h) : undefined;
-    if (sfx?.convergenceField && sfx.convergenceField.enabled !== false) drawConvergenceField(g0, w, h, format, sfx.convergenceField, time - startNow, step!.duration, f.project, convergenceData(sfx.convergenceField.src), f.manifest, lang, colors, top, short && step ? drawnCueTop(g0, w, h, format, clip, cueStepOf(clip.steps, stepNow), lang, colors.ui, rows) - 12 * (Math.min(w, h) / 1080) : undefined, step!.cam[3]);
-    if (sfx?.clujSlide && sfx.clujSlide.enabled !== false && sfx.clujSlide.inClip !== false) drawClujSlide(g0, w, h, format, sfx.clujSlide, time - startNow, step!.duration, clujOutline(sfx.clujSlide.src), f.manifest, lang, colors, top, f.fade === false); }
+    if (sfx?.convergenceField && sfx.convergenceField.enabled !== false) { const v = sfx.convergenceField; el('convergenceField', g0, (g) => drawConvergenceField(g, w, h, format, v, time - startNow, step!.duration, f.project, convergenceData(v.src), f.manifest, lang, colors, top, short && step ? drawnCueTop(g0, w, h, format, clip, cueStepOf(clip.steps, stepNow), lang, colors.ui, rows) - 12 * (Math.min(w, h) / 1080) : undefined, step!.cam[3])); }
+    if (sfx?.clujSlide && sfx.clujSlide.enabled !== false && sfx.clujSlide.inClip !== false) { const v = sfx.clujSlide; el('clujSlide', g0, (g) => drawClujSlide(g, w, h, format, v, time - startNow, step!.duration, clujOutline(v.src), f.manifest, lang, colors, top, f.fade === false)); } }
   { const ex = step && !f.ending ? (step.fx as { projectionExplorer?: ProjectionExplorerFx } | undefined)?.projectionExplorer : undefined;
-    if (ex?.inClip) drawExplorerStep(g0, w, h, format, ex, time - startNow, step!.duration, lang, colors, infoLay ? belowChapter(infoLay, h) : chapterLay ? belowChapter(chapterLay, h) : undefined, room?.bottom); }
+    if (ex?.inClip) el('projectionExplorer', g0, (g0) => drawExplorerStep(g0, w, h, format, ex, time - startNow, step!.duration, lang, colors, infoLay ? belowChapter(infoLay, h) : chapterLay ? belowChapter(chapterLay, h) : undefined, room?.bottom)); }
   { const sp = step && !f.ending ? (step.fx as { stereoPlane?: StereoPlaneFx } | undefined)?.stereoPlane : undefined;
-    if (sp?.enabled) drawStereoPlane(g0, w, h, format, sp, time - startNow, step!.duration, f.cam as unknown as number[], f.manifest, lang, colors, infoLay ? belowChapter(infoLay, h) : chapterLay ? belowChapter(chapterLay, h) : undefined, f.fade === false, f.mapSize?.[1]); }
+    if (sp?.enabled) el('stereoPlane', g0, (g0) => drawStereoPlane(g0, w, h, format, sp, time - startNow, step!.duration, f.cam as unknown as number[], f.manifest, lang, colors, infoLay ? belowChapter(infoLay, h) : chapterLay ? belowChapter(chapterLay, h) : undefined, f.fade === false, f.mapSize?.[1])); }
   const vis = cardsAt(time, total, shown, f.look?.hookSeconds);
   // The legend only on the scenes that need it (fx.clipMap.legend, core/clip-map.ts).
   vis.legend *= legendAt(clip, time);
@@ -469,14 +475,14 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
   const yearNow = step?.epochRun ? clipYear(clip, time, undefined, f.manifest).value : undefined;
   const dataClock = (c: string | undefined) => ((f.story.clip as { clock?: false } | undefined)?.clock === false ? undefined : yearNow !== undefined ? String(Math.floor(yearNow)) : c);
   const brand = brandsDay(f.story.day) && !f.ending ? brandBox(w, h, format, f.captions, rows) : null;
-  drawCards(g, w, h, format, shownCards, vis, colors, lang, { brandW: brand ? brand.w + brand.gap : 0, clock: dataClock(f.clock), moving: f.moving, cam: f.cam, look: f.look, room, exaggeration: f.exaggeration, recipe: f.recipe, numberAge: f.countUp === false ? Number.POSITIVE_INFINITY : Math.max(0, time - numberAt), year, hud: f.hud, globe: f.globe, blur: f.blur, captions: f.captions, quiet, sourceRows: rows, compact: f.ending ? undefined : compactFor(clip, lang), ...(isBistro(f.story) ? { bistro: true } : {}) });
-  if (brand) drawBrand(g, brand, colors);
+  drawCards(g, w, h, format, shownCards, vis, colors, lang, { brandW: brand ? brand.w + brand.gap : 0, clock: dataClock(f.clock), moving: f.moving, cam: f.cam, look: f.look, room, exaggeration: f.exaggeration, recipe: f.recipe, numberAge: f.countUp === false ? Number.POSITIVE_INFINITY : Math.max(0, time - numberAt), year, hud: f.hud, globe: f.globe, blur: f.blur, captions: f.captions, quiet, sourceRows: rows, compact: f.ending ? undefined : compactFor(clip, lang), ...(isBistro(f.story) ? { bistro: true } : {}), ...(f.surface ? { surface: f.surface } : {}) });
+  if (brand) el('brand', g, (g) => drawBrand(g, brand, colors));
   if (step?.label) {
     // The label sat on the football pitches' panel (bottom left); above it while it is on.
     const base = room ?? { left: 0, bottom: sourceRow(w, h, format, f.captions, rows).above };
     const pitchesOn = !f.ending && !!(step.fx as { pitches?: { enabled?: boolean } } | undefined)?.pitches?.enabled;
     const labelRoom = pitchesOn ? { ...base, bottom: Math.min(base.bottom, pitchesBox(w, h, format).y - h * 0.012) } : base;
-    drawStyleLabel(g, w, h, format, step.label.name[lang], step.label.technique, time - startNow, colors.mono, colors.ui, 1, labelRoom);
+    const lb = step.label; el('label', g, (g) => drawStyleLabel(g, w, h, format, lb.name[lang], lb.technique, time - startNow, colors.mono, colors.ui, 1, labelRoom));
   }
   // The step's chart, inside its card, in its turn of the lane: once the camera has landed, gone before it leaves.
   const sr = ch && step ? ch.seriesOf(step) : undefined;
@@ -522,7 +528,7 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     // The bar of the UAT in focus lit, the other dimmed, once the bars are whole (the same focus as the map's
     // polygons, core/uat-focus.ts)
     const uf = step.uatFocus && cur === -1 ? uatFocusAt(clip, time, f.grow === false) : null;
-    const focusImg = uf?.focus ? ch.images.get(`${step.chart}:f-${uf.focus === 'cluj-napoca' ? 'a' : 'b'}`) : undefined;
+    const focusImg = uf?.focus ? ch.images.get(`${step.chart}:f-${uf.focus === UATS[0] ? 'a' : 'b'}`) : undefined;
     const img = focusImg ?? ((mAt && ch.images.get(morphKey(step.chart!, mAt))) || ((hourNow !== null ? ch.images.get(`${step.chart}:h${halfHour(hourNow)}`) : undefined) ?? ch.images.get(`${step.chart}:${mAt ? -1 : cur}`) ?? ch.images.get(`${step.chart}:-1`)));
     // The race of the neighbourhoods keeps its full size (its ranks read), the other bare charts smaller. The title
     // turns with the chart, over the morph's second half.
@@ -548,7 +554,7 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     const measure = (t: string, font: string) => { g.font = font; return g.measureText(t).width; };
     let fit = bigWordsFit(bigText, w, h, format, colors.display ?? colors.ui, measure, from);
     if (fit?.overflow && from) { fit = bigWordsFit(bigText, w, h, format, colors.display ?? colors.ui, measure); lineDim = cardDim; }
-    if (fit) drawBigWords(g, fit, colors, bigIn);
+    if (fit) { const words = fit; el('bigWords', g, (g) => drawBigWords(g, words, colors, bigIn)); }
   }
   // A feature's cartouche (the step's `featureCard`), its attributes as the map has them, nothing before.
   const fc = step?.featureCard;
@@ -557,20 +563,20 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     let props = featureMemo.get(key) ?? null;
     if (!props) { props = f.feature(fc.layer ?? 'od:copaci', fc.id); if (props) featureMemo.set(key, props); }
     const u = time - startNow, a = f.fade === false ? (u >= fc.from && u < fc.to ? 1 : 0) : Math.max(0, Math.min(1, (u - fc.from) / 0.3, (fc.to - u) / 0.3));
-    if (props && a > 0) drawFeatureCard(g, w, h, format, featureLines(props, lang), colors, a, !!f.blur);
+    if (props && a > 0) { const lines = featureLines(props, lang); el('featureCard', g, (g) => drawFeatureCard(g, w, h, format, lines, colors, a, !!f.blur)); }
   }
   // The step's words: its short line in a clip that speaks in them (its chart, if any, in a card of its own, the cards
   // prepared bare), else its card with its chart (the first step's can wait, `cardAfter`). In 9:16 and 4:5 the first
   // card waits for the title card too (they share the frame's top). The neighborhoods' circles, from the map into a
   // circle pack and back; before the step's words so that its veil stays under the pill
   // (ui/clip-overlay/green-districts-draw.ts)
-  if (step?.districtPack && !f.ending) drawGreenDistricts(g, w, h, format, { step, clip, u: time - startNow, quiet, lang, colors, rows, f: { manifest: f.manifest, project: f.project, grow: f.grow, captions: f.captions } });
+  if (step?.districtPack && !f.ending) el('districtPack', g, (g) => drawGreenDistricts(g, w, h, format, { step, clip, u: time - startNow, quiet, lang, colors, rows, f: { manifest: f.manifest, project: f.project, grow: f.grow, captions: f.captions } }));
   // The petitions' circles, from the map into a circle pack with the ones that have no clear place
   // (ui/clip-overlay/petition-pack-draw.ts)
   if (step?.petitionPack && !f.ending) setPackTopMin(format !== '16x9' ? Math.max(0, ...stepLegendRectsOverStep(g0, w, h, format, { step, clip, time, startNow, quiet, lang, colors, rows, f }).filter((r) => r.y < h * 0.4).map((r) => r.y + r.h + 8 * (h / 1080))) : 0);
   if (step?.petitionPack && !f.ending) setPackBottomMax(format !== '16x9' ? cueTopOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows) - 12 * (h / 1080) : 0);
   if (step?.petitionPack && !f.ending) { setPackLegendAvoid(stepLegendRects(g0, w, h, format, { step, clip, time, startNow, quiet, lang, colors, rows, f })); setPackHeader(g0, w, h, lang, f.manifest, colors.ui); }
-  if (step?.petitionPack && !f.ending) drawPetitionPack(g, w, h, { step, u: time - startNow, quiet, lang, colors, format, legendTop: infoLay ? belowChapter(infoLay, h) : chapterLay ? belowChapter(chapterLay, h) : undefined, f: { manifest: f.manifest, project: f.project, grow: f.grow } });
+  if (step?.petitionPack && !f.ending) el('petitionPack', g, (g) => drawPetitionPack(g, w, h, { step, u: time - startNow, quiet, lang, colors, format, legendTop: infoLay ? belowChapter(infoLay, h) : chapterLay ? belowChapter(chapterLay, h) : undefined, f: { manifest: f.manifest, project: f.project, grow: f.grow } }));
   const waits = stepNow === 0 ? Math.max(step?.cardAfter ?? 0, f.stepCards?.area.top ? titleEndsAt(total, shown) : 0) : 0;
   let cardBox: Rect | undefined;
   // In 16:9 the line keeps right of the sound / energy legend at the bottom left
@@ -585,7 +591,7 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
       // On a step that gives its card its own box (fx.chartBox) the line is centered on the frame, and keeps right of
       // the card only where the card would really stand on the line's own box only where the card would really stand
       // on the line's own box (measured for the step's lines, 16 px apart)
-      if (!(b && b.y + b.h > h * 0.6 && b.x < w * 0.5)) return 0; if (clip.day >= 24) { const cue = step ? cueRectOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows) : null; if (!cue || b.x + b.w + 8 * (h / 1080) <= cue.x || b.y + b.h + 8 * (h / 1080) <= cue.y) return 0; } return b.x + b.w + 16 * (h / 1080) - lineFont(w, h, format).size;  } catch { return 0; }
+      if (!(b && b.y + b.h > h * 0.6 && b.x < w * 0.5)) return 0; if (rules.lineClear) { const cue = step ? cueRectOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows) : null; if (!cue || b.x + b.w + 8 * (h / 1080) <= cue.x || b.y + b.h + 8 * (h / 1080) <= cue.y) return 0; } return b.x + b.w + 16 * (h / 1080) - lineFont(w, h, format).size;  } catch { return 0; }
   })() : 0;
   const leftClearNow = Math.max(soundClear, stepClear, cardClear);
   // ... and a line that fades out over the start of the next step keeps the place it had on its own step
@@ -605,55 +611,54 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
   setCardBottomMax(format !== '16x9' && step && short && !f.ending ? cueTopOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows) - 16 * (h / 1080) : timelineFoot > 0 ? timelineFoot : barTop > 0 ? barTop - 16 * (h / 1080) : 0);
   clearCueRect();
   resetChartRect();   // the dry run above measured the card; only the real drawing below counts
-  if (short) { if (!f.ending) drawClipLine(g, w, h, format, f, undefined, lineDim, leftClear); if (chartNow && f.stepCards?.bare) cardBox = drawStepCard(g, f.stepCards, stepNow, time - startNow, colors, f.fade !== false, !!f.blur, chartNow, cardDim); }
+  if (short) { if (!f.ending) el('line', g, (g) => drawClipLine(g, w, h, format, f, undefined, lineDim, leftClear)); if (chartNow && f.stepCards?.bare) { const sc = f.stepCards; cardBox = el('chart', g, (g) => drawStepCard(g, sc, stepNow, time - startNow, colors, f.fade !== false, !!f.blur, chartNow, cardDim)); } }
   else if (f.stepCards) {
     // fx.motion.text (the motion kit): the step card's text enters unit by unit, on the card's own clock
     const textKit = f.ending ? null : motionKitOf(step?.fx)?.text;
     setTextMotion(textKit?.enabled ? { age: time - startNow - waits, look: textKit, reduced: f.fade === false } : null);
-    cardBox = drawStepCard(g, f.stepCards, stepNow, time - startNow - waits, colors, f.fade !== false, !!f.blur, chartNow, cardDim);
+    const sc = f.stepCards; cardBox = el('chart', g, (g) => drawStepCard(g, sc, stepNow, time - startNow - waits, colors, f.fade !== false, !!f.blur, chartNow, cardDim));
     setTextMotion(null);
   }
   // Where the chart drawing stands this frame, in canvas pixels; null without one and on the ending
   { const r = f.ending ? null : chartRectNow(); (globalThis as { __clipChart?: (ChartRect & { step: number }) | null }).__clipChart = r ? { ...r, step: stepNow } : null; }
   // The step's row of people, above the short line.
-  if (step?.people && !f.ending) drawPeople(g, w, h, format, step.people, lang, colors, quiet * windowAlpha(time - startNow, step.people.at, step.people.to, f.fade !== false));
+  if (step?.people && !f.ending) { const v = step.people; el('people', g, (g) => drawPeople(g, w, h, format, v, lang, colors, quiet * windowAlpha(time - startNow, v.at, v.to, f.fade !== false))); }
   const cue = f.burned ? cueAt(f.burned, time) : null;
-  if (cue) drawSubtitle(g, w, h, format, cue.text, colors);
+  if (cue) el('line', g, (g) => drawSubtitle(g, w, h, format, cue.text, colors));
   // The frame's time in the corner (N4), for every clip that has a clock. Only where the story's clock moves, and
   // the weather only in the weather's stories (core/clip-shows.ts).
   const shows = showsOf(f.story);
   // A step may hide the clock (fx.timecode.enabled false) where the map does not change with the hour.
   const stepClock = (step?.fx as { timecode?: { enabled?: boolean } } | undefined)?.timecode?.enabled !== false;
   const tc0 = shows.timecode && f.showTimecode && stepClock ? timecode(f.clock, lang) : null;
-  const zileDay = clip.day >= 19 && clip.day <= 24;
-  const scale = f.scales !== false && !f.ending && (!zileDay || f.story.clip?.timeScale) ? clipScale(f, step, time - startNow, lang, !f.story.clip?.timeScale) : null;
+  const scale = f.scales !== false && !f.ending && (rules.scaleLine || f.story.clip?.timeScale) ? clipScale(f, step, time - startNow, lang, !f.story.clip?.timeScale) : null;
   const tc = tc0 && scale ? `${tc0}  ${scale}` : tc0 ?? scale;
-  if (tc && quiet > 0) drawTimecode(g, w, h, format, tc, colors, quiet);
+  if (tc && quiet > 0) el('timecode', g, (g) => drawTimecode(g, w, h, format, tc, colors, quiet));
   // The split screen's divider and its two clocks (the map drew each half; map/three-layers/traffic.ts).
   { const sp = !f.ending && step ? (step.fx as { trafficScenario?: { split?: { source?: string; ratio?: number; labels?: Record<'before' | 'after' | 'beforeCount' | 'afterCount', Record<'en' | 'ro', string>> } } } | undefined)?.trafficScenario?.split : undefined;
     const fillIt = (t?: Record<'en' | 'ro', string>) => (t ? fillNumbers(t[lang], f.manifest, lang) : undefined);
-    if (sp?.source && sp.labels) drawSplitDivider(g, w, h, format, sp.ratio ?? 0.5, { before: fillIt(sp.labels.before) ?? '', after: fillIt(sp.labels.after) ?? '', beforeCount: fillIt(sp.labels.beforeCount), afterCount: fillIt(sp.labels.afterCount) }, quiet, shortRoom(w, h, format, rows).bottom); }
+    if (sp?.source && sp.labels) el('splitScreen', g, (g) => drawSplitDivider(g, w, h, format, sp.ratio ?? 0.5, { before: fillIt(sp.labels!.before) ?? '', after: fillIt(sp.labels!.after) ?? '', beforeCount: fillIt(sp.labels!.beforeCount), afterCount: fillIt(sp.labels!.afterCount) }, quiet, shortRoom(w, h, format, rows).bottom)); }
   // Cirrus, stage 4: the motorcycle is a concept (core/cirrus.ts ILLUSTRATIVE_LABEL): a small line in the clip's
   // language, bottom right over the source row, on every step that rides it (the route itself is the real track).
-  if (step?.follow?.model === 'cirrus' && !f.ending && quiet > 0) drawIllustrativeLabel(g, w, h, format, (step.fx as { illustrativeLabel?: Record<'en' | 'ro', string> } | undefined)?.illustrativeLabel?.[lang] ?? ILLUSTRATIVE_SHORT_OF[lang], colors, quiet, format !== '16x9' && short && step ? Math.min(sourceRow(w, h, format, f.captions, rows).above, (cueRectOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows)?.y ?? h) - 8 * (h / 1080)) : sourceRow(w, h, format, f.captions, rows).above, true);   // Above the step's cues in 4:5 and 9:16, not under them
+  if (step?.follow?.model === 'cirrus' && !f.ending && quiet > 0) el('illustrative', g, (g) => drawIllustrativeLabel(g, w, h, format, (step.fx as { illustrativeLabel?: Record<'en' | 'ro', string> } | undefined)?.illustrativeLabel?.[lang] ?? ILLUSTRATIVE_SHORT_OF[lang], colors, quiet, format !== '16x9' && short && step ? Math.min(sourceRow(w, h, format, f.captions, rows).above, (cueRectOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows)?.y ?? h) - 8 * (h / 1080)) : sourceRow(w, h, format, f.captions, rows).above, true));   // Above the step's cues in 4:5 and 9:16, not under them
   { const note = step && !f.ending && quiet > 0 ? fillNumbers(frameNoteOf(step.fx, lang), f.manifest, lang) || modelNoteOf(step, clip.modules, (id) => !!modules[id]?.simulation, lang) : ''; if (note && !(LEVEL_NOTE.test(note) && railOf(step!.fx, f.cam, lang))) {
       const foot = short ? Math.min(sourceRow(w, h, format, f.captions, rows).above, shortRoom(w, h, format, rows).bottom) : sourceRow(w, h, format, f.captions, rows).above;
       // The note stands above the step's key where they share the frame's lower right (16:9), never on it
       const keyAt = stepKeyRect(g0, w, h, format, step!.key, lang, colors, rows, (t) => fillNumbers(t, f.manifest, lang));
-      drawIllustrativeLabel(g, w, h, format, note, colors, quiet, keyAt && keyAt.y > h * 0.4 && keyAt.y < foot ? keyAt.y - 8 * (h / 1080) : foot);
+      el('frameNote', g, (g) => drawIllustrativeLabel(g, w, h, format, note, colors, quiet, keyAt && keyAt.y > h * 0.4 && keyAt.y < foot ? keyAt.y - 8 * (h / 1080) : foot));
     } }
   // The Landsat year as a small tag in the frame's upper left, inside the format's safe area, on the frame.
   if (!f.ending && quiet > 0) {
     const sat = satelliteAt(clip, time, ((f.manifest as unknown as Record<string, { epochs?: Epoch[] }> | null)?.landsat?.epochs ?? []));
-    if (sat) drawCornerTag(g, w, h, format, sat.label, colors, quiet);
+    if (sat) el('satelliteYear', g, (g) => drawCornerTag(g, w, h, format, sat.label, colors, quiet));
     // The map's scale at the frame's centre over the descent (fx.scaleCounter, core/scale.ts), in the same corner (no
     // step has both).
-    else { const sc = step ? scaleCounterOf(step.fx, f.cam, lang) : ''; if (sc) drawCornerTag(g, w, h, format, sc, colors, quiet); const tl = step ? tilesLineOf(step.fx, f.cam, lang) : ''; if (tl) drawCornerTag(g, w, h, format, tl, colors, quiet, 1); const ob = step ? objectsLineOf(step.fx, lang) : ''; if (ob) drawCornerTag(g, w, h, format, ob, colors, quiet, tl ? 2 : 1);
+    else { const sc = step ? scaleCounterOf(step.fx, f.cam, lang) : ''; if (sc) el('scaleCounter', g, (g) => drawCornerTag(g, w, h, format, sc, colors, quiet)); const tl = step ? tilesLineOf(step.fx, f.cam, lang) : ''; if (tl) el('scaleTiles', g, (g) => drawCornerTag(g, w, h, format, tl, colors, quiet, 1)); const ob = step ? objectsLineOf(step.fx, lang) : ''; if (ob) el('scaleObjects', g, (g) => drawCornerTag(g, w, h, format, ob, colors, quiet, tl ? 2 : 1));
       // The zoom rail at the right, its foot over the step's small note (core/scale.ts railOf).
       const rail = step && f.cam ? railOf(step.fx, f.cam, lang, railNotes(clip.steps, clip.steps.indexOf(step), f.cam[2], (fx) => frameNoteOf(fx, lang))) : null;
-      if (rail) { const foot = short ? Math.min(sourceRow(w, h, format, f.captions, rows).above, shortRoom(w, h, format, rows).bottom) : sourceRow(w, h, format, f.captions, rows).above; const own = frameNoteOf(step!.fx, lang); drawZoomRail(g, w, h, format, rail, scaleCounterOf(step!.fx, f.cam, lang).split(' ')[0], colors, quiet, foot - (own && !LEVEL_NOTE.test(own) ? 4.5 * (h / 100) : 0));
+      if (rail) { const foot = short ? Math.min(sourceRow(w, h, format, f.captions, rows).above, shortRoom(w, h, format, rows).bottom) : sourceRow(w, h, format, f.captions, rows).above; const own = frameNoteOf(step!.fx, lang); el('zoomRail', g, (g) => drawZoomRail(g, w, h, format, rail, scaleCounterOf(step!.fx, f.cam, lang).split(' ')[0], colors, quiet, foot - (own && !LEVEL_NOTE.test(own) ? 4.5 * (h / 100) : 0)));
         // The scale bar bottom left, on the clip's 1080 px reference frame (core/play-frame.ts)
-        drawScaleBar(g, w, h, format, scaleBarAt(f.cam[1], f.cam[2], 110, lang, f.cam[4] ?? 0), colors, quiet, sourceRow(w, h, format, f.captions, rows).above, h / 1080, short && step ? cueRectOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows) : null); } }
+        const cam = f.cam; el('scaleBar', g, (g) => drawScaleBar(g, w, h, format, scaleBarAt(cam[1], cam[2], 110, lang, cam[4] ?? 0), colors, quiet, sourceRow(w, h, format, f.captions, rows).above, h / 1080, short && step ? cueRectOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows) : null)); } }
     // The step's boxed labels with dotted leaders at their places on the map (fx.leaderLabels, core/leader-labels.ts)
     // and, with the cut block (fx.sectionBlock.labels, core/section-block.ts), its own labels, its notes in the upper
     // left and the flat profile it dissolves into; every figure from the manifest. The labels come and go with the
@@ -665,34 +670,34 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
       const cut = sectionOverlayOf(step.fx, canalOf(step.place ?? f.story.place), f.manifest?.canal?.stats as Record<string, unknown> | undefined, lang, u15, still);
       // one layout for the step's labels and the block's, so none sits on another
       const boxed = [...own, ...(cut && cut.labelAlpha > 0 ? cut.labels.map((l) => ({ ...l, alpha: cut.labelAlpha })) : [])];
-      if (f.project && boxed.length) drawLeaderLabels(g, w, h, format, boxed.map((l) => ({ ...l, at: f.project!(l.at) })), colors, quiet * edge, foot15, f.story.theme === 'lake');
+      if (f.project && boxed.length) el('leaderLabels', g, (g) => drawLeaderLabels(g, w, h, format, boxed.map((l) => ({ ...l, at: f.project!(l.at) })), colors, quiet * edge, foot15));
       // The size legends of the pulses and of the felt points, the cities' seconds between the waves
       // (ui/clip-overlay/hazard-fx-draw.ts); the points and the rings are in the map.
-      if (!f.ending) drawHazardFx(g, w, h, format, { fx: step.fx, clip, time, lang, colors, alpha: quiet * edge, foot: foot15, still, project: f.project, timeZone: places[clip.place]?.timezone, avoid: cardBox ? [cardBox] : [], top: chapterLay ? belowChapter(chapterLay, h) : undefined, zoom: f.cam?.[2], wideZoom: (step.cam as number[] | undefined)?.[2], peakZoom: ((step.cam as number[] | undefined)?.[2] ?? 0) + Math.max(0, ...(((step as { camTrack?: { keys?: { zoom?: number[][] } } }).camTrack?.keys?.zoom ?? []).map((k) => k[1]))) });
+      if (!f.ending) el('hazardMarks', g, (g) => drawHazardFx(g, w, h, format, { fx: step.fx, clip, time, lang, colors, alpha: quiet * edge, foot: foot15, still, project: f.project, timeZone: places[clip.place]?.timezone, avoid: cardBox ? [cardBox] : [], top: chapterLay ? belowChapter(chapterLay, h) : undefined, zoom: f.cam?.[2], wideZoom: (step.cam as number[] | undefined)?.[2], peakZoom: ((step.cam as number[] | undefined)?.[2] ?? 0) + Math.max(0, ...(((step as { camTrack?: { keys?: { zoom?: number[][] } } }).camTrack?.keys?.zoom ?? []).map((k) => k[1]))) }));
       if (cut) {
-        cut.notes.forEach((note, i) => drawCornerTag(g, w, h, format, note, colors, quiet * edge, i));
-        if (cut.profile) drawCanalProfile(g, w, h, format, cut.profile, colors, quiet * edge * cut.profileAlpha, foot15);
+        cut.notes.forEach((note, i) => el('sectionNotes', g, (g) => drawCornerTag(g, w, h, format, note, colors, quiet * edge, i)));
+        if (cut.profile) { const pr = cut.profile; el('sectionProfile', g, (g) => drawCanalProfile(g, w, h, format, pr, colors, quiet * edge * cut.profileAlpha, foot15)); }
       }
     }
-    if (step && f.cam && !railOf(step.fx, f.cam, lang) && clipScaleBarShown(step.fx, f.cam, step.projection)) drawScaleBar(g, w, h, format, scaleBarAt(f.cam[1], f.cam[2], 110, lang, 0), colors, quiet, sourceRow(w, h, format, f.captions, rows).above, h / 1080, short && step ? cueRectOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows) : null);
+    if (step && f.cam && !railOf(step.fx, f.cam, lang) && clipScaleBarShown(step.fx, f.cam, step.projection)) { const cam = f.cam; el('scaleBar', g, (g) => drawScaleBar(g, w, h, format, scaleBarAt(cam[1], cam[2], 110, lang, 0), colors, quiet, sourceRow(w, h, format, f.captions, rows).above, h / 1080, short && step ? cueRectOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows) : null)); }
     // The walk scale on the meter bar ("5 / 10 / 15 min" at the walking model's pace, fx.walkScale = its manifest
     // key): a double graphic scale
     if (step && f.cam && (step.fx as { scaleBar?: boolean } | undefined)?.scaleBar && (f.cam[4] ?? 0) < 1) { const ws = walkScaleAt(f.cam[1], f.cam[2], walkPaceOf(step.fx, f.manifest), f.cam[4] ?? 0);
-      if (ws) drawWalkScale(g, scaleBarBox(g0, w, h, format, scaleBarAt(f.cam[1], f.cam[2], 110, lang, 0), colors.mono, sourceRow(w, h, format, f.captions, rows).above, h / 1080, short && step ? cueRectOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows) : null), ws, colors, quiet, h / 1080); }
+      { const cam = f.cam; if (ws) el('walkScale', g, (g) => drawWalkScale(g, scaleBarBox(g0, w, h, format, scaleBarAt(cam[1], cam[2], 110, lang, 0), colors.mono, sourceRow(w, h, format, f.captions, rows).above, h / 1080, short && step ? cueRectOfStep(g0, w, h, format, step, lang, f.manifest, colors.ui, rows) : null), ws, colors, quiet, h / 1080)); } }
     const northAll = !tourist9 && (clip.clip as { north?: boolean } | undefined)?.north === true && !isBistro(clip);
     // On 4:5 and 9:16 the step card spans the frame's top, so the rose stands at the right above the clip's highest
     // cue (one place for the whole clip) and the source row
-    if (northAll && step && f.cam && !f.ending && !step.image) { const n = clipNorthRose(g0, w, h, format, clip, lang, colors.ui, rows, f.captions); drawCompassRose(g as CanvasRenderingContext2D, n.cx, n.cy, n.r, f.cam[3] ?? 0); }
-    else if (!((clip.clip as { north?: boolean } | undefined)?.north === false && clip.day >= 29) && !tourist9 && !isBistro(clip) && step && f.cam && !f.ending && (clip.day >= 25 ? northArrowShown({ bearing: f.cam[3] ?? 0, pitch: f.cam[4] ?? 0, zoom: f.cam[2] }, step.projection) : (Math.abs(((f.cam[3] ?? 0) + 540) % 360 - 180) > 1 || ((step as { compass?: boolean }).compass === true && (f.cam[4] ?? 0) > 1)))) drawCompass(g, w, h, format, f.cam[3] ?? 0, f.cam[4] ?? 0, colors, quiet, sourceRow(w, h, format, f.captions, rows).above);
+    if (northAll && step && f.cam && !f.ending && !step.image) { const n = clipNorthRose(g0, w, h, format, clip, lang, colors.ui, rows, f.captions); const turn = f.cam[3] ?? 0; el('north', g, (g) => drawCompassRose(g as CanvasRenderingContext2D, n.cx, n.cy, n.r, turn)); }
+    else if (!((clip.clip as { north?: boolean } | undefined)?.north === false) && !tourist9 && !isBistro(clip) && step && f.cam && !f.ending && (rules.northWhen === 'seen' ? northArrowShown({ bearing: f.cam[3] ?? 0, pitch: f.cam[4] ?? 0, zoom: f.cam[2] }, step.projection) : (Math.abs(((f.cam[3] ?? 0) + 540) % 360 - 180) > 1 || ((step as { compass?: boolean }).compass === true && (f.cam[4] ?? 0) > 1)))) { const cam = f.cam; el('north', g, (g) => drawCompass(g, w, h, format, cam[3] ?? 0, cam[4] ?? 0, colors, quiet, sourceRow(w, h, format, f.captions, rows).above)); }
     // The GHS-SMOD layer's legend, every class labelled as the model.
     if (step?.modules?.includes('smod')) {
       const u = time - startNow, a = Math.max(0, Math.min(1, u / 0.4, (step.duration - u) / 0.4));
       const items = legendItems('smod', clip)?.map((it) => ({ label: it.label[lang], color: it.color, kind: it.kind })) ?? [];
-      drawSwatchLegend(g, w, h, format, modules.smod?.title[lang] ?? 'GHS-SMOD', items, colors, a * quiet);
+      el('layerLegend', g, (g) => drawSwatchLegend(g, w, h, format, modules.smod?.title[lang] ?? 'GHS-SMOD', items, colors, a * quiet));
     }
     // A step's own legend (fx.stepLegend), in./step-legend-draw.ts (tested: every step that declares one draws it)
     setCitiesAvoid(cardBox ? [cardBox] : []);
-    if (step) drawStepLegend(g, w, h, format, { step, clip, time, startNow, quiet, lang, colors, rows, f });
+    if (step) drawStepLegend(g, w, h, format, { step, clip, time, startNow, quiet, lang, colors, rows, f, part: el });
     // The sound layers' permanent legend, bottom left above the source row, with the sweep's marker and the split
     // view's line and labels.
     const sl = soundLegendAt(clip, time, f.fade === false);
@@ -700,15 +705,15 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
       const sf = soundAt(clip, time, f.fade === false);
       // in 4:5 and 9:16 the step's line spans the frame: the legend stands above its two rows
       const foot = legendFoot(w, h, format, f.captions, rows);
-      drawSoundLegend(g, w, h, format, lang, { ...sl, alpha: sl.alpha * quiet, ...(sf?.agree ? { shown: sf.agree.length } : {}) }, colors, foot, sf?.sweepMin ?? null, null);
+      el('soundLegend', g, (g) => drawSoundLegend(g, w, h, format, lang, { ...sl, alpha: sl.alpha * quiet, ...(sf?.agree ? { shown: sf.agree.length } : {}) }, colors, foot, sf?.sweepMin ?? null, null));
     }
     // The census-against-the-model grid's legend, with its unit, on the steps that show the layer.
     if (step?.modules?.includes('recensamant')) {
       const u = time - startNow, a = Math.max(0, Math.min(1, u / 0.4, (step.duration - u) / 0.4));
       // B2: people per cell while the census and the model show, the gap's legend as the grid turns to the gap.
       const cw = censusWipeAt(clip, time, f.fade === false), gw = cw ? cw.gap : 1;
-      if (gw < 1) drawPeopleLegend(g, w, h, format, lang, colors, a * quiet * (1 - gw), RAMP);
-      drawGapLegend(g, w, h, format, lang, colors, a * quiet * gw, resolveTheme(step.theme ?? clip.theme).palette.bg);
+      if (gw < 1) el('layerLegend', g, (g) => drawPeopleLegend(g, w, h, format, lang, colors, a * quiet * (1 - gw), RAMP));
+      el('layerLegend', g, (g) => drawGapLegend(g, w, h, format, lang, colors, a * quiet * gw, resolveTheme(step.theme ?? clip.theme).palette.bg));
     }
   }
   // The epochs' colours as one compact bar, on the steps that ask for it.
@@ -719,7 +724,7 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     const [a, b] = step.walkClock.minutes.split('.');
     const v = (f.manifest as Record<string, { stats?: Record<string, unknown> }> | null)?.[a]?.stats?.[b];
     const txt = walkClockText(ribbonAt(clip, time)?.k ?? null, typeof v === 'number' ? v : null);
-    if (txt) drawWalkClock(g, w, h, format, txt, colors, quiet, rows);
+    if (txt) el('walkClock', g, (g) => drawWalkClock(g, w, h, format, txt, colors, quiet, rows));
   }
   if (!f.ending) setRingCard(cardNow);
   // The step's hero figure, top left, no panel.
@@ -731,12 +736,12 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
   // the chapter's title starts with the step's chart card on the chapter's first step (a card that waits for the
   // camera or for its marks on the map: the title is not up during the zoom before them); a step without a chart: as before
   const opensChapter = (() => { if (!step?.chapter || !step.chart) return false; let k = clip.steps.indexOf(step) - 1; while (k >= 0 && clip.steps[k].clip === false) k--; const prev = k >= 0 ? clip.steps[k].chapter : undefined; return !prev || prev.en !== step.chapter.en || prev.ro !== step.chapter.ro; })();
-  if (chapterNow) drawChapterTitle(g, w, h, format, chapterNow.text[lang], chapterCue, chapterFace, chapterNow.alpha * (opensChapter && f.fade !== false ? cardEntry : 1), f.fade !== false);
-  if (infoText) { const ink = roleNow ? roleInk(roleNow.kind, colors, { light: KIT_GREEN_LIGHT, dark: KIT_GREEN_DARK }) : null; drawInfo(g, w, h, format, infoText, chapterCue, infoTop, colors, f.fade === false ? 1 : infoAlpha, roleText ? { text: roleText, ink: ink ?? (colors.muted ?? colors.secondary) } : undefined); }
-  if (regLay) drawRegister(g, w, h, format, clip, time, lang, colors, quiet, f.fade !== false, f.manifest);
+  if (chapterNow) el('chapter', g, (g) => drawChapterTitle(g, w, h, format, chapterNow.text[lang], chapterCue, chapterFace, chapterNow.alpha * (opensChapter && f.fade !== false ? cardEntry : 1), f.fade !== false));
+  if (infoText) { const ink = roleNow ? roleInk(roleNow.kind, colors, { light: KIT_GREEN_LIGHT, dark: KIT_GREEN_DARK }) : null; el('info', g, (g) => drawInfo(g, w, h, format, infoText, chapterCue, infoTop, colors, f.fade === false ? 1 : infoAlpha, roleText ? { text: roleText, ink: ink ?? (colors.muted ?? colors.secondary) } : undefined)); }
+  if (regLay) el('register', g, (g) => drawRegister(g, w, h, format, clip, time, lang, colors, quiet, f.fade !== false, f.manifest));
   // The motion kit (fx.motion, core/motion-kit): the step's lines, callouts, labels and ring, on the kit's clock (from the camera's landing)
-  { const kit = step && !f.ending && f.project ? motionKitAt(clip, time, f.fade === false) : null; if (kit) drawMotionKit(g, w, h, kit, { project: f.project!, colors, lang, manifest: f.manifest, alpha: quiet }); }
-  { const notes = step && !f.ending && f.project ? mapNotesAt(step.mapNotes, time - startNow, f.manifest, lang) : []; for (const n of notes) { const pt = f.project!([n.lng, n.lat]); if (pt) drawMapNote(g, w, h, [pt[0] * w, pt[1] * h], n, colors, quiet); } }
+  { const kit = step && !f.ending && f.project ? motionKitAt(clip, time, f.fade === false) : null; if (kit) el('motionKit', g, (g) => drawMotionKit(g, w, h, kit, { project: f.project!, colors, lang, manifest: f.manifest, alpha: quiet })); }
+  { const notes = step && !f.ending && f.project ? mapNotesAt(step.mapNotes, time - startNow, f.manifest, lang) : []; for (const n of notes) { const pt = f.project!([n.lng, n.lat]); if (pt) el('mapNotes', g, (g) => drawMapNote(g, w, h, [pt[0] * w, pt[1] * h], n, colors, quiet)); } }
   // The step's photo card in a top corner, a fine leader to its point on the map (ui/clip-overlay/photo-card.ts);
   // under a step key at the left it stands at the right
   { const pc = step && !f.ending ? photoCardAt(step.photoCard, time - startNow, step.duration, f.manifest, lang, f.fade !== false) : null;
@@ -744,52 +749,52 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
       // at the right in 16:9 the card stands under the clip's north rose (`clip.north`, top right), never on it
       const rose = pc.side === 'right' && format === '16x9' && (clip.clip as { north?: boolean } | undefined)?.north === true && !isBistro(clip) ? northRoseAt(w, h, format) : null;
       const top = rose ? Math.max(0, rose.cy + rose.r * 2.1 - safeInsets(format).top * h) : 0;
-      if (pic && !(typeof HTMLVideoElement !== 'undefined' && pic instanceof HTMLVideoElement)) drawPhotoCard(g, w, h, format, pc, pic as CanvasImageSource, pt ? [pt[0] * w, pt[1] * h] : null, colors, quiet, top); } }
+      if (pic && !(typeof HTMLVideoElement !== 'undefined' && pic instanceof HTMLVideoElement)) el('photoCard', g, (g) => drawPhotoCard(g, w, h, format, pc, pic as CanvasImageSource, pt ? [pt[0] * w, pt[1] * h] : null, colors, quiet, top)); } }
   // The history card in ink (place and period, the period struck, the later year under it) in the same column as the
   // photo card (ui/clip-overlay/bistro.ts)
   { const hc = step && !f.ending ? historyCardAt(step.historyCard, time - startNow, step.duration, f.fade !== false) : null;
     if (hc) { const rose = format === '16x9' && (clip.clip as { north?: boolean } | undefined)?.north === true && !isBistro(clip) ? northRoseAt(w, h, format) : null; {
       const top: number | undefined = rose ? rose.cy + rose.r * 2.1 : undefined, area: { x: number; w: number } | undefined = undefined;
-      drawHistoryCard(g, w, h, format, hc, lang, colors, quiet, top, area);
+      el('historyCard', g, (g) => drawHistoryCard(g, w, h, format, hc, lang, colors, quiet, top, area));
     } } }
-  { const dn = step && !f.ending && f.project ? decisionNotesOf(step.fx) : null; if (dn) drawDecisionNotes(g, w, h, format, decisionNotesAt(dn, time - startNow, lang, f.fade === false), f.project!, colors, quiet); }
+  { const dn = step && !f.ending && f.project ? decisionNotesOf(step.fx) : null; if (dn) el('decisionNotes', g, (g) => drawDecisionNotes(g, w, h, format, decisionNotesAt(dn, time - startNow, lang, f.fade === false), f.project!, colors, quiet)); }
   // The unit chart whose dots fly to the map, in place of the chart's card (ui/clip-overlay/green-dots-draw.ts)
-  if (step?.unitDots && !f.ending) drawGreenDots(g, w, h, format, { step, clip, time, startNow, quiet, lang, colors, f: { manifest: f.manifest, project: f.project, grow: f.grow, area: regClear ? { x: f.stepCards?.area.x ?? 0.04 * w, y: Math.max(f.stepCards?.area.y ?? 0.08 * h, regClear) } : f.stepCards?.area, roomBottom: f.stepCards?.room.bottom } });
-  { const kc = step && !f.ending ? kitCardAt(step.kitCard, time - startNow, step.duration, f.manifest, lang) : null; if (kc) drawKitCard(g, w, h, format, kc, colors, quiet); }
+  if (step?.unitDots && !f.ending) el('unitDots', g, (g) => drawGreenDots(g, w, h, format, { step, clip, time, startNow, quiet, lang, colors, f: { manifest: f.manifest, project: f.project, grow: f.grow, area: regClear ? { x: f.stepCards?.area.x ?? 0.04 * w, y: Math.max(f.stepCards?.area.y ?? 0.08 * h, regClear) } : f.stepCards?.area, roomBottom: f.stepCards?.room.bottom } }));
+  { const kc = step && !f.ending ? kitCardAt(step.kitCard, time - startNow, step.duration, f.manifest, lang) : null; if (kc) el('kitCard', g, (g) => drawKitCard(g, w, h, format, kc, colors, quiet)); }
   // The green heart for OpenStreetMap and the neutral counter of the data requests
-  { const hc = step && !f.ending ? heartCardAt((step as { heartCard?: HeartCard }).heartCard, time - startNow, step.duration, f.manifest, lang, f.grow === false) : null; if (hc) drawHeartCard(g, w, h, format, hc, colors, quiet); }
-  if (fig) drawHeroFigure(g, w, h, format, { ...fig, alpha: fig.alpha * quiet }, colors, splitTags ?? cardBox);
+  { const hc = step && !f.ending ? heartCardAt((step as { heartCard?: HeartCard }).heartCard, time - startNow, step.duration, f.manifest, lang, f.grow === false) : null; if (hc) el('heartCard', g, (g) => drawHeartCard(g, w, h, format, hc, colors, quiet)); }
+  if (fig) el('figure', g, (g) => drawHeroFigure(g, w, h, format, { ...fig, alpha: fig.alpha * quiet }, colors, splitTags ?? cardBox));
   // The cascade of the green and the car park in football pitches, on the steps that ask
   // (ui/data-story/README.md), every figure from the manifest.
   if (step && !f.ending) {
     const reducedC = f.fade === false, uC = time - startNow, fxC = (step.fx ?? {}) as Record<string, never>, cc = { ui: colors.ui, bg: colors.bg };
-    const wf = greenWaterfallAt(fxC.greenWaterfall, uC, step.duration, f.manifest, lang, reducedC); if (wf) drawGreenWaterfall(g, w, h, wf, cc, waterfallBox(w, h, format));
-    const pt = pitchesAt(fxC.pitches, uC, step.duration, f.manifest, lang, reducedC); if (pt) drawPitches(g, w, h, pt, cc, pitchesBox(w, h, format));
+    const wf = greenWaterfallAt(fxC.greenWaterfall, uC, step.duration, f.manifest, lang, reducedC); if (wf) el('waterfall', g, (g) => drawGreenWaterfall(g, w, h, wf, cc, waterfallBox(w, h, format)));
+    const pt = pitchesAt(fxC.pitches, uC, step.duration, f.manifest, lang, reducedC); if (pt) el('pitches', g, (g) => drawPitches(g, w, h, pt, cc, pitchesBox(w, h, format)));
   }
   // The question field, the counter and the two bars (core/ask-clip.ts, ui/data-story/ask-field.ts).
   const ask = !f.ending ? askAt(clip, time, lang, f.fade === false) : null;
-  if (ask) {
+  if (ask) el('ask', g, (g) => {
     if (ask.field) drawAskField(g, w, h, format, ask.field, lang, colors);
     if (ask.counter && !ask.bars) drawAskCounter(g, w, h, format, ask.counter, f.manifest, lang, colors);
     if (ask.bars) drawAskBars(g, w, h, format, ask.bars, f.manifest, lang, colors);
     if (ask.toggle && !ask.bars) drawAskToggle(g, w, h, format, ask.toggle, lang, colors);
-  }
+  });
   // The walkthrough's "step inside" after the arrival (core/step-inside.ts, ui/draw-inside.ts).
   const inside = !f.ending ? insideAt(clip, time, lang, f.fade === false) : null;
-  if (inside) drawInside(g0, w, h, format, inside, lang);
+  if (inside) el('inside', g0, (g0) => drawInside(g0, w, h, format, inside, lang));
   // The walking map's own screens (core/walk-clip.ts, ui/draw-walk.ts).
   const walkF = !f.ending ? walkAt(clip, time, lang, f.fade === false) : null;
-  if (f.popupImage && !f.ending) g0.drawImage(f.popupImage.img, f.popupImage.x * w, f.popupImage.y * h, f.popupImage.w * w, f.popupImage.h * h);
+  if (f.popupImage && !f.ending) { const pop = f.popupImage; el('mapPopup', g0, (g) => g.drawImage(pop.img, pop.x * w, pop.y * h, pop.w * w, pop.h * h)); }
   if (walkF) {
     if (walkF.stopAt && f.project) walkF.pickAt = f.project(walkF.stopAt);
     // the popup's "Go to next stop" (drawn in the map, map/ask-pop.ts): where it stands, for the pointer
     if (walkF.nextPick != null && walkF.pickAt && f.mapSize) { const ask = walkMapFrame(clip, time, lang, f.fade === false)?.ask, o = ask ? askNextOffset(ask, Math.max(1, (f.mapSize[1] / 1080) * 1.45)) : null; if (o) walkF.nextAt = [walkF.pickAt[0] + o[0] / f.mapSize[0], walkF.pickAt[1] + o[1] / f.mapSize[1]]; }
-    drawWalk(g0, w, h, format, walkF, lang);
+    el('walk', g0, (g0) => drawWalk(g0, w, h, format, walkF, lang));
   }
-  if (f.cursor && !f.ending) drawCursor(g0, f.cursor.x * w, f.cursor.y * h, f.cursor.ring, f.cursor.press, h / 100, f.cursor.hand !== false);
+  if (f.cursor && !f.ending) { const c = f.cursor; el('cursor', g0, (g) => drawCursor(g, c.x * w, c.y * h, c.ring, c.press, h / 100, c.hand !== false)); }
   // The quiz's game look (core/quiz-clip.ts, ui/draw-quiz.ts).
   const quiz = !f.ending ? quizAt(clip, time, lang, f.fade === false) : null;
-  if (quiz) drawQuiz(g, w, h, format, quiz, lang, colors);
+  if (quiz) el('quiz', g, (g) => drawQuiz(g, w, h, format, quiz, lang, colors));
   // The spices key stays all the time: the pyramid on its step, then its short rows (a bead and "Restaurants 32.6%")
   // from the next step on, top left, over the cabbage legend as ONE block (the stacked legends count as one text
   // zone); none on the end card
@@ -799,28 +804,28 @@ export function drawClipFrame(g0: Ctx, w: number, h: number, format: Format, f: 
     const leadAlpha = !after ? 0 : stepNow === spicesAt + 1 && f.fade !== false ? Math.min(1, Math.max(0, uu / 0.5)) : 1;
     const pyr = bis ? { manifest: f.manifest, landed: spicesState(spicesLook((step?.fx as { tasteRelief?: { spices?: unknown } } | undefined)?.tasteRelief?.spices), uu, f.fade === false), ...(after && spicesKey ? { lead: { key: spicesKey, alpha: leadAlpha * quiet } } : {}) } : undefined;
     const fillK = (t: string) => fillNumbers(t, f.manifest, lang);
-    if (step?.key && !f.ending && !tourist && !periodSheet) drawStepKey(g, w, h, format, step.key, lang, colors, quiet * keyAlpha(clip.steps, stepNow, uu, f.fade !== false), rows, fillK, clip, pyr, f.fade === false ? undefined : uu);
-    else if (after && spicesKey) drawBistroShortBlock(g, w, h, format, spicesKey, lang, f.manifest, leadAlpha * quiet, fillK); }
+    if (step?.key && !f.ending && !tourist && !periodSheet) { const key = step.key; el('key', g, (g) => drawStepKey(g, w, h, format, key, lang, colors, quiet * keyAlpha(clip.steps, stepNow, uu, f.fade !== false), rows, fillK, clip, pyr, f.fade === false ? undefined : uu)); }
+    else if (after && spicesKey) el('key', g, (g) => drawBistroShortBlock(g, w, h, format, spicesKey, lang, f.manifest, leadAlpha * quiet, fillK)); }
   // The TimeWalk demo's panels on the steps whose reveal runs in its style (ui/clip-overlay/timewalk-panels.ts)
   if (!f.ending && (step?.fx as { reveal?: { style?: string; panels?: boolean } } | undefined)?.reveal?.style === 'timewalk' && (step?.fx as { reveal?: { panels?: boolean } }).reveal?.panels !== false) {
     const yNow = clipYear(clip, time, f.revealLook, f.manifest).value;
-    if (yNow !== undefined) drawTimewalkPanels(g, w, h, format, yNow, f.manifest, lang, colors, quiet, ((r) => ({ from: r?.panelFrom ?? r?.from, to: r?.panelTo ?? r?.to }))((step?.fx as { reveal?: { from?: number; to?: number; panelFrom?: number; panelTo?: number } }).reveal), timewalkRunning(step?.epochRun, yNow, (step?.fx as { reveal?: { from?: number } }).reveal?.from, (step?.fx as { reveal?: { to?: number } }).reveal?.to));
+    if (yNow !== undefined) el('timewalk', g, (g) => drawTimewalkPanels(g, w, h, format, yNow, f.manifest, lang, colors, quiet, ((r) => ({ from: r?.panelFrom ?? r?.from, to: r?.panelTo ?? r?.to }))((step?.fx as { reveal?: { from?: number; to?: number; panelFrom?: number; panelTo?: number } }).reveal), timewalkRunning(step?.epochRun, yNow, (step?.fx as { reveal?: { from?: number } }).reveal?.from, (step?.fx as { reveal?: { to?: number } }).reveal?.to)));
     // the date above the building once it has its colour (fx.reveal.label: { lng, lat, from, en, ro })
     const lb = (step?.fx as { reveal?: { label?: { lng: number; lat: number; from: number; en: string; ro: string } } }).reveal?.label;
     if (lb && yNow !== undefined && f.project) {
       // the roof's height on screen, estimated from the step's own zoom; the map's own prism projection is not there
       // on every transform (it threw in the export)
       const pt = f.project([lb.lng, lb.lat]), hm = (lb as { h?: number }).h ?? 0, zm = Number((step?.cam as number[] | undefined)?.[2] ?? 19), lift = hm * 5.2 * (Math.min(w, h) / 1080) * Math.pow(2, zm - 19);
-      if (pt) drawTimewalkLabel(g, w, h, [pt[0] * w, pt[1] * h - lift], lb[lang], colors, quiet * Math.min(1, Math.max(0, (yNow - lb.from) / 8)));
+      if (pt) el('yearLabel', g, (g) => drawTimewalkLabel(g, w, h, [pt[0] * w, pt[1] * h - lift], lb[lang], colors, quiet * Math.min(1, Math.max(0, (yNow - lb.from) / 8))));
     }
   }
-  if (bar > 0) drawEpochBar(g, w, h, format, lang, colors, bar, rows, (step?.fx as { hectareRise?: { ramp?: string } } | undefined)?.hectareRise?.ramp);
+  if (bar > 0) el('epochBar', g, (g) => drawEpochBar(g, w, h, format, lang, colors, bar, rows, (step?.fx as { hectareRise?: { ramp?: string } } | undefined)?.hectareRise?.ramp));
   // The weather at the clip's hour, for the clip's own place (a step in another place gets none). The weather card
   // waits for the title card to go (in 9:16 they share the top; clip-layout.ts weatherAfterTitle).
   if (shows.weather && quiet > 0 && weatherAfterTitle(vis.title) && f.weather && f.clock && clip.steps.slice(0, stepNow + 1).reduce<string>((p, s) => s.place ?? p, f.story.place) === f.story.place) {
     const card = weatherCard(f.weather.snap, f.clock, f.weather.local);
     const l = card ? weatherLines(card, lang, f.weather.local) : null;
-    drawWeatherCard(g, w, h, format, l ? [l.main, l.sky, l.when, `${lang === 'ro' ? 'Sursa' : 'Source'}: ${l.source}`] : [NO_DATA[lang]], colors, !!(tc && f.showTimecode), quiet, sourceRow(w, h, format, f.captions, rows).above);
+    el('weather', g, (g) => drawWeatherCard(g, w, h, format, l ? [l.main, l.sky, l.when, `${lang === 'ro' ? 'Sursa' : 'Source'}: ${l.source}`] : [NO_DATA[lang]], colors, !!(tc && f.showTimecode), quiet, sourceRow(w, h, format, f.captions, rows).above));
   }
 }
 

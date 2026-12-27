@@ -1,13 +1,16 @@
 
-export const CAMPAIGN_ENDING = { fromDay: 4, fly: 11, lineOut: 2.2 } as const;
+/** Every clip's ending unless its story says otherwise (`clip.endingFly`, `clip.lineOut`), in seconds. */
+export const DEFAULT_ENDING = { fly: 11, lineOut: 2.2 } as const;
 
-interface Ends { day?: number; place?: string; clip?: { endingFly?: number; lineOut?: number; ending?: 'cut' } }
+interface Ends { day?: number; place?: string; clip?: { endingFly?: number; lineOut?: number; ending?: 'cut' | 'none' } }
 
-export const campaignEnding = (s: Ends) => (s.day ?? 0) >= CAMPAIGN_ENDING.fromDay && !String(s.place ?? '').startsWith('manhattan');
+/** Whether the clip ends on its end card. The card is a day's place in the ring of days: a story without a day has
+ *  none, nor one that asks for none (`clip.ending: 'none'`: it stops on its last step). */
+export const hasEnding = (s: Pick<Ends, 'clip' | 'day'>) => !!s.day && s.day > 0 && s.clip?.ending !== 'none';
 
-export const endingFlyRaw = (s: Ends) => s.clip?.endingFly ?? (campaignEnding(s) ? CAMPAIGN_ENDING.fly : undefined);
+export const endingFlyRaw = (s: Ends) => s.clip?.endingFly ?? DEFAULT_ENDING.fly;
 
-export const lineOutOf = (s: Ends, fallback: number) => s.clip?.lineOut ?? (campaignEnding(s) ? CAMPAIGN_ENDING.lineOut : fallback);
+export const lineOutOf = (s: Ends) => s.clip?.lineOut ?? DEFAULT_ENDING.lineOut;
 
 /** A clip ends on the theme it starts with. Whatever sister theme a
  *  step switched to (the dusk, a sepia), the fly-out, the end card and the closing line stand on the story's own

@@ -84,7 +84,7 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
     // classes are not listed, the note says how they are drawn
     const fx = story.steps[i]["x-effects"] ?? {};
     // a step without modules may still draw on the map through its effects
-    const drawsOwn = Object.entries(fx).some(([k, v]) => !/^(clipMap|timecode|chartBox|frameNote|legendNone|legend|stepLegend|soundLegend|scaleBar|lensFlare|grade|light|sky|fog|camera)$/.test(k) && v && (typeof v !== "object" || v.enabled !== false));
+    const drawsOwn = Object.entries(fx).some(([k, v]) => !/^(clipMap|timecode|chartBox|frameNote|legendNone|legend|stepLegend|stepLegendAfter|soundLegend|scaleBar|lensFlare|grade|light|sky|fog|camera)$/.test(k) && v && (typeof v !== "object" || v.enabled !== false));
     // how the map draws the buildings on this step, its theme included (the scene knows it): the height classes
     // only where they are colored by height
     const bl = scene?.buildings?.(i) ?? { mode: fx.extrusion?.mode ?? "ramp", facades: !!fx.realFacade?.enabled, ink: false };
@@ -122,7 +122,8 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
       key.colors?.length ? h("div", { class: "lg-ramp" }, h("span", { class: "lg-ramp-bar", style: `background:linear-gradient(90deg, ${key.colors.join(", ")})` }),
         h("span", { class: "lg-ramp-ends" }, h("span", {}, filled(t(key.low, lang))), h("span", {}, filled(t(key.high, lang))))) : null,
       keyNote(key) ? h("p", { class: "lg-note" }, keyNote(key)) : null));
-    if (sl) own.push(h("section", { class: "lg-mod lg-key" },
+    // (`fx.stepLegendAfter`: the legend that takes its place later in the step, under it)
+    for (const sl of [fx.stepLegend, fx.stepLegendAfter].filter(Boolean)) own.push(h("section", { class: "lg-mod lg-key" },
       sl.title ? h("p", { class: "lg-head" }, filled(t(sl.title, lang))) : null,
       // the module legends' labels filled with the place's numbers as every other label here; a label still missing a
       // number is left out until the numbers come
@@ -130,7 +131,7 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
         ...(sl.extra ?? []).filter((it) => it.label).map((it) => [it, filled(t(it.label, lang))]).filter(([, l]) => l).map(([it, l]) => h("li", {}, it.color ? swatch(it) : null, l)))));
     const snd = fx.soundLegend?.kind ? soundKey(fx.soundLegend, lang) : null;
     if (snd) own.push(snd);
-    const shownBy = new Set(sl?.modules ?? []);
+    const shownBy = new Set([...(sl?.modules ?? []), ...(fx.stepLegendAfter?.modules ?? [])]);
     // the video showed no module legend on this step (fx.legendNone), or the step's key already names the colors
     // (the key and the same module twice): the module legends are left out, with their titles
     const explained = fx.legendNone === true || !!(key && key.items?.length) || !!snd || rows.length > 0;

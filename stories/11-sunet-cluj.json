@@ -588,5 +588,10 @@
       ],
       "t": "2026-11-11T06:30"
     }
-  ]
+  ],
+  "clip": {
+    "sourcePlural": false,
+    "lineClear": false,
+    "northWhen": "turned"
+  }
 }

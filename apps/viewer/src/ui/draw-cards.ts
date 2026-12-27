@@ -16,9 +16,11 @@ import { BISTRO_SOFT, BISTRO_SOURCE_FONT, drawBistroSourceRule } from './clip-ov
 
 export type CardsLook = FxValues['cards'];
 /** What a frame brings to the cards: the clip's clock, whether it moved, the camera (scale, north) and the look. */
-export interface FrameInfo { brandW?: number; clock?: string; moving?: boolean; cam?: [number, number, number, number, number]; look?: CardsLook; /** Seconds since the big number card came in. */ numberAge?: number; /** The reveal's counter (M3): the year, its label and its size in % of the frame height. */ year?: { value: number; label: string; size: number; /** An epoch's range in place of the year ("1990-1995"). */ text?: string }; /** The viewfinder and the mini-globe (drawn once per clip). */ hud?: HudLook; globe?: OffscreenCanvas | null; /** The terrain's effective vertical exaggeration in the frame (none: no 3D terrain). */ exaggeration?: number; /** The relief recipe's three pictures and their names, for the cartouche. */ recipe?: { pics: CanvasImageSource[]; labels: string[] } | null; /** The step card's room (ui/clip-layout.ts): the cards keep to the right of it in 16:9, above it as a sheet. */ room?: Room; /** The canvas holds the map (the export): each card's glass blurs it. */ blur?: boolean; /** The clean YouTube variant: the platform's captions over the clip's foot, its bottom 20% kept free (the data lane moves up). */ captions?: boolean; /** 1 - the big words' fade (9:16): the year counter steps back while they show. */ quiet?: number; /** The rows the clip's source line takes (ui/clip-source.ts), the same for the whole clip. */ sourceRows?: number; /** The clip's verified compact credits (ui/clip-source.ts compactFor), where its story turns them on. */ compact?: (credit: string) => string | undefined; /** The source as a menu footer */ bistro?: boolean }
+export interface FrameInfo { /** Story's surface (each card in its own place); none on the Video's frame. */ surface?: FrameSurface; brandW?: number; clock?: string; moving?: boolean; cam?: [number, number, number, number, number]; look?: CardsLook; /** Seconds since the big number card came in. */ numberAge?: number; /** The reveal's counter (M3): the year, its label and its size in % of the frame height. */ year?: { value: number; label: string; size: number; /** An epoch's range in place of the year ("1990-1995"). */ text?: string }; /** The viewfinder and the mini-globe (drawn once per clip). */ hud?: HudLook; globe?: OffscreenCanvas | null; /** The terrain's effective vertical exaggeration in the frame (none: no 3D terrain). */ exaggeration?: number; /** The relief recipe's three pictures and their names, for the cartouche. */ recipe?: { pics: CanvasImageSource[]; labels: string[] } | null; /** The step card's room (ui/clip-layout.ts): the cards keep to the right of it in 16:9, above it as a sheet. */ room?: Room; /** The canvas holds the map (the export): each card's glass blurs it. */ blur?: boolean; /** The clean YouTube variant: the platform's captions over the clip's foot, its bottom 20% kept free (the data lane moves up). */ captions?: boolean; /** 1 - the big words' fade (9:16): the year counter steps back while they show. */ quiet?: number; /** The rows the clip's source line takes (ui/clip-source.ts), the same for the whole clip. */ sourceRows?: number; /** The clip's verified compact credits (ui/clip-source.ts compactFor), where its story turns them on. */ compact?: (credit: string) => string | undefined; /** The source as a menu footer */ bistro?: boolean }
 
 import type { WarmInk } from '@orizont3d/data/text-marks';
+import type { FrameSurface } from './clip-overlay/record-cards';
+import type { ElementId } from '../core/step-elements';
 export interface CardColors { sheet?: boolean; panel: string; border: string; text: string; secondary: string; accent: string; ui: string; mono: string; /** The titles' face. */ display?: string; /** The theme's muted text and its map background (ui/clip-theme.ts keeps the cards' colours AA over both). */ muted?: string; bg?: string; /** The theme's warm accent and its tint (`ui.accent-warm`, `ui.accent-warm-tint`), only when the theme names its own. */ warm?: WarmInk; /** The one ornament (a basil leaf, one line) on the title card and the cover, in this ink (ui/clip-overlay/bistro.ts bistroColors). */ ornament?: { ink: string } }
 
 /** The theme's tokens, read once from the page. */
@@ -64,32 +66,39 @@ export function drawCards(g: CanvasRenderingContext2D | OffscreenCanvasRendering
   const L = Math.max(s.left * w, room?.left ?? 0), R = w - s.right * w, Tp = s.top * h, B = Math.min(foot.above, room?.bottom ?? h);
   const pad = 1.8 * u;
   const font = (size: number, family: string, weight = 400) => `${weight} ${size}px ${family}`;
+  let pen: typeof g = g;
   const box = (x: number, y: number, bw: number, bh: number, alpha: number) => {
+    const g = pen;
     // The export: the map under the card blurred first (the glass), once the card is more than half in.
     if (frame?.blur && alpha > 0.5) blurUnder(g, { x, y, w: bw, h: bh }, 1.5 * u);
     g.globalAlpha = alpha;
     g.fillStyle = c.panel; g.fillRect(x, y, bw, bh);
     g.strokeStyle = c.border; g.lineWidth = Math.max(1, u * 0.1); g.strokeRect(x, y, bw, bh);
   };
-  const width = (text: string, f: string) => { g.font = f; return g.measureText(text).width; };
+  const width = (text: string, f: string) => { pen.font = f; return pen.measureText(text).width; };
   const p: Pen = { g, w, h, u, pad, L, R, Tp, B, bottom: B, foot, format, c, lang, cards, vis, frame, font, box, width };
   g.save();
   g.textBaseline = 'top';
-  if (frame?.hud) drawHud(g, w, h, frame.hud, frame.globe ?? null, c, { L, R, Tp, B });
-  drawTitle(p);
-  drawSource(p);
-  drawNumber(p);
-  drawCompare(p);
-  drawFact(p);
-  drawPanel(p);
-  drawYear(p);
-  drawHook(p);
-  drawClock(p);
-  drawCredit(p);
-  drawCartouche(p);
-  drawLegend(p);
-  drawStamp(p);
-  drawConclusion(p);
+  // each card by its name (core/step-elements.ts), on the frame or where Story's surface keeps it
+  const part = (id: ElementId, draw: (p: Pen) => void) => {
+    if (!frame?.surface) { draw(p); return; }
+    frame.surface.draw(id, g, (on) => { on.save(); on.textBaseline = 'top'; const was = pen; pen = on; try { draw({ ...p, g: on }); } finally { pen = was; on.restore(); } });
+  };
+  if (frame?.hud) { const hud = frame.hud; part('miniGlobe', (q) => drawHud(q.g, w, h, hud, frame.globe ?? null, c, { L, R, Tp, B })); }
+  part('title', drawTitle);
+  part('sources', drawSource);
+  part('number', drawNumber);
+  part('compare', drawCompare);
+  part('fact', drawFact);
+  part('layersPanel', drawPanel);
+  part('year', drawYear);
+  part('hook', drawHook);
+  part('hour', drawClock);
+  part('credit', drawCredit);
+  part('cartouche', drawCartouche);
+  part('legendCard', drawLegend);
+  part('stamp', drawStamp);
+  part('conclusion', drawConclusion);
   g.restore();
 }
 

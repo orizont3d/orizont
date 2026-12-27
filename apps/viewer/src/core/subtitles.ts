@@ -2,7 +2,7 @@
 // lines spread over the step's time in proportion to their length, as WebVTT and SubRip (the platforms take one
 // or the other). A step's `sub`, when given, stands for its text. Times follow the exported story (clipStory /
 // cutStory).
-import { endsOnCut, lineOutOf } from './story-ending';
+import { endsOnCut, hasEnding, lineOutOf } from './story-ending';
 import { plainMarks } from './marks';
 import { chunks, cueSeconds } from './reading';
 export { chunks, cueSeconds, readingSeconds, readableStory, CUE_MIN, READ_CPS } from './reading';
@@ -19,7 +19,7 @@ const GAP = 0.08; // seconds between two cues, so players do not merge them
  *  second (core/ending.ts ENDING.cardsOut; written here so the ending's module stays in its own chunk, the test holds
  *  them equal), whatever the fly-out. */
 export const LAST_LINE_RIDES = 0.5;
-export const lastLineRides = (story: Pick<Story, 'clip' | 'day' | 'place'>) => lineOutOf(story, LAST_LINE_RIDES);
+export const lastLineRides = (story: Pick<Story, 'clip' | 'day' | 'place'>) => lineOutOf(story);
 
 export function cuesOf(story: Story, manifest: Manifest | null, lang: Lang): Cue[] {
   // A clip in short text says its lines, at their own moments (core/short-lines.ts); the last one to the end. A day's
@@ -28,10 +28,10 @@ export function cuesOf(story: Story, manifest: Manifest | null, lang: Lang): Cue
   if (isShort(story)) {
     const slots = lineSlots(story), total = story.steps.reduce((a, st) => a + st.duration, 0);
     // (A last line that leaves before the clip's end, its own `to`, rides nothing.)
-    const ride = (l: (typeof slots)[number], i: number) => (story.day > 0 && !endsOnCut(story) && i === slots.length - 1 && l.end >= total - 1e-6 ? lastLineRides(story) : 0);
+    const ride = (l: (typeof slots)[number], i: number) => (hasEnding(story) && !endsOnCut(story) && i === slots.length - 1 && l.end >= total - 1e-6 ? lastLineRides(story) : 0);
     // The clip's last cue, under the fly-out with nothing after it, is held as long as its reading needs (CPS_MAX),
     // within the fly-out.
-    const fly = story.day > 0 && !endsOnCut(story) ? endingFlyOf(story) : 0;
+    const fly = hasEnding(story) && !endsOnCut(story) ? endingFlyOf(story) : 0;
     return slots.map((l, i) => {
       const text = chunks(plainMarks(fillNumbers(l.text[lang], manifest, lang))).join('\n');
       let end = Math.max(l.start + 0.1, l.end + ride(l, i) - GAP);

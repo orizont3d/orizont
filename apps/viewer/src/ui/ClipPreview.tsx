@@ -10,7 +10,7 @@ import { preloadTraffic } from '../map/three-layers/traffic';
 import { secondInStep, setNodeClick, setNodeMarksShown } from '../map/node-click';
 import { clipClicks, clipClicksOff, type ClipCursor } from '../map/clip-clicks';
 import { mapSizeOf, projectPrism, projectShare } from '../map/project-share';
-import { fitCamLimits } from '../core/eye-cam';
+import { applyClipCamera, applyClipFov } from '../map/clip-camera';
 import { setSound } from '../core/sound-clip';
 import { energyAt, setEnergy } from '../core/energy-clip';
 import { setRiverClock } from '../core/river-pulses';
@@ -86,11 +86,9 @@ import { applyClipFx, clipFxAt } from '../core/clip-fx';
 import { setTreeSeason } from '../core/tree-season-dance';
 import { setSnowRamp } from '../core/snow-ramp';
 import type { Map as MLMap } from 'maplibre-gl';
-import type { EndingMode } from '../core/ending';
-import { endsOnCut } from '../core/story-ending';
+import { hasEnding } from '../core/story-ending';
 import { endingSecondsOf, playMarks, seekTarget } from '../core/play-seek';
 import { readCardColors, type CardColors, type CardsLook } from './draw-cards';
-import { whenStyleReady } from '../map/style-ready';
 import { paintReader } from '../map/paint-read';
 import { clipColors } from './clip-theme';
 import { bistroColors, ensureBistroFonts } from './clip-overlay/bistro';
@@ -100,32 +98,27 @@ import { featureProps } from '../map/feature-props';
 import { shieldCards, type Box } from '../map/clip-declutter';
 import { cardsBare, prepareStepCards, type StepCards } from './clip-card';
 import { textInOfLink } from './text-focus';
-import { clipStepAt, dissolveAt, dissolves, stillsOf, withLinkEntries } from '../core/step-entry';
+import { clipStepAt, dissolveAt, dissolves, withLinkEntries } from '../core/step-entry';
+import { renderAt } from '../core/render-step';
 import { playDissolve } from './play-dissolve';
 import { fovAt, withLinkLens } from '../core/step-fov';
 import { withDataDelay } from '../core/data-delay';
 import { floorsInClip, setFloorsClip } from '../core/floor-explode';
 import { DEFAULT_FOV } from '../core/plan';
 import { loadWeatherSnapshot } from './use-weather';
-import { miniGlobe } from './mini-globe-draw';
-import { mapGlobeInset } from './globe-inset';
 import { clipImages } from './clip-images';
+import { globeFor } from './clip-overlay/globe-for';
 import { drawArtGlobe, dropArtGlobe, prepareArtGlobe } from './clip-overlay/art-globe-draw';
 import { prepareEndTitles, wantsEndTitles } from './clip-overlay/end-title-draw';
-import { resolveTheme } from '../core/config';
 import './clip-preview.css';
-import { flyOutLook, restoreFlyOut, setFlyOutGrounded, setFlyOutLabels, spaceAtmosphere } from '../map/fly-out-look';
-import { descentAt, descentOf } from '../core/descent-fade';
-import { OPENING, openingEndT, openingSeconds, openingSlope, opensOnGlobe } from '../core/globe-opening';
+import { setFlyOutLabels } from '../map/fly-out-look';
+import { ClipEndView, endingModeOf } from './clip-overlay/clip-end-view';
 import { closeupDrawer } from './clip-overlay/closeup';
-import { endingEaseOf, globeZoom } from '../core/ending';
-import { drawsBorder } from '../core/country-border';
 import { playKeyAction } from './play-keys';
 import { useClipMusic, type ClipMusic } from './clip-music';
 import { closeBitmaps } from './close-bitmaps';
 import { clockDue } from '../core/clock-throttle';
 import { perfDone, startPerf } from '../core/perf';
-import { clearCountryBorder, setCountryBorder } from '../map/country-border';
 import { holdForTrees, treesReadyFor } from '../map/trees-ready';
 import { WatercolourClip } from './watercolour-clip';
 import { decisionNotesOf } from '../core/decision-notes';
@@ -199,17 +192,6 @@ if (VERIFY && typeof CanvasRenderingContext2D !== 'undefined') {
 const T = catalogPair('clipPreview');
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-
-/** The clip's mini-globe, MapLibre's own (fx.hud.miniGlobeSource 'map': the country's outline, the place's dot) with
- *  the painted skin standing in when it cannot be made, else the skin. */
-async function globeFor(story: Story, hud: { miniGlobeSource?: 'skin' | 'map' } | undefined, at: [number, number], px: number, lang: Lang): Promise<OffscreenCanvas | null> {
-  if (hud?.miniGlobeSource === 'map') {
-    const theme = resolveTheme(story.theme), pl = places[story.place];
-    const made = await mapGlobeInset(theme.basemap.style, { lng: at[0], lat: at[1], name: pl?.name?.[lang] ?? '' }, Math.round(px), lang, { dot: theme.palette.accent, border: '#ffffff' });
-    if (made) return made;
-  }
-  return miniGlobe(import.meta.env.BASE_URL, at[0], at[1], px);
-}
 
 export function ClipPreview({ story, manifest, lang, step, ending, reducedMotion, asked, cardsLook, hud, revealLook, nightVeil, showTimecode, weather, exaggeration, realClouds, fxSources, onPause, onEnded, map, held = false, onHold, onStep, startInto, still = false, cover = false, platform = 'full', onClock, drawn }: Props) {
   const onClockRef = useRef(onClock);
@@ -453,9 +435,9 @@ const TEAR_DEBUG = debugParam('tearDebug') === '1';   // Never in the public bui
   type End = Awaited<ReturnType<typeof prepareClipEnd>>;
   const [endOrFail, setEnd] = useState<End | 'failed' | null>(null);
   const end = endOrFail === 'failed' ? null : endOrFail;
-  const endWait = endPrepHolds(END_SERIAL_FLAG.enabled, useMemo(() => opensDrawContext(clip), [clip]), story.day <= 0 || wantsEndTitles(story) || endOrFail !== null);
+  const endWait = endPrepHolds(END_SERIAL_FLAG.enabled, useMemo(() => opensDrawContext(clip), [clip]), !hasEnding(story) || wantsEndTitles(story) || endOrFail !== null);
   useEffect(() => {
-    if (story.day <= 0) return;
+    if (!hasEnding(story)) return;
     // The drawn end titles end on their own pen globe and the question (drawClipFrame draws only them), never on the
     // end card; preparing it anyway made its WebGL globe scene (two 2560 x 1440 contexts) at the clip's start, the
     // main thread held for seconds and the map's context at risk. Without an end card the clip ends on its last step,
@@ -521,26 +503,14 @@ const TEAR_DEBUG = debugParam('tearDebug') === '1';   // Never in the public bui
   // leaves.
   const [finished, setFinished] = useState(false);
   useEffect(() => perfDone(finished), [finished]);
-  // The ending's fly-out turns the globe projection on; the view's own projection and padding come back when
-  // the ending is left (a replay, a step chosen) or the preview closes.
-  const unGlobe = useRef<{ projection: ReturnType<MLMap['getProjection']>; padding: ReturnType<MLMap['getPadding']>; minZoom: number; terrain: ReturnType<MLMap['getTerrain']> } | null>(null);
-  // The layers the fly-out hid below FLYOUT_BARE_Z (map/fly-out-look.ts), back with the view.
-  const flyHidden = useRef(new Map<string, string>());
-  const starsSet = useRef(false);
-  // The opening's look and star sky while the clip is on the globe projection.
-  const openHidden = useRef(new Map<string, string>());
-  const openSky = useRef<string | null>(null);
-  const openPadded = useRef<number | null>(null);
-  const restoreView = () => {
-    const m = live.current.map, was = unGlobe.current;
-    unGlobe.current = null;
-    if (m) { restoreFlyOut(m, openHidden.current); openSky.current = null; m.getContainer().style.backgroundColor = ''; if (openPadded.current !== null) { m.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); m.setMinZoom(openPadded.current); m.getCanvas().style.opacity = ''; openPadded.current = null; } restoreFlyOut(m, flyHidden.current); clearCountryBorder(m); m.getContainer().style.backgroundImage = ''; m.getCanvas().style.opacity = ''; }
-    if (m && was) whenStyleReady(m, () => { m.setProjection(was.projection); m.setPadding(was.padding); m.setMinZoom(was.minZoom); if (was.terrain) m.setTerrain(was.terrain); });
-  };
-  const landed = useRef(false);
-  useEffect(() => { if (!ending) { endAt.current = null; endFrozen.current = null; landed.current = false; starsSet.current = false; setFinished(false); restoreView(); } }, [ending]);
+  // The map's side of the opening and the ending (ui/clip-overlay/clip-end-view.ts); the view comes back when the ending
+  // is left (a replay, a step chosen) or the preview closes.
+  const endView = useRef<ClipEndView>(null!);
+  endView.current ??= new ClipEndView();
+  const restoreView = () => endView.current.restore(live.current.map);
+  useEffect(() => { if (!ending) { endAt.current = null; endFrozen.current = null; setFinished(false); restoreView(); } }, [ending]);
   // A day without its ending or an ending that could not be made: the tour ends with its last step.
-  useEffect(() => { if (ending && (story.day <= 0 || endOrFail === 'failed')) ended.current(); }, [ending, story.day, endOrFail]);
+  useEffect(() => { if (ending && (!hasEnding(story) || endOrFail === 'failed')) ended.current(); }, [ending, story, endOrFail]);
 
   const burned = useMemo(() => (caption === 'subtitle' ? cuesOf(clip, manifest, lang) : null), [caption, clip, manifest, lang]);
 
@@ -636,37 +606,12 @@ const TEAR_DEBUG = debugParam('tearDebug') === '1';   // Never in the public bui
         else if (endFrozen.current !== null) { endAt.current = performance.now() - endFrozen.current * 1000; endFrozen.current = null; }
         // The ending on the export's timings (core/ending.ts): the fly-out, the cross-fade, the hold. Reduced motion:
         // no fly-out, the end card at once, still.
-        const mode: EndingMode = L.reducedMotion ? 'still' : endsOnCut(story) ? 'cut' : 'fly';
+        const mode = endingModeOf(story, L.reducedMotion);
         const seconds = L.end.seconds(mode), e = endFrozen.current ?? (performance.now() - endAt.current) / 1000, t = Math.min(e, seconds - 0.001);
         const ph = L.end.at(t, mode);
-        const m = L.map;
-        if (m && mode === 'fly') {
-          // The map flies out from the last step's view (as the preview showed it, with its zoom offset) and holds where
-          // it lands while the end card fades in over it.
-          if (!unGlobe.current) {
-            const was = unGlobe.current = { projection: m.getProjection() ?? { type: 'mercator' }, padding: m.getPadding(), minZoom: m.getMinZoom(), terrain: m.getTerrain() };
-            if (was.projection.type !== 'globe') whenStyleReady(m, () => m.setProjection({ type: 'globe' }));
-            // The relief's terrain off for the move (unseen at the globe's scale; with it MapLibre moves the globe's centre).
-            if (was.terrain) m.setTerrain(null);
-            // A small window lands under zoom 0 (the globe as wide as the end card's).
-            m.setMinZoom(-2);
-          }
-          const last = cameraAt(clip, total - 0.001);
-          // The frame's place on the map's container (the Play page: the map under the whole window), so the map's
-          // globe and the star backdrop (the end card's still) stand where the end card's globe does.
-          const cr = el.getBoundingClientRect(), mr = m.getContainer().getBoundingClientRect();
-          const fx = own ? 0 : cr.left + f.x - mr.left, fy = own ? 0 : cr.top + f.y - mr.top;
-          const fly = L.end.fly([last[0], last[1], last[2] + offset.current, last[3], last[4]], Math.min(t, L.end.flyFor(mode)), own ? f.h : mr.height, fy, own ? undefined : { frameX: fx, canvasW: mr.width });
-          // The landing is set once whatever the frame rate (a slow frame can skip the cross-fade's half second).
-          if (ph.fly !== null || !landed.current) { m.jumpTo({ center: [fly.cam[0], fly.cam[1]], zoom: fly.cam[2], bearing: fly.cam[3], pitch: fly.cam[4], padding: fly.pad }); setFlyOutGrounded(m, drawsBorder(story)); flyOutLook(m, flyHidden.current); }
-          // The country's outline over the map's globe, gone before the hand-over.
-          setCountryBorder(m, L.end.border(t, mode), lang);
-          // The map dissolves under the end card's globe disc as it fades in (clip-overlay.ts mapAlpha).
-          m.getCanvas().style.opacity = String(L.end.mapAlpha(t, mode, m.getZoom()));
-          // The star sky behind the map's globe (its space transparent below zoom 8), the frame's own scale.
-          if (!starsSet.current) { starsSet.current = true; void L.end.backdropUrl().then((url: string | null) => { const box = live.current.map?.getContainer(); if (url && box && unGlobe.current) { box.style.backgroundImage = `url(${url})`; box.style.backgroundRepeat = 'no-repeat'; box.style.backgroundSize = `${f.w}px ${f.h}px`; box.style.backgroundPosition = `${fx}px ${fy}px`; } }); }
-          landed.current = ph.fly === null;
-        }
+        // The map flies out from the last step's view (as the preview showed it, with its zoom offset) and holds where it
+        // lands while the end card fades in over it.
+        if (L.map) endView.current.ending(L.map, L.end, t, mode, cameraAt(clip, total - 0.001), { el, x: f.x, y: f.y, w: f.w, h: f.h, own, offset: offset.current, format: fm }, story, lang);
         if (ph.cards > 0 && L.prep) {
           // The last step's cards over the fly-out's first half second, going; the cinema bands stay behind them.
           drawClipFrame(g, f.w, f.h, fm, { platform, story, clip, time: total - 0.001, total, lang, colors, manifest, cards: L.prep.cards, asked, look: cardsLook, hud, globe: L.prep.globe, images: L.prep.images ?? undefined, revealLook, cam: cameraAt(clip, total - 0.001), clock: clockAt(clip, total - 0.001), moving: false, exaggeration: L.exaggeration, recipe: L.prep.recipe, charts: L.charts, stepCards: L.stepCards, fade: true, burned: L.burned, showTimecode, weather: weather ? { snap: L.prep.snap, local: L.wxLocal } : null, countUp: true, grow: true, ending: true, feature: L.map ? (layer, id) => featureProps(L.map!, layer, id) : undefined });
@@ -724,57 +669,19 @@ const TEAR_DEBUG = debugParam('tearDebug') === '1';   // Never in the public bui
           const nx = clip.steps[stepAt.current.step + 1];
           if (nx?.entry === 'dissolve' && dk <= 0 && time > clipStartOf(story, stepAt.current.step + 1) - 0.15) dz.freeze();
         }
-        const cam = cameraAt(L.reducedMotion ? stillsOf(clip) : clip, time, L.reducedMotion), clock = clockAt(clip, time);
+        const { camera: cam, clock } = renderAt(clip, time, { mode: 'video', still: L.reducedMotion }, manifest);
         let openT: number | null = null;
         L.clipTime.current = time;
         // The map on the clip's clock, as the export drives it: its camera, the trees' order, the relief's rise.
         offset.current = f.zoom;
         if (L.map) {
-          // An eye-level camera brings the view centre's elevation (a sixth number) and may pass the map's limits
-          const elev = (cam as unknown as number[])[5];
-          fitCamLimits(L.map, cam);
-          if (L.map.getCenterClampedToGround() === (elev !== undefined)) L.map.setCenterClampedToGround(elev === undefined);
-          // The opening, the ending's fly-out backwards on the ending's own code.
-          openT = L.end && opensOnGlobe(story) && !L.reducedMotion && !cover ? openingEndT(time, L.end.flyFor('fly'), endingEaseOf(story), openingSlope((cameraAt(clip, openingSeconds() + 0.1)[2] - cameraAt(clip, openingSeconds())[2]) / 0.1, globeZoom((fm === '9x16' ? f.w * 0.46 : f.h * 0.34) / 2, f.h, clip.steps[0].cam[1]) /* the end card's globe (end-card-draw endGlobePx), not imported: its own chunk */, clip.steps[0].cam[2])) : null;
-          if (openT !== null && L.end) {
-            const m = L.map, c0 = clip.steps[0].cam;
-            // The ending turns the map to the globe itself (unGlobe); the opening relied on the step's projection,
-            // which a theme's style reload drops (a flat Mercator world under the Three.js globe). The opening now
-            // asks for the globe the same way.
-            if (m.getProjection()?.type !== 'globe') whenStyleReady(m, () => { if (m.getProjection()?.type !== 'globe') m.setProjection({ type: 'globe' }); });
-            const cr = el.getBoundingClientRect(), mr = m.getContainer().getBoundingClientRect();
-            const fx = own ? 0 : cr.left + f.x - mr.left, fy = own ? 0 : cr.top + f.y - mr.top;
-            const fly = L.end.fly([c0[0], c0[1], c0[2] + offset.current, c0[3], c0[4]], openT, own ? f.h : mr.height, fy, own ? undefined : { frameX: fx, canvasW: mr.width });
-            if (openPadded.current === null) { openPadded.current = m.getMinZoom(); m.setMinZoom(-2); }
-            m.jumpTo({ center: [fly.cam[0], fly.cam[1]], zoom: fly.cam[2], bearing: fly.cam[3], pitch: fly.cam[4], padding: fly.pad });
-            m.getCanvas().style.opacity = String(L.end.mapAlpha(openT, 'fly', m.getZoom()));
-          } else {
-            if (openPadded.current !== null) { L.map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 }); L.map.setMinZoom(openPadded.current); L.map.getCanvas().style.opacity = ''; openPadded.current = null; }
-            L.map.jumpTo({ center: [cam[0], cam[1]], zoom: cam[2] + offset.current, bearing: cam[3], pitch: cam[4], elevation: elev });
-          }
+          const m = L.map;
+          openT = endView.current.opening(m, L.end, time, clip, story, stepAt.current.step, { el, x: f.x, y: f.y, w: f.w, h: f.h, own, offset: offset.current, format: fm }, { still: L.reducedMotion, cover: !!cover }, () => applyClipCamera(m, cam, offset.current));
           shieldCards(L.map, onMap(L.map, f, cardBoxes));
-          // The opening on the end card's globe (core/globe-opening.ts), as the export draws it: on the globe
-          // projection the map's space transparent and the still's stars behind it, laid on the first frame's globe. A
-          // clip that asks (`clip.descent`) keeps the same star sky on its globe steps, and the stars and a thin
-          // atmosphere on the limb leave by the zoom, not at once at the bare zoom.
-          const descent = descentOf(story);
-          if (L.end && (opensOnGlobe(story) || descent)) {
-            const m = L.map, box = m.getContainer(), on = clip.steps[stepAt.current.step]?.projection === 'globe' && !L.reducedMotion && m.getZoom() - offset.current < OPENING.bareBelow;
-            if (on) {
-              flyOutLook(m, openHidden.current);
-              const dn = descent ? descentAt(m.getZoom() - offset.current, descent) : null;
-              // as the opening above: the step's globe asked for again (a theme's style reload drops the projection)
-              if (dn && m.getProjection()?.type !== 'globe') whenStyleReady(m, () => { if (m.getProjection()?.type !== 'globe') m.setProjection({ type: 'globe' }); });
-              if (dn) spaceAtmosphere(m, dn.atmosphere);
-              const cr = el.getBoundingClientRect(), mr = box.getBoundingClientRect(), ox = cr.left + f.x - mr.left, oy = cr.top + f.y - mr.top;
-              const key = `${ox},${oy},${f.w},${f.h},${dn?.veil ?? ''}`;
-              if (openSky.current !== key) { openSky.current = key; void L.end.backdropUrl().then((url: string | null) => { if (!url || openSky.current !== key) return; box.style.backgroundColor = '#03060c'; box.style.backgroundImage = dn ? `linear-gradient(${dn.veil}, ${dn.veil}), url(${url})` : `url(${url})`; box.style.backgroundRepeat = 'no-repeat'; box.style.backgroundSize = `${f.w}px ${f.h}px`; box.style.backgroundPosition = `${ox}px ${oy}px`; }); }
-            } else if (openSky.current !== null) { openSky.current = null; restoreFlyOut(m, openHidden.current); box.style.backgroundImage = ''; box.style.backgroundColor = ''; }
-          }
         }
         // The step's lens on the clip's clock (a story that names none leaves the map's own field of view alone).
         { const fv = L.map ? fovAt(clip, time, L.reducedMotion) : null;
-          if (L.map && fv !== null) { fovMap = L.map; if (Math.abs(L.map.getVerticalFieldOfView() - fv) > 1e-6) L.map.setVerticalFieldOfView(fv); } }
+          if (L.map && fv !== null) { fovMap = L.map; applyClipFov(L.map, fv); } }
         // The interior's floors apart on the clip's clock (null: no step asks, the button's state stays).
         setFloorsClip(floorsInClip(clip, time, L.reducedMotion));
         // The official flood scenarios in turn, on the clip's second (core/official-flood.ts).

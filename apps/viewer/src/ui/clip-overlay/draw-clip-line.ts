@@ -15,11 +15,12 @@ import { lineFocus } from '../text-focus';
 import { setBrandClear, setLineAge, setLineScale, lineScaleOf } from '../clip-short';
 import { landedAt } from './art-globe-draw';
 import { drawLakeCaption } from '../lake-caption';
+import { frameRules } from '../../core/frame-rules';
 import { clipSettingsOf } from '../clip-layout';
 import { chapterColors, isBistro } from './bistro';
 
-export function drawnLineScale(clip: Pick<Story, 'day' | 'clip'>): [number | undefined, number | undefined] {
-  if ((clip.day ?? 0) < 22) return [(clip.clip as { lineScale?: number } | undefined)?.lineScale, undefined];
+export function drawnLineScale(clip: Pick<Story, 'clip'>): [number | undefined, number | undefined] {
+  if (!frameRules(clip).lineTall) return [(clip.clip as { lineScale?: number } | undefined)?.lineScale, undefined];
   const cc = clipSettingsOf(clip.clip as Record<string, never> | undefined) as { lineScale?: number; lineScaleTall?: number };
   return [cc.lineScale, cc.lineScaleTall];
 }
@@ -40,7 +41,7 @@ export function drawClipLine(g: Ctx, w: number, h: number, format: Format, f: Pi
   // the per-format factor (`clip.lineScaleFor`) where a story sets one; otherwise the 16:9 / tall pair of the days (drawnLineScale)
   const lsc = f.clip.clip as { lineScale?: number; lineScaleFor?: Partial<Record<Format, number>> } | undefined;
   if (lsc?.lineScaleFor) setLineScale(lineScaleOf(lsc, format)); else setLineScale(...drawnLineScale(f.clip));
-  setBrandClear(((f.clip as { day?: number }).day ?? 0) >= 24);
+  setBrandClear(frameRules(f.clip).lineClear);
   const at = lineAt(slotsOf(f.clip), f.time, f.fade !== false, ending);
   const text = at ? fillMarked(at.slot.text[f.lang], f.manifest, f.lang) : '';
   // A number the manifest does not have (not loaded, or not in the data) is never shown as its placeholder.
