@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { branchLines, declaredModes, storyFields, storyParity } from './story-parity.mjs';
-import { CLIP_PANELS, FX_PANELS, STEP_PANELS } from './scene/story-overlay';
+import { STEP_ELEMENTS } from '@orizont3d/viewer/core/step-elements';
 
 const here = import.meta.dirname;
 const json = (f: string) => JSON.parse(readFileSync(join(here, f), 'utf8'));
@@ -16,7 +16,8 @@ const registry = { mode: 'report', videoOnly: {
   'step.figure': { story: 'page.js', what: 'the figure' },
 } };
 const sources = { 'frame.ts': 'f.step.key; step.people; st.figure; fx.ride; story.steps; st.fx', 'page.js': 'raw["x-figure"]; const figure = 1;' };
-const base = { registry, approved, sources, panels: { step: ['key', 'people', 'figure'] } };
+const place = (...fields: string[]) => ({ home: 'place', fields });
+const base = { registry, approved, sources, elements: { key: place('step.key'), people: place('step.people'), figure: place('step.figure') } };
 
 describe('Story and Video from one story file', () => {
   it('reads the fields of a story by where they sit', () => {
@@ -33,14 +34,19 @@ describe('Story and Video from one story file', () => {
     expect(b.fail).toContain('s: step.people is drawn in the Video, not in the reading (the people row)');
   });
 
-  it('the registry: an unlisted panel, a renderer that no longer names its field, an exception not approved', () => {
-    const r = storyParity({ ...base, stories: [], panels: { step: ['key', 'people', 'figure', 'chapter'] },
+  it('the registry: an element left to the page and not listed, a renderer that no longer names its field, an exception not approved', () => {
+    const r = storyParity({ ...base, stories: [], elements: { ...base.elements, chapter: place('step.chapter') },
       sources: { ...sources, 'page.js': 'nothing here' }, approved: { exceptions: {} } });
     expect(r.fail).toEqual([
-      "registry: step.chapter is left out of the reading's map (story-overlay.ts) and story-parity.json does not say what draws it",
+      'registry: step.chapter (chapter) is left to the page (step-elements.ts, home "place") and story-parity.json does not say what draws it',
       'registry: step.key is set as exception "key", which the approved list does not hold for it',
       'registry: step.figure is said to be drawn by page.js, which no longer names it',
     ]);
+  });
+
+  it('a field the shared code draws needs no entry, and is no gap', () => {
+    const elements = { ...base.elements, people: { home: 'card', fields: ['step.people'] }, label: { home: 'card', fields: ['step.label'] } };
+    expect(storyParity({ ...base, elements, stories: [] }).fail).toEqual(['registry: step.people is a gap, yet step-elements.ts draws it in the reading']);
   });
 
   it('a mode declared for a field only an approved exception may have', () => {
@@ -56,12 +62,12 @@ describe('Story and Video from one story file', () => {
     expect(storyParity({ ...base, stories: [], sources: { ...sources, 'r.ts': "if (place === 'cluj-napoca') a();" }, renderers: ['r.ts'], baseline: { 'r.ts': 1 } }).fail).toEqual([]);
   });
 
-  it("the files: every panel the reading's map leaves out is in the registry; the exceptions are the approved six", () => {
+  it("the files: every element left to the page is in the registry; the exceptions are the approved seven", () => {
     const reg = json('story-parity.json') as { videoOnly: Record<string, { exception?: string }> };
-    for (const [scope, list] of [['step', STEP_PANELS], ['fx', FX_PANELS], ['clip', CLIP_PANELS]] as const)
-      for (const k of list) expect(reg.videoOnly[`${scope}.${k}`], `${scope}.${k}`).toBeTruthy();
+    const shared = new Set(Object.values(STEP_ELEMENTS).filter((e) => ['map', 'card', 'text'].includes(e.home)).flatMap((e) => e.fields as readonly string[]));
+    for (const e of Object.values(STEP_ELEMENTS)) for (const f of e.fields) expect(shared.has(f) || !/^(step|fx|clip|story)\./.test(f) || !!reg.videoOnly[f], f).toBe(true);
     const ex = json('parity-exceptions.json') as { exceptions: Record<string, { fields: string[] }> };
-    expect(Object.keys(ex.exceptions).sort()).toEqual(['brand', 'key', 'legendCard', 'north', 'scale', 'sources']);
+    expect(Object.keys(ex.exceptions).sort()).toEqual(['brand', 'key', 'legendCard', 'north', 'scale', 'sources', 'title']);
     for (const [f, e] of Object.entries(reg.videoOnly)) if (e.exception) expect(ex.exceptions[e.exception]?.fields, f).toContain(f);
     // the candidates still to approve, each with its reason and none approved yet (a file the public repository does not hold)
     if (!existsSync(join(here, 'parity-exceptions.PROPOSAL.json'))) return;

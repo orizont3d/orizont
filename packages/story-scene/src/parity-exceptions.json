@@ -1,6 +1,13 @@
 {
- "about": "The reading may leave these out of the Video's elements: the sources row, the scale, the brand mark, the Video's north arrow, the legend card and the key (it repeats the legend).",
+ "about": "The reading may leave these out of the Video's elements: the title card (the page opens with the title), the sources row, the scale, the brand mark, the Video's north arrow, the legend card and the key (it repeats the legend).",
  "exceptions": {
+  "title": {
+   "what": "the title card (the page opens with the story's title, place and theme)",
+   "fields": [
+    "story.objective",
+    "story.challenge"
+   ]
+  },
   "sources": {
    "what": "the sources row (the page's credits are in its footer)",
    "fields": [

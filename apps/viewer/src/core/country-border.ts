@@ -4,11 +4,9 @@
 // country's scale and is gone before the hand-over (core/ending.ts HANDOVER), so the end card's globe is not touched
 // and no second is added to the ending. Pure: the fly-out's progress and zooms in, the opacity out.
 import { HANDOVER } from './ending';
-import { campaignEnding } from './story-ending';
+import { places } from './config';
 
 export const COUNTRY_BORDER = {
-  /** The first day that draws it. */
-  fromDay: 5,
   /** Zoom under which it starts to show, and the zoom levels its fade-in takes. */
   inBelow: 7, inOver: 1.5,
   /** Zoom levels above the hand-over's start over which it fades out (0 at HANDOVER.from above the landing). */
@@ -19,8 +17,11 @@ export const COUNTRY_BORDER = {
 
 const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
-/** Whether a story's ending draws the outline. */
-export const drawsBorder = (s: { day?: number; place?: string }) => campaignEnding(s) && (s.day ?? 0) >= COUNTRY_BORDER.fromDay;
+/** The outline's extent: west, south, east, north. */
+const EXTENT = [20.2, 43.6, 29.8, 48.3] as const;
+/** Whether a story's ending draws the outline: its place is in the country, unless the story turns it off
+ *  (`clip.border: false`). */
+export const drawsBorder = (s: { place?: string; clip?: { border?: boolean } }) => { const c = places[s.place ?? '']?.center; return !!c && s.clip?.border !== false && c[0] > EXTENT[0] && c[0] < EXTENT[2] && c[1] > EXTENT[1] && c[1] < EXTENT[3]; };
 
 /** The outline's opacity at the fly-out's progress k (0..1) from zoom `fromZ` to the landing `landZ` on `ease`. */
 export function borderAlpha(k: number, fromZ: number, landZ: number, ease: (x: number) => number): number {

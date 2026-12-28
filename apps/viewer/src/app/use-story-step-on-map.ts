@@ -26,21 +26,23 @@ interface StoryStepOnMapArgs {
   manifest: Manifest | null;
   reducedMotion: boolean;
   moveTo: (i: number) => void;
+  /** The scroll runs the step's effects (the reading's moment): the step's end state is not set over it. */
+  clocked?: boolean;
 }
 
 /** A story step shown on the map out of the clip (the paused tour, the scroll, the slides) stands on what the clip
  *  shows at the step's end: the walk and its quiz popup, the clip's map effects, the valley's rise. */
-export function useStoryStepOnMap({ story, play, stepIndex, clipView, driving, exportOpen, mapInst, lang, manifest, reducedMotion, moveTo }: StoryStepOnMapArgs) {
+export function useStoryStepOnMap({ story, play, stepIndex, clipView, driving, exportOpen, mapInst, lang, manifest, reducedMotion, moveTo, clocked = false }: StoryStepOnMapArgs) {
   // On a walk step out of the clip, the map shows the walk as it stands at the step's end (the prints walked so far
   // cyan, the ring at the building)
   useEffect(() => {
     const st = story?.steps[stepIndex];
-    if (!story || clipView || !(st?.fx as { walkTour?: unknown } | undefined)?.walkTour && !(st?.fx as { stepInside?: unknown } | undefined)?.stepInside) return;
+    if (!story || clipView || clocked || !(st?.fx as { walkTour?: unknown } | undefined)?.walkTour && !(st?.fx as { stepInside?: unknown } | undefined)?.stepInside) return;
     const at = story.steps.slice(0, stepIndex + 1).reduce((a, x) => a + x.duration, 0) - 0.01;
     // the quiz popup out of the clip opens on the user's own click on the "?" (map/use-ask-popup.ts), not on its own
     { const fr = walkMapFrame(story, at, lang); if (fr) { delete fr.ask; if ((st?.fx as { walkTour?: { screen?: string } } | undefined)?.walkTour?.screen === 'stop') delete fr.hatch; } setQuizMap(fr); }
     return () => setQuizMap(null);
-  }, [story, stepIndex, clipView, lang]);
+  }, [story, stepIndex, clipView, clocked, lang]);
   // W / S walk the walker along the tour's route, A / D turn the view (out of the clip)
   const walkKeysOn = !!story && !!play && !clipView && !driving && !exportOpen && !!story.steps.some((x) => (x.fx as { walkTour?: unknown } | undefined)?.walkTour);
   useWalkKeys(mapInst, story ?? null, stepIndex, walkKeysOn, lang, moveTo);
@@ -58,7 +60,7 @@ export function useStoryStepOnMap({ story, play, stepIndex, clipView, driving, e
   // leaves out has none.
   const storyClip = useMemo(() => (story ? clipStory(story) : null), [story]);
   useEffect(() => {
-    if (storyStep === null || !story || !storyClip) return;
+    if (storyStep === null || clocked || !story || !storyClip) return;
     let live = true, applied: (() => void) | null = null;
     void loadClipFx().then(({ applyClipFx, clearClipFx, clipFxAt, settleTime }) => {
       if (!live) return;
@@ -70,9 +72,9 @@ export function useStoryStepOnMap({ story, play, stepIndex, clipView, driving, e
       applied = clearClipFx;
     });
     return () => { live = false; applied?.(); };
-  }, [story, storyClip, storyStep, lang, manifest, reducedMotion]);
+  }, [story, storyClip, storyStep, clocked, lang, manifest, reducedMotion]);
   useEffect(() => {
-    if (storyStep === null || !story || riseOf(story.steps, storyStep, 0) === null) return;
+    if (storyStep === null || clocked || !story || riseOf(story.steps, storyStep, 0) === null) return;
     const dur = story.steps[storyStep].duration, t0 = performance.now();
     let raf = 0;
     const tick = () => {
@@ -82,6 +84,6 @@ export function useStoryStepOnMap({ story, play, stepIndex, clipView, driving, e
     };
     tick();
     return () => { cancelAnimationFrame(raf); setRise(null); };
-  }, [story, storyStep, reducedMotion]);
+  }, [story, storyStep, clocked, reducedMotion]);
   return { walkKeysOn, answeredAt, storyStep };
 }

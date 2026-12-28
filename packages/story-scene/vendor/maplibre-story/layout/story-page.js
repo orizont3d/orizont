@@ -138,9 +138,11 @@ export async function openStoryPage({ scene, raw, place, lang, backHref = "index
     // each step's figure (x-figure: a number, its unit and what it counts) in its card, under its text: the video
     // draws it big over the map, the page keeps the map clear. The number is the place's data,
     // filled by the scene once its data is in.
+    // (the fields the scene draws in the cards itself are not written here a second time: `scene.docked`)
+    const docked = new Set(scene.docked ?? []);
     const figures = [];
     raw.steps.forEach((st, i) => {
-      const fg = st["x-figure"]; if (!fg) return;
+      const fg = st["x-figure"]; if (!fg || docked.has("figure")) return;
       const card = document.querySelector(`#step-${i + 1} .play-card-inner`); if (!card) return;
       const el = document.createElement("p"); el.className = "ex-figure";
       const v = document.createElement("strong"), u = document.createElement("span"), l = document.createElement("small");
@@ -156,7 +158,7 @@ export async function openStoryPage({ scene, raw, place, lang, backHref = "index
     if (figures.length) fillFigures();
     // each step's football pitches in its card: the video's panel over the map, here under the text: its line, what
     // it measures, and the pitches as small outlines, the last one cut to its fraction
-    const pitchCards = raw.steps.map((st, i) => (st["x-effects"]?.pitches?.enabled ? i : -1)).filter((i) => i >= 0);
+    const pitchCards = raw.steps.map((st, i) => (st["x-effects"]?.pitches?.enabled && !docked.has("pitches") ? i : -1)).filter((i) => i >= 0);
     let pitchTries = 0;
     const fillPitches = () => {
       let left = 0;
@@ -184,7 +186,7 @@ export async function openStoryPage({ scene, raw, place, lang, backHref = "index
       const tx = (x) => (typeof x === "string" ? x : x?.[lang] ?? x?.en ?? "");
       raw.steps.forEach((st, i) => {
         const fxs = st["x-effects"] ?? {}, lb = st["x-label"];
-        const lines = [tx(st["x-info"]), lb ? tx(lb.name) : "", tx(fxs.frameNote)].filter(Boolean);
+        const lines = [docked.has("info") ? "" : tx(st["x-info"]), lb && !docked.has("label") ? tx(lb.name) : "", docked.has("frameNote") ? "" : tx(fxs.frameNote)].filter(Boolean);
         const card = document.querySelector(`#step-${i + 1} .play-card-inner`);
         if (!lines.length || !card) return;
         const p = document.createElement("p"); p.className = "ex-source-note"; card.append(p);
@@ -205,7 +207,7 @@ export async function openStoryPage({ scene, raw, place, lang, backHref = "index
       if (card) {
         const tx = (x) => (typeof x === "string" ? x : x?.[lang] ?? x?.en ?? "");
         for (const [k, cls] of [["x-chartHeadline", "ex-chart-head"], ["x-chartDek", "ex-chart-dek"]]) {
-          const v = tx(st[k]); if (!v) continue;
+          const v = tx(st[k]); if (!v || docked.has("chart")) continue;
           const p = document.createElement("p"); p.className = cls; card.append(p);
           let n = 0; const fill = () => { const o = v.includes("{") ? scene.fill(v) : v; if (o && !/\{[\w.-]+\}/.test(o)) p.textContent = o; else if (++n < 60) setTimeout(fill, 500); }; fill();
         }
@@ -252,7 +254,7 @@ export async function openStoryPage({ scene, raw, place, lang, backHref = "index
         if (pads[0] && inner0) pads[0].style.height = `${Math.max(0, Math.round(rest(inner0.offsetHeight)))}px`;
         const tail = pads[pads.length - 1];
         if (tail && tail !== pads[0] && innerN) tail.style.height = `${Math.max(0, Math.round(H - rest(innerN.offsetHeight) - innerN.offsetHeight))}px`;
-        geo = scrollGeo({ tops: cards.map((c) => c.offsetTop), heights: cards.map((c) => c.offsetHeight), holds: cards.map((_, i) => holdOf(i, H)), H, low, railH: rail.offsetHeight });
+        geo = scrollGeo({ tops: cards.map((c) => c.offsetTop), heights: cards.map((c) => c.offsetHeight), holds: cards.map((_, i) => holdOf(i, H)), H, low, railH: rail.offsetHeight, tail: endingScroll(scene.endingSeconds?.() ?? 0, H, reduce.matches) });
         spacer.style.height = `${geo.max}px`;
         apply();
       };
@@ -284,7 +286,7 @@ export async function openStoryPage({ scene, raw, place, lang, backHref = "index
         [...bar.children].forEach((el, d) => { el.className = d < on ? "on" : d === on ? "now" : ""; });
         bar.setAttribute("aria-valuenow", String(Math.round(m.share * 100)));
       };
-      let raf = 0, follow = () => {};
+      let raf = 0, ended = false, follow = () => {};
       // whether the theme in view is light (the card's own color), for the video's charts drawn for a dark frame
       const probe = document.createElement("canvas").getContext("2d");
       let lastPanel = "";
@@ -304,17 +306,18 @@ export async function openStoryPage({ scene, raw, place, lang, backHref = "index
         rail.style.transform = `translateY(${-Math.round(m.nat)}px)`;
         showBar(inVideo ? { held: -1 } : m);
         if (inVideo) return;
-        // the scene reads a step's progress 0..1 as: its own animation on the spot (the camera's hold, the light's
-        // clock, the years of the trees) on the first 70 %, the way to the next view on the rest. A held step plays
-        // that first part during the hold; a step without a hold takes its whole 0..1 on the way to the next one.
+        // past the last step the scroll reads the Video's ending: the cards go, the scene flies the map out and shows
+        // the end card
+        const done = m.end > 0;
+        if (done !== ended) { ended = done; document.documentElement.classList.toggle("is-story-ending", done); if (done) follow(geo.n.length - 1); }
+        scene.end?.(done ? m.end : null);
+        if (done) return;
+        // the scroll is the clip's clock: the step in view and how far it is read (readingAt) are one moment of the
+        // Video, its camera and its elements; the step's end is shown whole
         const last = geo.n.length - 1, { i, f, k, share } = readingAt(geo, m);
         // the step the reader is on is the step the map shows (k): the dots, the count, the legend and the link follow it
         follow(k);
-        // the step's clip ends with its chart and cards fading out: the page keeps the card's chart until the card goes,
-        // so the clip's last 5 % (its exit) is never shown (at the end of a hold it made the chart blink on and off)
-        // (the next step's look turned on early made the trees and the park rebuild on every scroll frame: the map's look
-        // and the clip's moment on two steps; back to one step for both)
-        scene.scroll(Math.min(last, i + f), k, Math.min(share, 0.95));
+        scene.scroll(Math.min(last, i + f), k, share);
         lightTheme();
       };
       // a dot or an arrow brings a card to the start of its hold (during the tour, the tour moves the list; a step the
@@ -332,21 +335,23 @@ export async function openStoryPage({ scene, raw, place, lang, backHref = "index
       for (const ev of ["wheel", "touchmove", "pointerdown"]) list.addEventListener(ev, hand, { passive: true });
       addEventListener("pointerdown", (e) => { if (!list.contains(e.target)) handUntil = 0; }, { capture: true, passive: true });
       addEventListener("keydown", (e) => { if (["PageDown", "PageUp", "Home", "End"].includes(e.key)) hand(); else handUntil = 0; }, { capture: true });
-      scrollTargetFor = (c) => { if (touring || following || scrolling()) return list.scrollTop; const i = cards.indexOf(c); return i < 0 || !geo.start.length ? undefined : geo.start[i]; };
+      scrollTargetFor = (c) => { if (touring || following || scrolling()) return list.scrollTop; const i = cards.indexOf(c); return i < 0 || !geo.start.length ? undefined : geo.start[i] + (geo.hold[i] || 0) * (scene.arrival?.(i) ?? 0); };
       // (a step the observer sets comes back through `reapply` above, the scroll's step put back at once)
       follow = (k) => {
         if (!followsScroll({ k, index: player.index, touring, inVideo, hand: scrolling() })) return;
         following = true; quiet = true; player.goTo(k); quiet = false; following = false;
       };
-      const secs = raw.steps.map((st) => Math.max(1, Number(st.duration) || 4));
+      const secs = raw.steps.map((st) => Math.max(1, Number(st.duration) || 4)), endSecs = scene.endingSeconds?.() ?? 0;
       let tourRaf = 0, t0 = 0, from = 0;
       const stepOfScroll = (st) => { let i = 0; while (i < geo.start.length - 1 && st >= geo.start[i + 1] - 1) i++; return i; };
       // the scroll's place at the tour's second T: step i from the start of its hold to the start of the next one's
       const placeAt = (T) => {
         let i = from, acc = 0;
         while (i < secs.length - 1 && T >= acc + secs[i]) { acc += secs[i]; i++; }
-        const a = geo.start[i], b = i < secs.length - 1 ? geo.start[i + 1] : geo.max;
-        return { pos: a + Math.min(1, (T - acc) / secs[i]) * (b - a), i, done: i === secs.length - 1 && T >= acc + secs[i] };
+        const top = geo.max - (geo.tail || 0), a = geo.start[i], b = i < secs.length - 1 ? geo.start[i + 1] : top, over = T - acc - secs[i];
+        // then the ending, in its own seconds
+        if (geo.tail && i === secs.length - 1 && over > 0) return { pos: top + Math.min(1, over / Math.max(0.1, endSecs)) * geo.tail, i, done: over >= endSecs };
+        return { pos: a + Math.min(1, (T - acc) / secs[i]) * (b - a), i, done: i === secs.length - 1 && over >= 0 && !geo.tail };
       };
       const tick = () => {
         tourRaf = 0;
@@ -541,25 +546,29 @@ export async function openStoryPage({ scene, raw, place, lang, backHref = "index
 
 /** The page's scroll `st` -> the track's place: `nat` the list's natural scroll (the cards' own), `held` the step whose
  *  hold the scroll is in (-1: none), `share` how far through that hold (0..1). `geo`: per card its natural scroll
- *  to its resting place (`n`), its hold in pixels of scroll (`hold`), and the page's scroll where it starts (`start`). */
+ *  to its resting place (`n`), its hold in pixels of scroll (`hold`), and the page's scroll where it starts (`start`);
+ *  `tail`: the ending's scroll after the last step, `end` how far through it (0..1). */
 export function scrollPlace(geo, st) {
   const { n, hold, start } = geo;
   let i = -1; while (i < n.length - 1 && st >= start[i + 1]) i++;
   if (i < 0) return { nat: st, held: -1, share: 0 };
   if (hold[i] && st <= start[i] + hold[i]) return { nat: n[i], held: i, share: (st - start[i]) / hold[i] };
+  if (geo.tail && st > geo.max - geo.tail) return { nat: n[i] + (st - start[i] - hold[i]), held: -1, share: 1, end: Math.min(1, (st - geo.max + geo.tail) / geo.tail) };
   return { nat: n[i] + (st - start[i] - hold[i]), held: -1, share: 1 };
 }
 
-/** What the map shows for the track's place `m` (scrollPlace): `i` the card last rested, `f` the share of the way from
- *  it to the next (its own animation on the first 70 %, the way to the next view on the rest), `k` the step whose
+/** What the map shows for the track's place `m` (scrollPlace): `i` the card last rested, `f` how far it is read
+ *  (whole once its hold is over), `k` the step whose
  *  moment the map draws (the step the reader is on), `share` that step's moment (0..1). */
 export function readingAt(geo, m) {
   const { n, hold } = geo, last = n.length - 1;
   let i = 0, t = 0;
   if (m.nat > n[0]) { while (i < last && m.nat >= n[i + 1]) i++; t = i < last ? Math.min(1, (m.nat - n[i]) / Math.max(1, n[i + 1] - n[i])) : 0; }
   let f, k, share;
-  if (m.held === i) { f = 0.7 * m.share; k = i; share = m.share; }
-  else if (hold[i]) { f = 0.7 + 0.3 * t; k = t < 0.5 ? i : Math.min(last, i + 1); share = k === i ? 1 : 0; }
+  if (m.held === i) { f = m.share; k = i; share = m.share; }
+  // before the first card rests its step stands at its start
+  else if (hold[i] && m.nat < n[i]) { f = 0; k = i; share = 0; }
+  else if (hold[i]) { f = 1; k = t < 0.5 ? i : Math.min(last, i + 1); share = k === i ? 1 : 0; }
   else {
     f = t; k = t < 0.5 ? i : Math.min(last, i + 1); share = Math.min(1, Math.max(0, i + t - k + 0.5));
     // on the way into a held step its animation waits at its start: the hold plays it
@@ -596,11 +605,18 @@ export function stepHold(step, H, reduced = false) {
 
 /** The page's scroll map from the cards as laid out (their tops and heights in the list, the list's height): `n`, the
  *  natural scroll that brings each card to its resting place; `start`, the same in the page's scroll (holds added). */
-export function scrollGeo({ tops, heights, holds, H, low, railH }) {
+export function scrollGeo({ tops, heights, holds, H, low, railH, tail = 0 }) {
   const n = tops.map((t, i) => t - cardRest(heights[i], H, low));
   const start = []; let acc = 0;
   n.forEach((v, i) => { start.push(v + acc); acc += holds[i]; });
-  return { n, hold: holds, start, max: Math.max(0, railH - H) + acc };
+  return { n, hold: holds, start, tail, max: Math.max(0, railH - H) + acc + tail };
+}
+
+/** The ending's scroll after the last step, in px for a window H high: its seconds as a long step's hold, at most three
+ *  screens; under reduced motion a short one, the end card standing. */
+export function endingScroll(seconds, H, reduced = false) {
+  if (!(seconds > 0)) return 0;
+  return Math.round((reduced ? 0.6 : Math.min(3, Math.max(0.5, seconds / 6))) * H);
 }
 
 /** Whether the reader's own scroll moves the story's step to `k`: only a scroll by hand (`hand`), not while the tour or

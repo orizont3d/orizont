@@ -50,12 +50,12 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
 
 /** A story's own fly-out in seconds
- *  (`clip.endingFly`), else ENDING.fly. */
-export const endingFlyOf = (story: { day?: number; place?: string; clip?: { endingFly?: number } }) => endingFlyRaw(story) ?? ENDING.fly;
-/** The fly-out's easing: a story's own longer fly-out on the clip's GLIDE (off its key over a quarter, an even pace,
+ *  (`clip.endingFly`), else the default (core/story-ending.ts). */
+export const endingFlyOf = (story: { day?: number; place?: string; clip?: { endingFly?: number } }) => endingFlyRaw(story);
+/** The fly-out's easing: one longer than ENDING.fly on the clip's GLIDE (off its key over a quarter, an even pace,
  *  onto the globe over a third, ease on the keys, constant speed between; peak 1.43 times the mean), the
  *  inertial in-out (peak 3 times) otherwise. */
-export const endingEaseOf = (story: { day?: number; place?: string; clip?: { endingFly?: number } }) => (endingFlyRaw(story) !== undefined ? GLIDE : EASE.inOut);
+export const endingEaseOf = (story: { day?: number; place?: string; clip?: { endingFly?: number } }) => (endingFlyRaw(story) > ENDING.fly ? GLIDE : EASE.inOut);
 
 /** A 'cut' ending's own dissolve into the end card (`clip.endingFade`, seconds, at most 3); 0
  *  (every other story) keeps the plain cut. */
@@ -110,7 +110,7 @@ export function flyOutCam(from: Cam, to: [number, number, number], k: number, ea
 export const TURN_BY = 0.9;
 
 /** The padding along the move: none at the start, the end card's at the landing (on the same ease). */
-export function flyOutPadding(pad: { top: number; bottom: number; left?: number; right?: number }, k: number, ease: (x: number) => number = EASE.inOut) {
-  const e = ease(clamp01(k));
-  return { top: pad.top * e, bottom: pad.bottom * e, left: (pad.left ?? 0) * e, right: (pad.right ?? 0) * e };
+export function flyOutPadding(pad: { top: number; bottom: number; left?: number; right?: number }, k: number, ease: (x: number) => number = EASE.inOut, from?: { top?: number; bottom?: number; left?: number; right?: number }) {
+  const e = ease(clamp01(k)), way = (a = 0, b = 0) => (a ? a + (b - a) * e : b * e);
+  return { top: way(from?.top, pad.top), bottom: way(from?.bottom, pad.bottom), left: way(from?.left, pad.left), right: way(from?.right, pad.right) };
 }

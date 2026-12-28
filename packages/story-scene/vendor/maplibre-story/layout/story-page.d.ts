@@ -17,7 +17,17 @@ export interface PageScene {
   notes(): { scale: string | null; source: string | null }[];
   /** The map's relief as the map draws it now ("relief ×2.6"), "" on a flat map. */
   relief(): string;
-  scroll(progress: number, step: number, share?: number, look?: number): void;
+  /** The scroll's moment: the step in view and how far it is read (0 its start, 1 its end). */
+  scroll(progress: number, step: number, share?: number): void;
+  /** The share of step `i` after which its camera has arrived: where a step opened by its number stands (none: its start). */
+  arrival?(i: number): number;
+  /** The seconds of the Video's ending (its fly-out and end card), 0 without one: the scroll goes on through it after the
+   *  last step. */
+  endingSeconds?(): number;
+  /** The ending at `share` (0..1) of it; null: the reader is on the steps. */
+  end?(share: number | null): void;
+  /** The step fields the scene draws in the cards itself (their own names): the page writes none of them. */
+  docked?: readonly string[];
   charts(at: Map<number, HTMLElement>): void;
   /** A text with the place's numbers filled, null while a number is missing. */
   fill(text: string): string | null;

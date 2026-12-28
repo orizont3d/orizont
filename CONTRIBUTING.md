@@ -27,5 +27,5 @@ change or have the right to submit it under the project's licenses. Code is cont
 - Every layer and chart has a text or table alternative; keyboard use, labels, contrast and reduced motion are
   checked.
 - Texts are American English and, for the example, also in Romanian.
-- From `apps/viewer/`, `npm test`, `npm run lint`, `npm run licenses` and `npm run build` pass before a pull request
+- From `apps/viewer/`, `npm test`, `npm run check:stories`, `npm run lint`, `npm run licenses` and `npm run build` pass before a pull request
   (tests, lint, licenses, types and build).

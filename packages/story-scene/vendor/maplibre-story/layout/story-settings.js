@@ -11,7 +11,8 @@
 //
 // The same for a step card's panels: the Video's own panels shown under the card's text (card-panels.js:
 // the feature card, the kit card, the photo card...) are shown only where the posted Video showed them. A panel it did
-// not show (or where that is unclear) is listed in VIDEO_PANELS and hidden until a check names its step and panel.
+// not show says so in the story (`posted: false` on the panel); one whose showing is unclear is listed in VIDEO_PANELS;
+// both stay hidden until a check names the step and panel.
 
 /** The engine says it hides steps by this rule (its `shown.rule`); the page hides the same ones only then, so the
  *  page's step i is always the scene's. */
@@ -22,9 +23,7 @@ export const SHOWN_RULE = "shown-steps:video-v1";
  *  checked. */
 export const SHOWN_STORY_ONLY = {};
 
-export const VIDEO_PANELS = {
-  "01-copacii-cluj": [{ step: "What we don't know", panel: "featureCard", video: "no", date: "2026-12-25" }],
-};
+export const VIDEO_PANELS = {};
 const VIDEO_SAYS = new Set(["yes", "no", "unclear"]);
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -69,7 +68,7 @@ export function panelShown(id, st, panel, { all = false, shown = SHOWN_STORY_ONL
   if (all) return true;
   const key = stepKey(st);
   const rec = (panels[id] ?? []).find((e) => e?.step === key && e?.panel === panel);
-  if (!rec || rec.video === "yes") return true;
+  if (panelOf(st, panel)?.posted !== false && (!rec || rec.video === "yes")) return true;
   return (shown[id] ?? []).some((e) => e?.panel === panel && String(e?.step ?? "").trim() === key && DAY.test(String(e?.date ?? "")));
 }
 

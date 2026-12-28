@@ -111,7 +111,7 @@ export interface StoryStep {
   eyebrow?: Record<Lang, string>;
   /** A small cartouche in the clip with one mapped feature's own attributes as the data has them (`id` in the
    *  layer `layer`, od:copaci by default), from `from` to `to` seconds into the step; the camera stands on it. */
-  featureCard?: { id: string; layer?: string; from: number; to: number };
+  featureCard?: { id: string; layer?: string; from: number; to: number; /** false: the posted Video did not show it, and the reading does not either (the default is shown). */ posted?: boolean };
   /** The step's chart in its card (the scroll mode, the slides): `<layer>.<series id>` from the manifest. */
   chart?: string;
   rings?: number[];
@@ -291,13 +291,14 @@ export interface Story {
     /** 'stills': under reduced motion every step is one still frame (its last view), cut to the next;
      *  'dissolve': the same still frames, each dissolving into the next (core/step-entry.ts). */ reducedMotion?: 'stills' | 'dissolve';
     /** The clip's scales (a second of the epochs' run, the relief's exaggeration) in the top-right corner. */ timeScale?: boolean;
+    /** The frame's own rules (core/frame-rules.ts, each with its default there). */ sourcePlural?: boolean; sourceClear?: boolean; lineTall?: boolean; lineClear?: boolean; scaleLine?: boolean; northWhen?: 'seen' | 'turned'; /** false: no country outline in the ending's fly-out (it is drawn round a place in it). */ border?: boolean;
     /** 'blur' = the step cards come into focus from a blur (ui/text-focus.ts); 'fade' (the default) the plain cross-fade. */ /** A step's data enters a second after the camera lands (core/data-delay.ts). */ dataDelay?: boolean; textIn?: 'fade' | 'blur';
     /** The end card's source row written out, in each language, in place of the line made from the day's credits
      * (core/clip-credits.ts). */ endSources?: Record<Lang, string>;
     /** The ending's fly-out to the globe in seconds (core/ending.ts ENDING.fly by default). */ endingFly?: number;
     /** With `ending: 'cut'`, a dissolve into the end card, in seconds (core/ending.ts endingFadeOf); 0 = the plain cut.
  */ endingFade?: number;
-    /** 'cut' ends on the last step held still, then the end card, no fly-out to the globe. */ ending?: 'cut';
+    /** 'cut' ends on the last step held still, then the end card, no fly-out to the globe; 'none' ends on it with no end card (a story without a day never has one). */ ending?: 'cut' | 'none'; /** The cards drawn over the clip (core/series-cards.ts defaultClipCards else). */ cards?: import('./series-cards').CardKind[];
     /** The theme the ending (fly-out, end card) stands on; the story's theme by default (core/story-ending.ts). */ endingTheme?: string;
     /** The short line's size scaled for this clip. */ lineScale?: number; /** A factor per format on top of it (4:5 and 9:16: the line smaller over the map's hero). */ lineScaleFor?: Partial<Record<'16x9' | '4x5' | '1x1' | '9x16', number>>; /** The frame's bottom margin per format for this clip (core/series-cards.ts setSafeBottom). */ safeBottomFor?: Partial<Record<'16x9' | '4x5' | '1x1' | '9x16', number>>; /** The kit chart card's text boost in 4:5 and 9:16 (0 = none), so its headline holds its size after the card's scale. */ kitTextTop?: number; /** False leaves the petition pack's size legend out (X) */ packSizeLegend?: boolean;
     /** The end card's hold in seconds, in place of core/constellation.ts endSeconds. */ endHold?: number;

@@ -73,7 +73,7 @@ describe('one relief line in the legend, the number the map draws', () => {
   it('one source: the box, the map\'s foot and the map\'s terrain; the Video\'s scales line is not drawn on the reading\'s map', () => {
     expect(read('scene/host.tsx')).toMatch(/relief: \(\) => reliefNote\(map\.getTerrain\(\)\?\.exaggeration/);
     expect(readFileSync(resolve(here, '../../../apps/viewer/src/map/MapView.tsx'), 'utf8')).toMatch(/reliefNote\(m\.getTerrain\(\)\?\.exaggeration, lang\)/);
-    expect(read('scene/story-overlay.ts')).toMatch(/cards: bare, scales: false \}/);
+    expect(read('scene/story-overlay.ts')).toMatch(/grow: !reduced, scales: false,/);
     expect(readFileSync(resolve(here, '../../../apps/viewer/src/ui/clip-overlay/draw-clip-frame.ts'), 'utf8')).toMatch(/const scale = f\.scales !== false && /);
   });
 });
@@ -104,5 +104,35 @@ describe('no unfilled number in "Layers and legend"', () => {
         s.box.remove();
       }
     }
+  });
+});
+
+describe('layers read on one scale', () => {
+  it('list it once, under both titles; another scale keeps its own', () => {
+    const scale = [{ label: { en: 'under 50 dB' }, color: '#2ca58d' }, { label: { en: '75 dB or more' }, color: '#a01a7d' }];
+    const p = { layers: {}, legends: { streets: scale, sea: scale.map((x) => ({ ...x })), parks: [{ label: { en: 'Park' }, color: '#38c078' }] }, titles: { streets: { en: 'Street noise' }, sea: { en: 'Sea of sound' }, parks: { en: 'Parks' } } };
+    const box = buildLegend(document.createElement('div'), null as never, { index: 0, on: () => {} } as never, { steps: [{ 'x-modules': ['streets', 'parks', 'sea'] }] } as never, p, 'en');
+    expect([...box.querySelectorAll('.lg-mod')].map((m) => [...m.querySelectorAll('.lg-head, li')].map((x) => x.textContent))).toEqual([['Street noise', 'Sea of sound', 'under 50 dB', '75 dB or more'], ['Parks', 'Park']]);
+  });
+});
+
+describe('buildings not colored by height', () => {
+  it('are not in the legend, neither their classes nor a note on how they are drawn', () => {
+    const p = { layers: {}, legends: { 'cladiri-3d': [{ label: { en: 'over 40 m' }, color: '#fff' }], streets: [{ label: { en: 'Street' }, color: '#123456' }] }, titles: { 'cladiri-3d': { en: 'Buildings in 3D' }, streets: { en: 'Streets' } } };
+    const box = (mode: string) => buildLegend(document.createElement('div'), null as never, { index: 0, on: () => {} } as never, { steps: [{ 'x-modules': ['cladiri-3d', 'streets'], 'x-effects': { extrusion: { mode } } }] } as never, p, 'en').textContent;
+    expect(box('mono')).toContain('Street'); expect(box('mono')).not.toMatch(/Buildings|height|40 m/);
+    expect(box('ramp')).toContain('over 40 m');
+  });
+});
+
+describe('a step with nothing to explain', () => {
+  it('has no box: a drawn sheet over the map, or only buildings of one color; the next step has it again', () => {
+    const p = { layers: {}, legends: { streets: [{ label: { en: 'Street' }, color: '#123456' }] }, titles: { 'cladiri-3d': { en: 'Buildings in 3D' }, streets: { en: 'Streets' } } };
+    const steps = [{ 'x-modules': ['streets'], 'x-effects': { drawn: { enabled: true } } }, { 'x-modules': ['cladiri-3d'], 'x-effects': { extrusion: { mode: 'mono' } } }, { 'x-modules': ['streets'] }, { 'x-modules': [], 'x-effects': { ring: { enabled: true } } }];
+    let go = (_e: { index: number }) => {};
+    const player = { index: 0, on: (k: string, f: typeof go) => { if (k === 'step') go = f; } };
+    const box = buildLegend(document.createElement('div'), null as never, player as never, { steps } as never, p, 'en') as HTMLElement;
+    const seen = steps.map((_, index) => { go({ index }); return box.style.display === 'none' ? null : box.querySelector('.lg-body')?.textContent; });
+    expect(seen).toEqual([null, null, 'StreetsStreet', 'The marks on the map are explained in the text.']);
   });
 });

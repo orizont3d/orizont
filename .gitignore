@@ -5,6 +5,9 @@ data/
 # ... except the workspace package of that name (@orizont3d/data): sources, not data
 !/packages/data/
 *.pmtiles
+# The stories' music tracks have their own licences and are not part of the repository
+/music/
+/music
 .env*
 .DS_Store
 __pycache__/

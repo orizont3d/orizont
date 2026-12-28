@@ -8,14 +8,21 @@ All notable changes to this project are listed here. The format follows
 
 ### Added
 
+- A story read by scrolling opens and ends as its video does: the flight from and to the globe, and the end card after
+  the last step (the end card alone under reduced motion).
 - With the 3D map on, the ground stands at its real heights wherever the place has elevation tiles, picked points
   included; the Terrain layer's row says so while the layer is off.
 - An app of your own can use a checkout of this repository as its engine: `createViewerConfig`, `createVitestConfig` and
   `tsconfig.base.json` take its plugins, packages, content folders and pages, its pieces fill the viewer's slots, and its hosts and the evidence of
   its sources come from its own files (`docs/EXTENDING.md`).
 
+- The stories of a series end with the ring of its days around the globe (`stories/series/`), in Story and in the Video,
+  and with whose work the day's map is inspired by.
+
 ### Changed
 
+- The ending no longer gives a count of features and the amount of data fetched; the sources stay.
+- In Story the ending is centered on the page, not on the part right of the panel.
 - A downloaded table without a name of its own is `table.csv`, and the copy of an account's data `account-<date>.json`.
 
 ### Security

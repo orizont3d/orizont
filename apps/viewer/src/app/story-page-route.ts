@@ -85,6 +85,9 @@ export function missingFlags(search: string, raw: Record<string, unknown>): stri
   return want.filter((f) => !have.includes(f));
 }
 
+/** True when the page's server has that sound file (a dev server answers an unknown path with the page itself). */
+const isAudio = (src: string) => fetch(src, { method: 'HEAD' }).then((r) => r.ok && /^audio\//.test(r.headers.get('content-type') ?? ''), () => false);
+
 /** Opens story `id` as the examples' page. False (and nothing touched) when the app has no file for it: the app then
  *  opens as before. */
 export async function openStoryRoute(id: string): Promise<boolean> {
@@ -110,6 +113,9 @@ export async function openStoryRoute(id: string): Promise<boolean> {
     const manifest = await getData<Manifest>(dataUrl(`data/${place.id}/manifest.json`));
     if (manifest) registerDataPaths(place.id, manifest);
     const raw = storyToPage(file, { manifest, place, overrides: pageOverrides(place.id).steps?.[story.id] }) as unknown as PageStory;
+    // the sound button only where the track is there (the tracks are not part of the repository)
+    const track = (raw as { 'x-audio'?: { src?: string } })['x-audio']?.src;
+    if (track && !(await isAudio(track))) delete (raw as { 'x-audio'?: unknown })['x-audio'];
     const flags = missingFlags(location.search, raw);
     if (flags.length) {
       const u = new URL(location.href); for (const f of flags) u.searchParams.append('f', f);

@@ -100,7 +100,16 @@
       "modules": [],
       "hold": {
         "dwell": 1.3
-      }
+      },
+      "short": [
+        {
+          "text": {
+            "en": "How close can a map get?",
+            "ro": "Cât de aproape poate ajunge o hartă?"
+          },
+          "at": 0.4
+        }
+      ]
     },
     {
       "cam": [
@@ -239,7 +248,16 @@
       "modules": [],
       "hold": {
         "dwell": 1.5
-      }
+      },
+      "short": [
+        {
+          "text": {
+            "en": "Cluj County, as mapped: its boundary and roads.",
+            "ro": "Județul Cluj, cartat: limita și drumurile."
+          },
+          "at": 0.4
+        }
+      ]
     },
     {
       "cam": [
@@ -315,7 +333,16 @@
       "modules": [
         "contururi-cartiere"
       ],
-      "projection": "globe"
+      "projection": "globe",
+      "short": [
+        {
+          "text": {
+            "en": "The city: streets and districts, no buildings yet.",
+            "ro": "Orașul: străzi și cartiere, încă fără clădiri."
+          },
+          "at": 0.4
+        }
+      ]
     },
     {
       "cam": [
@@ -392,7 +419,16 @@
       "hold": {
         "dwell": 1.5
       },
-      "projection": "globe"
+      "projection": "globe",
+      "short": [
+        {
+          "text": {
+            "en": "The old center: heights and roofs, where mapped.",
+            "ro": "Centrul vechi: înălțimi și acoperișuri, unde sunt cartate."
+          },
+          "at": 0.4
+        }
+      ]
     },
     {
       "cam": [
@@ -462,7 +498,16 @@
       "hold": {
         "dwell": 1.5
       },
-      "projection": "globe"
+      "projection": "globe",
+      "short": [
+        {
+          "text": {
+            "en": "Unirii Square: the facades, illustrative.",
+            "ro": "Piața Unirii: fațadele, ilustrativ."
+          },
+          "at": 0.4
+        }
+      ]
     },
     {
       "cam": [
@@ -553,7 +598,16 @@
         "ro": "Folosită la: amenajarea spațiului public, bănci la umbră, evenimente, întreținere."
       },
       "entry": "dissolve",
-      "projection": "globe"
+      "projection": "globe",
+      "short": [
+        {
+          "text": {
+            "en": "Matthias Corvinus, by János Fadrusz (1902), here a stand-in after my photos.",
+            "ro": "Matei Corvin, de János Fadrusz (1902), aici un înlocuitor după pozele mele."
+          },
+          "at": 0.4
+        }
+      ]
     },
     {
       "cam": [
@@ -629,7 +683,16 @@
           "enabled": true
         }
       },
-      "projection": "globe"
+      "projection": "globe",
+      "short": [
+        {
+          "text": {
+            "en": "Here the map has no more data.",
+            "ro": "Aici harta nu mai are date."
+          },
+          "at": 0.4
+        }
+      ]
     },
     {
       "cam": [
@@ -739,7 +802,16 @@
         }
       },
       "capsScale": 2.5,
-      "projection": "globe"
+      "projection": "globe",
+      "short": [
+        {
+          "text": {
+            "en": "Below the data: the paving, modeled.",
+            "ro": "Sub date: pavajul, modelat."
+          },
+          "at": 0.4
+        }
+      ]
     },
     {
       "cam": [
@@ -821,6 +893,15 @@
       "projection": "globe",
       "creditsOnly": [
         "paving-model"
+      ],
+      "short": [
+        {
+          "text": {
+            "en": "At 1:1, the map would be as large as the Earth. Here it is a handful of stones.",
+            "ro": "La 1:1, harta ar fi cât Pământul. Aici e o mână de pietre."
+          },
+          "at": 0.4
+        }
       ]
     },
     {
@@ -963,10 +1044,72 @@
         "en": "Used for: knowing what is left and what is lost.",
         "ro": "Folosită la: ce s-a păstrat și ce s-a pierdut."
       },
-      "projection": "globe"
+      "projection": "globe",
+      "short": [
+        {
+          "text": {
+            "en": "Where would your city's map stop?",
+            "ro": "Unde s-ar opri harta orașului tău?"
+          },
+          "at": 0.4
+        }
+      ]
     }
   ],
   "effects": [
     "boundary-mask"
-  ]
+  ],
+  "clip": {
+    "opening": "globe",
+    "music": {
+      "file": "music/djovan-the-infinite-pulse-435519.mp3",
+      "credit": "Music: omar sahel (Pixabay)",
+      "license": "Pixabay Content License, ID 435519",
+      "lufs": -29,
+      "sourceLufs": -16.3,
+      "fadeIn": 1,
+      "at": {
+        "full": 0,
+        "x": 0,
+        "linkedin": 0,
+        "tiktok": 0
+      },
+      "duck": [
+        {
+          "at": 0,
+          "seconds": 36.4,
+          "db": -6,
+          "in": 0.01,
+          "out": 30
+        },
+        {
+          "at": 54.4,
+          "seconds": 22.6,
+          "db": -3,
+          "in": 1.5,
+          "out": 2
+        },
+        {
+          "at": 92.2,
+          "seconds": 4,
+          "db": -14,
+          "in": 1.2,
+          "out": 0.5
+        }
+      ]
+    },
+    "text": "short",
+    "sourcePlural": false,
+    "lineClear": false,
+    "northWhen": "turned"
+  },
+  "card": {
+    "number": {
+      "value": "{citywalls.wall_m}",
+      "label": {
+        "en": "m of city wall left, mapped in OpenStreetMap",
+        "ro": "m de zid al cetății rămas, cartat în OpenStreetMap"
+      }
+    }
+  }
 }

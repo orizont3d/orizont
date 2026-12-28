@@ -25,6 +25,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      # This checkout's stories: each legend draws its layers' geometry; Story draws what the Video draws.
+      - run: npm run check:stories
       - run: npm run licenses
       # Known vulnerabilities in the dependencies that the build ships fail the job.
       - run: npm audit --omit=dev

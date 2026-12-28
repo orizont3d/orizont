@@ -2,12 +2,12 @@
 // the last section of the bar: a mark of its own, the time counted to its end, a seek past the steps lands in it.
 // Pure: the story and the times in.
 import { endHoldOf } from './constellation';
-import { endsOnCut } from './story-ending';
+import { endsOnCut, hasEnding } from './story-ending';
 import { ENDING, endingFadeOf, endingFlyOf, endingLength } from './ending';
 
-type Ends = { day: number; place?: string; clip?: { endingFly?: number; endHold?: number; ending?: 'cut' } };
+type Ends = { day: number; place?: string; clip?: { endingFly?: number; endHold?: number; ending?: 'cut' | 'none' } };
 
-export const endingSecondsOf = (story: Ends, reducedMotion: boolean): number => (story.day > 0 ? endingLength(endHoldOf(story, ENDING.hold), reducedMotion ? 'still' : endsOnCut(story) ? 'cut' : 'fly', endingFlyOf(story), endingFadeOf(story as never)) : 0);
+export const endingSecondsOf = (story: Ends, reducedMotion: boolean): number => (hasEnding(story) ? endingLength(endHoldOf(story, ENDING.hold), reducedMotion ? 'still' : endsOnCut(story) ? 'cut' : 'fly', endingFlyOf(story), endingFadeOf(story as never)) : 0);
 
 export interface SeekTarget { /** The step landed in, or the steps' count for the ending. */ step: number; /** Seconds into it. */ into: number; ending: boolean }
 

@@ -1,4 +1,7 @@
 import { type CardKind, type Format } from '../../core/series-cards';
+import { thumbs } from '../story-thumbs';
+import { seriesRing } from '../../core/series-days';
+import { type EndClear } from '../end-card-draw';
 import { stories, type Story } from '../../core/stories';
 import { type Manifest } from '@orizont3d/data/manifest';
 import { dataLane, showsBigWords, type DataSlot } from '../../core/video-timeline';
@@ -68,13 +71,15 @@ export const showsOf = (s: Story) => { let v = shown.get(s); if (!v) { v = clipS
 /** The end card's language: the clip's own. */
 export const endCardLang = (_format: Format, lang: Lang): Lang => lang;
 
-export async function prepareClipEnd(story: Story, manifest: Manifest | null, w: number, h: number, format: Format, lang: Lang, scale = 1, captions = false, app = false) {
+export async function prepareClipEnd(story: Story, manifest: Manifest | null, w: number, h: number, format: Format, lang: Lang, scale = 1, captions = false, neutral = false, clear?: EndClear) {
+  // the ring of days is drawn from the days' pictures: the story's series (stories/series), else the stories' own
+  // (stories/thumbs); without any, the ending is the neutral one. `clear`: the frame's top left corner kept free.
+  const app = !seriesRing(story) && (neutral || !Object.keys(thumbs).length);
   const { prepareEndCard, drawEndCard, endGlobePx, globeWidthOn, END_GLOBE_CY } = await import('../end-card-draw');
   const { differingSpan, ringStray } = await import('../../core/row-span');
   const { endPlaces, appEndOf } = await import('@od/story-scene/start/core/end-card');
   const { ENDING, centreAt, endingAt, endingEaseOf, endingFlyOf, endingLength, flyOutCam, flyOutPadding, globeRadiusAt, globeZoom, handoverAt } = await import('../../core/ending');
   const { endHoldOf } = await import('../../core/constellation');
-  const { dataBytes, subjectCount, weightLine } = await import('../../core/weight');
   // The canvas faces the theme names are loaded before the card is laid out
   if (typeof document !== 'undefined' && document.fonts) {
     const cs = getComputedStyle(document.documentElement), faces = [cs.getPropertyValue('--font-mono'), cs.getPropertyValue('--font-ui'), cs.getPropertyValue('--font-display')].map((x) => x.trim()).filter(Boolean);
@@ -97,15 +102,11 @@ export async function prepareClipEnd(story: Story, manifest: Manifest | null, w:
   const tz = places[story.place]?.timezone;
   const when = story.t && tz ? placeTime(story.t, tz) : new Date();
   const cities = limbCull(endPlaces(story.day, story.place, stories).filter((id) => places[id]).map((id) => ({ id, name: places[id].name[endLang], lng: places[id].center[0], lat: places[id].center[1] })), [at[0], at[1]]);
-  const end = await prepareEndCard(story, stories, [at[0], at[1]], globePx, endLang, null, firstSource, creditsOf, { w, h, format, scale, when, cities }, app ? appEndOf(story, endLang) : null);
+  const end = await prepareEndCard(story, stories, [at[0], at[1]], globePx, endLang, firstSource, creditsOf, { w, h, format, scale, when, cities }, app ? appEndOf(story, endLang) : null);
   // The clean YouTube variant: the end card's lines keep above the platform's captions too.
   end.captions = captions;
+  end.clear = clear;
   { const { finalCartouche, finalCartoucheOn } = await import('../../core/final-cartouche'); if (finalCartoucheOn(story)) { const { clipStory } = await import('../../core/video-timeline'); end.cartouche = finalCartouche(story, clipStory(story).steps, places[story.place]?.name[endLang] ?? '', endLang); } }
-  // The weight, counted when the hold first shows it (the data fetched by then, the fly-out's tiles too): the day's
-  // subject from the manifest and the data, no frame rate.
-  const count = subjectCount(story, manifest, (id) => modules[id]?.requires[0]);
-  let weighed = false;
-  const weigh = () => { if (weighed) return; weighed = true; end.weight = weightLine({ count, bytes: dataBytes(performance.getEntriesByType('resource') as PerformanceResourceTiming[]) }, endLang); };
   // The hold: 3 s.
   const hold = endHoldOf(story, ENDING.hold);
   // The story's own fly-out.
@@ -208,14 +209,14 @@ export async function prepareClipEnd(story: Story, manifest: Manifest | null, w:
     /** When the clip's last short line has gone, with the step's cards, at the fly-out's start; none during the
      *  ending. */
     // A story's own ride, within the fly-out.
-    lineOut: (mode: EndingMode) => (mode === 'fly' ? Math.min(flyS - ENDING.fade, lineOutOf(story, ENDING.cardsOut)) : 0),
+    lineOut: (mode: EndingMode) => (mode === 'fly' ? Math.min(flyS - ENDING.fade, lineOutOf(story)) : 0),
     /** The fly-out's camera and the map's padding at `t` seconds into the ending, from the last step's view `from`, on
      *  a map canvas `canvasH` px tall whose clip frame starts `frameY` px down it. It lands on the place, north up,
-     *  straight down, at the zoom that shows MapLibre's globe as wide as the end card's, centred where that one stands. */
-    fly: (from: Cam, t: number, canvasH: number, frameY = 0, across?: { frameX: number; canvasW: number }) => {
+     *  straight down (the map's padding from `fromPad`, none by default), at the zoom that shows MapLibre's globe as wide as the end card's, centred where that one stands. */
+    fly: (from: Cam, t: number, canvasH: number, frameY = 0, across?: { frameX: number; canvasW: number }, fromPad?: Parameters<typeof flyOutPadding>[3]) => {
       const k = t / flyS, pad = centreAt(frameY + h * END_GLOBE_CY, canvasH, across ? across.frameX + w / 2 : undefined, across?.canvasW), land = globeZoom(globePx / 2, canvasH, at[1]);
       zooms = { from: from[2], land, canvasH };
-      return { cam: flyOutCam(from, [at[0], at[1], land], k, flyEase), pad: flyOutPadding(pad, k, flyEase) };
+      return { cam: flyOutCam(from, [at[0], at[1], land], k, flyEase), pad: flyOutPadding(pad, k, flyEase, fromPad) };
     },
     /** The end card at `t` seconds into the ending, over what the canvas holds (the map's last frame): nothing during
      *  the fly-out, then faded in, then whole. `scale`: the canvas's pixels per frame pixel (the preview's ratio). */
@@ -225,7 +226,6 @@ export async function prepareClipEnd(story: Story, manifest: Manifest | null, w:
       const ho = mode === 'fly' ? handover(t, zoom) : null;
       const card = ho ? ho.card : e.card;
       if (card <= 0) return;
-      if (e.ring > 0 || e.text > 0) weigh();
       const show = { ring: e.ring, text: e.text, thumb: e.thumb, labels: mode === 'fly' ? Math.min(1, Math.max(0, (t - flyS) / ENDING.fade)) : 1, ...(ho ? { globe: { scale: ho.scale, e: ho.e } } : {}) };
       if (card >= 1) {
         // The beat after the landing: the globe's disc stays whole while the rest of the still (its halo, the true

@@ -66,12 +66,17 @@ examples keep the page's own "Stories" link.
   map, `readingAt`) is the step of the dots, the counter, the map and the link; the end of the scroll is the last step,
   its top the first (`story-page.js`, `followsScroll`). The library's middle-band observer alone missed a short last
   card resting at 78 % of the height: "05 / 06" under the "Step 6 of 6" card.
-- The year: the video's year counter is off on the reading's map (`story-overlay.ts mapClipOf`, `yearCounter: false`;
-  the frame draws it unless a clip turns it off, so leaving the key out had turned it on); the year is in the step's
-  card for every step with a year run or an epoch bar (`card-panels.js`, `yearSteps`, `yearText`), from the scene's
-  `year()`: the clip's own year at the scroll's moment (`host.tsx clipAt`, the one function the Video's counter reads,
-  `clipYear`), so the 3D rise and the card follow the scroll; the reading's clock and years have no timer of their own
-  (`remote.show` stops them).
+- One engine for Story and Video: both draw a step from the same description (`core/render-step.ts`) with the same code
+  (`ui/clip-overlay/draw-clip-frame.ts`). `core/step-elements.ts` names every element and where Story puts it: `map` (over
+  the map), `card` (its own canvas in the step's card, `story-overlay.ts`, with its words for a screen reader), `text` (the
+  card's words), `place` (the page draws it: it needs a picture's text, a player's or a question's controls), `legend`,
+  `page`. A panel's size in the card is measured over its whole step (`ui/clip-overlay/story-dock.ts`), so nothing moves
+  while it plays; it stays as it was at 95 % of the step, before the Video's panel leaves the frame.
+- A clip's frame rules are fields of its story (`clip.sourcePlural`, `sourceClear`, `lineTall`, `lineClear`, `scaleLine`,
+  `northWhen`), each with one default for every story (`core/frame-rules.ts`), never read from the story's day.
+- The gates, from `apps/viewer`: `npm run check:stories` checks this checkout's stories (each legend symbol follows its
+  layer's geometry; every element of the Video has its renderer in Story, an approved exception or a listed gap:
+  `story-parity.json`). `story-same-elements.test.ts` holds both modes to the same elements at 0, 0.5 and 1 of each step.
 - The video's card: the page's cards (the step cards, the story's header card, the legend box, the phone sheet, the
   buttons and the dots) and the app's header take the colours the video's cards take for the step's theme: the scene
   writes them on the page (`host.tsx`, `ui/clip-theme.ts clipCardVars`: `--clip-card-bg`, its glass; `-text`,
@@ -85,6 +90,18 @@ examples keep the page's own "Stories" link.
 - The step follows the reader's scroll alone while it lasts: a step the library's observer sets meanwhile is put back
   at once and the list is not moved to its card; the cards' places come from `cardRest`, `cardGap`, `stepHold` and
   `scrollGeo`, which the layout and the test share.
+
+## The opening and the ending
+
+- Story opens and ends as the Video. After the last step the scroll reads the ending (`scene.endingSeconds`,
+  `scene.end(share)`): the cards go, the map flies out to the globe and the end card stands; scrolling up gives the view
+  back. A story that opens on the globe starts there. The map's side is `ui/clip-overlay/clip-end-view.ts`, the end card
+  `prepare-clip-end.ts`, both the Video's own; the end card's scene is made only when the reader nears it.
+- Under reduced motion there is no flight: the settled end card.
+- The fly-out's length, the last line, the country's outline and the ending itself are fields of `clip` (`endingFly`,
+  `lineOut`, `border`, `ending`), each with one default for every story.
+- `npm run check:stories` fails on a Video element Story does not draw. `--here=<folder>` checks other stories,
+  `--also=<folder>` reads another checkout's sources too.
 
 ## No sentence twice in one card
 

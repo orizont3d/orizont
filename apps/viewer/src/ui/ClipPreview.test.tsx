@@ -60,7 +60,7 @@ describe('the Play preview\'s controls', () => {
     for (const s of ['t.prev', 't.next', 't.hold', 't.resume', 'role="slider"', 'aria-valuetext', 'mmss(total + endSecs)', 'is-ending']) expect(src).toContain(s);
   });
   it('holds the whole tour on the clip clock: the map, the trees and the relief driven from it', () => {
-    expect(src).toMatch(/L\.map\.jumpTo/);
+    expect(src).toMatch(/applyClipCamera\(m, cam/);
     // The effects' values come from one resolved frame (core/clip-fx.ts), set through their own setters
     expect(src).toMatch(/applyClipFx\(clipFxAt\(clip, time, /);
     const fx = readFileSync(new URL('../core/clip-fx.ts', import.meta.url), 'utf8');

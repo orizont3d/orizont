@@ -9,10 +9,7 @@ import type { Lang } from '@orizont3d/viewer/core/types';
 import { setClipState } from '@orizont3d/viewer/ui/clip-state';
 import { pushTrailProgress } from '@orizont3d/viewer/map/trail-progress';
 import { pushZoneDraw } from '@orizont3d/viewer/map/zone-draw';
-import { readingClip } from './scene/reading-clip';
-
-/** The step's clip ends with its chart and cards fading out: the reading never shows the clip's last 5 % (its exit). */
-export const LAST_SHARE = 0.95;
+import { readingClip } from '@orizont3d/viewer/core/reading-clip';
 
 export interface ReadingClock {
   /** The clip's second at step `i`, `share` (0..1) of the way through it. */
@@ -29,7 +26,7 @@ export function readingClock(story: Story, lang: Lang, manifest: Manifest | null
   const starts = durs.map((_, k) => durs.slice(0, k).reduce((a, b) => a + b, 0));
   const secondOf = (i: number, share: number) => {
     const d = durs[i] ?? 0;
-    const k = reduced ? 1 : Math.max(0, Math.min(LAST_SHARE, share));
+    const k = reduced ? 1 : Math.max(0, Math.min(1, share));
     return (starts[i] ?? 0) + Math.min(Math.max(0, d - 0.001), k * d);
   };
   return {
@@ -44,9 +41,4 @@ export function readingClock(story: Story, lang: Lang, manifest: Manifest | null
   };
 }
 
-/** The step the map shows and the share of its clip read, from the page's scroll (`progress` in steps: 2.0 the third
- *  card in the middle of the list, `step` the card closest to the middle), as the examples read a step without a hold:
- *  the step's clip runs while its card goes from half a card below the middle to half a card above it. */
-export function readingShare(progress: number, step: number): number {
-  return Math.max(0, Math.min(1, progress - step + 0.5));
-}
+export { readingShare } from '@orizont3d/viewer/core/reading-clip';

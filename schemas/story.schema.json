@@ -3671,6 +3671,12 @@
                       "type": "string",
                       "description": "the parameter the swatch shows, as the map draws it: an fx path in the step (firefly.color, cyberCity.colors.main, stadiums.color, extrusion.unknownColor) heightHue:<m> (the step's extrusion hue at that height) or legend:<module>:<i> (a module's own legend item); app/src/core/key-colors.test.ts checks the swatch equals it"
                     },
+                    "kind": {
+                      "enum": [
+                        "fill"
+                      ],
+                      "description": "An area the story draws itself: the rounded square, outlined in `ground`. Not shape square, which is an access symbol."
+                    },
                     "shape": {
                       "enum": [
                         "dot",
@@ -4452,6 +4458,10 @@
               "to": {
                 "type": "number",
                 "minimum": 0
+              },
+              "posted": {
+                "type": "boolean",
+                "description": "false: the posted Video did not show it, so the reading does not either (default true)"
               }
             }
           },
@@ -5748,14 +5758,22 @@
         },
         "ending": {
           "enum": [
-            "cut"
+            "cut",
+            "none"
           ],
-          "description": "the clip ends on its last step held still, then the end card, no fly-out"
+          "description": "'cut': the clip ends on its last step held still, then the end card, no fly-out; 'none': on its last step, with no end card (a story without a day never has one)"
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The cards drawn over the clip, in place of the usual ones (core/series-cards.ts CARD_KINDS)"
         },
         "endingFly": {
           "type": "number",
           "minimum": 1,
-          "description": "the ending's fly-out to the globe, in seconds (2.5 by default)"
+          "description": "the ending's fly-out to the globe, in seconds (11 by default)"
         },
         "endingFade": {
           "type": "number",
@@ -5775,11 +5793,42 @@
         "lineOut": {
           "type": "number",
           "minimum": 0,
-          "description": "seconds the clip's last line rides the fly-out (0.5 by default)"
+          "description": "seconds the clip's last line rides the fly-out (2.2 by default)"
         },
         "timeScale": {
           "type": "boolean",
           "description": "The clip's scales in the top-right corner (one second of the epochs' run in years, the relief's exaggeration)"
+        },
+        "sourcePlural": {
+          "type": "boolean",
+          "description": "The credit line starts with \"Sources\" when it names more than one (default true)"
+        },
+        "sourceClear": {
+          "type": "boolean",
+          "description": "The centered credit line keeps clear of the brand (default true)"
+        },
+        "lineTall": {
+          "type": "boolean",
+          "description": "The short lines take the tall formats' own size (default true)"
+        },
+        "lineClear": {
+          "type": "boolean",
+          "description": "The short lines keep clear of the brand, and move for a card only where they would touch it (default true)"
+        },
+        "border": {
+          "type": "boolean",
+          "description": "The country's outline in the ending's fly-out, round a place in it; false: none (default true)"
+        },
+        "scaleLine": {
+          "type": "boolean",
+          "description": "The clip's scales stand by the timecode; false: only with timeScale (default true)"
+        },
+        "northWhen": {
+          "enum": [
+            "seen",
+            "turned"
+          ],
+          "description": "When the north arrow shows: when the view does not read as north up, or on any turned view (default seen)"
         },
         "dataDelay": {
           "type": "boolean",

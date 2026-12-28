@@ -30,8 +30,6 @@ import { activeModules } from '@orizont3d/viewer/core/module';
 import { modules as allModules } from '@orizont3d/viewer/core/modules';
 import { stepState } from '@orizont3d/viewer/core/step-state';
 import { stepThemes } from '@orizont3d/viewer/core/step-theme';
-import { modules as allModulesReg } from '@orizont3d/viewer/core/modules';
-import { clockAtProgress, epochAtProgress, scrubs } from '@orizont3d/viewer/core/scroll-scrub';
 import { initialState } from '@orizont3d/viewer/core/initial-state';
 import { prefersReducedMotion } from '@orizont3d/viewer/core/motion';
 import { clipShows } from '@orizont3d/viewer/core/clip-shows';
@@ -43,7 +41,13 @@ import type { AppState, Camera, HandoffCamera } from '@orizont3d/viewer/core/typ
 import { MapView } from '@orizont3d/viewer/map/MapView';
 import { setClip } from '@orizont3d/viewer/map/clip-plan';
 import { setClipState } from '@orizont3d/viewer/ui/clip-state';
-import { readingClip } from './reading-clip';
+import { readingClip } from '@orizont3d/viewer/core/reading-clip';
+import { hasEnding } from '@orizont3d/viewer/core/story-ending';
+import { endingSecondsOf } from '@orizont3d/viewer/core/play-seek';
+import { wantsEndTitles } from '@orizont3d/viewer/ui/clip-overlay/end-title-draw';
+import { SCENE_FIELDS } from '@orizont3d/viewer/core/step-elements';
+import { arrivalOf, secondOf } from '@orizont3d/viewer/core/render-step';
+import { applyClipFov } from '@orizont3d/viewer/map/clip-camera';
 // the steps a reader sees (the Video's, the checked ones): the one rule of the page and the engine
 import { SHOWN_RULE, shownSteps, shownStory } from '@orizont3d/maplibre-story/layout/story-settings.js';
 import { drawnCapOf, drawnFromOf, drawnInputOf, drawnSourcesReady, setDrawnSources } from '@orizont3d/viewer/map/drawn-scene';
@@ -52,8 +56,6 @@ import { circleOnScreen, sheetWindowOnScreen } from '@orizont3d/viewer/map/sheet
 import { DrawnPaper } from '@orizont3d/viewer/ui/DrawnPaper';
 import { clipCardVars, clipColors } from '@orizont3d/viewer/ui/clip-theme';
 import { readCardColors } from '@orizont3d/viewer/ui/draw-cards';
-// the next step's density relief waits at its start while the clip is still on this step (else it ran on its own clock)
-import { setDensity } from '@orizont3d/viewer/core/density-relief';
 import { drawnBackfill, DRAWN } from '@orizont3d/viewer/core/drawn-reveal';
 import { portalNow } from '@orizont3d/viewer/map/portal';
 import { dataUrl as paperDataUrl } from '@orizont3d/data/data';
@@ -69,14 +71,14 @@ import { useSubunits } from '@orizont3d/viewer/core/subunits';
 import { useLayerInspection } from '@orizont3d/viewer/app/use-layer-inspection';
 
 import { StepChart } from './step-chart';
-import { createStoryOverlay, type StoryOverlay } from './story-overlay';
+import { createStoryOverlay, type OverlayLooks, type StoryOverlay } from './story-overlay';
 const ClipPreview = lazy(() => import('@orizont3d/viewer/ui/ClipPreview').then((m) => ({ default: m.ClipPreview })));
 
 type Lang = 'en' | 'ro';
 type Listener = (e: { type: 'step' | 'video' | 'end' | 'pause' | 'notes'; index: number; open?: boolean }) => void;
 
 /** What the page drives: set by the host component once it runs. */
-interface Remote { buildings?: (i: number) => { mode: string; facades: boolean; ink: boolean } | null; epoch?: () => number | null; year?: () => number | null; pitches?: (i: number) => { count: number; head: string; sub: string } | null; fill?: (text: string) => string | null; scroll?: (progress: number, step: number, share?: number, look?: number) => void; chartsAt?: Map<number, HTMLElement>; notes?: { scale: string | null; source: string | null }[]; charts?: (at: Map<number, HTMLElement>) => void; show?: (i: number, running?: boolean, left?: number) => void; run?: (on: boolean, left?: number) => void; video?: (open: boolean, from?: number) => void }
+interface Remote { end?: (share: number | null) => void; buildings?: (i: number) => { mode: string; facades: boolean; ink: boolean } | null; epoch?: () => number | null; year?: () => number | null; pitches?: (i: number) => { count: number; head: string; sub: string } | null; fill?: (text: string) => string | null; scroll?: (progress: number, step: number, share?: number) => void; arrival?: (i: number) => number; chartsAt?: Map<number, HTMLElement>; notes?: { scale: string | null; source: string | null }[]; charts?: (at: Map<number, HTMLElement>) => void; show?: (i: number, running?: boolean, left?: number) => void; run?: (on: boolean, left?: number) => void; video?: (open: boolean, from?: number) => void }
 
 let filled: Promise<void> | null = null;
 /** The viewer's own content, then the place and the stories of these examples over it, prepared as the viewer does. */
@@ -127,9 +129,11 @@ function Host({ id, lang, remote, emit, onMap, allSteps = false }: { id: string;
   const cardsLook = same(looks.cards), hud = same(looks.hud), revealLook = same(looks.reveal), nightVeil = same(looks.nightVeil);
   const clipView = !!(story && play && !play.paused && (video || storyRun));
   const [, setMapLocked] = useState(true);
-  const playback = useStoryPlayback({ state, setState, update, goTo, place, reducedMotion, story, play, setPlay, clipView, stopClock, runClock, setEpochRun, runEpochs, unlock: () => undefined, markPlayed: () => undefined, setMapLocked, setStepLook, setStepZoom });
-  const { follow, moveTo, showStep } = playback;
   const [mapInst, setMapInst] = useState<MLMap | null>(null);
+  // what else the reading shows at its moment (set below, once the clip and the overlay are there)
+  const onMoment = useRef<(i: number, p: number) => void>(() => undefined);
+  const playback = useStoryPlayback({ state, setState, update, goTo, reducedMotion, story, play, setPlay, clipView, stopClock, runClock, setEpochRun, runEpochs, unlock: () => undefined, markPlayed: () => undefined, setMapLocked, setStepLook, setStepZoom, map: mapInst, onMoment: (i, p) => onMoment.current(i, p) });
+  const { moveTo, showStep } = playback;
   // a paint property a layer does not have is read as "none" (the clip's legend asks every layer for its color),
   // not as an error that stops the clip before its first frame
   useEffect(() => {
@@ -150,7 +154,7 @@ function Host({ id, lang, remote, emit, onMap, allSteps = false }: { id: string;
   const stepOwn = story?.steps[stepIndex];
   useStepLookSync(stepOwn, false, setStepLook, setStepZoom);
   const { mapOpacity, fx } = useStepMapFx({ story, stepIndex, mapInst, place, lang, manifest, exportOpen: false, opacity: {} });
-  useStoryStepOnMap({ story, play, stepIndex, clipView, driving: false, exportOpen: false, mapInst, lang, manifest, reducedMotion, moveTo });
+  useStoryStepOnMap({ story, play, stepIndex, clipView, driving: false, exportOpen: false, mapInst, lang, manifest, reducedMotion, moveTo, clocked: true });
   const terrainBase = place.sources.terrain ? state.modules.map((m) => allModules[m]?.terrain).find((x): x is number => !!x) : undefined;
 
   // the story opens on its first step, paused (the page's reading); the page moves it from here
@@ -170,19 +174,23 @@ function Host({ id, lang, remote, emit, onMap, allSteps = false }: { id: string;
     if (!story) return;
     if (left !== undefined) lastLeft.current = left;
     if (running && storyRun) { moveTo(i); return; }
-    setVideo(false); setStoryRun(false); storyFrame(null);
-    showStep(story, i, reducedMotion ? 0 : 1.5); setPlay({ step: i, paused: true }); overlay.current?.at(i);
-    // in the reading the scroll runs the step's clock and years (remote.scroll): no timer of their own, from the step's start
-    stopClock(); setEpochRun(null); clipAt(i, 0);
+    leaveEnd(); setVideo(false); setStoryRun(false); storyFrame(null);
+    setPlay({ step: i, paused: true });
+    // in the reading the scroll runs the step's clock and years (remote.scroll): no timer of their own
+    stopClock(); setEpochRun(null); playback.readStep(i);
   };
   // the video's own elements over the reading's map, at the scroll's moment (./story-overlay.ts)
   const overlay = useRef<StoryOverlay | null>(null);
-  const chartAtRef = useRef<Map<number, HTMLElement>>(new Map());
+  // after the last step the scroll reads the Video's ending (null: the reader is on the steps)
+  const atEnd = useRef<number | null>(null);
+  // the step's looks on the frame, the same the Video's preview is given (below)
+  const overlayLooks = useRef<OverlayLooks>(null!);
+  overlayLooks.current = { cards: cardsLook, hud, reveal: revealLook, nightVeil, timecode: looks.timecode.enabled, weather: manifest?.clouds?.extracted ?? null };
   useEffect(() => {
     if (!mapInst || !story || !manifest) return;
     let live = true, made: StoryOverlay | null = null;
-    void createStoryOverlay({ map: mapInst, story, manifest, lang, theme, reduced: reducedMotion, charts: () => chartAtRef.current })
-      .then((x) => { if (live) { made = x; overlay.current = x; x.at(playRef.current?.step ?? 0); } else x.destroy(); })
+    void createStoryOverlay({ map: mapInst, story, manifest, lang, reduced: reducedMotion, all: allSteps, looks: () => overlayLooks.current, card: (i) => document.querySelector<HTMLElement>(`#step-${i + 1} .play-card-inner`) })
+      .then((x) => { if (live) { made = x; overlay.current = x; x.at(playRef.current?.step ?? 0); if (atEnd.current !== null) x.end(atEnd.current); } else x.destroy(); })
       .catch((e) => console.warn(e));
     return () => { live = false; made?.destroy(); overlay.current = null; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -209,18 +217,16 @@ function Host({ id, lang, remote, emit, onMap, allSteps = false }: { id: string;
   }, [mapInst, active]);
   // the reading's clip clock: the step's effects (the trees' bloom, a rise, a sweep) at the scroll's moment, set by the
   // same function the clip sets them with on each frame (ui/clip-state.ts): the step's start + the share read of it
-  const clipOf = useMemo(() => { if (!story) return null; const c = readingClip(story); const d = c.steps.map((x) => x.duration); return { c, d, s: d.map((_, k) => d.slice(0, k).reduce((a, b) => a + b, 0)) }; }, [story]);
-  const clipAt = (i: number, share: number) => {
+  const clipOf = useMemo(() => (story ? readingClip(story) : null), [story]);
+  onMoment.current = (i, p) => {
+    overlay.current?.at(i + Math.min(p, 1 - 1e-6));
     if (!clipOf) return;
-    // reduced motion: no clock, the step as it ends (its effects shown whole, not missing)
-    if (reducedMotion) share = 1;
-    const d = clipOf.d[i] ?? 0;
-    const time = (clipOf.s[i] ?? 0) + Math.min(Math.max(0, d - 0.001), Math.max(0, share) * d);
-    try { setClipState(clipOf.c, time, false, lang, manifest); } catch (e) { console.warn(e); }
+    const time = secondOf(clipOf, i, p);
+    try { const { fov } = setClipState(clipOf, time, false, lang, manifest); if (mapInst) applyClipFov(mapInst, fov); } catch (e) { console.warn(e); }
     // the year the clip shows at that moment (a reveal's rise, the module's epochs), from the one function the video's
     // counter, the map's rise and the export read (core/clip-fx.ts clipReveal): the reading's years follow its scroll,
     // never a clock of their own
-    try { setClipReveal(reducedMotion ? null : clipYear(clipOf.c, time, undefined, manifest).value ?? null); } catch (e) { console.warn(e); }
+    try { setClipReveal(reducedMotion ? null : clipYear(clipOf, time, undefined, manifest).value ?? null); } catch (e) { console.warn(e); }
   };
   // the story's numbers ({ring.perimeter_km_round}) filled from the place's manifest, for the page's own text (null:
   // not loaded) the step's football pitches as the video counts them at the step's end, for the page's card
@@ -235,16 +241,23 @@ function Host({ id, lang, remote, emit, onMap, allSteps = false }: { id: string;
   // the year of the step's year run as the reading shows it now: the clip's year (above), else the map's epoch; the page
   // puts it in the step's card (the video's year counter, never over the reading's map)
   remote.year = () => { const y = getClipReveal(); return typeof y === 'number' ? y : remote.epoch?.() ?? null; };
-  remote.scroll = (progress, i, share, look) => { const last = (story?.steps.length ?? 1) - 1; if (!story || !(i >= 0 && i <= last)) return; progress = Math.max(0, Math.min(last, progress)); if (!video && !storyRun) { const k = Math.max(0, Math.min(1, share ?? 0)); const at = typeof look === 'number' && look >= 0 && look <= last ? look : i; playback.onScrollProgress(progress, at); // the step's clock and years follow the step on the map (at), not the card the scroll is in: past the half way the map
-    // shows the next step's layers but the playback read the clock and the years of the step before, and they stayed
-    // on the next step; at its start
-    if (Math.floor(progress) !== at && story.steps[at]) { const st = story.steps[at]; const grower = (st.modules ?? story.modules).map((m) => allModulesReg[m]).find((m) => m?.epochs);
-      const t = scrubs(st) ? clockAtProgress(st, 0, place.timezone, reducedMotion) : undefined; const base = stepState(story, at, { camera: false });
-      const epoch = st.epochRun && grower?.epochs ? epochAtProgress(grower.epochs.values, 0, reducedMotion) : base.epoch;
-      setState((prev) => { const nt = t ?? base.t ?? prev.t; return prev.t === nt && prev.epoch === epoch ? prev : { ...prev, t: nt, epoch }; }); } overlay.current?.at(i + k); clipAt(i, k); if (at !== i) setDensity(0); } };
+  remote.scroll = (progress, i, share) => {
+    if (!story || video || storyRun || atEnd.current !== null || !(i >= 0 && i < story.steps.length)) return;
+    playback.onScrollProgress(progress, i, share);
+  };
+  remote.end = (share) => {
+    if (!story || video || storyRun || share === atEnd.current) return;
+    const was = atEnd.current; atEnd.current = share;
+    if (share !== null && was === null) playback.readEnding(true);
+    overlay.current?.end(share);
+    if (share === null) playback.readEnding(false);
+  };
+  // the ending left for a step shown by its number, the Video or the play
+  const leaveEnd = () => { if (atEnd.current === null) return; atEnd.current = null; overlay.current?.end(null); playback.readEnding(false); };
+  remote.arrival = (i) => (clipOf && !reducedMotion ? arrivalOf(clipOf, i) : 0);
   remote.run = (on, left = 0) => {
     if (!story || video) return;
-    if (on) { storyFrame(left); setStoryRun(true); setPlay((p) => ({ step: p?.step ?? 0, paused: false })); }
+    if (on) { leaveEnd(); playback.stopReading(); storyFrame(left); setStoryRun(true); setPlay((p) => ({ step: p?.step ?? 0, paused: false })); }
     else { setStoryRun(false); storyFrame(null); setPlay((p) => (p ? { step: p.step, paused: true } : p)); }
   };
   remote.video = (open, from) => {
@@ -252,7 +265,7 @@ function Host({ id, lang, remote, emit, onMap, allSteps = false }: { id: string;
     setStoryRun(false); storyFrame(null);
     if (!open) { setVideo(false); setPlay((p) => (p ? { step: p.step, paused: true } : p)); return; }
     const i = from ?? playRef.current?.step ?? 0;
-    setVideo(true); setPlay({ step: i, paused: false }); showStep(story, i, 3);
+    leaveEnd(); playback.stopReading(); setVideo(true); setPlay({ step: i, paused: false }); showStep(story, i, 3);
   };
   // the story's play ends on its last step (the fly-out to the globe and the end card are the video's)
   useEffect(() => {
@@ -265,11 +278,10 @@ function Host({ id, lang, remote, emit, onMap, allSteps = false }: { id: string;
   // each step's chart in its card on the page (where the page asked for it)
   const [chartAt, setChartAt] = useState<Map<number, HTMLElement>>(() => remote.chartsAt ?? new Map());
   remote.charts = (at) => setChartAt(new Map(at));
-  chartAtRef.current = chartAt;
   const stepCharts = story ? [...chartAt].map(([i, el]) => {
     const [layer, id] = (el.dataset.chart ?? '').split('.');
     const sr = layer ? manifest?.[layer]?.series?.find((x) => x.id === id) : undefined;
-    return sr ? createPortal(<StepChart series={sr} lang={lang} still={reducedMotion} />, el, `chart-${i}`) : null;
+    return sr ? createPortal(<StepChart series={sr} lang={lang} />, el, `chart-${i}`) : null;
   }) : null;
   // the video's card for the page: the colours the video's cards take for the step's theme (its panel at the cards'
   // glass, its text, muted text and key held at AA over it, its line), written on the page for its cards, header and
@@ -333,7 +345,7 @@ function Host({ id, lang, remote, emit, onMap, allSteps = false }: { id: string;
     <>
       <MapView
         place={place} theme={mapTheme} lookTheme={lookTheme} modules={active} time={state.t} projection={state.projection} camera={state.cam}
-        reducedMotion={reducedMotion} drift={!!play && !play.paused} follow={play ? follow : undefined} still={false} home={false}
+        reducedMotion={reducedMotion} drift={!!play && !play.paused} still={false} home={false}
         moment={{ when: null, quakes: [] } as never} cities={[]} onPickCity={() => undefined}
         labels={exportLabels} opacity={mapOpacity} variant={state.variant} epoch={state.epoch} scene={state.scene} storyFx={fx}
         declutter={!!story && !clipShows(story).landmarks} effects={story?.effects} outline={outline}
@@ -342,7 +354,7 @@ function Host({ id, lang, remote, emit, onMap, allSteps = false }: { id: string;
         {...({} as Record<string, never>)}
       />
       {/* the drawn paper over the map in the reading, as the app lays it (app/MapOverlays.tsx MapPapers); the video draws its own */}
-      {looks.drawn.enabled && !clipView && (
+      {looks.drawn.enabled && !clipView && !play?.ending && (
         <DrawnPaper look={looks.drawn} paper={looks.drawn.paper || theme.palette.bg} reducedMotion={reducedMotion} map={mapInst} placeId={place.id} place={place}
           backfill={paperBackfill} window={mapInst ? () => { const p = portalNow(mapInst); return p ? circleOnScreen(mapInst, p) : sheetWindowOnScreen(mapInst, theme); } : undefined}
           trees={{ mapped: place.sources.trees?.kind === 'pmtiles' ? `pmtiles://${paperDataUrl(place.sources.trees.url)}` : undefined, canopy: place.sources['trees-canopy']?.kind === 'pmtiles' ? `pmtiles://${paperDataUrl(place.sources['trees-canopy'].url)}` : undefined }} />
@@ -377,6 +389,8 @@ export interface Scene {
    *  The page shows the same ones (layout/story-page.js pageSteps). */
   /** `all`: every step and panel (a dev build's `?all-steps=1`). */
   shown: { rule: string; of: number; steps: number[]; /** every step and panel asked for (`?all-steps=1`) */ all?: boolean };
+  /** The step fields the scene draws in the cards itself, with the Video's code: the page writes none of them. */
+  docked: readonly string[];
   /** The page's reading: the step's look and the flight to it. */
   show(i: number, running?: boolean, left?: number): void;
   /** Each step's scales (relief) and sources, as the video writes them (after a 'notes' event). */
@@ -386,9 +400,14 @@ export interface Scene {
   relief(): string;
   /** The page's scroll: `progress` in steps (2.4 = 40 % of the way from the third card to the fourth), the step in
    *  view, and the moment of that step's clip drawn over the map (0 its start, 1 its end). */
-  scroll(progress: number, step: number, share?: number, look?: number): void;
-  /* `look`: the step whose look the map takes (its layers, modules, effects), when it is not `step`: the page turns
-   *  the next step's look on as the way to it begins, so its tiles are in when the camera lands. */
+  scroll(progress: number, step: number, share?: number): void;
+  /** The ending's seconds (the fly-out and the end card, as the Video's), 0 without one: the page adds its scroll after
+   *  the last step. */
+  endingSeconds(): number;
+  /** The ending at `share` (0..1) of it; null: back on the last step. */
+  end(share: number | null): void;
+  /** The share of step i after which its camera has arrived: where the page brings a step opened by its number. */
+  arrival(i: number): number;
   /** The steps' charts drawn into the page's elements (step index to element, its `data-chart`). */
   charts(at: Map<number, HTMLElement>): void;
   /** A text with the story's numbers in braces, filled from the place's data; null while the data loads. */
@@ -436,10 +455,13 @@ export async function mountScene(container: HTMLElement, opts: { id?: string; st
   // MapLibre's own north
   if (opts.north !== false) map.addControl(new NavigationControl({ showZoom: false, visualizePitch: true }), 'bottom-right');
   return {
-    map, story, shown: { rule: SHOWN_RULE, of: written.steps.length, steps: keep, all: !!opts.allSteps },
+    map, story, docked: SCENE_FIELDS, shown: { rule: SHOWN_RULE, of: written.steps.length, steps: keep, all: !!opts.allSteps },
     show: (i, running, left) => remote.show?.(i, running, left),
     run: (on, left) => remote.run?.(on, left),
-    scroll: (p, i, k, look) => remote.scroll?.(p, i, k, look),
+    scroll: (p, i, k) => remote.scroll?.(p, i, k),
+    arrival: (i) => remote.arrival?.(i) ?? 0,
+    endingSeconds: () => (hasEnding(story) && !wantsEndTitles(story) ? endingSecondsOf(story, prefersReducedMotion()) : 0),
+    end: (share) => remote.end?.(share),
     charts: (at) => { remote.chartsAt = at; remote.charts?.(at); },
     notes: () => remote.notes ?? [],
     relief: () => reliefNote(map.getTerrain()?.exaggeration, opts.lang === 'ro' ? 'ro' : 'en'),

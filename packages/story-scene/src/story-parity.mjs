@@ -39,6 +39,8 @@ export function declaredModes(story) {
   return out;
 }
 
+/** The homes of the elements the reading draws with the Video's own code. */
+const SHARED = new Set(['map', 'card', 'text']);
 const name = (f) => f.slice(f.indexOf('.') + 1);
 const mentions = (text, key) => new RegExp(`(^|[^\\w$])${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w$]|$)`).test(text);
 
@@ -66,16 +68,18 @@ export function branchLines(text) {
  * `stories`: [{ id, file }] (the story file as published); `registry`: story-parity.json (an entry's `reads`: the name
  * its renderer gives the field, when not its own); `approved`:
  * parity-exceptions.json; `sources`: { [file]: text } (every renderer's source: a field is read when one names it);
- * `panels`: { step, fx, clip } (the reading's map leaves them out: story-overlay.ts STEP_PANELS, FX_PANELS,
- * CLIP_PANELS); `renderers`: the files scanned for per-story branches; `baseline`: { [file]: count }.
+ * `elements`: the Video's elements (core/step-elements.ts STEP_ELEMENTS): those of home map, card and text are drawn in
+ * the reading by the Video's own code; the fields of the others need an entry; `renderers`: the files scanned for per-story branches; `baseline`: { [file]: count }.
  */
-export function storyParity({ stories, registry, approved, sources, panels, renderers = [], baseline = {} }) {
+export function storyParity({ stories, registry, approved, sources, elements = {}, renderers = [], baseline = {} }) {
   const fail = [], gaps = [], branches = [];
   const all = Object.values(sources).join('\n');
   const reg = registry.videoOnly ?? {};
   const allowed = new Map(Object.entries(approved.exceptions ?? {}).flatMap(([ex, e]) => (e.fields ?? []).map((f) => [f, ex])));
-  // every panel the reading's map leaves out is in the registry
-  for (const [scope, list] of Object.entries(panels ?? {})) for (const k of list) if (!reg[`${scope}.${k}`]) fail.push(`registry: ${scope}.${k} is left out of the reading's map (story-overlay.ts) and story-parity.json does not say what draws it`);
+  // a field the shared code draws needs no entry; one the page draws itself (or leaves out) does
+  const shared = new Set(Object.values(elements).filter((e) => SHARED.has(e.home)).flatMap((e) => e.fields));
+  for (const [id, e] of Object.entries(elements)) if (!SHARED.has(e.home)) for (const f of e.fields) if (f.includes('.') && !reg[f] && !shared.has(f)) fail.push(`registry: ${f} (${id}) is left to the page (step-elements.ts, home "${e.home}") and story-parity.json does not say what draws it`);
+  for (const f of Object.keys(reg)) if (shared.has(f) && reg[f].gap) fail.push(`registry: ${f} is a gap, yet step-elements.ts draws it in the reading`);
   // each entry says what draws it, and that renderer still names its field; each exception is in the approved list
   for (const [f, e] of Object.entries(reg)) {
     if (e.story) {

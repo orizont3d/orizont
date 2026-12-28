@@ -112,8 +112,6 @@ interface Props {
   reducedMotion: boolean;
   /** A story is playing: the camera turns slowly between steps (never with reduced motion). */
   drift?: boolean;
-  /** Scroll mode: the camera glides to this target with damping (jumps with reduced motion). */
-  follow?: Camera;
   /** Neighbourhood labels with the inspected layer's value (name + value per feature); replaces the basemap's suburbs. */
   labels?: FeatureCollection;
   /** Opacity per raster module (0-1). */
@@ -200,7 +198,7 @@ export const EXTRUSION_RECOUNT_MS = 5000;
 // The look key's fx without the step's states (moved to map/step-plan.ts, kept here for its importers).
 export { layoutFx } from './step-plan';
 
-export function MapView({ still, place, theme, lookTheme, modules, time, projection, camera, reducedMotion, drift, follow, labels, opacity, variant, epoch, scene, relief = false, storyFx, landmarks, declutter = false, home, moment, globalLayers, cities, onPickCity, onGlobePoint, onSkySpot, onCellPick, groundSky, onGroundClick, effects, outline, label, onCameraChange, onFeatures, onLoading, onContextLost, onContextRestored, snapshot, dioramaSource, splats, exporter, onPick, viewshed, onViewshed, onMap, reveal, go }: Props) {
+export function MapView({ still, place, theme, lookTheme, modules, time, projection, camera, reducedMotion, drift, labels, opacity, variant, epoch, scene, relief = false, storyFx, landmarks, declutter = false, home, moment, globalLayers, cities, onPickCity, onGlobePoint, onSkySpot, onCellPick, groundSky, onGroundClick, effects, outline, label, onCameraChange, onFeatures, onLoading, onContextLost, onContextRestored, snapshot, dioramaSource, splats, exporter, onPick, viewshed, onViewshed, onMap, reveal, go }: Props) {
   // The ring reads the current place's admin sources.
   const placeNow = useRef(place); placeNow.current = place;
   const container = useRef<HTMLDivElement>(null);
@@ -883,7 +881,7 @@ export function MapView({ still, place, theme, lookTheme, modules, time, project
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [time, place.id, theme.id]);
 
-  useCamera(map, rig, latest, go, follow, drift, reducedMotion, place, theme);
+  useCamera(map, rig, latest, go, drift, reducedMotion, place, theme);
   useScaleFigure(map, fxOf(theme).figure, fxOf(theme).figure.color || theme.ui?.['accent-graphic'] || theme.palette.accent, storyFx);
   useDimensions(map, dimensionsOf(fxOf(theme)), place.id, storyFx);
   useWatercolourMap(map, place);

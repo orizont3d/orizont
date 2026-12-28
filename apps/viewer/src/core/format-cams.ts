@@ -19,3 +19,6 @@ export function withFormatCams<S extends Pick<Story, 'steps'>>(story: S, format:
     return { ...st, ...(zoomed(st) as object), ...(dropChart(st) ? { chart: undefined, chartHeadline: undefined, chartDek: undefined } : {}), ...(Array.isArray(c) && c.length >= 5 ? { cam: c as never } : {}), ...(typeof k === 'number' && k > 0 ? { fx: { ...(st.fx as object), circleScale: k } as never } : {}) };
   }) };
 }
+
+/** The clip's format whose cameras a window w x h takes. */
+export const formatOfBox = (w: number, h: number): Format => { const r = w / Math.max(1, h); return r >= 1 ? '16x9' : r >= 0.7 ? '4x5' : '9x16'; };

@@ -106,7 +106,16 @@
         "timecode": {
           "enabled": false
         }
-      }
+      },
+      "short": [
+        {
+          "text": {
+            "en": "What do you hear from your window?",
+            "ro": "Ce auzi tu de la geam?"
+          },
+          "at": 0.3
+        }
+      ]
     },
     {
       "cam": [
@@ -186,6 +195,15 @@
         "zgomot",
         "marea-sunet",
         "cladiri-3d"
+      ],
+      "short": [
+        {
+          "text": {
+            "en": "Piața Unirii, where three roads meet. Higher modeled noise.",
+            "ro": "Piața Unirii, unde se întâlnesc trei drumuri. Mai mult zgomot în model."
+          },
+          "at": 0.3
+        }
       ]
     },
     {
@@ -268,6 +286,15 @@
         "zgomot",
         "marea-sunet",
         "cladiri-3d"
+      ],
+      "short": [
+        {
+          "text": {
+            "en": "Road-class estimate. Not a measurement.",
+            "ro": "Estimare după clasa drumului. Nu măsurătoare."
+          },
+          "at": 1.0
+        }
       ]
     },
     {
@@ -348,6 +375,15 @@
         "zgomot",
         "marea-sunet",
         "cladiri-3d"
+      ],
+      "short": [
+        {
+          "text": {
+            "en": "Gheorgheni, Micro 1-2. Lower in the model.",
+            "ro": "Gheorgheni, Micro 1-2. Mai jos în model."
+          },
+          "at": 1.0
+        }
       ]
     },
     {
@@ -434,7 +470,16 @@
           "enabled": true
         }
       },
-      "fly": 0.5
+      "fly": 0.5,
+      "short": [
+        {
+          "text": {
+            "en": "A sea of sound · {noise-grid.cells} cells of 25 m",
+            "ro": "Marea de sunet · {noise-grid.cells} de celule de 25 m"
+          },
+          "at": 0.5
+        }
+      ]
     },
     {
       "cam": [
@@ -513,7 +558,16 @@
         "4x5": 1
       },
       "chartShare": 0.75,
-      "t": "2026-11-11T06:30"
+      "t": "2026-11-11T06:30",
+      "short": [
+        {
+          "text": {
+            "en": "Roads at 70 dB or more: {noise.loud_streets_km} km · railway apart: {noise.rail_km} km",
+            "ro": "Drumuri de 70 dB sau mai mult: {noise.loud_streets_km} km · calea ferată separat: {noise.rail_km} km"
+          },
+          "at": 0.5
+        }
+      ]
     },
     {
       "cam": [
@@ -525,8 +579,8 @@
       ],
       "duration": 3.5,
       "title": {
-        "en": "What do you hear?",
-        "ro": "Ce auzi?"
+        "en": "What do you hear from your window?",
+        "ro": "Ce auzi tu de la geam?"
       },
       "text": {
         "en": "What do you hear from your window? Day 11 of 30.",
@@ -586,7 +640,42 @@
       "credits": [
         "noise-estimate"
       ],
-      "t": "2026-11-11T06:30"
+      "t": "2026-11-11T06:30",
+      "short": [
+        {
+          "text": {
+            "en": "What do you hear from your window?",
+            "ro": "Ce auzi tu de la geam?"
+          },
+          "at": 0.4
+        }
+      ]
     }
-  ]
+  ],
+  "clip": {
+    "text": "short",
+    "music": {
+      "file": "music/mykola_osennykh-mykola-osennykh-snow-envelops-the-night-470726.mp3",
+      "credit": "Music: Mykola Osennykh (Pixabay)",
+      "license": "Pixabay Content License, ID 470726",
+      "lufs": -29,
+      "fadeIn": 1.0,
+      "at": {
+        "full": 0,
+        "x": 0,
+        "linkedin": 0,
+        "tiktok": 0
+      },
+      "sourceLufs": -17.4,
+      "loop": true
+    },
+    "sourcePlural": false,
+    "lineClear": false,
+    "northWhen": "turned",
+    "cards": [
+      "title",
+      "stamp",
+      "conclusion"
+    ]
+  }
 }

@@ -31,12 +31,14 @@ let sheetFailed = false;
 let pending: Promise<void> | null = null;
 let preparedFor = '';
 let constellation: { id: string; days: number[] }[] = [];
+/** The clip's own day: its box holds the sheet itself. */
+let ownDay = 0;
 /** Every day the clip draws, in order, with its file and its published communities (a group scene's days too). */
 function allDays(steps: StepLike[]): { day: number; strokes: string | null; communities?: string[] }[] {
   const out: { day: number; strokes: string | null; communities?: string[] }[] = [];
   for (const s of steps) {
     const e = s.endTitle; if (!e) continue;
-    for (const r of e.roster ?? []) if (r.day < 30) out.push({ day: r.day, strokes: r.strokes, communities: r.communities });
+    for (const r of e.roster ?? []) if (r.day !== ownDay) out.push({ day: r.day, strokes: r.strokes, communities: r.communities });
     if (e.group) for (const d of e.group.days) out.push({ day: d.day, strokes: d.strokes, communities: d.communities });
     else if (e.day) out.push({ day: e.day, strokes: e.drawing?.strokes ?? null, communities: e.drawing?.communities });
   }
@@ -133,8 +135,9 @@ function drawingOf(fc: { features: Feat[]; frame?: [number, number]; labels?: La
 /** True when the clip is the end titles. */
 export const wantsEndTitles = (clip: { steps: StepLike[] }) => isEndTitles(clip.steps);
 
-export function prepareEndTitles(clip: { id?: string; steps: StepLike[] }, timeoutMs = 20000): Promise<void> {
+export function prepareEndTitles(clip: { id?: string; day?: number; steps: StepLike[] }, timeoutMs = 20000): Promise<void> {
   if (!wantsEndTitles(clip) || typeof fetch === 'undefined') return Promise.resolve();
+  ownDay = clip.day ?? 0;
   const key = allDays(clip.steps).map((d) => d.strokes ?? '').join('|');
   if (preparedFor === key && !pending) return Promise.resolve();
   if (pending && preparedFor === key) return pending;
@@ -924,8 +927,8 @@ function drawPenEndCard(g: Ctx, w: number, h: number, format: EtFormat, steps: S
     g.save(); g.fillStyle = ET_DARK.ground; g.fillRect(x, y, b.w, b.h);
     const d = days.get(b.day);
     if (d && typeof d === 'object') { const tb = thumbOf(b.day, d, u); const s = Math.min(b.w / tb.sw, b.h / tb.sh); g.drawImage(tb.img, tb.sx, tb.sy, tb.sw, tb.sh, b.x - (tb.sw * s) / 2, b.y - (tb.sh * s) / 2, tb.sw * s, tb.sh * s); }
-    else if (b.day === 30) drawSheetIn(g, { x: x + b.w * 0.06, y: y + b.h * 0.06, w: b.w * 0.88, h: b.h * 0.88 }, u * 0.5);
-    g.strokeStyle = b.day === 30 ? ET_COLORS.ink : ET_COLORS.ink2; g.lineWidth = (b.day === 30 ? 1.8 : 1) * u; g.strokeRect(x, y, b.w, b.h);
+    else if (b.day === ownDay) drawSheetIn(g, { x: x + b.w * 0.06, y: y + b.h * 0.06, w: b.w * 0.88, h: b.h * 0.88 }, u * 0.5);
+    g.strokeStyle = b.day === ownDay ? ET_COLORS.ink : ET_COLORS.ink2; g.lineWidth = (b.day === ownDay ? 1.8 : 1) * u; g.strokeRect(x, y, b.w, b.h);
     g.restore();
     gridNumber(g, String(b.day), { x, y, w: b.w, h: b.h }, b.h, u, k);
   }
@@ -949,7 +952,8 @@ function drawPenEndCard(g: Ctx, w: number, h: number, format: EtFormat, steps: S
 }
 
 export const END_CARD_FADE = 0.9;
-export function drawEndTitles(g: Ctx, w: number, h: number, format: EtFormat, steps: StepLike[], time: number, lang: 'en' | 'ro', still = false) {
+export function drawEndTitles(g: Ctx, w: number, h: number, format: EtFormat, steps: StepLike[], time: number, lang: 'en' | 'ro', still = false, day = 0) {
+  ownDay = day;
   const { i, u: t } = sceneAt(steps, time);
   const et = steps[i]?.endTitle;
   // A constant white paper ground (its fibres fixed), the drawing straight on it

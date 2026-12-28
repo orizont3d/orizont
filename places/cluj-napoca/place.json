@@ -128,6 +128,25 @@
       "kind": "geojson",
       "url": "data/cluj-napoca/weather-stations.geojson",
       "credit": "anm"
+    },
+    "streets": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/streets-cf.pmtiles",
+      "credit": "osm"
+    },
+    "trees-canopy": {
+      "kind": "pmtiles",
+      "url": "data/cluj-napoca/trees-canopy.pmtiles",
+      "credit": "chm",
+      "forests": {
+        "ro": "Hoia, Faget",
+        "en": "Hoia, Faget"
+      }
+    },
+    "rivers": {
+      "kind": "geojson",
+      "url": "data/cluj-napoca/rivers-context.geojson",
+      "credit": "osm"
     }
   },
   "modules": [
@@ -294,6 +313,21 @@
       "license": "CC BY 4.0",
       "url": "https://opendata.geo.meteoromania.ro/",
       "tier": "A"
+    },
+    "basin-dem": {
+      "text": "Basin outline: derived from the Copernicus DEM GLO-30 (c) DLR / Airbus, provided under COPERNICUS by the EU and ESA (depressions filled, D8 flow, accumulation on 90 m cells); modelled, approximate",
+      "short": {
+        "ro": "Conturul bazinului: derivat din Copernicus DEM GLO-30 (c) DLR / Airbus, modelat, aproximativ",
+        "en": "Basin outline: derived from Copernicus DEM GLO-30 (c) DLR / Airbus, modeled, approximate"
+      },
+      "license": "free use with attribution (Copernicus DEM licence); the outline is our model",
+      "url": "https://registry.opendata.aws/copernicus-dem/",
+      "tier": "A",
+      "provider": "copernicus",
+      "part": {
+        "ro": "conturul bazinului derivat din DEM (modelat, aproximativ)",
+        "en": "basin outline derived from the DEM (modeled, approximate)"
+      }
     }
   },
   "creditProviders": {

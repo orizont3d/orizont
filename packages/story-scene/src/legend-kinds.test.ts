@@ -68,6 +68,12 @@ describe('legend kinds', () => {
     expect(legendKindProblems(story([{}]), {}).fail).toEqual(['s: no layers for its place p']);
   });
 
+  it("an area the story draws itself is kind fill; shape square is the access symbol", () => {
+    const row = (x: object) => legendKindProblems(story([{ key: { items: [{ label: { en: 'A' }, color: '#111', ...x }] } }]), { p: place }).fail;
+    expect(row({ kind: 'fill' })).toEqual([]);
+    expect(row({ shape: 'square' })).toEqual([expect.stringContaining("an area is kind: 'fill'")]);
+  });
+
   it("reads a library story's x- fields", () => {
     const s = fromLibraryStory({ id: 'x', 'x-place': 'p', steps: [{ 'x-key': { items: [] }, 'x-modules': ['roads'] }] });
     expect(s).toEqual({ id: 'x', place: 'p', steps: [{ key: { items: [] }, modules: ['roads'], fx: {} }] });

@@ -10,8 +10,10 @@ export function serveData(dir: string): Plugin {
     name: 'serve-data',
     apply: 'serve',
     configureServer(server) {
-      const music = resolve(root, '..', '..', 'music');
-      server.middlewares.use('/__music', (req, res, next) => {
+      // the stories' tracks: the checkout's own music/ folder, else the one beside the checkout; the Story page asks for
+      // music/<file>, the Video for /__music/<file>
+      const music = [resolve(root, '..', 'music'), resolve(root, '..', '..', 'music')].find((d) => existsSync(d)) ?? resolve(root, '..', 'music');
+      for (const at of ['/__music', '/music']) server.middlewares.use(at, (req, res, next) => {
         const file = resolve(join(music, decodeURIComponent((req.url ?? '').split('?')[0])));
         if (!file.startsWith(music + sep) || !existsSync(file) || !statSync(file).isFile()) return next();
         const size = statSync(file).size;

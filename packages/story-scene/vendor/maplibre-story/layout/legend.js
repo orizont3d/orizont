@@ -69,31 +69,29 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
     const dark = col(hs.paint?.["hillshade-shadow-color"], "#000"), light = col(hs.paint?.["hillshade-highlight-color"], it.color);
     return h("span", { class: "lg-sw", style: `background:linear-gradient(135deg, ${light} 0%, ${light} 30%, ${dark} 100%)` });
   };
+  // a step with nothing to explain has no box
   const show = (i) => {
+    box.style.display = "";
     // a drawn sheet over the whole map: the map's layers under it are not seen, so they are not listed (they showed
     // "Buildings in 3D" over a sheet with none)
     const dr = story.steps[i]["x-effects"]?.drawn;
     if (dr?.enabled && (dr.sheet ?? 1) >= 0.9) {
-      body.replaceChildren(h("p", { class: "lg-note" }, lang === "ro" ? "La acest pas, o foaie desenată acoperă harta: straturile de sub ea nu se văd." : "On this step a drawn sheet covers the map: the layers under it are not seen."));
+      body.replaceChildren(); box.style.display = "none";
       return;
     }
     // a module the step keeps loaded but at opacity 0 is not seen: not listed
     const op = story.steps[i]["x-opacity"] ?? {};
     const mods = (story.steps[i]["x-modules"] ?? []).filter((m) => op[m] !== 0);
     // a step that draws the buildings in one color or with their facades does not color them by height: the height
-    // classes are not listed, the note says how they are drawn
+    // classes are not listed
     const fx = story.steps[i]["x-effects"] ?? {};
     // a step without modules may still draw on the map through its effects
-    const drawsOwn = Object.entries(fx).some(([k, v]) => !/^(clipMap|timecode|chartBox|frameNote|legendNone|legend|stepLegend|soundLegend|scaleBar|lensFlare|grade|light|sky|fog|camera)$/.test(k) && v && (typeof v !== "object" || v.enabled !== false));
+    const drawsOwn = Object.entries(fx).some(([k, v]) => !/^(clipMap|timecode|chartBox|frameNote|legendNone|legend|stepLegend|stepLegendAfter|soundLegend|scaleBar|lensFlare|grade|light|sky|fog|camera)$/.test(k) && v && (typeof v !== "object" || v.enabled !== false));
     // how the map draws the buildings on this step, its theme included (the scene knows it): the height classes
     // only where they are colored by height
     const bl = scene?.buildings?.(i) ?? { mode: fx.extrusion?.mode ?? "ramp", facades: !!fx.realFacade?.enabled, ink: false };
     const facades = bl.facades, mono = !facades && (bl.ink || bl.mode !== "ramp");
     const notByHeight = (m) => m === "cladiri-3d" && (mono || facades);
-    const ownLook = facades
-      ? (lang === "ro" ? "La acest pas clădirile sunt desenate cu fațadele lor, nu colorate după înălțime." : "On this step the buildings are drawn with their facades, not colored by height.")
-      : bl.mode === "use" ? (lang === "ro" ? "La acest pas clădirile sunt colorate după folosință, nu după înălțime." : "On this step the buildings are colored by use, not by height.")
-      : (lang === "ro" ? "La acest pas clădirile au o singură culoare, nu sunt colorate după înălțime." : "On this step the buildings are drawn in one color, not colored by height.");
     // the step's own key from the video (x-key: its title, its colors, its note) and its legend (fx.stepLegend), first:
     // the video named the step's colors there, the module's classes alone did not match the map
     const key = story.steps[i]["x-key"], sl = fx.stepLegend;
@@ -122,7 +120,8 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
       key.colors?.length ? h("div", { class: "lg-ramp" }, h("span", { class: "lg-ramp-bar", style: `background:linear-gradient(90deg, ${key.colors.join(", ")})` }),
         h("span", { class: "lg-ramp-ends" }, h("span", {}, filled(t(key.low, lang))), h("span", {}, filled(t(key.high, lang))))) : null,
       keyNote(key) ? h("p", { class: "lg-note" }, keyNote(key)) : null));
-    if (sl) own.push(h("section", { class: "lg-mod lg-key" },
+    // (`fx.stepLegendAfter`: the legend that takes its place later in the step, under it)
+    for (const sl of [fx.stepLegend, fx.stepLegendAfter].filter(Boolean)) own.push(h("section", { class: "lg-mod lg-key" },
       sl.title ? h("p", { class: "lg-head" }, filled(t(sl.title, lang))) : null,
       // the module legends' labels filled with the place's numbers as every other label here; a label still missing a
       // number is left out until the numbers come
@@ -130,29 +129,39 @@ export function buildLegend(container, map, player, story, place, lang, notes = 
         ...(sl.extra ?? []).filter((it) => it.label).map((it) => [it, filled(t(it.label, lang))]).filter(([, l]) => l).map(([it, l]) => h("li", {}, it.color ? swatch(it) : null, l)))));
     const snd = fx.soundLegend?.kind ? soundKey(fx.soundLegend, lang) : null;
     if (snd) own.push(snd);
-    const shownBy = new Set(sl?.modules ?? []);
+    const shownBy = new Set([...(sl?.modules ?? []), ...(fx.stepLegendAfter?.modules ?? [])]);
     // the video showed no module legend on this step (fx.legendNone), or the step's key already names the colors
     // (the key and the same module twice): the module legends are left out, with their titles
     const explained = fx.legendNone === true || !!(key && key.items?.length) || !!snd || rows.length > 0;
     const head = (m) => h("p", { class: "lg-head" }, filled(t(place.titles?.[m], lang)) || m);
     // a layer's title with what it explains under it; none for a title with nothing under it
+    // layers read on one scale (the same words and colors, as the streets' noise and its sea of sound) have it once,
+    // under both titles
+    const itemsOf = (m) => (place.legends?.[m] ?? []).filter((it) => it.color).map((it) => [it, filled(t(it.label, lang))]).filter(([, l]) => l);
+    const scaleOf = (m) => (notByHeight(m) ? "" : JSON.stringify(itemsOf(m).map(([it, l]) => [it.color, l])));
+    const listed = mods.filter((m) => !shownBy.has(m));
+    const sameScale = (m) => { const k = scaleOf(m); return k && k !== "[]" ? listed.filter((n) => scaleOf(n) === k) : [m]; };
     const section = (m) => {
       if (explained) return null;
-      if (notByHeight(m)) return h("section", { class: "lg-mod" }, head(m), h("p", { class: "lg-note" }, ownLook));
-      const items = (place.legends?.[m] ?? []).filter((it) => it.color).map((it) => [it, filled(t(it.label, lang))]).filter(([, l]) => l);
-      return items.length ? h("section", { class: "lg-mod" }, head(m), h("ul", { class: "lg-list" }, ...items.map(([it, l]) => h("li", {}, shade(m, it) ?? swatch(it), l)))) : null;
+      const same = sameScale(m);
+      if (same[0] !== m) return null;
+      // buildings not colored by height have nothing to explain here
+      if (notByHeight(m)) return null;
+      const items = itemsOf(m);
+      return items.length ? h("section", { class: "lg-mod" }, ...same.map(head), h("ul", { class: "lg-list" }, ...items.map(([it, l]) => h("li", {}, shade(m, it) ?? swatch(it), l)))) : null;
     };
-    const sections = mods.filter((m) => !shownBy.has(m)).map(section).filter(Boolean);
+    const sections = listed.map(section).filter(Boolean);
     // a step whose layers have nothing to explain names them, so the box is not empty
-    const names = own.length || sections.length ? [] : mods.map((m) => h("section", { class: "lg-mod" }, head(m)));
+    const names = own.length || sections.length ? [] : mods.filter((m) => !notByHeight(m)).map((m) => h("section", { class: "lg-mod" }, head(m)));
     body.replaceChildren(...own, ...(mods.length ? [...sections, ...names]
       : own.length ? [] : [h("p", { class: "lg-note" }, drawsOwn
-        ? (lang === "ro" ? "Semnele de pe hartă la acest pas sunt desenate de povestea însăși; textul pasului le explică." : "The marks on the map at this step are drawn by the story itself; the step's text explains them.")
+        ? (lang === "ro" ? "Semnele de pe hartă sunt explicate în text." : "The marks on the map are explained in the text.")
         : (lang === "ro" ? "Doar harta de bază la acest pas." : "Only the base map on this step."))]));
     // the step's scales (the relief's exaggeration), after what the box already says; the sources stay in the credits
     // at the foot of the page
     const line = scaleLine(i, saidOf());
     if (line) body.append(h("p", { class: "lg-note lg-scale" }, line));
+    if (!body.childElementCount) box.style.display = "none";
   };
   // The relief's part is the map's own, as it draws it now (scene.relief, the words of the map's foot); the scene's
   // other scales after it. The line follows the terrain as a lift runs. A factor the box already writes is not written

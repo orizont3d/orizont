@@ -1,63 +1,18 @@
 {
- "about": "Every element the Video draws, and what draws it in the reading: a renderer of the page or the scene (story: the file, which must name the field), an exception of the approved list (parity-exceptions.json), or a gap with its size (S under an hour, M a few hours, L a day or more) and what is missing. The gate (story-parity.mjs) fails on a field no renderer reads, on a panel the reading leaves out that is not listed here, on a renderer that no longer names its field, on a declared mode its exception does not allow, and on a new per-story branch in the renderers; the gaps are listed (report mode) until they are closed, then the mode is block. `tooling`: fields the clip-making scripts read, not a renderer (the file must name the field). `branchBaseline`: the per-story lines each renderer has today; one more fails.",
- "mode": "report",
+ "about": "What the reading does not draw with the Video's own code. The elements and where each goes are in apps/viewer/src/core/step-elements.ts: those of home map, card and text are drawn by the shared code and need no entry here. The others have one: a renderer of the page (story: the file, which must name the field), an exception of the approved list (parity-exceptions.json), or a gap with its size (S under an hour, M a few hours, L a day or more) and what is missing. The gate (story-parity.mjs) fails on a field no renderer reads, on an element left to the page that is not listed here, on a renderer that no longer names its field, on a declared mode its exception does not allow, and on a new per-story branch in the renderers; mode block: a gap fails too (report: gaps are only listed). `tooling`: fields the clip-making scripts read, not a renderer (the file must name the field). `branchBaseline`: the per-story lines each renderer has today; one more fails.",
+ "mode": "block",
  "videoOnly": {
-  "step.overlay": {
-   "story": "packages/story-scene/vendor/maplibre-story/layout/story-page.js",
-   "what": "the card's own lines (x-overlay)",
-   "reads": "x-overlay"
+  "story.objective": {
+   "exception": "title",
+   "what": "the Video's title card; the page opens with the title"
   },
-  "step.people": {
-   "gap": "S",
-   "what": "day 4's people row: a row of figures in the card"
-  },
-  "step.figure": {
-   "story": "packages/story-scene/vendor/maplibre-story/layout/story-page.js",
-   "what": "the card's figure (x-figure)"
-  },
-  "step.featureCard": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "featureCard"
-  },
-  "step.heartCard": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "heartCard"
-  },
-  "step.photoCard": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "photoCard"
-  },
-  "step.districtPack": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "districtPack"
-  },
-  "step.walkClock": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "walkClock"
-  },
-  "step.unitDots": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "unitDots"
-  },
-  "step.kitCard": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "kitCard"
-  },
-  "step.elevation": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "elevation"
+  "story.challenge": {
+   "exception": "title",
+   "what": "the Video's title card; the page opens with the title"
   },
   "step.profile": {
    "story": "packages/story-scene/src/page/card-panels.js",
    "what": "profile"
-  },
-  "step.petitionPack": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "petitionPack"
-  },
-  "step.historyCard": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "historyCard"
   },
   "step.ask": {
    "story": "packages/story-scene/src/page/card-panels.js",
@@ -73,50 +28,6 @@
    "exception": "key",
    "what": "the Video's key card; the page's legend lists its items (legend.js x-key)"
   },
-  "step.epochBar": {
-   "gap": "S",
-   "what": "the epoch's colour bar (the card writes the year only)"
-  },
-  "step.chapter": {
-   "gap": "S",
-   "what": "the chapter's title and kicker: a line over the card's title"
-  },
-  "step.chapterTitle": {
-   "gap": "S",
-   "what": "as chapter"
-  },
-  "step.info": {
-   "story": "packages/story-scene/vendor/maplibre-story/layout/story-page.js",
-   "what": "the card's info line (x-info)"
-  },
-  "step.register": {
-   "gap": "S",
-   "what": "day 16's source register: in the page's credits, or a proposed exception (the sources row)"
-  },
-  "step.label": {
-   "gap": "S",
-   "what": "the label's technique line (the card writes its name only)"
-  },
-  "step.follow": {
-   "gap": "S",
-   "what": "the followed model's marks on the frame (the camera follows in both)"
-  },
-  "step.subtitle": {
-   "gap": "S",
-   "what": "not in a published story"
-  },
-  "step.heroFigure": {
-   "gap": "S",
-   "what": "not in a published story"
-  },
-  "fx.pitches": {
-   "story": "packages/story-scene/vendor/maplibre-story/layout/story-page.js",
-   "what": "the pitches line (x-effects.pitches)"
-  },
-  "fx.greenWaterfall": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "greenWaterfall"
-  },
   "fx.scaleBar": {
    "exception": "scale",
    "what": "the Video's scale"
@@ -129,50 +40,6 @@
    "story": "packages/story-scene/vendor/maplibre-story/layout/legend.js",
    "what": "soundLegend"
   },
-  "fx.stepLegendAfter": {
-   "gap": "S",
-   "what": "the legend that comes later in the step"
-  },
-  "fx.miniGlobe": {
-   "gap": "S",
-   "what": "day 5's mini globe"
-  },
-  "fx.trailList": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "trailList"
-  },
-  "fx.scaleCounter": {
-   "gap": "S",
-   "what": "the zoom rail with its tiles and objects lines (the card writes one line)"
-  },
-  "fx.chartBox": {
-   "story": "packages/story-scene/src/scene/story-overlay.ts",
-   "what": "the chart, copied into the card (chartBox: its place on the frame)"
-  },
-  "fx.chart2": {
-   "gap": "M",
-   "what": "day 16's second chart, its own shape"
-  },
-  "fx.infoAfter": {
-   "gap": "S",
-   "what": "day 16's info line after the step's middle"
-  },
-  "fx.frameNote": {
-   "story": "packages/story-scene/vendor/maplibre-story/layout/story-page.js",
-   "what": "the frame's note (x-effects.frameNote)"
-  },
-  "fx.timecode": {
-   "gap": "S",
-   "what": "the timecode, or a proposed exception (a device of the film)"
-  },
-  "fx.clujSlide": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "clujSlide"
-  },
-  "fx.areaSquares": {
-   "story": "packages/story-scene/src/page/card-panels.js",
-   "what": "areaSquares"
-  },
   "fx.quizMap": {
    "story": "packages/story-scene/src/page/card-panels.js",
    "what": "quizMap"
@@ -181,173 +48,42 @@
    "story": "packages/story-scene/src/page/card-panels.js",
    "what": "askMap"
   },
-  "fx.projectionExplorer": {
-   "gap": "M",
-   "what": "day 22's projection explorer"
-  },
-  "fx.northDiagram": {
-   "gap": "M",
-   "what": "day 22's north diagram"
-  },
   "fx.clipMap": {
    "exception": "legendCard",
    "what": "the Video's legend card (clipMap.legend)"
-  },
-  "fx.weatherDance": {
-   "gap": "S",
-   "what": "the weather card"
-  },
-  "clip.weather": {
-   "gap": "S",
-   "what": "the weather card, or a proposed exception"
-  },
-  "clip.timecode": {
-   "gap": "S",
-   "what": "as fx.timecode"
-  },
-  "clip.yearCounter": {
-   "gap": "S",
-   "what": "the year counter (the card writes the year for an epoch run)"
-  },
-  "clip.chapterLabel": {
-   "gap": "S",
-   "what": "as step.chapter"
-  },
-  "clip.chapterOnFirst": {
-   "gap": "S",
-   "what": "as step.chapter"
-  },
-  "clip.furniture": {
-   "gap": "M",
-   "what": "day 21's tourist furniture: the ride and its legend rows are in the reading; the zone card, the overview and country maps, the map labels, the photo bubbles, the circuit and the pointer are not"
-  },
-  "clip.ringThumbs": {
-   "gap": "S",
-   "what": "the ring of thumbnails"
   },
   "clip.north": {
    "exception": "north",
    "what": "the Video's north arrow; the page has MapLibre's own"
   },
-  "clip.intro": {
-   "gap": "S",
-   "what": "the Video's intro, or a proposed exception (the page opens on its title)"
-  },
-  "clip.opening": {
-   "gap": "S",
-   "what": "the opening globe, or a proposed exception"
-  },
-  "clip.ending": {
-   "gap": "L",
-   "what": "the end card and the fly out: the reading stops on the last step"
-  },
-  "clip.endTitles": {
-   "gap": "L",
-   "what": "as clip.ending"
-  },
-  "clip.everyStep": {
-   "gap": "S",
-   "what": "a clip option for every step"
-  },
-  "clip.zoneMap": {
-   "gap": "M",
-   "what": "day 21's zone map and its card"
-  },
-  "fx.rideReveal": {
-   "story": "apps/viewer/src/ui/clip-minimap.ts",
-   "what": "drawStepRide, called by the Video's frame and by the reading's overlay (story-overlay.ts)"
-  },
-  "fx.rideLine": {
-   "story": "apps/viewer/src/ui/clip-minimap.ts",
-   "what": "drawStepRide, called by the Video's frame and by the reading's overlay (story-overlay.ts)"
-  },
-  "fx.rideSpeed": {
-   "story": "apps/viewer/src/ui/clip-minimap.ts",
-   "what": "drawStepRide, called by the Video's frame and by the reading's overlay (story-overlay.ts)"
-  },
-  "fx.rideFilm": {
-   "story": "apps/viewer/src/ui/clip-minimap.ts",
-   "what": "drawStepRide, called by the Video's frame and by the reading's overlay (story-overlay.ts)"
-  },
   "fx.legend": {
    "story": "packages/story-scene/src/scene/host.tsx",
    "what": "scene.legend(i): the Video's legend rows in Layers and legend"
   },
-  "fx.labels": {
-   "gap": "M",
-   "what": "as clip.furniture (map labels)"
+  "fx.stepLegendAfter": {
+   "story": "packages/story-scene/vendor/maplibre-story/layout/legend.js",
+   "what": "the legend that comes later in the step, under the first"
   },
-  "fx.isoLabels": {
-   "gap": "M",
-   "what": "as clip.furniture"
+  "step.image": {
+   "story": "packages/story-scene/src/page/card-panels.js",
+   "what": "the step's picture or film, with its text and its player"
   },
-  "fx.minorLabels": {
-   "gap": "M",
-   "what": "as clip.furniture"
+  "step.veduta": {
+   "story": "packages/story-scene/src/page/card-panels.js",
+   "what": "the old view, with its text"
   },
-  "fx.photoIds": {
-   "gap": "M",
-   "what": "as clip.furniture (photo bubbles)"
+  "step.modules": {
+   "story": "packages/story-scene/vendor/maplibre-story/layout/legend.js",
+   "what": "the layers' legends",
+   "reads": "x-modules"
   },
-  "fx.photoIdsTall": {
-   "gap": "M",
-   "what": "as clip.furniture"
+  "step.credits": {
+   "story": "packages/story-scene/src/format.ts",
+   "what": "the card's source line"
   },
-  "fx.photosAt": {
-   "gap": "M",
-   "what": "as clip.furniture"
-  },
-  "fx.castel": {
-   "gap": "M",
-   "what": "as clip.furniture (the 3D castle is drawn in both)"
-  },
-  "fx.circuit": {
-   "gap": "M",
-   "what": "as clip.furniture"
-  },
-  "fx.pointTo": {
-   "gap": "M",
-   "what": "as clip.furniture"
-  },
-  "fx.trailZone": {
-   "gap": "M",
-   "what": "as clip.furniture (the zone's shading is drawn in both)"
-  },
-  "fx.leaderLabels": {
-   "gap": "M",
-   "what": "day 15's leader and section labels: they need the map's projection on the reading's frame"
-  },
-  "fx.convergenceField": {
-   "gap": "S",
-   "what": "the on-map form (the inset is drawn)"
-  },
-  "fx.lensFlare": {
-   "gap": "S",
-   "what": "the sun's flare: it needs the clock on the reading's frame"
-  },
-  "fx.sunWarmth": {
-   "gap": "S",
-   "what": "as lensFlare"
-  },
-  "story.card": {
-   "gap": "M",
-   "what": "the Video's title, number, fact and conclusion cards; or a proposed exception (the page's header and card texts)"
-  },
-  "story.objective": {
-   "gap": "M",
-   "what": "as story.card"
-  },
-  "story.challenge": {
-   "gap": "M",
-   "what": "as story.card"
-  },
-  "story.flyOutLabels": {
-   "gap": "L",
-   "what": "as clip.ending"
-  },
-  "clip.minorLabelsTall": {
-   "gap": "M",
-   "what": "as clip.furniture (the tall format's map names)"
+  "step.compass": {
+   "exception": "north",
+   "what": "the Video's north arrow; the page has MapLibre's own"
   }
  },
  "tooling": {
@@ -356,14 +92,5 @@
   "story.postedWide": "apps/viewer/scripts/pack-plan.mjs",
   "clip.maxSeconds": "apps/viewer/scripts/clips.mjs"
  },
- "branchBaseline": {
-  "apps/viewer/src/core/series-cards.ts": 1,
-  "apps/viewer/src/core/video-timeline/number-step-of.ts": 1,
-  "apps/viewer/src/ui/ClipPreview.tsx": 3,
-  "apps/viewer/src/ui/clip-overlay/cities-draw.ts": 3,
-  "apps/viewer/src/ui/clip-overlay/draw-clip-frame.ts": 7,
-  "apps/viewer/src/ui/clip-overlay/end-title-draw.ts": 3,
-  "apps/viewer/src/ui/clip-source.ts": 1,
-  "packages/story-scene/vendor/maplibre-story/layout/story-settings.js": 1
- }
+ "branchBaseline": {}
 }

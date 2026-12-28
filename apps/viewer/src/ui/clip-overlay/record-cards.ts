@@ -12,8 +12,13 @@ import { type Cue } from '../../core/subtitles';
 import { type CloudSnapshot } from '../../core/real-clouds';
 import { type Platform } from '../../core/video-timeline';
 import { type Box } from '../../map/clip-declutter';
+import { type ElementId } from '../../core/step-elements';
 
 
+
+/** Where a frame's elements are drawn, each by its name: given by Story (its map, its card), none on the Video's frame,
+ *  where every element is drawn on the frame itself. An element left out returns nothing. */
+export interface FrameSurface { draw<T>(id: ElementId, on: Ctx, draw: (g: Ctx) => T): T | undefined }
 
 /** Everything a frame's overlays are drawn from; all of it a function of the clip's time, so the export and the
  *  preview draw the same frame. */
@@ -64,6 +69,8 @@ export interface ClipFrame {
   /** MapLibre's quiz popup copied into the frame (map/dom-pop-raster.ts), its box as shares. */
   popupImage?: { img: CanvasImageSource; x: number; y: number; w: number; h: number } | null;
   cursor?: { x: number; y: number; ring: number | null; press: boolean; hand?: boolean } | null;
+  /** Story's surface; the Video has none. */
+  surface?: FrameSurface;
   /** The ending's frames: the short line is drawn on its own (drawClipLine), over the cards' fade-out. */
   ending?: boolean;
   /** Filled with the boxes of the cards drawn in this frame (their glass), in the frame's pixels, for the map to keep

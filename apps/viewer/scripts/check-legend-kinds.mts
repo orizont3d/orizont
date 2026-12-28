@@ -3,33 +3,28 @@
 // packages/story-scene/src/legend-kinds.mjs. Fails on a mismatch, and on a mark the story draws itself (a Three or
 // custom layer, an effect) whose entry declares no kind; lists, without failing, the key items that name no layer
 // and declare no kind (their geometry cannot be told from the data). Run: vite-node scripts/check-legend-kinds.mts
-// (in check:public and pre-play)
-import { existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+// (in check:public and pre-play); with
+// --here: the stories of this checkout (gate-stories.ts)
+import { resolve } from 'node:path';
 import { pagePlace, storyModules } from '@od/story-scene/page/place';
 import { legendKindProblems } from '../../../packages/story-scene/src/legend-kinds.mjs';
 import { loadContent } from '../src/core/load-content';
 import { places, resolveTheme } from '../src/core/config';
 import { modules as allModules } from '../src/core/modules';
-import { publicStory } from './public-story-cut.ts';
+import { gateStories } from './gate-stories.ts';
 
 type Step = { key?: { items?: unknown[] }; modules?: string[]; fx?: Record<string, unknown> };
 type File = { id: string; place: string; theme?: string; modules?: string[]; steps: Step[] };
 
 const root = resolve(import.meta.dirname, '../../..');
-const listed = (JSON.parse(readFileSync(resolve(import.meta.dirname, 'published-stories.json'), 'utf8')) as { stories: Record<string, unknown> | string[] }).stories;
-// the published stories, plus any story named on the command line (one not published yet)
-const ids = [...new Set([...(Array.isArray(listed) ? listed : Object.keys(listed)), ...process.argv.slice(2)])];
+const { stories: files, missing } = gateStories(root, process.argv.slice(2));
 await loadContent();
 
-const missing: string[] = [];
 const stories: { id: string; place: string; steps: Step[] }[] = [];
 const pagePlaces: Record<string, { layers: Record<string, unknown[]>; legends: Record<string, unknown[]> }> = {};
-for (const id of ids) {
-  const src = join(root, 'stories', `${id}.json`);
-  const file = existsSync(src) ? (publicStory(root, JSON.parse(readFileSync(src, 'utf8'))).story as unknown as File) : null;
-  const place = file ? places[file.place] : undefined;
-  if (!file || !place) { missing.push(`${id}: published, but there is no story file or place for it`); continue; }
+for (const { id, file: raw } of files) {
+  const file = raw as unknown as File, place = places[file.place];
+  if (!place) { missing.push(`${id}: there is no place for it`); continue; }
   let theme = resolveTheme(place.defaultTheme);
   try { theme = resolveTheme(file.theme as never); } catch { /* the place's own, as the route */ }
   // each story's own modules, under its own theme (a legend's colors follow the theme)
@@ -53,4 +48,4 @@ if (problems.length) {
   if (problems.length > 60) console.error(`      (+${problems.length - 60} more)`);
   process.exit(1);
 }
-console.log(`PASS  the legend draws each entry as the map does: ${ids.length} stories and the modules of their places`);
+console.log(`PASS  the legend draws each entry as the map does: ${files.length} stories and the modules of their places`);

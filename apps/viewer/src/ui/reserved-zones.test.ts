@@ -131,7 +131,7 @@ describe('nothing in the platforms\' zones', () => {
     it(`${v.name}: every line of the end card, and the signature`, () => {
       {
         for (const lang of ['en', 'ro'] as const) {
-          const a: EndAssets = { day: 1, lang, globe: null, thumbs: [], themes: Array.from({ length: 30 }, () => 'Points'), weight: '98,685 trees · 41 MB of open data', source: 'OpenStreetMap contributors (ODbL)', constellation: null, logo: { width: 600, height: 140 } as ImageBitmap, captions };
+          const a: EndAssets = { day: 1, lang, globe: null, thumbs: [], themes: Array.from({ length: 30 }, () => 'Points'), source: 'OpenStreetMap contributors (ODbL)', constellation: null, logo: { width: 600, height: 140 } as ImageBitmap, captions };
           const r = recorder(w, h); drawEndCard(r.g, w, h, format, 3, a, colors);
           const text = r.boxes.filter((b) => b.what !== 'image' || b.h < h * 0.1);
           expect(text.length).toBeGreaterThanOrEqual(5);

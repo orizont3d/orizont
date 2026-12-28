@@ -153,6 +153,16 @@
           260,
           68
         ]
+      ],
+      "short": [
+        {
+          "text": {
+            "ro": "O zi fierbinte de iulie în Cluj-Napoca. Pe unde poți merge la umbră?",
+            "en": "A hot July day in Cluj-Napoca. Where can you walk in the shade?"
+          },
+          "at": 0.5,
+          "to": 9.6
+        }
       ]
     },
     {
@@ -349,7 +359,17 @@
         "ro": "Ponderea din lungimea străzilor în umbră, oră cu oră, 15 iulie 2026. Estimat.",
         "en": "Share of street length in shade, hour by hour, 15 July 2026. Estimated."
       },
-      "chartIn": 0.6
+      "chartIn": 0.6,
+      "short": [
+        {
+          "text": {
+            "ro": "De dimineața până seara, umbra se mută.",
+            "en": "From morning to evening, the shade moves."
+          },
+          "at": 0.6,
+          "to": 17.1
+        }
+      ]
     },
     {
       "cam": [
@@ -526,7 +546,17 @@
       "info": {
         "en": "OpenStreetMap, Meta / WRI canopy, ESA WorldCover · streets without tree shade at noon, estimated",
         "ro": "OpenStreetMap, coronament Meta / WRI, ESA WorldCover · străzi fără umbră de copac la amiază, estimat"
-      }
+      },
+      "short": [
+        {
+          "text": {
+            "ro": "{missing-trees.km_low_tree_worldcover_full_sun} km de străzi aproape fără umbră de copac la amiază.",
+            "en": "{missing-trees.km_low_tree_worldcover_full_sun} km of streets with almost no tree shade at noon."
+          },
+          "at": 0.5,
+          "to": 12.1
+        }
+      ]
     },
     {
       "cam": [
@@ -700,7 +730,17 @@
           68
         ]
       ],
-      "capsScale": 2.5
+      "capsScale": 2.5,
+      "short": [
+        {
+          "text": {
+            "ro": "Fiecare stradă, comparată cu restul orașului. O estimare.",
+            "en": "Each street compared with the rest of the city. An estimate."
+          },
+          "at": 0.5,
+          "to": 6.1
+        }
+      ]
     },
     {
       "cam": [
@@ -867,7 +907,17 @@
         "copaci-lipsa": 0,
         "copaci-lipsa-umbra": 0
       },
-      "fly": 0.5
+      "fly": 0.5,
+      "short": [
+        {
+          "text": {
+            "ro": "Copaci desenați pe străzile însorite. Nu un plan.",
+            "en": "Trees drawn on sunny streets. Not a plan."
+          },
+          "at": 0.3,
+          "to": 8.6
+        }
+      ]
     },
     {
       "cam": [
@@ -998,7 +1048,55 @@
         "copaci-lipsa-umbra": 0
       },
       "t": "2026-07-15T19:30",
-      "modelNote": false
+      "modelNote": false,
+      "short": [
+        {
+          "text": {
+            "ro": "Ce stradă ai umbri prima?",
+            "en": "Which street would you shade first?"
+          },
+          "at": 0.5,
+          "to": 5.6
+        }
+      ]
     }
-  ]
+  ],
+  "clip": {
+    "text": "short",
+    "music": {
+      "file": "music/bazuashvili-dream-of-rain-202796.mp3",
+      "credit": "Music: Daniel Bazuashvili (Pixabay)",
+      "license": "Pixabay Content License, ID 202796",
+      "fadeIn": 1,
+      "at": {
+        "full": 0,
+        "x": 0,
+        "linkedin": 0,
+        "tiktok": 0
+      }
+    },
+    "climax": 2,
+    "north": false,
+    "endSources": {
+      "en": "OpenStreetMap contributors (ODbL) · Meta and WRI canopy height 2024 (CC BY 4.0) · ESA WorldCover 2021 (CC BY 4.0) · Overture Maps buildings",
+      "ro": "Contribuitorii OpenStreetMap (ODbL) · Meta și WRI, înălțimea coronamentului 2024 (CC BY 4.0) · ESA WorldCover 2021 (CC BY 4.0) · Clădiri Overture Maps"
+    },
+    "chartCard": "kit",
+    "layout": "harta-turistica",
+    "chapterLabel": "kicker",
+    "chapterOnFirst": true,
+    "safeBottomFor": {
+      "4x5": 0.06,
+      "9x16": 0.19
+    },
+    "lineScaleFor": {
+      "4x5": 0.8,
+      "9x16": 0.9
+    },
+    "cards": [
+      "title",
+      "stamp",
+      "conclusion"
+    ]
+  }
 }

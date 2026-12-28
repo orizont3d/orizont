@@ -147,6 +147,7 @@ function prepare(place: Place, fx: Record<string, unknown> | undefined, key: str
   return prepared.get(k)!;
 }
 
+const warned = new WeakSet<Place>();
 let lastPlace: Place | null = null;
 let queued: (Record<string, unknown> | undefined)[] = [];
 /** The clip's steps' tree looks prepared ahead (ui/ClipPreview.tsx at the clip's start), one after the other, so
@@ -173,6 +174,7 @@ export async function setStreetTrees(m: MLMap, place: Place, theme: Pick<Theme, 
   const look = streetTreesLook(fx), url = place.sources.streets?.url;
   const has = layerOf.get(m);
   const key = streetTreesKey(fx);
+  if (look.enabled && !url && !warned.has(place)) { warned.add(place); console.warn(`${place.id ?? 'place'}: fx.streetTrees draws nothing, the place has no "streets" source`); }
   if (!look.enabled || !url || key === null) { if (has) treesGone(has.key); hideOrDrop(m, ID, 'streetTrees', () => { if (has && m.getLayer(ID)) m.removeLayer(ID); layerOf.delete(m); }); return; }
   // With `?f=gpu-tier` the far trees turn to cards sooner on a low tier (core/gpu-tier.ts treeLodAt); without the
   // flag the level read is 0 and the look is the story's, as before.

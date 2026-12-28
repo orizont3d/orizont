@@ -19,6 +19,7 @@ import { legendItems } from './legend-items';
 import { blockSpecOf, citiesScene, cityLabelsOf, cityLabelsScene, drawBlock, drawCityLabels, drawRank } from './cities-draw';
 import { safeInsets } from '../../core/series-cards';
 import type { Ctx } from './step-at-time';
+import type { ElementId } from '../../core/step-elements';
 import { scaleBarBox } from './draw-frame-source';
 import { sourceRow } from '../clip-layout';
 import { scaleBarAt } from '../../core/scale';
@@ -32,7 +33,8 @@ export interface StepLegendFrame {
   project?: (p: [number, number]) => [number, number] | null;
   /** false under reduced motion (the petitions' pack: no flight) */ grow?: boolean;
 }
-export interface StepLegendArgs { step: StoryStep; clip: Story; time: number; startNow: number; quiet: number; lang: Lang; colors: CardColors; rows: number; f: StepLegendFrame }
+export interface StepLegendArgs { step: StoryStep; clip: Story; time: number; startNow: number; quiet: number; lang: Lang; colors: CardColors; rows: number; f: StepLegendFrame;
+  /** Where each part is drawn, by its name (the frame's own elements); none: on `g`. */ part?: <T>(id: ElementId, on: Ctx, draw: (g: Ctx) => T) => T | undefined }
 
 /** Draws the step's legend (nothing for a step without `fx.stepLegend`); returns whether it drew. */
 /** `fx.stepLegendAfter: { at,...a stepLegend }` takes the legend's place from `at` seconds into the step (0.3 s
@@ -52,6 +54,7 @@ function drawStepLegendOne(g: Ctx, w: number, h: number, format: Format, p: Step
   const { step, clip, time, startNow, quiet, lang, colors, rows, f } = p;
   const spec = stepLegendOf(step.fx);
   if (!spec) return false;
+  const part = p.part ?? (<T,>(_id: ElementId, on: Ctx, draw: (g: Ctx) => T): T => draw(on));
   const u = time - startNow, a = Math.max(0, Math.min(1, u / 0.4, (step.duration - u) / 0.4));
   // The legend as ONE fixed block, the ranking panel at the right, the labels with pins
   // (ui/clip-overlay/cities-draw.ts)
@@ -68,9 +71,9 @@ function drawStepLegendOne(g: Ctx, w: number, h: number, format: Format, p: Step
     if (sc.rank?.fits) noteLegendRect(sc.rank.rect);
     // With `fx.rankPanel.at` the legend block shows first, the ranking takes its turn from `at` s (0.3 s crossfade)
     const rAt = (step.fx as { rankPanel?: { at?: number } } | undefined)?.rankPanel?.at, kr = rAt === undefined ? 1 : Math.max(0, Math.min(1, (u - rAt + 0.15) / 0.3));
-    drawBlock(g, sc.block, colors, a * quiet * (rAt === undefined ? 1 : 1 - kr));
-    if (sc.rank) drawRank(g, sc.rank, colors, colors.accent, a * quiet * kr);
-    drawCityLabels(g, sc.labels, Math.max(14 * (h / 1080), 14), colors, a * quiet);
+    part('stepLegend', g, (g) => drawBlock(g, sc.block, colors, a * quiet * (rAt === undefined ? 1 : 1 - kr)));
+    if (sc.rank) { const rank = sc.rank; part('rankPanel', g, (g) => drawRank(g, rank, colors, colors.accent, a * quiet * kr)); }
+    part('legendMarks', g, (g) => drawCityLabels(g, sc.labels, Math.max(14 * (h / 1080), 14), colors, a * quiet));
     return true;
   }
   const camNow = f.cam ?? (step.cam as number[] | undefined);
@@ -93,7 +96,7 @@ function drawStepLegendOne(g: Ctx, w: number, h: number, format: Format, p: Step
   const title = fillNumbers(spec.title?.[lang] ?? modules[spec.modules?.[0] ?? '']?.title[lang] ?? '', (f.manifest ?? null) as never, lang);
   const plain = legendRows.filter((r) => !r.circles && !r.prisms && !r.trees);
   noteTopLegendRect(null);
-  if (plain.length) drawSwatchLegend(g, w, h, format, title, plain, colors, a * quiet, isBistro(clip));
+  if (plain.length) part('stepLegend', g, (g) => drawSwatchLegend(g, w, h, format, title, plain, colors, a * quiet, isBistro(clip)));
   const sizeRow = legendRows.find((r) => r.circles), heightRow = legendRows.find((r) => r.prisms), treeRow = legendRows.find((r) => r.trees);
   // Each block on its own: a mark that cannot be projected (a transform without the matrix, a map being restyled) no
   // longer takes the legends drawn after it
@@ -101,12 +104,12 @@ function drawStepLegendOne(g: Ctx, w: number, h: number, format: Format, p: Step
   // In the tall formats the bottom legends stand above the TALLEST cue box of the step (measured)
   const foot = format === '16x9' ? legendFoot(w, h, format, f.captions, rows) : Math.min(legendFoot(w, h, format, f.captions, rows), cueTopOfStep(g, w, h, format, step, lang, f.manifest, colors.ui, rows) - 0.02 * h);
   // the mark on the map for each legend's largest object, so the largest value in the legend is visibly that object
-  safe('the mark of the tallest hexagon', () => { if (heightRow?.max && f.projectPrism && mapSz) { const at = hexAt(), pr = at ? f.projectPrism(at, hexHeightM(heightRow.max.value)) : null; if (pr) drawMaxMark(g, w, h, [pr.top[0] * w, pr.top[1] * h], heightRow.max.text, colors, a * quiet); } });
+  safe('the mark of the tallest hexagon', () => { if (heightRow?.max && f.projectPrism && mapSz) { const at = hexAt(), pr = at ? f.projectPrism(at, hexHeightM(heightRow.max.value)) : null; if (pr) { const t = heightRow.max.text; part('legendMarks', g, (g) => drawMaxMark(g, w, h, [pr.top[0] * w, pr.top[1] * h], t, colors, a * quiet)); } } });
   const packed = (step as { petitionPack?: unknown }).petitionPack ? true : (step as { districtPack?: unknown }).districtPack ? time - startNow > 0.6 : false;
-  safe('the mark of the largest circle', () => { if (sizeRow?.max && f.project && !packed) { const lyr = (spec.extra ?? []).find((i) => i.area?.maxFrom)?.area?.maxFrom?.split('.')[0] ?? 'petitions', lng = statOf(`${lyr}.max_lng`), lat = statOf(`${lyr}.max_lat`), pt = lng !== undefined && lat !== undefined ? f.project([lng, lat]) : null; if (pt) { const big = sizeRow.circles?.[0]; drawMaxMark(g, w, h, [pt[0] * w, pt[1] * h], sizeRow.max.text, colors, a * quiet, { lift: big ? big.r * (sizeRow.scale ?? h / 1080) : 0, rise: 3 }); } } });   // From the circle's top, higher, clear of its name
+  safe('the mark of the largest circle', () => { if (sizeRow?.max && f.project && !packed) { const lyr = (spec.extra ?? []).find((i) => i.area?.maxFrom)?.area?.maxFrom?.split('.')[0] ?? 'petitions', lng = statOf(`${lyr}.max_lng`), lat = statOf(`${lyr}.max_lat`), pt = lng !== undefined && lat !== undefined ? f.project([lng, lat]) : null; if (pt) { const big = sizeRow.circles?.[0]; const t = sizeRow.max.text; part('legendMarks', g, (g) => drawMaxMark(g, w, h, [pt[0] * w, pt[1] * h], t, colors, a * quiet, { lift: big ? big.r * (sizeRow.scale ?? h / 1080) : 0, rise: 3 })); } } });   // From the circle's top, higher, clear of its name
   // The mark on the tallest tree of the map (the hexagon with the most species)
-  safe('the mark of the tallest tree', () => { if (treeRow?.max && f.projectPrism && mapSz) { const at = hexAt(), pr = at ? f.projectPrism(at, treeHeightM(treeRow.max.value, treeRow.max.value, treeLook)) : null; if (pr) drawMaxMark(g, w, h, [pr.top[0] * w, pr.top[1] * h], treeRow.max.text, colors, a * quiet); } });
-  safe('the height legend', () => { if (heightRow) drawHeightLegend(g, w, h, format, heightRow, colors, a * quiet, foot); });
+  safe('the mark of the tallest tree', () => { if (treeRow?.max && f.projectPrism && mapSz) { const at = hexAt(), pr = at ? f.projectPrism(at, treeHeightM(treeRow.max.value, treeRow.max.value, treeLook)) : null; if (pr) { const t = treeRow.max.text; part('legendMarks', g, (g) => drawMaxMark(g, w, h, [pr.top[0] * w, pr.top[1] * h], t, colors, a * quiet)); } } });
+  safe('the height legend', () => { if (heightRow) part('stepLegend', g, (g) => drawHeightLegend(g, w, h, format, heightRow, colors, a * quiet, foot)); });
   // On the petitions' step the size legend follows what the frame shows, the map phase's scale on the map, the pack's
   // own scale from the flight on, two round values (ui/clip-overlay/petition-size-legend.ts)
   safe('the size legend', () => {
@@ -119,20 +122,20 @@ function drawStepLegendOne(g: Ctx, w: number, h: number, format: Format, p: Step
       const measure = (t: string, px: number) => { g.font = `700 ${px}px ${colors.ui}`; return g.measureText(t).width; };
       const lg = petitionSizeLegendOf(w, h, format, rowsP, petitionGroupsOf(f.manifest), lang, m, foot, textW, measure, sizeRow.label, (v) => nf.format(v), sizeRow.unit ?? '');
       const fade = lg && !lg.clear ? Math.max(0, 1 - 3 * m) : 1;
-      if (lg && fade > 0) drawSizeLegend(g, w, h, format, { ...sizeRow, circles: lg.values.map((v, i) => ({ r: lg.r[i], value: v, text: nf.format(v) })), scale: 1 }, colors, a * quiet * fade, foot, { right: lg.right });
+      if (lg && fade > 0) part('stepLegend', g, (g) => drawSizeLegend(g, w, h, format, { ...sizeRow, circles: lg.values.map((v, i) => ({ r: lg.r[i], value: v, text: nf.format(v) })), scale: 1 }, colors, a * quiet * fade, foot, { right: lg.right }));
       return;
     }
-    drawSizeLegend(g, w, h, format, sizeRow, colors, a * quiet, foot);
+    part('stepLegend', g, (g) => drawSizeLegend(g, w, h, format, sizeRow, colors, a * quiet, foot));
   });
   let treeRect: LegendRect | undefined;
-  safe('the trees legend', () => { if (treeRow) treeRect = drawTreeLegend(g, w, h, format, treeRow, colors, a * quiet, foot); });
+  safe('the trees legend', () => { if (treeRow) treeRect = part('stepLegend', g, (g) => drawTreeLegend(g, w, h, format, treeRow, colors, a * quiet, foot)); });
   // 17:50: the species named on the map, on the tallest tree of each, clear of the legends, the cue box, the chapter
   // title and the tallest tree's mark
   safe('the species labels', () => {
     if (!treeLook.enabled || !f.projectPrism || !mapSz) return;
     const obstacles: LegendRect[] = [topLegendRectNow(), treeRect, cueRectNow(), legendTopNow() > 0 ? { x: 0, y: 0, w, h: legendTopNow() } : null].filter((r): r is LegendRect => !!r);
     if (treeRow?.max) { const at = hexAt(), pr = at ? f.projectPrism(at, treeHeightM(treeRow.max.value, treeRow.max.value, treeLook)) : null; const mb = pr ? maxMarkBox(g, w, h, [pr.top[0] * w, pr.top[1] * h], treeRow.max.text, colors) : null; if (mb) obstacles.push(mb); }
-    drawTreeLabels(g, w, h, format, treeLabelAnchorsNow(), lang, (an) => { const pr = f.projectPrism!([an.lng, an.lat], an.hM); return pr ? [pr.top[0] * w, pr.top[1] * h] : null; }, obstacles, colors, a * quiet);
+    part('legendMarks', g, (g) => drawTreeLabels(g, w, h, format, treeLabelAnchorsNow(), lang, (an) => { const pr = f.projectPrism!([an.lng, an.lat], an.hM); return pr ? [pr.top[0] * w, pr.top[1] * h] : null; }, obstacles, colors, a * quiet));
   });
   // A step without the block but with the cities' labels ("Where it went"): the same labels, clear of its legend and
   // the cue box
@@ -146,7 +149,7 @@ function drawStepLegendOne(g: Ctx, w: number, h: number, format: Format, p: Step
     const top0 = topLegendRectNow();
     const bar = scaleBarObstacle(g, w, h, format, { step, clip, time, startNow, quiet, lang, colors, rows, f });
     const sc = cityLabelsScene(step, f.manifest, lang, measure, zone, [...(top0 ? [top0] : []), ...(bar ? [bar] : []), ...citiesAvoid], project, S, h);
-    drawCityLabels(g, sc.labels, Math.max(14 * (h / 1080), 14), colors, a * quiet);
+    part('legendMarks', g, (g) => drawCityLabels(g, sc.labels, Math.max(14 * (h / 1080), 14), colors, a * quiet));
   });
   return plain.length > 0 || !!sizeRow || !!heightRow || !!treeRow;
 }
@@ -160,7 +163,7 @@ export function stepLegendRects(g: Ctx, w: number, h: number, format: Format, p:
     set: (t, k, v) => { t[k] = v; return true; },
   }) as unknown as Ctx;
   takeLegendRects();
-  try { drawStepLegend(dry, w, h, format, { ...p, f: { ...p.f, project: undefined, projectPrism: undefined } as StepLegendArgs['f'] }); } catch { /* a legend that cannot be measured leaves no rectangle */ }
+  try { drawStepLegend(dry, w, h, format, { ...p, part: undefined, f: { ...p.f, project: undefined, projectPrism: undefined } as StepLegendArgs['f'] }); } catch { /* a legend that cannot be measured leaves no rectangle */ }
   return takeLegendRects();
 }
 

@@ -25,10 +25,12 @@ describe('anti z-fighting (the kit\'s ELEVATE_EPS)', () => {
 
 import { stories } from './stories';
 import { modules } from './modules';
-describe('the kit\'s stories are on 2D ground', () => {
-  it('no module a step of a kit story shows asks for the 3D terrain, and no step lifts it', () => {
+describe('the kit\'s hexagons are on 2D ground', () => {
+  // the hexagons' base and height are measured from flat ground; a story that only takes the kit's chart card may have relief
+  it('no module a step with the hexagons shows asks for the 3D terrain, and no step lifts it', () => {
     for (const s of stories.filter((x) => x.clip?.chartCard === 'kit')) {
       for (const [i, st] of s.steps.entries()) {
+        if (!(st.modules ?? s.modules).includes(viata.id)) continue;
         expect((st.fx as { terrainLift?: unknown } | undefined)?.terrainLift, `${s.id} step ${i}`).toBeUndefined();
         for (const id of st.modules ?? []) expect((modules[id] as { terrain?: number } | undefined)?.terrain, `${s.id} step ${i} module ${id}`).toBeUndefined();
       }

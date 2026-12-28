@@ -8,6 +8,7 @@ import { modules } from '../core/modules';
 import type { Format } from '../core/series-cards';
 import type { Story } from '../core/stories';
 import type { Lang } from '../core/types';
+import { frameRules } from '../core/frame-rules';
 import { clipSettingsOf, setSourcePlural, fitSourceLine, setSourceScale, sourceRow, sourceRows, unitOf } from './clip-layout';
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
@@ -68,7 +69,7 @@ export function compactFor(clip: Story, lang: Lang): ((credit: string) => string
 /** The source line of every step of the clip, at its start and its end (the chart on where the step has one), as the
  *  frame draws it (fitted, cut into rows of `max` px): the longest of each step. */
 export function creditLineRows(g: Ctx, clip: Story, lang: Lang, w: number, h: number, format: Format, mono: string, captions = false, brandW = 0): { step: number; rows: number; text: string }[] {
-  setSourceScale((clip.clip as { creditScale?: number } | undefined)?.creditScale); setSourcePlural(clip.day >= 22);   // Measured at the type the frame will draw
+  setSourceScale((clip.clip as { creditScale?: number } | undefined)?.creditScale); setSourcePlural(frameRules(clip).sourcePlural);   // Measured at the type the frame will draw
   const foot = sourceRow(w, h, format, captions);
   g.font = `400 ${foot.size}px ${mono}`;
   // Its centred box on the tall formats takes at most 90 % of the width (draw-clip-frame.ts), so the rows are counted

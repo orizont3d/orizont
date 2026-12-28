@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// The story page's step and year, as both hosts read them.
+// The story page's step, as both hosts read it.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error: a plain JavaScript module of the page, typed for the app only where the app calls it
-import { cardGap, cardRest, followsScroll, readingAt, scrollGeo, scrollPlace, stepHold } from '@orizont3d/maplibre-story/layout/story-page.js';
-// @ts-expect-error: the same
-import { yearSteps, yearText } from './page/card-panels.js';
+import { cardGap, cardRest, endingScroll, followsScroll, readingAt, scrollGeo, scrollPlace, stepHold } from '@orizont3d/maplibre-story/layout/story-page.js';
 
 /** Six cards 600 px apart, holds of 900 px on the 2nd and the 5th, the last card's rest the end. */
 function geo() {
@@ -25,10 +23,27 @@ describe('the step the reader is on is the step the map shows', () => {
     expect(at(g.max - 1).k).toBe(5);
     expect(at(0).k).toBe(0);
   });
+  it('after the last step the scroll reads the ending, from its start to its end; without one it stops there', () => {
+    const g = { ...geo(), tail: 1000 }; g.max += 1000;
+    expect(scrollPlace(g, g.max - 1000).end).toBeUndefined();
+    expect(scrollPlace(g, g.max - 500).end).toBeCloseTo(0.5);
+    expect(scrollPlace(g, g.max).end).toBe(1);
+    expect(at(g.max - 1000)).toMatchObject({ k: 5 });
+    expect(scrollPlace(geo(), geo().max).end).toBeUndefined();
+    expect(endingScroll(0, 900)).toBe(0); expect(endingScroll(14, 900)).toBe(2100); expect(endingScroll(60, 900)).toBe(2700);
+    expect(endingScroll(14, 900, true)).toBe(540);
+  });
   it('a held step is its own step for the whole hold', () => {
     const g = geo();
     for (const s of [0, 0.3, 0.9]) expect(at(g.start[1] + s * g.hold[1]).k).toBe(1);
     expect(at(g.start[1] + 0.5 * g.hold[1]).share).toBeCloseTo(0.5);
+  });
+  it('a held step is read whole, then stands at its end until the next card takes over at its start', () => {
+    const g = geo();
+    expect(at(g.start[1] + g.hold[1]).share).toBe(1);
+    const next = g.hold.findIndex((x, i) => i > 1 && x > 0 && g.hold[i - 1] > 0);
+    for (const s of [1, 100]) expect(at(g.start[1] + g.hold[1] + s)).toMatchObject({ k: 1, share: 1 });
+    if (next > 0) expect(at(g.start[next] - 1)).toMatchObject({ k: next, share: 0 });
   });
   it('between two cards the map takes the next step past half the way', () => {
     const g = geo();
@@ -90,27 +105,4 @@ describe.skipIf(!stories.length && !NAMED)('every story: the card in its place i
       }
     });
   }
-});
-
-describe('the year of a year run is in the step\'s card', () => {
-  const raw = { steps: [
-    { 'x-epochBar': true },
-    { 'x-epochRun': true },
-    { 'x-epochRun': true, 'x-effects': { reveal: { from: 1904, to: 2698, panelTo: 2026 } } },
-    {},
-  ] };
-  it('every step with a year run or an epoch bar shows it', () => {
-    expect(yearSteps(raw)).toEqual([0, 1, 2]);
-    // an engine without the clip's year: not the steps that rise by the clip's clock
-    expect(yearSteps(raw, false)).toEqual([0, 1]);
-  });
-  it('a rising step counts to the data\'s last year, then says the date is unknown, as the video\'s time line', () => {
-    const st = raw.steps[2];
-    expect(yearText(st, 1931.6, 'en')).toBe('1931');
-    expect(yearText(st, 2027, 'en')).toBe('2026');
-    expect(yearText(st, 2200, 'en')).toBe('date unknown');
-    expect(yearText(st, 2200, 'ro')).toBe('an necunoscut');
-    expect(yearText(raw.steps[1], 1975, 'en')).toBe('1975');
-    expect(yearText(raw.steps[1], null, 'en')).toBeNull();
-  });
 });

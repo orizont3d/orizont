@@ -39,11 +39,14 @@ export function useClipMusic(track: ClipMusic | undefined, cut: string, clock: {
   const music = PUBLIC ? undefined : track;
   const [muted, setMuted] = useState(readMuted);
   const audio = useRef<HTMLAudioElement | null>(null);
+  // the tracks are not in the repository (docs/WRITING-A-STORY.md): without the file there is no sound button
+  const [missing, setMissing] = useState<string | null>(null);
   useEffect(() => {
     if (!music?.file) return;
     const name = music.file.split('/').pop() ?? '';
     const a = new Audio(`/__music/${encodeURIComponent(name)}`);
     a.preload = 'auto';
+    a.addEventListener('error', () => { if (audio.current === a) setMissing(music.file); });
     a.loop = !!music.loop;
     audio.current = a;
     return () => { a.pause(); a.removeAttribute('src'); a.load(); audio.current = null; };
@@ -77,5 +80,5 @@ export function useClipMusic(track: ClipMusic | undefined, cut: string, clock: {
     return () => window.removeEventListener('keydown', onKey);
   }, [music?.file]);
   const toggle = () => setMuted((v) => { writeMuted(!v); return !v; });
-  return { has: !!music?.file, muted, toggle };
+  return { has: !!music?.file && missing !== music.file, muted, toggle };
 }

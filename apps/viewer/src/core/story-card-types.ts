@@ -34,7 +34,7 @@ export interface StepKey {
   at?: number;
   /** The seconds a row's bar takes to grow, from its own `growAt`. */
   barSeconds?: number;
-  items?: { /** A bar under the row, as long as this value against the key's largest, with the figure: a manifest key, e.g. "{flood-anar.f10_buildings}" */ value?: string; /** seconds into the step the bar starts growing (absent: at once) */ growAt?: number; color: string; /** The ring of the bead / bar in the bistro legends (a darker shade of the color); absent = the ink. */ ring?: string; label: Record<Lang, string>; /** The swatch's second color (drawSwatch `ground`). */ ground?: string; /** How the symbol is drawn on the map. Absent = the square. */ shape?: KeyShape }[];
+  items?: { /** A bar under the row, as long as this value against the key's largest, with the figure: a manifest key, e.g. "{flood-anar.f10_buildings}" */ value?: string; /** seconds into the step the bar starts growing (absent: at once) */ growAt?: number; color: string; /** The ring of the bead / bar in the bistro legends (a darker shade of the color); absent = the ink. */ ring?: string; label: Record<Lang, string>; /** The swatch's second color (drawSwatch `ground`). */ ground?: string; /** How the symbol is drawn on the map. Absent = the square. */ shape?: KeyShape; /** An area the story draws itself: the rounded square (outlined in `ground`). `shape: 'square'` is the access symbol, not an area. */ kind?: 'fill' }[];
 }
 
 export interface Gate { name: string; at: [number, number] }

@@ -1,4 +1,4 @@
-// The camera's requests on the map (MapView): a flight to a place or a story step, the scroll's glide, and the slow
+// The camera's requests on the map (MapView): a flight to a place or a story step, and the slow
 // drift while a story plays; instant when the visitor prefers reduced motion.
 import { useEffect, useRef, type RefObject as Ref } from 'react';
 import type { Map as MLMap } from 'maplibre-gl';
@@ -24,7 +24,7 @@ function whenDrawn(m: MLMap, done: () => void) {
   m.triggerRepaint();
 }
 
-export function useCamera(map: Ref<MLMap | null>, rig: Ref<CameraRig | null>, latest: Ref<{ drift?: boolean; reducedMotion: boolean }>, go: { id: number; cam?: Camera; duration?: number; from?: HandoffCamera; delay?: number }, follow: Camera | undefined, drift: boolean | undefined, reducedMotion: boolean, place: Place, theme: Theme) {
+export function useCamera(map: Ref<MLMap | null>, rig: Ref<CameraRig | null>, latest: Ref<{ drift?: boolean; reducedMotion: boolean }>, go: { id: number; cam?: Camera; duration?: number; from?: HandoffCamera; delay?: number }, drift: boolean | undefined, reducedMotion: boolean, place: Place, theme: Theme) {
   // The landing handler of the flight in progress: a newer request takes it off before it stops that flight, or the stop's
   // own `moveend` would start the drift in the middle of setting up the next flight (MapLibre then runs a frame of the
   // flight it has just stopped: "this._onEaseFrame is not a function", on a step key while the tour plays).
@@ -77,15 +77,6 @@ export function useCamera(map: Ref<MLMap | null>, rig: Ref<CameraRig | null>, la
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [go.id]);
-
-  // Scroll mode: glide to the target the scroll asks for.
-  useEffect(() => {
-    const m = map.current;
-    if (!m || !follow) return;
-    if (reducedMotion) m.jumpTo({ center: [follow.lng, follow.lat], zoom: follow.zoom, bearing: follow.bearing, pitch: follow.pitch });
-    else rig.current?.follow(follow, 3);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [follow, reducedMotion]);
 
   // Pause / stop: the drift stops with the story.
   useEffect(() => {

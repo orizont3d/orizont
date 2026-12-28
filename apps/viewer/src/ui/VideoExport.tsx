@@ -37,7 +37,7 @@ import { WithheldNote } from './WithheldNote';
 import { shareNote, sourceNotices } from '../core/share-note';
 import { defaultClipCards, type CardKind, type Format } from '../core/series-cards';
 import type { Story, StoryStep } from '../core/stories';
-import { endingSwitchesTheme, endingTheme, endsOnCut } from '../core/story-ending';
+import { endingSwitchesTheme, endingTheme, endsOnCut, hasEnding } from '../core/story-ending';
 import type { Lang } from '../core/types';
 import { drawStack } from './draw-stack';
 import { setClipState } from './clip-state';
@@ -501,7 +501,7 @@ export function VideoExport({ story, manifest, exporter, lang, onClose, auto, ap
       // this loop as more map frames, on the export's clock; then the end card fades in over the map's last frame and
       // holds. The split 9:16 (its map a band) cuts to it. At most END_PREP_S s (its globe is a WebGL scene of its
       // own): past that the clip fails, saying so, instead of waiting at frame 0.
-      const end = !drive && story.day > 0 && !wantsEndTitles(clip) ? await withTimeout(prepareClipEnd(clip, manifest, w, h, format, lang, 1, caption === 'none').catch(() => null), END_PREP_S, 'the end card (its globe scene) was not ready') : null;
+      const end = !drive && hasEnding(story) && !wantsEndTitles(clip) ? await withTimeout(prepareClipEnd(clip, manifest, w, h, format, lang, 1, caption === 'none').catch(() => null), END_PREP_S, 'the end card (its globe scene) was not ready') : null;
       // The export's milestones in the console (scripts/clips.mjs prints the "export:" lines).
       if (auto) console.info(`export: the end card ${end ? 'ready' : 'left out'}`);
       // The cut's own ending (cutClips.<cut>.ending, merged into the cut's clip by cutFor) decides as the story's does

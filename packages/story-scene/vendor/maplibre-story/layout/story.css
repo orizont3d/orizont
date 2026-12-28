@@ -18,6 +18,10 @@ html, body { margin: 0; height: 100%; background: #f3f2ef; }
 .error-detail { position: fixed; z-index: 10; right: 1rem; bottom: 3rem; max-width: 40rem; max-height: 30vh; overflow: auto; margin: 0; padding: .6rem .8rem; background: #fff; color: #1c1b22; border-left: 4px solid #b3006b; border-radius: 6px; font: .85rem/1.4 ui-monospace, monospace; white-space: pre-wrap; }
 @media (max-width: 599px) { .ex-legend { top: auto; bottom: calc(38% + 12px); right: 8px; width: min(300px, calc(100% - 16px)); max-height: 30%; } }
 .is-story-video .ex-legend { display: none; }
+/* the ending after the last step: the map flies out and the end card stands alone, as in the Video */
+.is-story-ending .ex-legend, .is-story-ending .ex-hold { visibility: hidden; }
+.is-story-ending .play-list .play-card { opacity: 0; pointer-events: none !important; transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) { .is-story-ending .play-list .play-card { transition: none; } }
 
 /* the page's map fills the window; in the video the scene sizes it to the clip's frame itself */
 :root:not([data-clip]) #map.map-stage { position: fixed; inset: 0; }
