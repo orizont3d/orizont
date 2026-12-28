@@ -12,6 +12,7 @@ import { miniGlobe } from './mini-globe-draw';
 import { PROFILE } from '../core/profile';
 import { COMMUNITIES, communitiesOf, lines } from '../core/constellation';
 import { thumbs } from './story-thumbs';
+import { seriesRing } from '../core/series-days';
 import { startCreditClip } from '../core/start-credit';
 import type { HomeCity } from '@od/story-scene/start/globe-start/city-markers';
 import { orNull } from '../core/with-timeout';
@@ -19,7 +20,10 @@ import { orNull } from '../core/with-timeout';
 /** A place's name on the ending's globe, at its dot (frame px); `focus`: the clip's own place. */
 export interface EndLabel { name: string; x: number; y: number; focus: boolean }
 
-export interface EndAssets { day: number; lang: 'ro' | 'en'; /** The start globe scene's frame (the sky and the globe), the frame's size. */ sky?: CanvasImageSource | null; /** The places' names on it. */ labels?: EndLabel[]; /** Without the scene (no WebGL): the old globe disc. */ globe: OffscreenCanvas | null; thumbs: (ImageBitmap | null)[]; themes: string[]; /** The clip's measured weight, one line (none when nothing was measured). */ weight?: string | null; /** The day's first data source (bottom right). */ source?: string | null; /** The data communities' lines through the ring. */ constellation?: { lines: { label: string; days: number[] }[] } | null; logo?: ImageBitmap | null; /** The clean YouTube variant: the platform's captions over the foot (core/series-cards.ts safeInsets). */ captions?: boolean; /** The full cartouche of the final frame (core/final-cartouche.ts): the map's title, scale, north, projection. */ cartouche?: import('../core/final-cartouche').FinalCartouche | null; app?: AppEnd | null }
+/** The frame's top left corner taken by the page's own panel (Story), frame px: no text and no card of the ring under it. */
+export interface EndClear { w: number; h: number }
+
+export interface EndAssets { day: number; clear?: EndClear; lang: 'ro' | 'en'; /** The start globe scene's frame (the sky and the globe), the frame's size. */ sky?: CanvasImageSource | null; /** The places' names on it. */ labels?: EndLabel[]; /** Without the scene (no WebGL): the old globe disc. */ globe: OffscreenCanvas | null; thumbs: (ImageBitmap | null)[]; themes: string[]; /** The clip's measured weight, one line (none when nothing was measured). */ weight?: string | null; /** The day's first data source (bottom right). */ source?: string | null; /** The data communities' lines through the ring. */ constellation?: { lines: { label: string; days: number[] }[] } | null; logo?: ImageBitmap | null; /** The clean YouTube variant: the platform's captions over the foot (core/series-cards.ts safeInsets). */ captions?: boolean; /** The full cartouche of the final frame (core/final-cartouche.ts): the map's title, scale, north, projection. */ cartouche?: import('../core/final-cartouche').FinalCartouche | null; app?: AppEnd | null }
 
 async function bitmap(url: string | undefined): Promise<ImageBitmap | null> {
   if (!url) return null;
@@ -38,11 +42,12 @@ export const STILL_S = 25;
 export async function prepareEndCard(story: Story, all: Story[], centre: [number, number], globePx: number, lang: 'ro' | 'en', weight: string | null = null, source: string | null = null, creditsOf?: (s: Story) => string[], scene?: EndScene, app: AppEnd | null = null): Promise<EndAssets> {
   const day = story.day;
   const ofDay = (d: number) => all.filter((s) => s.day === d).sort((a, b) => Number(!!b.posted) - Number(!!a.posted) || Number(b.place === story.place) - Number(a.place === story.place));
-  const themes = Array.from({ length: DAYS }, (_, i) => ofDay(i + 1)[0]?.challenge ?? LATE_THEMES[i + 1] ?? '');
+  const series = seriesRing(story);
+  const themes = Array.from({ length: DAYS }, (_, i) => series?.theme(i + 1) ?? ofDay(i + 1)[0]?.challenge ?? LATE_THEMES[i + 1] ?? '');
   const ringThumbs = (story.clip as { ringThumbs?: Record<string, string> } | undefined)?.ringThumbs ?? {};
   const thumbId = (d: number) => (ringThumbs[String(d)] && thumbs[ringThumbs[String(d)]] ? ringThumbs[String(d)] : (d === day ? story : ofDay(d)[0])?.id ?? '');
   // The app's neutral end has no ring, so no thumbnail is fetched for it.
-  const shots = await Promise.all(Array.from({ length: DAYS }, (_, i) => (!app && i + 1 <= day ? bitmap(thumbs[thumbId(i + 1)]) : Promise.resolve(null))));
+  const shots = await Promise.all(Array.from({ length: DAYS }, (_, i) => (!app && i + 1 <= day ? bitmap(series?.picture(i + 1) ?? thumbs[thumbId(i + 1)]) : Promise.resolve(null))));
   // The light one-colour logo, rasterised once at the clip's scale.
   const logo = await (async () => {
     try { const img = new Image(); img.src = `${import.meta.env.BASE_URL}brand/maptheclouds-mark-light.svg`; await img.decode(); return await createImageBitmap(img, { resizeWidth: 600, resizeHeight: 140 }); } catch { return null; }
@@ -92,18 +97,23 @@ export const END_GLOBE_CY = 0.42;
 /** The ring's boxes on the frame (the start page's flat ring, core/start-ring-layout.ts), back to front. */
 /** `ringBottom`: the text block's top (endLayout), the ring kept above it. In 9:16 narrower, its boxes left of the
  *  platform's buttons (the right 14%), still centred on the globe. */
-export function endRing(day: number, w: number, h: number, format: Format, ringBottom = 1): Box[] {
-  return layoutRing(day, 0, w, h, 0, false, format === '9x16' ? { base: w * 0.13, cy: 0.42, rx: 0.3, ry: 0.12, bottom: Math.min(0.62, ringBottom) } : { base: h * 0.085, cy: 0.42, rx: 0.4, ry: 0.26, bottom: Math.min(0.74, ringBottom) })
+export function endRing(day: number, w: number, h: number, format: Format, ringBottom = 1, clear?: EndClear): Box[] {
+  const at = (ry: number) => layoutRing(day, 0, w, h, 0, false, format === '9x16' ? { base: w * 0.13, cy: 0.42, rx: 0.3, ry: 0.12, bottom: Math.min(0.62, ringBottom) } : { base: h * 0.085, cy: 0.42, rx: 0.4, ry, bottom: Math.min(0.74, ringBottom) });
+  // A panel in the frame's corner: the ring flatter, until no card is under it.
+  let ry = 0.26, cards = at(ry);
+  while (clear && format !== '9x16' && ry > 0.1 && cards.some((b) => b.x - b.w / 2 < clear.w && b.y - b.h / 2 < clear.h)) cards = at(ry -= 0.02);
+  return cards
     .map((b) => ({ ...b, state: boxState(b.day, day) }))
     .sort((p, q) => p.depth - q.depth);
 }
 
-export function endTop(g: Pick<CanvasRenderingContext2D, 'measureText' | 'font'>, w: number, h: number, format: Format, lang: 'ro' | 'en', c: Pick<CardColors, 'ui' | 'mono'>) {
+export function endTop(g: Pick<CanvasRenderingContext2D, 'measureText' | 'font'>, w: number, h: number, format: Format, lang: 'ro' | 'en', c: Pick<CardColors, 'ui' | 'mono'>, clear?: EndClear) {
   const tall = format === '9x16', inset = safeInsets(format);
   const titleSize = Math.max(13, Math.round(tall ? w * 0.03 : h * 0.02));
   const creditSize = Math.max(12, Math.round(tall ? w * 0.016 : h * 0.0125));
   const top = h * inset.top;
-  const room = w * (1 - 2 * Math.max(inset.left, inset.right));
+  // Centred on the frame, so what the panel takes on the left is left free on the right too.
+  const room = Math.min(w * (1 - 2 * Math.max(inset.left, inset.right)), clear && clear.h > top ? w - 2 * clear.w : w);
   g.font = `400 ${creditSize}px ${c.ui}`;
   const lines: string[] = [];
   for (const word of startCreditClip(lang).split(' ')) {
@@ -229,7 +239,7 @@ export function drawEndCard(g: CanvasRenderingContext2D | OffscreenCanvasRenderi
   // right 14%), still centred on the globe.
   const cx = w / 2, cy = h * END_GLOBE_CY;
   // No ring in the app's neutral end.
-  const boxes = a.app ? [] : endRing(a.day, w, h, format, text.ringBottom);
+  const boxes = a.app ? [] : endRing(a.day, w, h, format, text.ringBottom, a.clear);
   const globeR = endGlobePx(w, h, format) / 2;
   const draw = (b: Box) => {
     // The ring comes in round the globe from the day's box outwards, each box fading up from a little smaller.
@@ -279,7 +289,7 @@ export function drawEndCard(g: CanvasRenderingContext2D | OffscreenCanvasRenderi
   // The places' names over the ring, as on the start (its labels over the ring's cards), in the same style.
   if (a.labels?.length && (show.labels ?? 1) > 0) { g.save(); g.globalAlpha = show.labels ?? 1; drawLabels(g, w, h, format, a.labels, c); g.restore(); }
   if (a.sky) {
-    const top = endTop(g, w, h, format, a.lang, c);
+    const top = endTop(g, w, h, format, a.lang, c, a.clear);
     g.save();
     g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = '#ffffff';
     g.shadowColor = '#03060c';

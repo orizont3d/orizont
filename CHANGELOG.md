@@ -16,8 +16,11 @@ All notable changes to this project are listed here. The format follows
   `tsconfig.base.json` take its plugins, packages, content folders and pages, its pieces fill the viewer's slots, and its hosts and the evidence of
   its sources come from its own files (`docs/EXTENDING.md`).
 
+- The stories of a series end with the ring of its days around the globe (`stories/series/`), in Story and in the Video.
+
 ### Changed
 
+- In Story the ending is centered on the page, not on the part right of the panel.
 - A downloaded table without a name of its own is `table.csv`, and the copy of an account's data `account-<date>.json`.
 
 ### Security

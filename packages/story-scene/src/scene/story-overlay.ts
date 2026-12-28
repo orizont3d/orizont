@@ -78,7 +78,12 @@ export async function createStoryOverlay(o: { map: MLMap; story: Story; manifest
   canvas.className = 'story-overlay'; canvas.setAttribute('aria-hidden', 'true');
   Object.assign(canvas.style, { position: 'absolute', top: '0', bottom: '0', right: '0', left: '0', pointerEvents: 'none', zIndex: '2' });
   box.append(canvas);
-  const g = canvas.getContext('2d')!;
+  // the ending has the whole page, its globe in the middle, not the part right of the panel
+  const endCanvas = document.createElement('canvas');
+  endCanvas.className = 'story-overlay is-ending'; endCanvas.setAttribute('aria-hidden', 'true');
+  Object.assign(endCanvas.style, { position: 'absolute', inset: '0', pointerEvents: 'none', zIndex: '2', display: 'none' });
+  box.append(endCanvas);
+  const g = canvas.getContext('2d')!, eg = endCanvas.getContext('2d')!;
   const blank = document.createElement('canvas').getContext('2d')!;   // measures text, never drawn on
   // the cards' colors as the video takes them: the page's theme tokens as they are now (the step's theme, set on the
   // root by the scene), read again on each frame
@@ -108,22 +113,27 @@ export async function createStoryOverlay(o: { map: MLMap; story: Story; manifest
   const silhouette = prepareSilhouetteCard(story, whole, manifest, lang);
   const dz = dissolves(whole, reduced) ? new PlayDissolve() : null;
   dz?.attach(map);
-  let clipEnd: ClipEnd | null = null, endSize = '', ending: number | null = null, shownEnd = NaN, openT: number | null = null, dk = 0, dzStep = 0, dzOn = false;
+  let clipEnd: ClipEnd | null = null, endOf: 'opening' | 'ending' | null = null, endSize = '', ending: number | null = null, shownEnd = NaN, openT: number | null = null, dk = 0, dzStep = 0, dzOn = false;
   const frameBox = (): EndFrame => { const r = canvas.getBoundingClientRect(); return { el: canvas, x: 0, y: 0, w: r.width, h: r.height, own: false, offset: 0, format: win?.format ?? '16x9', wide: true }; };
-  const leaveEnd = () => { view.restore(map); setFlyOutLabels(false); if (ending !== null) setNodeMarksShown(map, true); shownEnd = NaN; };
+  /** The ending's frame: the page's whole map. */
+  const pageBox = (): EndFrame => { const r = box.getBoundingClientRect(); return { el: box, x: 0, y: 0, w: r.width, h: r.height, own: false, offset: 0, format: formatOfBox(r.width, r.height) }; };
+  /** The page's panel over that frame's top left corner, as it stands at the ending (its head alone). */
+  const panelCorner = () => { const p = document.querySelector('.play-story:not(.is-sheet) .play-head')?.getBoundingClientRect(), r = box.getBoundingClientRect(); return p && p.width && p.width < r.width * 0.6 ? { w: Math.max(0, p.right - r.left + 16), h: Math.max(0, p.bottom - r.top + 16) } : undefined; };
+  const leaveEnd = () => { endCanvas.style.display = 'none'; view.restore(map); setFlyOutLabels(false); if (ending !== null) setNodeMarksShown(map, true); shownEnd = NaN; };
   /** Its scene is heavy on the GPU: made when the reader nears it (at once for an opening), again for another window. */
   const prepareEnd = () => {
-    if (!win || gone || !on || endSize === size || !(endsHere || opens) || !(opens || ending !== null || progress >= story.steps.length - 2)) return;
-    const key = endSize = size, f = frameBox();
+    const part = endsHere && (ending !== null || !opens || progress >= Math.max(1, story.steps.length - 2)) ? 'ending' as const : 'opening' as const, want = `${part} ${size}`;
+    if (!win || gone || !on || endSize === want || !(endsHere || opens) || !(opens || ending !== null || progress >= story.steps.length - 2)) return;
+    const key = endSize = want, f = part === 'ending' ? pageBox() : frameBox();
     if (f.w < 2 || f.h < 2) { endSize = ''; return; }
-    void prepareClipEnd(story, manifest, f.w, f.h, f.format, lang, Math.min(window.devicePixelRatio || 1, Math.max(1, EXPORT_FRAME_W / f.w)), false, PUBLIC)
-      .then((e) => { if (gone || endSize !== key) { closeBitmaps(e); return; } closeBitmaps(clipEnd); clipEnd = e; shownEnd = NaN; openView(); ask(); }, (e) => console.warn(e));
+    void prepareClipEnd(story, manifest, f.w, f.h, f.format, lang, Math.min(window.devicePixelRatio || 1, Math.max(1, EXPORT_FRAME_W / f.w)), false, PUBLIC, part === 'ending' ? panelCorner() : undefined)
+      .then((e) => { if (gone || endSize !== key) { closeBitmaps(e); return; } closeBitmaps(clipEnd); clipEnd = e; endOf = part; shownEnd = NaN; openView(); ask(); }, (e) => console.warn(e));
   };
   /** The opening's map at the reader's moment, after the step's own camera is set. */
   const openView = () => {
     if (!win || !on || !opens || ending !== null) return;
     const m = momentOf(progress), i = Math.min(win.clip.steps.length - 1, m.i);
-    openT = view.opening(map, clipEnd, renderStep(win.clip, i, m.p, { mode: 'story', still: reduced }).time, win.clip, story, i, frameBox(), { still: reduced }, () => undefined);
+    openT = view.opening(map, endOf === 'opening' ? clipEnd : null, renderStep(win.clip, i, m.p, { mode: 'story', still: reduced }).time, win.clip, story, i, frameBox(), { still: reduced }, () => undefined);
   };
 
   // the page's card writes the step's number, title and text itself: of the Video's card only its chart is drawn
@@ -232,7 +242,7 @@ export async function createStoryOverlay(o: { map: MLMap; story: Story; manifest
   };
   /** The ending as the Video draws it: the map flown out, the last step's cards leaving, the end card. */
   const paintEnd = (end: ClipEnd, share: number) => {
-    const s = win!, f = frameBox(), dpr = s.w / Math.max(1, f.w), t = Math.min(share * end.seconds(mode), end.seconds(mode) - 0.001), total = totalSeconds(s.clip), ph = end.at(t, mode);
+    const s = win!, f = pageBox(), dpr = Math.min(2, window.devicePixelRatio || 1), t = Math.min(share * end.seconds(mode), end.seconds(mode) - 0.001), total = totalSeconds(s.clip), ph = end.at(t, mode);
     const lastCam = renderStep(s.clip, s.clip.steps.length - 1, 1, { mode: 'story', still: reduced }).camera;
     // only when the moment moved: the map's own frame asks for this drawing again
     if (t !== shownEnd) { shownEnd = t; if (mode === 'fly') { map.getContainer().style.backgroundColor = '#03060c'; setFlyOutLabels(story.flyOutLabels === false); setNodeMarksShown(map, false); view.flat(map); } view.ending(map, end, t, mode, lastCam, f, story, lang); }
@@ -241,14 +251,17 @@ export async function createStoryOverlay(o: { map: MLMap; story: Story; manifest
       g.globalCompositeOperation = 'destination-out'; g.fillStyle = `rgba(0, 0, 0, ${1 - ph.cards})`; g.fillRect(0, 0, s.w, s.h); g.globalCompositeOperation = 'source-over';
     }
     if (mode === 'fly' && speaksShort({ story, stepCards: s.stepCards })) drawClipLine(g, s.w, s.h, s.format, { clip: s.clip, time: total - 0.001, lang, manifest, colors, fade: true, stepCards: s.stepCards }, { t, leaveBy: end.lineOut(mode) });
-    g.save(); g.scale(dpr, dpr); try { mapSurface.draw('ending', g, (x) => end.draw(x, t, mode, colors, dpr, map.getZoom())); } finally { g.restore(); }
+    const w = Math.round(f.w * dpr), h = Math.round(f.h * dpr);
+    if (endCanvas.width !== w || endCanvas.height !== h) { endCanvas.width = w; endCanvas.height = h; endCanvas.style.width = `${f.w}px`; endCanvas.style.height = `${f.h}px`; }
+    endCanvas.style.display = 'block'; eg.clearRect(0, 0, w, h);
+    eg.save(); eg.scale(dpr, dpr); try { mapSurface.draw('ending', eg, (x) => end.draw(x, t, mode, colors, dpr, map.getZoom())); } finally { eg.restore(); }
   };
   const paint = () => {
     raf = 0;
     if (gone || !win) return;
     g.clearRect(0, 0, win.w, win.h);
     if (!on) return;
-    if (ending !== null && clipEnd) { paintEnd(clipEnd, ending); return; }
+    if (ending !== null && clipEnd && endOf === 'ending') { paintEnd(clipEnd, ending); return; }
     const m = momentOf(progress), i = Math.min(win.clip.steps.length - 1, m.i), p = reduced ? 1 : m.p, st = win.clip.steps[i];
     if (!st || readingOnly(st)) return;
     { const c = colorsNow(), k = JSON.stringify(c); if (k !== colorsKey) { colors = c; colorsKey = k; for (const s of [win, ...sheets]) s.stepCards = stepCardsOf(s.clip, s.w, s.h, s.format); } }
@@ -262,7 +275,7 @@ export async function createStoryOverlay(o: { map: MLMap; story: Story; manifest
       cam, mapSize: [r.width, r.height], night: nightVeilAt(o.looks().nightVeil, places[story.place], clock), project: (q) => share(map.project(q)),
       projectPrism: (q, hm) => { const a = projectPrism(map, q, hm), s = (z: [number, number]) => share({ x: z[0] * mb.width, y: z[1] * mb.height }); if (!a) return null; const x = s(a.base), y = s(a.top); return x && y ? { base: x, top: y } : null; },
     }));
-    if (openT !== null && clipEnd) { const end = clipEnd, t = openT, dpr = win.w / Math.max(1, r.width); g.save(); g.scale(dpr, dpr); try { mapSurface.draw('opening', g, (x) => end.draw(x, t, 'fly', colors, dpr, map.getZoom())); } finally { g.restore(); } }
+    if (openT !== null && clipEnd && endOf === 'opening') { const end = clipEnd, t = openT, dpr = win.w / Math.max(1, r.width); g.save(); g.scale(dpr, dpr); try { mapSurface.draw('opening', g, (x) => end.draw(x, t, 'fly', colors, dpr, map.getZoom())); } finally { g.restore(); } }
     if (silhouette) { const s = win, time = renderStep(s.clip, i, p, { mode: 'story', still: reduced }).time; mapSurface.draw('silhouette', g, (x) => silhouette.draw(x, s.w, s.h, s.format, time, totalSeconds(s.clip), colors, { reduced, captions: false, rows: s.stepCards?.rows })); }
     dz?.end(g, canvas, box, dk);
     // the card the reader left stands at its end
@@ -296,7 +309,7 @@ export async function createStoryOverlay(o: { map: MLMap; story: Story; manifest
       prepareEnd(); ask();
     },
     show(v) { on = v; canvas.style.display = v ? 'block' : 'none'; if (!v) { leaveEnd(); ending = null; openT = null; } else { openView(); prepareEnd(); } ask(); },
-    destroy() { gone = true; leaveEnd(); dz?.detach(); closeBitmaps(clipEnd); clipEnd = null; clearTimeout(timer); map.off('styledata', restyled); map.off('render', ask); ro.disconnect(); cancelAnimationFrame(raf); canvas.remove(); for (const d of docks) { d?.list.remove(); d?.said.remove(); for (const el of d?.words.values() ?? []) el.remove(); } docks = []; },
+    destroy() { gone = true; leaveEnd(); dz?.detach(); closeBitmaps(clipEnd); clipEnd = null; clearTimeout(timer); map.off('styledata', restyled); map.off('render', ask); ro.disconnect(); cancelAnimationFrame(raf); canvas.remove(); endCanvas.remove(); for (const d of docks) { d?.list.remove(); d?.said.remove(); for (const el of d?.words.values() ?? []) el.remove(); } docks = []; },
   };
 }
 

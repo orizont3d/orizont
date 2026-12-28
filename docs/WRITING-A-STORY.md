@@ -183,6 +183,13 @@ Write numbers this way rather than by hand. A number typed into a text is wrong 
 - Play the story to the end, in both languages, with the keyboard only.
 - With `prefers-reduced-motion` set in your system, the camera jumps instead of flying.
 
+## A series of stories
+
+`stories/series/days.json` lists the days of a series: the day, its theme and the `id` of its story. Beside it, `<day>.webp`
+is the picture of each day. A story named in the list ends with the ring of days around the globe, in Story and in the
+Video: the days up to its own with their pictures, the later ones with their number and theme. A story that is not in the
+list ends with its title.
+
 ## What you cannot do yet
 
 - **No story editor.** You write the JSON by hand.

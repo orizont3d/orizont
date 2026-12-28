@@ -9,12 +9,12 @@ import { fakeCanvases } from '../../../apps/viewer/src/ui/clip-overlay/frame-log
 
 vi.mock('@orizont3d/viewer/ui/chart-image', async (orig) => ({ ...(await orig() as object), chartImage: async (_s: unknown, _l: string, w: number, px: number) => ({ tag: 'chart', width: w, height: px * 8, close() { /* none */ } }) }));
 // the end card's own scene (WebGL) is not made here: its times and what the page asks of it
-const ending = { asked: [] as string[], made: 0 };
-vi.mock('@orizont3d/viewer/ui/clip-overlay', async (orig) => ({ ...(await orig() as object), prepareClipEnd: async () => {
+const ending = { asked: [] as string[], made: 0, frame: [] as number[], across: null as null | { frameX: number; canvasW: number }, clear: undefined as undefined | { w: number; h: number } };
+vi.mock('@orizont3d/viewer/ui/clip-overlay', async (orig) => ({ ...(await orig() as object), prepareClipEnd: async (...a: unknown[]) => {
   const { endingAt, endingLength } = await import('@orizont3d/viewer/core/ending');
-  ending.made++;
+  ending.made++; ending.frame = [a[2] as number, a[3] as number]; ending.clear = a[9] as typeof ending.clear;
   return { seconds: (m: 'fly') => endingLength(3, m, 11), at: (t: number, m: 'fly') => endingAt(t, 3, m, 11), flyFor: (m: string) => (m === 'fly' ? 11 : 0), lineOut: () => 2.2, border: () => 0, mapAlpha: (t: number) => (t >= 11 ? 0 : 1), backdropUrl: async () => null,
-    fly: (from: number[], t: number, _h: number, _y: number, _a: unknown, pad: object) => ({ cam: [from[0], from[1], from[2] * (1 - t / 11), 0, 0], pad }), draw: (_g: unknown, t: number, m: string) => { ending.asked.push(`${m} ${t.toFixed(1)}`); } };
+    fly: (from: number[], t: number, _h: number, _y: number, across: typeof ending.across, pad: object) => (ending.across = across, { cam: [from[0], from[1], from[2] * (1 - t / 11), 0, 0], pad }), draw: (_g: unknown, t: number, m: string) => { ending.asked.push(`${m} ${t.toFixed(1)}`); } };
 } }));
 fakeCanvases();
 // no network: a file the frame asks for is not there
@@ -96,6 +96,22 @@ describe('the reading frame on the page', () => {
     o.end(null); await sleep(20);
     expect(state.projection.type).toBe('mercator'); expect(state.padding.bottom).toBe(270); expect(gl.style.opacity).toBe('');
     o.destroy();
+  }, 30000);
+  it('centers the ending on the whole page, not on the part right of the panel', async () => {
+    const { box, cards, map } = page();
+    const panel = document.createElement('aside'), head = document.createElement('header');
+    panel.className = 'play-story'; head.className = 'play-head'; panel.append(head); document.body.append(panel);
+    panel.getBoundingClientRect = rect(400, 900); head.getBoundingClientRect = rect(400, 170);
+    const o = await open(map, cards, false);
+    const [steps, end] = [...box.querySelectorAll<HTMLCanvasElement>('canvas.story-overlay')];
+    expect(steps!.style.left).toBe('408px'); expect(end!.style.display).toBe('none');
+    o.at(story.steps.length - 0.01); o.end(0.3); await sleep(60); o.end(1); await sleep(40);
+    expect(ending.frame).toEqual([1600, 900]); expect(ending.across).toEqual({ frameX: 0, canvasW: 1600 });
+    expect(ending.clear).toEqual({ w: 416, h: 186 });
+    expect(end!.style.display).toBe('block'); expect(end!.style.width).toBe('1600px');
+    o.end(null); await sleep(20);
+    expect(end!.style.display).toBe('none');
+    o.destroy(); expect(box.querySelector('canvas')).toBeNull();
   }, 30000);
   it('under reduced motion shows the settled end card, the map standing', async () => {
     const { cards, map, state } = page(); ending.asked = [];

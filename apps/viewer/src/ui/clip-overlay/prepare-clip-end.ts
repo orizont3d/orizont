@@ -1,5 +1,7 @@
 import { type CardKind, type Format } from '../../core/series-cards';
 import { thumbs } from '../story-thumbs';
+import { seriesRing } from '../../core/series-days';
+import { type EndClear } from '../end-card-draw';
 import { stories, type Story } from '../../core/stories';
 import { type Manifest } from '@orizont3d/data/manifest';
 import { dataLane, showsBigWords, type DataSlot } from '../../core/video-timeline';
@@ -69,9 +71,10 @@ export const showsOf = (s: Story) => { let v = shown.get(s); if (!v) { v = clipS
 /** The end card's language: the clip's own. */
 export const endCardLang = (_format: Format, lang: Lang): Lang => lang;
 
-export async function prepareClipEnd(story: Story, manifest: Manifest | null, w: number, h: number, format: Format, lang: Lang, scale = 1, captions = false, neutral = false) {
-  // the ring of days is drawn from the days' pictures (stories/thumbs): without any, the ending is the neutral one
-  const app = neutral || !Object.keys(thumbs).length;
+export async function prepareClipEnd(story: Story, manifest: Manifest | null, w: number, h: number, format: Format, lang: Lang, scale = 1, captions = false, neutral = false, clear?: EndClear) {
+  // the ring of days is drawn from the days' pictures: the story's series (stories/series), else the stories' own
+  // (stories/thumbs); without any, the ending is the neutral one. `clear`: the frame's top left corner kept free.
+  const app = !seriesRing(story) && (neutral || !Object.keys(thumbs).length);
   const { prepareEndCard, drawEndCard, endGlobePx, globeWidthOn, END_GLOBE_CY } = await import('../end-card-draw');
   const { differingSpan, ringStray } = await import('../../core/row-span');
   const { endPlaces, appEndOf } = await import('@od/story-scene/start/core/end-card');
@@ -103,6 +106,7 @@ export async function prepareClipEnd(story: Story, manifest: Manifest | null, w:
   const end = await prepareEndCard(story, stories, [at[0], at[1]], globePx, endLang, null, firstSource, creditsOf, { w, h, format, scale, when, cities }, app ? appEndOf(story, endLang) : null);
   // The clean YouTube variant: the end card's lines keep above the platform's captions too.
   end.captions = captions;
+  end.clear = clear;
   { const { finalCartouche, finalCartoucheOn } = await import('../../core/final-cartouche'); if (finalCartoucheOn(story)) { const { clipStory } = await import('../../core/video-timeline'); end.cartouche = finalCartouche(story, clipStory(story).steps, places[story.place]?.name[endLang] ?? '', endLang); } }
   // The weight, counted when the hold first shows it (the data fetched by then, the fly-out's tiles too): the day's
   // subject from the manifest and the data, no frame rate.
