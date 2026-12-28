@@ -22,9 +22,9 @@ import { storyPageRoute } from './core/story-page-flag';
 import { readFromStory } from './core/from-story';
 privateReady();   // every module above is evaluated, the registration with them: an empty slot draws nothing at once
 
-// The browser keeps 250 Resource Timing entries by default, so the end card's weight (core/weight.ts dataBytes)
-// summed only the first requests of a tiled day. Room for every request of a clip, from the first one.
-try { performance.setResourceTimingBufferSize(20_000); } catch { /* an old browser: the weight may be low, as before */ }
+// The browser keeps 250 Resource Timing entries by default, so a count of the requests
+// (ui/StatsCapsule.tsx) stopped at the first ones of a tiled day. Room for every request, from the first one.
+try { performance.setResourceTimingBufferSize(20_000); } catch { /* an old browser: the count may be low */ }
 // `from-story` (back from a story's page to its place's open list, core/from-story.ts) read and taken out of the
 // address before the app rewrites the link, so no link the app writes or shares carries it.
 readFromStory();

@@ -21,10 +21,10 @@ describe('the full cartouche on the final frame', () => {
   for (const s of stories.filter((x) => x.day >= 1 && x.day <= 16 && (x.place === 'cluj-napoca' || x.place === 'floresti'))) for (const lang of ['en', 'ro'] as const) for (const [format, w, h] of FORMATS) {
     it(`${s.id} ${lang} ${format}: inside the safe area, 18 px or more, clear of the other lines`, () => {
       const cartouche = finalCartouche(s, clipStory(s).steps, places[s.place].name[lang], lang);
-      const base = { day: s.day, lang, weight: '12,345 trees · 1.2 MB of data', source: longSource, logo, captions: false };
+      const base = { day: s.day, lang, source: longSource, logo, captions: false };
       const g = pen();
       const lay = endLayout(g, w, h, format, { ...base, cartouche }, c);
-      const mine = lay.lines.filter((l) => l.align === 'left' && l.text !== base.weight);
+      const mine = lay.lines.filter((l) => l.align === 'left');
       const texts = mine.map((l) => l.text).join(' ');
       // every word of the cartouche is on the frame: the area, the subject, the date, the scale or north, the projection
       for (const word of [...cartouche.title.split(/\s+/), ...cartouche.lines.join(' ').split(/\s+/)]) expect(texts, word).toContain(word);
@@ -50,13 +50,16 @@ describe('the full cartouche on the final frame', () => {
       expect(mine.length).toBeLessThanOrEqual(6);
     });
   }
-  for (const [format, w, h] of FORMATS) it(`${format}: without a cartouche the card is laid out as before (lower than with it)`, () => {
-    const a = { day: 3, lang: 'en' as const, weight: 'w', source: 'OpenStreetMap', logo, captions: false };
+  for (const [format, w, h] of FORMATS) it(`${format}: without a cartouche the card is laid out as before (never higher than with it)`, () => {
+    const a = { day: 3, lang: 'en' as const, source: 'OpenStreetMap', logo, captions: false };
     const withIt = endLayout(pen(), w, h, format, { ...a, cartouche: { title: 'Cluj-Napoca · Subject · 3 November 2026', lines: ['Scale 1:5,000'] } }, c);
     const without = endLayout(pen(), w, h, format, a, c);
     const nulled = endLayout(pen(), w, h, format, { ...a, cartouche: null }, c);
     expect(without.lines.some((l) => /Subject/.test(l.text))).toBe(false);
-    expect(withIt.ringBottom).toBeLessThan(without.ringBottom);
+    expect(withIt.ringBottom).toBeLessThanOrEqual(without.ringBottom);
+    // the signature stands clear above the cartouche's first row, moved up only where it has to be
+    const first = withIt.lines.find((l) => /Subject/.test(l.text))!, sig = withIt.lines.find((l) => /^Day/.test(l.text))!;
+    expect(sig.y).toBeLessThan(first.y - sizeOf(first.font));
     expect(nulled).toEqual(without);
   });
   it('the final cartouche is off unless a story asks for it', () => {

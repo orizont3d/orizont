@@ -20,6 +20,7 @@ All notable changes to this project are listed here. The format follows
 
 ### Changed
 
+- The ending no longer gives a count of features and the amount of data fetched; the sources stay.
 - In Story the ending is centered on the page, not on the part right of the panel.
 - A downloaded table without a name of its own is `table.csv`, and the copy of an account's data `account-<date>.json`.
 

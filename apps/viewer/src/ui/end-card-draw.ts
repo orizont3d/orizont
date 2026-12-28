@@ -23,7 +23,7 @@ export interface EndLabel { name: string; x: number; y: number; focus: boolean }
 /** The frame's top left corner taken by the page's own panel (Story), frame px: no text and no card of the ring under it. */
 export interface EndClear { w: number; h: number }
 
-export interface EndAssets { day: number; clear?: EndClear; lang: 'ro' | 'en'; /** The start globe scene's frame (the sky and the globe), the frame's size. */ sky?: CanvasImageSource | null; /** The places' names on it. */ labels?: EndLabel[]; /** Without the scene (no WebGL): the old globe disc. */ globe: OffscreenCanvas | null; thumbs: (ImageBitmap | null)[]; themes: string[]; /** The clip's measured weight, one line (none when nothing was measured). */ weight?: string | null; /** The day's first data source (bottom right). */ source?: string | null; /** The data communities' lines through the ring. */ constellation?: { lines: { label: string; days: number[] }[] } | null; logo?: ImageBitmap | null; /** The clean YouTube variant: the platform's captions over the foot (core/series-cards.ts safeInsets). */ captions?: boolean; /** The full cartouche of the final frame (core/final-cartouche.ts): the map's title, scale, north, projection. */ cartouche?: import('../core/final-cartouche').FinalCartouche | null; app?: AppEnd | null }
+export interface EndAssets { day: number; clear?: EndClear; lang: 'ro' | 'en'; /** The start globe scene's frame (the sky and the globe), the frame's size. */ sky?: CanvasImageSource | null; /** The places' names on it. */ labels?: EndLabel[]; /** Without the scene (no WebGL): the old globe disc. */ globe: OffscreenCanvas | null; thumbs: (ImageBitmap | null)[]; themes: string[]; /** The day's first data source (bottom right). */ source?: string | null; /** The data communities' lines through the ring. */ constellation?: { lines: { label: string; days: number[] }[] } | null; logo?: ImageBitmap | null; /** The clean YouTube variant: the platform's captions over the foot (core/series-cards.ts safeInsets). */ captions?: boolean; /** The full cartouche of the final frame (core/final-cartouche.ts): the map's title, scale, north, projection. */ cartouche?: import('../core/final-cartouche').FinalCartouche | null; app?: AppEnd | null }
 
 async function bitmap(url: string | undefined): Promise<ImageBitmap | null> {
   if (!url) return null;
@@ -39,7 +39,7 @@ export interface EndScene { w: number; h: number; format: Format; scale?: number
 /** Seconds the end card waits for its globe still (globe-start/still.ts) before the flat disc stands in. */
 export const STILL_S = 25;
 
-export async function prepareEndCard(story: Story, all: Story[], centre: [number, number], globePx: number, lang: 'ro' | 'en', weight: string | null = null, source: string | null = null, creditsOf?: (s: Story) => string[], scene?: EndScene, app: AppEnd | null = null): Promise<EndAssets> {
+export async function prepareEndCard(story: Story, all: Story[], centre: [number, number], globePx: number, lang: 'ro' | 'en', source: string | null = null, creditsOf?: (s: Story) => string[], scene?: EndScene, app: AppEnd | null = null): Promise<EndAssets> {
   const day = story.day;
   const ofDay = (d: number) => all.filter((s) => s.day === d).sort((a, b) => Number(!!b.posted) - Number(!!a.posted) || Number(b.place === story.place) - Number(a.place === story.place));
   const series = seriesRing(story);
@@ -71,7 +71,7 @@ export async function prepareEndCard(story: Story, all: Story[], centre: [number
     }
     constellation = { lines: lines(byDay).map((l) => ({ label: COMMUNITIES.find((c) => c.id === l.id)![lang], days: l.days })) };
   }
-  return { day, lang, sky, labels, globe, thumbs: shots, themes, weight, source, constellation, logo, ...(app ? { app } : {}) };
+  return { day, lang, sky, labels, globe, thumbs: shots, themes, source, constellation, logo, ...(app ? { app } : {}) };
 }
 
 /** The map's globe measured off a frame of the fly-out: the width of what the map drew along the row `y` (its space
@@ -148,12 +148,12 @@ export function wrapRows(text: string, max: number, measure: (s: string) => numb
   if (cur) out.push(cur);
   return out;
 }
-export function endLayout(g: Pick<CanvasRenderingContext2D, 'font' | 'measureText'>, w: number, h: number, format: Format, a: Pick<EndAssets, 'day' | 'lang' | 'weight' | 'source' | 'logo' | 'captions' | 'cartouche' | 'app'>, c: Pick<CardColors, 'ui' | 'mono' | 'display'>) {
+export function endLayout(g: Pick<CanvasRenderingContext2D, 'font' | 'measureText'>, w: number, h: number, format: Format, a: Pick<EndAssets, 'day' | 'lang' | 'source' | 'logo' | 'captions' | 'cartouche' | 'app'>, c: Pick<CardColors, 'ui' | 'mono' | 'display'>) {
   const tall = format === '9x16';
   const s = safeInsets(format, a.captions), L = s.left * w, R = w - s.right * w, B = h - s.bottom * h, cx = w / 2;
   const lines: EndLine[] = [];
   const small = Math.round(tall ? w * 0.024 : h * 0.017), fSmall = `400 ${small}px ${c.mono}`;
-  // The source keeps the last row; the weight shares it when both fit side by side, else stands on the row above.
+  // The source keeps the last row, on the right; the logo stands on it on the left, or above it where the source reaches.
   g.font = fSmall;
   const srcSize = tall ? Math.round(w * 0.0205) : small, fSrc = `400 ${srcSize}px ${c.mono}`;
   g.font = fSrc;
@@ -171,15 +171,12 @@ export function endLayout(g: Pick<CanvasRenderingContext2D, 'font' | 'measureTex
   const src = a.source && byData.length > 2 ? byWords(a.source) : byData;
   const srcW = src.length ? Math.min(Math.max(...src.map((r) => g.measureText(r).width)), srcMax) : 0;
   g.font = fSmall;
-  const weightW = a.weight ? Math.min(g.measureText(a.weight).width, R - L) : 0;
-  const shared = !src.length || !a.weight || (src.length === 1 && L + weightW + small * 2 <= R - srcW);
   const rowH = small * 1.2;
   const srcH = srcSize * 1.2;
   src.forEach((row, i) => lines.push({ text: row, font: fSrc, x: R, y: B - (src.length - 1 - i) * srcH, align: 'right', baseline: 'bottom', max: srcMax, alpha: 0.6 }));
-  if (a.weight) lines.push({ text: a.weight, font: fSmall, x: L, y: shared ? B : B - srcH * src.length, align: 'left', baseline: 'bottom', max: shared ? w * 0.5 : R - L, alpha: 0.6 });
-  const rowTop = shared ? B - Math.max(rowH, srcH * src.length) : B - srcH * src.length - rowH;
+  const rowTop = B - Math.max(rowH, srcH * src.length);
   const logoH = Math.min(w, h) * 0.0236, logoW = logoH * (600 / 140);
-  const logo = a.logo ? { x: L, y: (a.weight ? rowTop - 0.4 * small : B) - logoH, w: logoW, h: logoH } : null;
+  const logo = a.logo ? { x: L, y: (L + logoW + small * 2 > R - srcW ? rowTop - 0.4 * small : B) - logoH, w: logoW, h: logoH } : null;
   const footTop = Math.min(rowTop, logo?.y ?? rowTop);
   let blockTop = footTop;
   if (a.cartouche) {

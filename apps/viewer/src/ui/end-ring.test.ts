@@ -28,12 +28,25 @@ describe('the ring of days', () => {
   });
   for (const [w, h] of [[1869, 1083], [1440, 780], [1280, 640]] as const) it(`is centred on ${w} x ${h} and clear of the panel`, () => {
     const clear = { w: 428, h: 196 }, g = pen();
-    const bottom = endLayout(g, w, h, '16x9', { day: 11, lang: 'en', weight: '43,234 buildings', source: 'OpenStreetMap contributors, ODbL', logo: null }, c).ringBottom;
+    const bottom = endLayout(g, w, h, '16x9', { day: 11, lang: 'en', source: 'OpenStreetMap contributors, ODbL', logo: null }, c).ringBottom;
     const cards = endRing(11, w, h, '16x9', bottom, clear);
     expect(cards).toHaveLength(30);
     expect(cards.find((b) => b.day === 11)!.x).toBeCloseTo(w / 2, 3);
     for (const b of cards) expect(b.x - b.w / 2 < clear.w && b.y - b.h / 2 < clear.h, `day ${b.day}`).toBe(false);
     const top = endTop(g, w, h, '16x9', 'en', c, clear);
     expect(w / 2 - top.room / 2).toBeGreaterThanOrEqual(clear.w - 0.5);
+  });
+});
+
+describe('the foot of the end card', () => {
+  const day = { day: 11, lang: 'en' as const, logo: {} as ImageBitmap };
+  it('has the sources alone: no count of features, no amount of data', () => {
+    const { lines } = endLayout(pen(), 1869, 1083, '16x9', { ...day, source: 'OpenStreetMap contributors, ODbL' }, c);
+    expect(lines.map((l) => l.text)).toEqual(['OpenStreetMap contributors, ODbL', 'Day 11/30']);
+  });
+  it('keeps the logo off a long source line', () => {
+    const at = (source: string) => { const l = endLayout(pen(), 1869, 1083, '16x9', { ...day, source }, c); return { foot: l.logo!.y + l.logo!.h, line: l.lines[0]!.y }; };
+    const short = at('OpenStreetMap'), long = at(Array.from({ length: 9 }, () => 'OpenStreetMap contributors').join(' · '));
+    expect(short.foot).toBeCloseTo(short.line, 3); expect(long.foot).toBeLessThan(long.line);
   });
 });
