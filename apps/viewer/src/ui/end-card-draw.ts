@@ -23,7 +23,7 @@ export interface EndLabel { name: string; x: number; y: number; focus: boolean }
 /** The frame's top left corner taken by the page's own panel (Story), frame px: no text and no card of the ring under it. */
 export interface EndClear { w: number; h: number }
 
-export interface EndAssets { day: number; clear?: EndClear; lang: 'ro' | 'en'; /** The start globe scene's frame (the sky and the globe), the frame's size. */ sky?: CanvasImageSource | null; /** The places' names on it. */ labels?: EndLabel[]; /** Without the scene (no WebGL): the old globe disc. */ globe: OffscreenCanvas | null; thumbs: (ImageBitmap | null)[]; themes: string[]; /** The day's first data source (bottom right). */ source?: string | null; /** The data communities' lines through the ring. */ constellation?: { lines: { label: string; days: number[] }[] } | null; logo?: ImageBitmap | null; /** The clean YouTube variant: the platform's captions over the foot (core/series-cards.ts safeInsets). */ captions?: boolean; /** The full cartouche of the final frame (core/final-cartouche.ts): the map's title, scale, north, projection. */ cartouche?: import('../core/final-cartouche').FinalCartouche | null; app?: AppEnd | null }
+export interface EndAssets { day: number; clear?: EndClear; /** Under the day: whose work it is inspired by, and what it took (core/series-days.ts). */ inspired?: string | null; lang: 'ro' | 'en'; /** The start globe scene's frame (the sky and the globe), the frame's size. */ sky?: CanvasImageSource | null; /** The places' names on it. */ labels?: EndLabel[]; /** Without the scene (no WebGL): the old globe disc. */ globe: OffscreenCanvas | null; thumbs: (ImageBitmap | null)[]; themes: string[]; /** The day's first data source (bottom right). */ source?: string | null; /** The data communities' lines through the ring. */ constellation?: { lines: { label: string; days: number[] }[] } | null; logo?: ImageBitmap | null; /** The clean YouTube variant: the platform's captions over the foot (core/series-cards.ts safeInsets). */ captions?: boolean; /** The full cartouche of the final frame (core/final-cartouche.ts): the map's title, scale, north, projection. */ cartouche?: import('../core/final-cartouche').FinalCartouche | null; app?: AppEnd | null }
 
 async function bitmap(url: string | undefined): Promise<ImageBitmap | null> {
   if (!url) return null;
@@ -71,7 +71,7 @@ export async function prepareEndCard(story: Story, all: Story[], centre: [number
     }
     constellation = { lines: lines(byDay).map((l) => ({ label: COMMUNITIES.find((c) => c.id === l.id)![lang], days: l.days })) };
   }
-  return { day, lang, sky, labels, globe, thumbs: shots, themes, source, constellation, logo, ...(app ? { app } : {}) };
+  return { day, lang, sky, labels, globe, thumbs: shots, themes, inspired: series?.inspired(lang) ?? null, source, constellation, logo, ...(app ? { app } : {}) };
 }
 
 /** The map's globe measured off a frame of the fly-out: the width of what the map drew along the row `y` (its space
@@ -148,7 +148,7 @@ export function wrapRows(text: string, max: number, measure: (s: string) => numb
   if (cur) out.push(cur);
   return out;
 }
-export function endLayout(g: Pick<CanvasRenderingContext2D, 'font' | 'measureText'>, w: number, h: number, format: Format, a: Pick<EndAssets, 'day' | 'lang' | 'source' | 'logo' | 'captions' | 'cartouche' | 'app'>, c: Pick<CardColors, 'ui' | 'mono' | 'display'>) {
+export function endLayout(g: Pick<CanvasRenderingContext2D, 'font' | 'measureText'>, w: number, h: number, format: Format, a: Pick<EndAssets, 'day' | 'lang' | 'inspired' | 'source' | 'logo' | 'captions' | 'cartouche' | 'app'>, c: Pick<CardColors, 'ui' | 'mono' | 'display'>) {
   const tall = format === '9x16';
   const s = safeInsets(format, a.captions), L = s.left * w, R = w - s.right * w, B = h - s.bottom * h, cx = w / 2;
   const lines: EndLine[] = [];
@@ -199,6 +199,20 @@ export function endLayout(g: Pick<CanvasRenderingContext2D, 'font' | 'measureTex
     const size = Math.round(tall ? w * 0.052 : h * 0.042), font = `600 ${size}px ${c.display || c.ui}`;
     g.font = font;
     sig = wrapRows(a.app.title, room, (t) => g.measureText(t).width, 2).map((text, i) => ({ text, font, off: i * size * 1.15 }));
+    g.font = fSmall;
+  }
+  if (a.inspired && !a.app) {
+    // One line, or the name over what was taken where it is too wide.
+    const size = Math.round(tall ? w * 0.04 : h * 0.03), font = `500 ${size}px ${c.display || c.ui}`, off = tall ? w * 0.055 : h * 0.045;
+    g.font = font;
+    if (g.measureText(a.inspired).width <= room) under.push({ text: a.inspired, font, off, size, alpha: 1 });
+    else {
+      const [by, ...took] = a.inspired.split(' · '), size2 = Math.round(tall ? w * 0.03 : h * 0.022), font2 = `400 ${size2}px ${c.ui}`;
+      const fit = Math.min(size, Math.floor((size * room) / Math.max(1, g.measureText(by).width)));   // a long name smaller, never squeezed
+      under.push({ text: by, font: `500 ${fit}px ${c.display || c.ui}`, off, size: fit, alpha: 1 });
+      g.font = font2;
+      wrapRows(took.join(' · '), room, (t) => g.measureText(t).width, 2).forEach((text, i) => under.push({ text, font: font2, off: off + (tall ? w * 0.04 : h * 0.027) + i * size2 * 1.3, size: size2, alpha: 0.72 }));
+    }
     g.font = fSmall;
   }
   const below = sig[sig.length - 1].off;

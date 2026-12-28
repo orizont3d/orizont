@@ -38,6 +38,28 @@ describe('the ring of days', () => {
   });
 });
 
+describe('the line under the day', () => {
+  const list = { title: 'S', days: [{ day: 11, theme: 'Sound', story: 'mine', inspired: { by: 'A Name', took: { en: 'a way to draw it', ro: 'un fel de a desena' } } }, { day: 12, theme: 'Power', story: 'next' }] };
+  it('says whose work the day is inspired by and what it took, only where the list has it', () => {
+    const ring = seriesRing({ id: 'mine', day: 11 }, list, { 11: 'a', 12: 'b' })!;
+    expect(ring.inspired('en')).toBe('Inspired by A Name · a way to draw it');
+    expect(ring.inspired('ro')).toBe('Inspirată de A Name · un fel de a desena');
+    expect(seriesRing({ id: 'next', day: 12 }, list, { 11: 'a', 12: 'b' })!.inspired('en')).toBeNull();
+  });
+  for (const [format, w, h] of [['16x9', 1869, 1083], ['16x9', 1280, 640], ['9x16', 1080, 1920], ['4x5', 1080, 1350]] as const) it(`stands whole between the day and the sources on ${format} ${w} x ${h}, in both languages`, () => {
+    for (const d of seriesList?.days.filter((x) => x.inspired) ?? []) for (const lang of ['en', 'ro'] as const) {
+      const said = seriesRing({ id: d.story, day: d.day }, seriesList, { [d.day]: 'a' })!.inspired(lang)!;
+      const { lines } = endLayout(pen(), w, h, format, { day: d.day, lang, inspired: said, source: 'OpenStreetMap contributors, ODbL · Overture Maps Foundation', logo: null }, c);
+      const px = (font: string) => Number(/([\d.]+)px/.exec(font)![1]);
+      const day = lines.find((l) => /\/30$/.test(l.text))!, mine = lines.filter((l) => l.align === 'center' && l !== day), foot = Math.min(...lines.filter((l) => l.align === 'right').map((l) => l.y - px(l.font)));
+      expect(mine.map((l) => l.text).join(' ').replace(/ · /g, ' ')).toBe(said.replace(/ · /g, ' '));
+      let above = day.y;
+      for (const l of mine) { expect(l.y - px(l.font) * 0.8, l.text).toBeGreaterThan(above); above = l.y; expect(l.text.length * px(l.font) * 0.55, l.text).toBeLessThanOrEqual(l.max); }
+      expect(above).toBeLessThan(foot);
+    }
+  });
+});
+
 describe('the foot of the end card', () => {
   const day = { day: 11, lang: 'en' as const, logo: {} as ImageBitmap };
   it('has the sources alone: no count of features, no amount of data', () => {

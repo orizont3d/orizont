@@ -16,7 +16,8 @@ All notable changes to this project are listed here. The format follows
   `tsconfig.base.json` take its plugins, packages, content folders and pages, its pieces fill the viewer's slots, and its hosts and the evidence of
   its sources come from its own files (`docs/EXTENDING.md`).
 
-- The stories of a series end with the ring of its days around the globe (`stories/series/`), in Story and in the Video.
+- The stories of a series end with the ring of its days around the globe (`stories/series/`), in Story and in the Video,
+  and with whose work the day's map is inspired by.
 
 ### Changed
 
